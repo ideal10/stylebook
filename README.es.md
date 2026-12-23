@@ -12,6 +12,8 @@ Los estilos y las piezas de pantalla de Ideal 10: un solo juego de componentes p
 
 Abra `dist/site/index.html` en el navegador. Es un solo archivo y no necesita servidor.
 
+También se publica en GitHub Pages con cada push a `main`, cuando Pages está activo en la configuración del repositorio. Esa dirección es pública aunque el repositorio sea privado: los ejemplos solo llevan personas, entidades y números inventados, y así deben seguir.
+
 Para trabajar en él y ver los cambios al guardar: `npm install` y luego `npm run dev`.
 
 ## Usarlo

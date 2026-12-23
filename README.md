@@ -14,6 +14,8 @@ The styles and screen parts of Ideal 10: one set of components for Financiero, A
 
 Open `dist/site/index.html` in a browser. It is a single file and needs no server.
 
+It is also published on GitHub Pages after each push to `main` (`.github/workflows/pages.yml`), once Pages is on in the repository's settings. That address is public even though the repository is private, so the examples use only made-up people, entities and numbers. Keep it that way.
+
 To work on it, with changes showing as you save: `npm install`, then `npm run dev`.
 
 ## Use it
