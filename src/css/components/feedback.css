@@ -1,0 +1,80 @@
+/* ---- Alert: a note on the page ------------------------------------------------ */
+.ui-alert {
+  @apply relative flex flex-wrap items-start gap-2 rounded-control border px-3 py-2 text-body;
+  margin: 0;
+  color: var(--ui-ink);
+  background-color: var(--tone-bg);
+  border-color: var(--tone-line);
+  border-left: 4px solid var(--tone-accent);
+}
+.ui-alert__icon { color: var(--tone-fg); margin-top: 0.05em; }
+.ui-alert__content { flex: 1 1 min(14rem, calc(100% - 4rem)); @apply min-w-0; font-size: inherit; }
+.ui-alert__title { @apply block font-semibold; font-size: inherit; color: var(--tone-fg); }
+.ui-alert__actions { @apply flex shrink-0 items-center gap-2; }
+.ui-close {
+  @apply inline-flex shrink-0 items-center justify-center rounded-control border-0 bg-transparent p-0 text-muted;
+  margin: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+}
+.ui-close:hover { background-color: var(--ui-wash); color: var(--ui-ink); }
+.ui-close:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+
+/* ---- Modal and drawer ------------------------------------------------------------- */
+.ui-overlay {
+  @apply fixed inset-0 flex items-center justify-center overflow-y-auto bg-overlay p-4;
+  z-index: var(--ui-z-modal);
+}
+.ui-modal { @apply flex w-full flex-col overflow-hidden rounded-pop bg-surface shadow-modal; max-width: 34rem; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); }
+.ui-modal:focus { outline: none; }
+.ui-modal--sm { max-width: 24rem; }
+.ui-modal--lg { max-width: 50rem; }
+.ui-modal--xl { max-width: 72rem; }
+.ui-modal--full { max-width: none; height: calc(100vh - 2rem); }
+.ui-modal__header { @apply flex shrink-0 items-start justify-between gap-3 border-b border-line-soft px-4 py-3; }
+.ui-modal__title { @apply text-title font-semibold text-ink; margin: 0; line-height: 1.35; }
+.ui-modal__description { @apply text-note text-subtle; margin: 0.125rem 0 0; }
+.ui-modal__body { @apply flex min-h-0 flex-1 flex-col gap-gap overflow-y-auto px-4 py-3; }
+.ui-modal__footer { @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line-soft bg-sunken px-4 py-2.5; }
+.ui-overlay--drawer { @apply items-stretch justify-end p-0; }
+.ui-overlay--drawer-left { @apply justify-start; }
+.ui-drawer { @apply flex h-full w-full flex-col bg-surface shadow-modal; max-width: 26rem; }
+.ui-drawer:focus { outline: none; }
+.ui-drawer--sm { max-width: 19rem; }
+.ui-drawer--lg { max-width: 42rem; }
+
+.ui-confirm { @apply flex flex-col items-center gap-2 px-5 pt-5 pb-4 text-center; }
+.ui-confirm__icon { @apply inline-flex items-center justify-center rounded-full; width: 3.25rem; height: 3.25rem; font-size: 1.5rem; color: var(--tone-fg); background-color: var(--tone-bg); border: 1px solid var(--tone-line); }
+.ui-confirm__title { @apply font-semibold text-ink; margin: 0.25rem 0 0; font-size: 1.125rem; line-height: 1.35; }
+.ui-confirm__message { @apply text-body text-muted; margin: 0; white-space: pre-line; }
+.ui-confirm__actions { @apply flex flex-wrap justify-center gap-2 pt-2; }
+
+/* ---- Toasts -------------------------------------------------------------------------- */
+.ui-toaster { @apply pointer-events-none fixed font-ui right-4 bottom-4 flex flex-col gap-2; z-index: var(--ui-z-toast); width: min(22rem, calc(100vw - 2rem)); }
+.ui-toast { @apply pointer-events-auto flex items-start gap-2 rounded-panel border border-line bg-surface px-3 py-2.5 text-body text-copy shadow-pop; border-left: 4px solid var(--tone-accent); }
+.ui-toast__icon { color: var(--tone-fg); }
+.ui-toast__content { @apply min-w-0 flex-1; font-size: inherit; overflow-wrap: anywhere; }
+.ui-toast__title { @apply block font-semibold text-ink; font-size: inherit; }
+
+/* ---- Loading ---------------------------------------------------------------------------- */
+.ui-spinner { @apply inline-block shrink-0 rounded-full; width: 1.1em; height: 1.1em; border: 2px solid currentColor; border-right-color: transparent; animation: ui-spin 0.7s linear infinite; }
+.ui-spinner--lg { width: 2rem; height: 2rem; border-width: 3px; color: var(--ui-primary-solid); }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+.ui-loading { @apply fixed inset-0 flex items-center justify-center; z-index: var(--ui-z-loading); background-color: var(--ui-veil); }
+.ui-loading--inline { @apply absolute; z-index: 5; }
+.ui-loading__text { @apply relative font-bold; margin: 0; font-family: var(--ui-font); font-size: 4rem; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px var(--ui-success); }
+.ui-loading--inline .ui-loading__text { font-size: 2rem; }
+.ui-loading__text::before { content: attr(data-text); @apply absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap; color: var(--ui-success); width: 0; animation: ui-fill 2s ease-in infinite; }
+@keyframes ui-fill { 0% { width: 0; } 75%, 100% { width: 100%; } }
+.ui-skeleton { @apply block rounded-control bg-line-soft; height: 0.9em; animation: ui-pulse 1.4s ease-in-out infinite; }
+
+.ui-empty { @apply flex flex-col items-center gap-1 rounded-control border border-dashed border-line px-4 py-6 text-center text-body text-muted; }
+.ui-empty__icon { @apply text-control-line; font-size: 1.75rem; }
+.ui-empty__title { @apply font-semibold text-ink; font-size: inherit; }
+.ui-empty__text { @apply text-note; margin: 0; max-width: 34rem; }
+.ui-empty__actions { @apply flex flex-wrap justify-center gap-2 pt-1.5; }
+
+.ui-tooltip { @apply relative inline-flex; }
+.ui-tooltip__bubble { @apply pointer-events-none fixed rounded-control bg-inverse px-2 py-1 text-note text-white; z-index: var(--ui-z-popover); max-width: 18rem; }
+.ui-toaster__list { @apply flex flex-col gap-2; }

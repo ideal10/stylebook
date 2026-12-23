@@ -1,0 +1,127 @@
+/* ---- Navbar: where the user is, who works and for whom ------------------------------- */
+.ui-navbar { @apply flex shrink-0 items-center justify-between gap-4 border-b border-line-soft bg-surface px-4 text-copy; height: var(--ui-navbar-h, 3.375rem); z-index: var(--ui-z-header); }
+.ui-navbar__start, .ui-navbar__end { @apply flex min-w-0 items-center gap-3; }
+.ui-navbar__start { flex: 1 1 auto; }
+.ui-navbar__end { @apply shrink-0; }
+.ui-navbar__home { @apply flex shrink-0 items-center; text-decoration: none; }
+.ui-navbar__logo { display: block; width: auto; height: 2.5rem; }
+.ui-navbar__title { @apply flex min-w-0 flex-col; line-height: 1.2; }
+.ui-navbar__product { @apply font-semibold text-subtle; font-size: 0.7rem; letter-spacing: 0.06em; }
+.ui-navbar__heading { @apply flex min-w-0 items-baseline gap-2 whitespace-nowrap; font-size: inherit; }
+.ui-navbar__module { @apply shrink-0 font-bold text-ink; font-size: 1.1rem; }
+.ui-navbar__who { @apply flex min-w-0 items-center gap-2; }
+.ui-navbar__text { @apply flex min-w-0 flex-col; line-height: 1.25; }
+.ui-navbar__text--end { @apply items-end; }
+.ui-navbar__name { @apply truncate font-semibold text-ink; max-width: 16rem; font-size: 0.8125rem; }
+.ui-navbar__detail { @apply truncate text-subtle; max-width: 16rem; font-size: 0.75rem; }
+.ui-navbar__shield { width: auto; height: 2.25rem; }
+.ui-navbar__divider { @apply shrink-0 bg-line-soft; width: 1px; height: 2rem; }
+.ui-navbar__user { @apply inline-flex rounded-full border-0 bg-transparent p-0; margin: 0; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; }
+.ui-navbar__user:hover, .ui-navbar__user:focus-visible { outline-color: var(--ui-primary); }
+@media (max-width: 900px) {
+  .ui-navbar { @apply gap-2 px-3; }
+  .ui-navbar__text, .ui-navbar__divider, .ui-navbar .ui-breadcrumb { display: none; }
+}
+
+/* ---- Breadcrumb ----------------------------------------------------------------------- */
+.ui-breadcrumb { @apply flex min-w-0 items-baseline gap-2 overflow-hidden text-note text-subtle; margin: 0; padding: 0; list-style: none; }
+.ui-breadcrumb__item { @apply flex min-w-0 items-baseline gap-2; margin: 0; font-size: inherit; }
+.ui-breadcrumb__item::before { content: "›"; }
+.ui-breadcrumb--start > .ui-breadcrumb__item:first-child::before { content: none; }
+.ui-breadcrumb__link { @apply truncate text-subtle; font-size: inherit; text-decoration: none; }
+.ui-breadcrumb__link:hover { @apply text-primary-text; text-decoration: underline; }
+.ui-breadcrumb__current { @apply truncate font-semibold text-muted; font-size: inherit; }
+
+/* ---- Sidebar ----------------------------------------------------------------------------- */
+.ui-sidebar { @apply flex h-full flex-col gap-0.5 overflow-y-auto bg-surface p-2; width: var(--ui-sidebar-w, 16rem); }
+.ui-sidebar__list { @apply flex flex-col gap-0.5; margin: 0; padding: 0; list-style: none; }
+.ui-sidebar__list .ui-sidebar__list { margin: 0.125rem 0 0.25rem 0.875rem; padding-left: 0.5rem; border-left: 1px solid var(--ui-line-soft); }
+.ui-sidebar__item { margin: 0; }
+.ui-sidebar__link {
+  @apply flex w-full items-center gap-2 rounded-control border-0 bg-transparent px-2 py-1.5 text-left font-ui text-body text-muted;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.ui-sidebar__link:hover { @apply bg-primary-tint text-primary-strong; }
+.ui-sidebar__link:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ui-sidebar__link--active, .ui-sidebar__link--active:hover { @apply bg-primary-soft font-semibold text-primary-strong; }
+.ui-sidebar__link--open { @apply font-semibold text-ink; }
+.ui-sidebar__label { @apply min-w-0 flex-1; font-size: inherit; overflow-wrap: anywhere; }
+.ui-sidebar__caret { transition: transform 0.15s; }
+.ui-sidebar__caret--open { transform: rotate(180deg); }
+.ui-sidebar__badge { @apply rounded-full bg-danger px-1.5 text-center text-caption font-semibold text-white tabular-nums; min-width: 1.25rem; line-height: 1.6; }
+
+/* ---- Tabs ------------------------------------------------------------------------------------ */
+.ui-tabs { @apply flex min-w-0 flex-col gap-gap; }
+.ui-tabs__list { @apply flex shrink-0 gap-1 overflow-x-auto border-b border-line; }
+.ui-tabs__tab {
+  @apply inline-flex shrink-0 items-center gap-1.5 border-0 bg-transparent px-3 py-1.5 font-ui text-body font-medium whitespace-nowrap text-muted;
+  margin: 0 0 -1px;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--ui-radius) var(--ui-radius) 0 0;
+  cursor: pointer;
+}
+.ui-tabs__tab:hover:not(:disabled) { @apply bg-primary-tint text-primary-text; }
+.ui-tabs__tab:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ui-tabs__tab--active, .ui-tabs__tab--active:hover:not(:disabled) { @apply bg-primary-soft font-semibold text-primary-strong; border-bottom-color: var(--ui-primary-solid); }
+.ui-tabs__tab:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-tabs__tab--error { @apply text-danger-text; }
+.ui-tabs__text { font-size: inherit; }
+.ui-tabs__panel { @apply flex min-h-0 min-w-0 flex-col gap-gap; }
+.ui-tabs__panel[hidden] { display: none; }
+
+/* ---- Toolbar ------------------------------------------------------------------------------------- */
+.ui-toolbar { @apply flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-panel bg-surface p-2 shadow-card; }
+.ui-toolbar__actions { @apply flex min-w-0 flex-wrap items-center gap-1.5; }
+.ui-toolbar__end { @apply flex items-center gap-1.5; }
+
+/* ---- Search of the menu ----------------------------------------------------------------------------- */
+.ui-menu-search { @apply relative; width: 18rem; max-width: 100%; }
+.ui-menu-search__list { @apply absolute right-0 overflow-y-auto rounded-pop border border-line-soft bg-surface p-1.5 shadow-pop; top: calc(100% + 6px); z-index: var(--ui-z-popover); width: 100%; min-width: min(20rem, calc(100vw - 2rem)); max-height: 22rem; margin: 0; list-style: none; }
+.ui-menu-search__option { @apply flex items-center rounded-control; margin: 0; }
+.ui-menu-search__option--active, .ui-menu-search__option:hover { @apply bg-primary-tint; }
+.ui-menu-search__link { @apply flex min-w-0 flex-1 flex-col px-2 py-1 text-copy; text-decoration: none; }
+.ui-menu-search__name { @apply truncate text-body; }
+.ui-menu-search__module { @apply text-caption text-subtle; }
+.ui-menu-search__mark { @apply rounded-xs bg-primary-soft font-semibold text-primary-strong; padding: 0; font-size: inherit; }
+.ui-menu-search__star { @apply inline-flex rounded-control border-0 bg-transparent p-1 text-control-line; margin: 0 0.125rem 0 0; cursor: pointer; }
+.ui-menu-search__star:hover, .ui-menu-search__star--on { color: var(--ui-warning); }
+.ui-menu-search__empty { @apply px-2 py-2 text-note text-subtle; margin: 0; }
+
+/* ---- Filters that fold away -------------------------------------------------------------------------------- */
+.ui-filters { @apply flex shrink-0 flex-col gap-gap; }
+.ui-filters__body { @apply flex flex-col gap-gap; }
+.ui-filters__edge { @apply relative; height: 1rem; border-top: 1px solid var(--ui-line); margin-top: 0.25rem; }
+.ui-filters__handle { @apply absolute flex items-center justify-center border border-line bg-surface p-0 text-muted shadow-card; top: -1px; left: 50%; transform: translateX(-50%); width: 3rem; height: 1rem; margin: 0; border-top: 0; border-radius: 0 0 0.375rem 0.375rem; cursor: pointer; }
+.ui-filters__handle:hover { @apply bg-primary-soft text-primary-strong; }
+.ui-filters__handle:focus-visible { outline: 2px solid var(--ui-primary); }
+.ui-filters__handle .ui-icon { transition: transform 0.2s; }
+.ui-filters--folded .ui-filters__handle .ui-icon { transform: rotate(180deg); }
+
+/* ---- Public navbar and footer (portals) ------------------------------------------------------------------------ */
+.ui-public-nav { @apply border-b border-line-soft bg-surface; }
+.ui-public-nav__inner { @apply mx-auto flex items-center justify-between gap-4 px-4; max-width: 72rem; min-height: 4rem; }
+.ui-public-nav__brand { @apply flex min-w-0 items-center gap-3 text-ink; text-decoration: none; }
+.ui-public-nav__logo { width: auto; height: 2.5rem; }
+.ui-public-nav__name { @apply block font-bold text-ink; font-size: 1rem; line-height: 1.2; }
+.ui-public-nav__detail { @apply block text-note text-subtle; }
+.ui-public-nav__menu { @apply flex items-center gap-1; }
+.ui-public-nav__link { @apply rounded-control px-3 py-2 text-body font-medium text-muted; text-decoration: none; }
+.ui-public-nav__link:hover { @apply bg-primary-tint text-primary-text; }
+.ui-public-nav__link:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.ui-public-nav__link--active { @apply font-semibold text-primary-text; }
+.ui-public-nav__toggle { display: none; }
+@media (max-width: 800px) {
+  .ui-public-nav__inner { @apply flex-wrap py-2; }
+  .ui-public-nav__toggle { display: inline-flex; }
+  .ui-public-nav__menu { @apply hidden w-full flex-col items-stretch pb-2; }
+  .ui-public-nav__menu--open { display: flex; }
+}
+.ui-footer { @apply border-t border-line-soft bg-surface text-note text-subtle; }
+.ui-footer__inner { @apply mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-4; max-width: 72rem; }
+.ui-footer__links { @apply flex flex-wrap gap-x-4 gap-y-1; }
+.ui-footer__text { @apply text-note; margin: 0; }
+.ui-public-nav__mark { @apply inline-flex shrink-0 items-center justify-center rounded-control bg-primary-solid text-white; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
+.ui-public-nav__title { @apply min-w-0; font-size: inherit; }

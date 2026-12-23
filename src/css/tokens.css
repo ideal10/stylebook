@@ -1,0 +1,245 @@
+/*
+ * Ideal 10 design tokens. Every value the components use is a --ui-* custom
+ * property, so an app, an entity or one section can change it without
+ * touching the components:
+ *
+ *   :root { --ui-primary: #0e7490; }
+ *
+ * The names start with --ui- because Financiero already defines
+ * --color-primary, --color-success and others with its own meaning.
+ */
+:root,
+[data-ui-theme="financiero"] {
+  /* Brand. `primary` is the Ideal 10 green: accents, borders, focus. Solid
+     buttons use `primary-solid`, the nearest green on which white text meets
+     WCAG AA (4.5:1); on #00bc7d it only reaches 2.5:1. */
+  --ui-primary: #00bc7d;
+  --ui-primary-solid: #00855a;
+  --ui-primary-hover: #006e4a;
+  --ui-primary-text: #007a55;
+  --ui-primary-strong: #006e4a;
+  --ui-primary-soft: #d0fae5;
+  --ui-primary-tint: #effbf5;
+  --ui-primary-soft-hover: #b5f2d6;
+  --ui-primary-line: #a4e8cb;
+
+  --ui-danger: #dc3545;
+  --ui-danger-hover: #b30a0a;
+  --ui-danger-text: #b3261e;
+  --ui-danger-soft: #fdecea;
+  --ui-danger-line: #f5c2c0;
+
+  --ui-warning: #f8ba00;
+  --ui-warning-hover: #eeb302;
+  --ui-warning-text: #7a5800;
+  --ui-warning-soft: #fff8e1;
+  --ui-warning-line: #ffe08a;
+
+  --ui-info: #004aad;
+  --ui-info-hover: #003a88;
+  --ui-info-text: #1a4fbf;
+  --ui-info-soft: #e8f0fe;
+  --ui-info-line: #a4c2f4;
+
+  --ui-success: #009966;
+  --ui-success-solid: #00804f;
+  --ui-success-text: #137333;
+  --ui-success-soft: #e6f4ea;
+  --ui-success-line: #a8dab5;
+
+  /* Neutrals: the slate scale the new screens already use. */
+  --ui-ink: #1d293d;
+  --ui-text: #314158;
+  --ui-muted: #45556c;
+  --ui-subtle: #62748e;
+  --ui-control-line: #90a1b9;
+  --ui-line: #cad5e2;
+  --ui-line-soft: #e2e8f0;
+  --ui-surface: #ffffff;
+  --ui-sunken: #f8fafc;
+  --ui-neutral-soft: #f1f5f9;
+  --ui-page: #eef1f5;
+  --ui-inverse: #0f172a;
+  --ui-overlay: rgba(15, 23, 42, 0.45);
+  --ui-wash: rgba(15, 23, 42, 0.08);
+  --ui-veil: rgba(255, 255, 255, 0.45);
+
+  /* Table headings. */
+  --ui-head-bg: var(--ui-primary-soft);
+  --ui-head-text: var(--ui-muted);
+  --ui-head-line: var(--ui-primary-line);
+  --ui-head-case: none;
+  --ui-head-tracking: 0;
+
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ui-shadow-pop: 0 10px 30px rgba(15, 23, 42, 0.14);
+  --ui-shadow-modal: 0 20px 45px -12px rgba(15, 23, 42, 0.35);
+
+  /* The order Financiero uses: header 400, modal 500, SweetAlert2 1060. */
+  --ui-z-header: 400;
+  --ui-z-drawer: 490;
+  --ui-z-modal: 500;
+  --ui-z-popover: 1000;
+  --ui-z-toast: 1100;
+  --ui-z-loading: 100000;
+}
+
+/*
+ * Density. Compact is the default: the office screens are dense and used all
+ * day. Put data-ui-density="comfortable" on <html> or on any block for public
+ * pages and touch screens.
+ */
+:root,
+[data-ui-density="compact"] {
+  --ui-control-h: 1.875rem;
+  --ui-control-h-sm: 1.5rem;
+  --ui-control-h-lg: 2.25rem;
+  --ui-control-px: 0.625rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.75rem;
+  --ui-text-base: 0.8125rem;
+  --ui-text-lg: 0.9375rem;
+  --ui-text-xl: 1.25rem;
+  --ui-gap: 0.5rem;
+  --ui-pad: 0.75rem;
+  --ui-cell-y: 0.3rem;
+  --ui-cell-x: 0.5rem;
+  --ui-radius-sm: 0.25rem;
+  --ui-radius: 0.375rem;
+  --ui-radius-lg: 0.5rem;
+  --ui-radius-xl: 0.625rem;
+}
+[data-ui-density="comfortable"] {
+  --ui-control-h: 2.5rem;
+  --ui-control-h-sm: 2rem;
+  --ui-control-h-lg: 3rem;
+  --ui-control-px: 0.875rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-base: 0.9375rem;
+  --ui-text-lg: 1.0625rem;
+  --ui-text-xl: 1.5rem;
+  --ui-gap: 0.875rem;
+  --ui-pad: 1.25rem;
+  --ui-cell-y: 0.625rem;
+  --ui-cell-x: 0.875rem;
+}
+
+/*
+ * Looks. With no data-ui-theme the components look like Financiero. The other
+ * two are the ones AMS uses: `ams` for Office and Admin, `portal` for the
+ * Counter, the site and the sign-in pages (use it with comfortable density).
+ * Both expect the page to load Inter; without it the system font is used.
+ */
+[data-ui-theme="ams"],
+[data-ui-theme="portal"] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #065f46;
+  --ui-primary-text: #047857;
+  --ui-primary-strong: #065f46;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #a7f3d0;
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
+  --ui-danger-text: #b91c1c;
+  --ui-danger-soft: #fef2f2;
+  --ui-danger-line: #fecaca;
+  --ui-warning-soft: #fffbeb;
+  --ui-warning-line: #fde68a;
+  --ui-warning-text: #92400e;
+  --ui-warning: #f59e0b;
+  --ui-warning-hover: #d97706;
+  --ui-info: #1d4ed8;
+  --ui-info-hover: #1e40af;
+  --ui-info-text: #1d4ed8;
+  --ui-info-soft: #eff6ff;
+  --ui-info-line: #bfdbfe;
+  --ui-success: #059669;
+  --ui-success-solid: #047857;
+  --ui-success-text: #065f46;
+  --ui-success-soft: #ecfdf5;
+  --ui-success-line: #a7f3d0;
+  --ui-ink: #0f172a;
+  --ui-text: #334155;
+  --ui-muted: #475569;
+  --ui-subtle: #64748b;
+  --ui-control-line: #94a3b8;
+  --ui-line: #dde2ea;
+  --ui-line-soft: #e2e8f0;
+  --ui-page: #f1f5f9;
+  --ui-head-bg: #f8fafc;
+  --ui-head-text: #475569;
+  --ui-head-line: #dde2ea;
+  --ui-head-case: uppercase;
+  --ui-head-tracking: 0.04em;
+  --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --ui-radius-sm: 0.375rem;
+  --ui-radius: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-radius-xl: 0.75rem;
+}
+[data-ui-theme="portal"] {
+  --ui-radius: 0.625rem;
+  --ui-radius-lg: 1rem;
+  --ui-radius-xl: 1.25rem;
+}
+
+/*
+ * Dark: the `.dark` class AMS's Admin and site use, or data-ui-mode="dark"
+ * on any block. It comes last so it wins over the looks above.
+ */
+.dark,
+.dark [data-ui-theme],
+[data-ui-mode="dark"] [data-ui-theme],
+[data-ui-mode="dark"] {
+  color-scheme: dark;
+  --ui-primary: #34d399;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #059669;
+  --ui-primary-text: #6ee7b7;
+  --ui-primary-strong: #a7f3d0;
+  --ui-primary-soft: #064e3b;
+  --ui-primary-tint: #0b2f2a;
+  --ui-primary-soft-hover: #065f46;
+  --ui-primary-line: #065f46;
+  --ui-danger-text: #fca5a5;
+  --ui-danger-soft: #3f1518;
+  --ui-danger-line: #7f1d1d;
+  --ui-warning-text: #fcd34d;
+  --ui-warning-soft: #382a08;
+  --ui-warning-line: #78560b;
+  --ui-info: #2563eb;
+  --ui-info-hover: #1d4ed8;
+  --ui-info-text: #93c5fd;
+  --ui-info-soft: #14264d;
+  --ui-info-line: #1e40af;
+  --ui-success-text: #6ee7b7;
+  --ui-success-soft: #0b2f2a;
+  --ui-success-line: #065f46;
+  --ui-ink: #f8fafc;
+  --ui-text: #e2e8f0;
+  --ui-muted: #cbd5e1;
+  --ui-subtle: #94a3b8;
+  --ui-control-line: #64748b;
+  --ui-line: #334155;
+  --ui-line-soft: #1e293b;
+  --ui-surface: #0f172a;
+  --ui-sunken: #131e33;
+  --ui-neutral-soft: #1e293b;
+  --ui-page: #020617;
+  --ui-inverse: #1e293b;
+  --ui-overlay: rgba(2, 6, 23, 0.7);
+  --ui-wash: rgba(226, 232, 240, 0.12);
+  --ui-veil: rgba(2, 6, 23, 0.45);
+  --ui-head-bg: #1e293b;
+  --ui-head-text: #cbd5e1;
+  --ui-head-line: #334155;
+  --ui-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
