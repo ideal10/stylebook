@@ -1,0 +1,1524 @@
+import type { AllowedComponentProps, App, Component, Plugin, VNodeProps } from 'vue';
+
+export type UiTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+export interface UiOption { value?: any; label?: string; description?: string; disabled?: boolean; icon?: string; count?: number; [key: string]: any }
+export interface UiLink { label: string; href?: string; target?: string; active?: boolean }
+export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; divider?: boolean; [key: string]: any }
+export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; children?: UiSidebarItem[] }
+export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
+export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
+export interface UiStep { label: string; note?: string; state?: 'done' | 'current' | 'pending' | 'error' }
+export interface UiSort { key: string; direction: 'asc' | 'desc' }
+export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; loading?: boolean; disabled?: boolean }
+export interface UiColumn {
+  key: string;
+  label?: string;
+  format?: 'money' | 'number' | 'date' | ((value: any, row: any) => string);
+  align?: 'right' | 'center' | 'left';
+  width?: string;
+  nowrap?: boolean;
+  fit?: boolean;
+  sortable?: boolean;
+  /** Another key of the row, written small under the value. */
+  secondary?: string;
+  title?: string;
+}
+
+export interface ToastOptions { message?: string; title?: string; tone?: UiTone; duration?: number; action?: { label: string; href: string } | null }
+type Say = (message: string, more?: ToastOptions) => number;
+/** A message that goes away by itself after 5 seconds, except the errors. Returns the id for toast.dismiss(). */
+export declare const toast: ((options: string | (ToastOptions & { message: string }), more?: ToastOptions) => number) & { success: Say; error: Say; warning: Say; info: Say; dismiss: (id: number) => void };
+export interface ConfirmOptions { title: string; message?: string; tone?: UiTone; icon?: string; confirmText?: string; cancelText?: string }
+/** Asks, and resolves to true or false. */
+export declare function confirm(options: string | ConfirmOptions): Promise<boolean>;
+/** Says something and waits until it is read. */
+export declare function alert(options: string | ConfirmOptions): Promise<boolean>;
+
+export type UiTexts = Record<string, any>;
+export declare const es: UiTexts;
+export declare const en: UiTexts;
+export interface StylebookOptions {
+  /** 'es' (the default), 'en', or the texts to replace. */
+  locale?: 'es' | 'en' | UiTexts;
+  /** How amounts are written: 'en-US' gives 1,234.50. */
+  numberLocale?: string;
+  /** What draws the links inside the app, such as Inertia's Link. */
+  linkComponent?: Component | null;
+}
+export declare function configure(options?: StylebookOptions): void;
+export declare function t(key: string, ...args: any[]): any;
+
+export declare function formatMoney(value: number | string | null | undefined, decimals?: number): string;
+export declare function formatNumber(value: number | string | null | undefined, decimals?: number): string;
+export declare function parseNumber(text: string | number | null | undefined): number;
+export declare function typeMoney(raw: string, caret?: number, options?: { decimals?: number; negative?: boolean }): { text: string; caret: number };
+export declare function formatDate(value: string | null | undefined): string;
+export declare function toDateInput(date: Date): string;
+export declare function formatBytes(bytes: number): string;
+export declare function normalize(text: unknown): string;
+export declare function matchesWords(text: string, words: string): boolean;
+
+export declare const icons: Record<string, string>;
+export declare const iconNames: string[];
+export declare function registerIcons(more: Record<string, string>): void;
+export declare const tones: UiTone[];
+
+export declare const components: Record<string, Component>;
+export declare const Stylebook: Plugin<[StylebookOptions?]>;
+export declare function install(app: App, options?: StylebookOptions): void;
+export default Stylebook;
+
+type UiComponent<Props, Slots> = new () => { $props: Props & VNodeProps & AllowedComponentProps; $slots: Slots };
+
+export declare const UiAlert: UiComponent<{
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** The title. */
+  title?: string;
+  /** The text. It can go in the slot too. */
+  message?: string;
+  /** Another icon instead of the one of the tone; `none` removes it. */
+  icon?: string;
+  /** With an X to close it. */
+  dismissible?: boolean;
+  /** It was closed. */
+  onClose?: () => any;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+}>;
+export declare const UiAvatar: UiComponent<{
+  /** The name in sight. */
+  name?: string;
+  /** The address of the photo. */
+  src?: string;
+  /** The size. */
+  size?: '' | 'sm' | 'lg';
+}, {
+
+}>;
+export declare const UiBadge: UiComponent<{
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** The text that names it. */
+  label?: string | number;
+  /** The name of an icon. */
+  icon?: string;
+  /** A solid fill, to stand out more. */
+  solid?: boolean;
+  /** With round ends. */
+  pill?: boolean;
+  /** With an X to remove it. */
+  removable?: boolean;
+  /** The X was pressed. */
+  onRemove?: () => any;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiBreadcrumb: UiComponent<{
+  /** Texts or `{label, href}`. The last one is the current page. */
+  items?: readonly (string | UiLink)[];
+  /** Puts the separator before the first one too, after a title. */
+  leading?: boolean;
+}, {
+
+}>;
+export declare const UiButton: UiComponent<{
+  /** The weight and color of the button. */
+  variant?: 'outline' | 'primary' | 'soft' | 'secondary' | 'danger' | 'danger-outline' | 'warning' | 'info' | 'ghost' | 'link';
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The text that names it. */
+  label?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** An icon after the text. */
+  iconEnd?: string;
+  /** Only the icon. `label` names it. */
+  iconOnly?: boolean;
+  /** What shows on hover. */
+  title?: string;
+  /** The `type` of the button. Use `submit` in a form. */
+  type?: 'button' | 'submit' | 'reset';
+  /** Turns it into a link. */
+  href?: string;
+  /** Where the link opens. */
+  target?: string;
+  /** Another element or component, such as a router link. */
+  as?: string | Record<string, any> | ((...args: any[]) => any);
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** Takes the whole width. */
+  block?: boolean;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiButtonGroup: UiComponent<{
+  /** Joins the buttons into one. */
+  attached?: boolean;
+  /** The text that names it. */
+  label?: string;
+}, {
+  /** The buttons. */
+  default?: (props: any) => any;
+}>;
+export declare const UiCalendar: UiComponent<{
+  /** The chosen day, `YYYY-MM-DD`. */
+  value?: string;
+  /** The earliest date allowed, `YYYY-MM-DD`. */
+  min?: string;
+  /** The latest date allowed, `YYYY-MM-DD`. */
+  max?: string;
+  /** A day was picked. Gives `YYYY-MM-DD`. */
+  onChoose?: (date: string) => any;
+}, {
+
+}>;
+export declare const UiCheckbox: UiComponent<{
+  /** Yes or no; or a list that takes the `value` of each checked box. */
+  modelValue?: boolean | readonly any[];
+  /** What it adds to the list when it is checked. */
+  value?: string | number | boolean | Record<string, any> | null;
+  /** The text that names it. */
+  label?: string;
+  /** One line of explanation under the name. */
+  description?: string;
+  /** A dash: some are on and some are off. */
+  indeterminate?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiCombobox: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`. */
+  options?: readonly (string | number | boolean | UiOption)[];
+  /** The key of the value in each option. */
+  valueKey?: string;
+  /** The key of the text in each option. */
+  labelKey?: string;
+  /** The value, with `v-model`. */
+  modelValue?: string | number | boolean | readonly any[] | null;
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** It takes several; the value is a list. */
+  multiple?: boolean;
+  /** It can be typed in to search. */
+  searchable?: boolean;
+  /** With a button to empty it. */
+  clearable?: boolean;
+  /** The page looks up the options, on the `search` event. */
+  remote?: boolean;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** With more chosen than this, it shows the count. */
+  maxTags?: number;
+  /** How many options it draws at once. */
+  limit?: number;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+  /** Something was typed, with `remote`. Gives the text. */
+  onSearch?: (term: string) => any;
+}, {
+  /** How each option looks. Gives `option`. */
+  option?: (props: any) => any;
+}>;
+export declare const UiConfirm: UiComponent<{
+  /** It is open, with `v-model`. */
+  modelValue?: boolean;
+  /** The title. */
+  title: string;
+  /** The text. It can go in the slot too. */
+  message?: string;
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** The name of an icon. */
+  icon?: string;
+  /** The text of the button that does it. */
+  confirmText?: string;
+  /** The text of the button that does nothing. */
+  cancelText?: string;
+  /** Only one button, to tell instead of ask. */
+  alert?: boolean;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+  /** They said yes. */
+  onConfirm?: () => any;
+  /** They said no, or pressed Escape. */
+  onCancel?: () => any;
+}, {
+  /** A field or a note under the question. */
+  default?: (props: any) => any;
+}>;
+export declare const UiConfirmButton: UiComponent<{
+  /** The text that names it. */
+  label: string;
+  /** The title. */
+  title?: string;
+  /** The text. It can go in the slot too. */
+  message?: string;
+  /** The text of the button that does it. */
+  confirmText?: string;
+  /** The weight and color of the button. */
+  variant?: 'outline' | 'primary' | 'soft' | 'secondary' | 'danger' | 'danger-outline' | 'warning' | 'info' | 'ghost' | 'link';
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The name of an icon. */
+  icon?: string;
+  /** Only the icon. `label` names it. */
+  iconOnly?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** They said yes. */
+  onConfirm?: () => any;
+}, {
+
+}>;
+export declare const UiDateInput: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The date as `YYYY-MM-DD`, or empty. */
+  modelValue?: string;
+  /** The earliest date allowed, `YYYY-MM-DD`. */
+  min?: string;
+  /** The latest date allowed, `YYYY-MM-DD`. */
+  max?: string;
+  /** It can be read and copied, not changed. */
+  readonly?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiDateRange: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** `{from, to}`, each as `YYYY-MM-DD`. */
+  modelValue?: { from: string; to: string };
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiDetails: UiComponent<{
+  /** `{label, value, wide, key}`. */
+  items?: readonly { label: string; value?: unknown; wide?: boolean; key?: string }[];
+}, {
+  /** More data. */
+  default?: (props: any) => any;
+  /** The value of the item with that `key`. Gives `item`. */
+  [key: string]: ((props: any) => any) | undefined;
+}>;
+export declare const UiDocumentHeader: UiComponent<{
+  /** The title. */
+  title: string;
+  /** Where it is, above the title. */
+  section?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** What is done on this screen: New, Search, View. */
+  action?: string;
+  /** The number of the document. Without it there are no arrows. */
+  number?: number | null;
+  /** The last number that exists. */
+  lastNumber?: number;
+  /** The status: `{label, tone}`. It colors the line on top. */
+  status?: { label: string; tone?: UiTone } | null;
+  /** The data that identifies it: `[{label, value}]`. */
+  data?: readonly { label: string; value: string | number }[];
+  /** Another document was asked for. Gives its number. */
+  onGo?: (number: number) => any;
+}, {
+  /** Buttons. */
+  actions?: (props: any) => any;
+}>;
+export declare const UiDrawer: UiComponent<{
+  /** It is open, with `v-model`. */
+  modelValue?: boolean;
+  /** The title. */
+  title?: string;
+  /** The side it comes from. */
+  side?: 'left' | 'right';
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+  /** It was closed. */
+  onClose?: () => any;
+}, {
+  /** The content. Gives `close`. */
+  default?: (props: any) => any;
+  /** The title, when it holds more than text. */
+  title?: (props: any) => any;
+  /** The buttons at the foot. Gives `close`. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiDropdown: UiComponent<{
+  /** The text that names it. */
+  label?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** Only the icon. `label` names it. */
+  iconOnly?: boolean;
+  /** The weight and color of the button. */
+  variant?: 'outline' | 'primary' | 'soft' | 'secondary' | 'danger' | 'danger-outline' | 'warning' | 'info' | 'ghost' | 'link';
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** `{label, icon, href, target, danger, disabled}` or `{divider: true}`. */
+  items?: readonly UiMenuItem[];
+  /** The side of the button the menu lines up with. */
+  align?: 'start' | 'end';
+  /** An option was chosen. Gives the option. */
+  onSelect?: (item: any) => any;
+}, {
+  /** Content after the options. Gives `close`. */
+  default?: (props: any) => any;
+  /** Another button to open it. Gives `open`. */
+  trigger?: (props: any) => any;
+  /** A line before the options. */
+  header?: (props: any) => any;
+}>;
+export declare const UiEmpty: UiComponent<{
+  /** The title. */
+  title?: string;
+  /** The text. */
+  text?: string;
+  /** The name of an icon. */
+  icon?: string;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+}>;
+export declare const UiField: UiComponent<{
+  /** The `id` of the control the label belongs to. */
+  for?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** The content is a group of controls, not one. */
+  group?: boolean;
+}, {
+  /** The control. */
+  default?: (props: any) => any;
+  /** Something to the right of the hint, such as a counter. */
+  foot?: (props: any) => any;
+}>;
+export declare const UiFileInput: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The file, or the list with `multiple`. */
+  modelValue?: File | { name: string; size: number } | null | readonly (File | { name: string; size: number })[];
+  /** It takes several; the value is a list. */
+  multiple?: boolean;
+  /** Allowed types, as in the browser: `.pdf,.xlsx,image/*`. Dropped files are checked too. */
+  accept?: string;
+  /** The largest size of each file, in bytes. */
+  maxSize?: number;
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiFilters: UiComponent<{
+  /** The filters are folded. */
+  modelValue?: boolean;
+  /** The filters can be folded. */
+  foldable?: boolean;
+  /** Whether it has the Search and Clear buttons. */
+  buttons?: boolean;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+  /** A search was asked for. */
+  onSearch?: () => any;
+  /** Clear was pressed. */
+  onClear?: () => any;
+}, {
+  /** The fields. */
+  default?: (props: any) => any;
+  /** A second line of filters. */
+  more?: (props: any) => any;
+}>;
+export declare const UiFooter: UiComponent<{
+  /** The text. */
+  text?: string;
+  /** `{label, href}`; in the public navbar also `active`. */
+  links?: readonly UiLink[];
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiFormGrid: UiComponent<{
+  /** How many columns. On a phone it is always one. */
+  columns?: number | string;
+}, {
+  /** The fields. `ui-span-2` … `ui-span-full` give them more columns. */
+  default?: (props: any) => any;
+}>;
+export declare const UiFormRow: UiComponent<{
+
+}, {
+  /** The fields. */
+  default?: (props: any) => any;
+}>;
+export declare const UiFormStatus: UiComponent<{
+  /** Whether it creates or edits, or the document is open or closed. */
+  mode?: 'creating' | 'editing' | 'open' | 'closed';
+  /** There are unsaved changes. */
+  dirty?: boolean;
+}, {
+
+}>;
+export declare const UiIcon: UiComponent<{
+  /** The name of the icon. */
+  name?: string;
+  /** Your own 24×24 SVG path, instead of a name. */
+  path?: string;
+  /** The size. */
+  size?: '' | 'sm' | 'lg';
+  /** What it means, when the icon stands alone. Without it, screen readers skip it. */
+  title?: string;
+}, {
+
+}>;
+export declare const UiInput: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The value, with `v-model`. */
+  modelValue?: string | number;
+  /** The browser’s `type`. `password` brings the button to see it. */
+  type?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** A fixed text before what is typed. */
+  prefix?: string;
+  /** A fixed text after what is typed. */
+  suffix?: string;
+  /** How many letters it takes. */
+  maxlength?: string | number | null;
+  /** Shows how many letters of `maxlength` are used. */
+  counter?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** Something attached before the field. */
+  before?: (props: any) => any;
+  /** Something attached after it, such as a button. */
+  after?: (props: any) => any;
+}>;
+export declare const UiLegend: UiComponent<{
+  /** `{label, tone}`. */
+  items: readonly { label: string; tone: UiTone }[];
+}, {
+
+}>;
+export declare const UiList: UiComponent<{
+  /** `{label, meta, href, icon, badge, tone}`. */
+  items?: readonly any[];
+}, {
+
+}>;
+export declare const UiLoading: UiComponent<{
+  /** Whether it shows. */
+  active?: boolean;
+  /** In a line, inside its box. */
+  inline?: boolean;
+  /** The text. */
+  text?: string;
+}, {
+
+}>;
+export declare const UiLookup: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The whole chosen row, or `null`. */
+  modelValue?: Record<string, any> | null;
+  /** The title. */
+  title?: string;
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** The example in the search field. */
+  searchPlaceholder?: string;
+  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  columns: UiColumn[];
+  /** The rows of the catalog, to search in the page. */
+  items?: readonly any[];
+  /** `(text) => Promise<{rows, total}>`: searches on the server. */
+  search?: ((term: string) => Promise<{ rows: any[]; total?: number }>) | null;
+  /** The key of the row shown as the code. */
+  codeKey?: string;
+  /** The key of the row shown as the name. */
+  nameKey?: string;
+  /** With a button to empty it. */
+  clearable?: boolean;
+  /** Milliseconds without typing before it searches. */
+  delay?: number;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** More filters in the window. Gives `search`, to search again. */
+  filters?: (props: any) => any;
+}>;
+export declare const UiMenuSearch: UiComponent<{
+  /** `{label, module, href}`. */
+  items?: readonly any[];
+  /** A star on each option to keep it. */
+  starred?: boolean;
+  /** The `href` of the favorite options. */
+  favorites?: readonly any[];
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** How many options it draws at once. */
+  limit?: number;
+  /** An option was chosen. Gives the option. */
+  onSelect?: (item: any) => any;
+  /** The star of an option was pressed. Gives the option. */
+  onFavorite?: (item: any) => any;
+}, {
+
+}>;
+export declare const UiModal: UiComponent<{
+  /** It is open, with `v-model`. */
+  modelValue?: boolean;
+  /** The title. */
+  title?: string;
+  /** One line of explanation under the name. */
+  description?: string;
+  /** The name for a screen reader when no title or label is in sight. */
+  ariaLabel?: string;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  /** Only its own buttons close it. */
+  persistent?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+  /** It was closed. */
+  onClose?: () => any;
+}, {
+  /** The content. Gives `close`. */
+  default?: (props: any) => any;
+  /** The title, when it holds more than text. */
+  title?: (props: any) => any;
+  /** The buttons at the foot. Gives `close`. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiModuleCard: UiComponent<{
+  /** The name in sight. */
+  name: string;
+  /** The text. */
+  text?: string;
+  /** Where the card leads. */
+  href?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** A picture instead of the icon. */
+  image?: string;
+  /** A count or a word in the corner. */
+  badge?: string | number;
+  /** It cannot be used. */
+  disabled?: boolean;
+}, {
+
+}>;
+export declare const UiMoneyInput: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The number, or `null` when it is empty. */
+  modelValue?: number | string | null;
+  /** The sign of the currency. */
+  symbol?: string;
+  /** How many decimals it takes and writes. */
+  decimals?: number;
+  /** It takes negative values. */
+  negative?: boolean;
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** Something attached after it, such as a button. */
+  after?: (props: any) => any;
+}>;
+export declare const UiNavbar: UiComponent<{
+  /** The name of the app. */
+  product?: string;
+  /** The address of the logo. */
+  logo?: string;
+  /** Where "Home" leads. */
+  homeHref?: string;
+  /** The module it is in. */
+  module?: string;
+  /** The way to the page: texts or `{label, href}`. */
+  trail?: readonly (string | UiLink)[];
+  /** Shows the button that opens and closes the menu. */
+  menuToggle?: boolean;
+  /** Shows the help button. */
+  help?: boolean;
+  /** The entity: `{name, detail, logo}`. */
+  entity?: { name: string; detail?: string; logo?: string } | null;
+  /** The person: `{name, detail, photo, note}`. */
+  user?: { name: string; detail?: string; photo?: string; note?: string } | null;
+  /** The options on pressing the photo, like those of `UiDropdown`. */
+  userMenu?: readonly UiMenuItem[];
+  /** The menu button was pressed. */
+  onToggleMenu?: () => any;
+  /** Help was pressed. */
+  onHelp?: () => any;
+  /** An option of the person’s menu was chosen. Gives the option. */
+  onUserMenu?: (item: any) => any;
+}, {
+  /** After the title. */
+  start?: (props: any) => any;
+  /** Before the entity. */
+  actions?: (props: any) => any;
+  /** At the end. */
+  end?: (props: any) => any;
+}>;
+export declare const UiOptionCards: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`. */
+  options?: readonly (string | number | boolean | UiOption)[];
+  /** The key of the value in each option. */
+  valueKey?: string;
+  /** The key of the text in each option. */
+  labelKey?: string;
+  /** The value, with `v-model`. */
+  modelValue?: string | number | boolean | null;
+  /** The name for a screen reader when no title or label is in sight. */
+  ariaLabel?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiPagination: UiComponent<{
+  /** The current page, from 1. */
+  page: number;
+  /** How many pages there are. */
+  pages: number;
+  /** How many results there are on every page. */
+  total?: number | null;
+  /** How many rows per page. Without it the list does not show. */
+  perPage?: number | null;
+  /** The sizes to choose from. */
+  perPageOptions?: readonly any[];
+  /** Another page was asked for. Gives its number. */
+  onChange?: (page: number) => any;
+  /** The rows per page changed. Gives the number. */
+  onPerPage?: (size: number) => any;
+}, {
+
+}>;
+export declare const UiPanel: UiComponent<{
+  /** The title. */
+  title?: string;
+  /** One line of explanation under the name. */
+  description?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** How many there are, next to the title. */
+  count?: number | null;
+  /** No padding, so a table reaches the edge. */
+  flush?: boolean;
+  /** With no white box. */
+  plain?: boolean;
+}, {
+  /** The content. */
+  default?: (props: any) => any;
+  /** The title, when it holds more than text. */
+  title?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+  /** The footer. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiPanels: UiComponent<{
+  /** Only one panel, at full width. */
+  single?: boolean;
+}, {
+  /** The two panels. */
+  default?: (props: any) => any;
+}>;
+export declare const UiPortal: UiComponent<{
+
+}, {
+  /** The content. */
+  default?: (props: any) => any;
+}>;
+export declare const UiProgress: UiComponent<{
+  /** The value. */
+  value?: number;
+  /** The total. */
+  max?: number;
+  /** The text that names it. */
+  label?: string;
+  /** Writes the percentage. */
+  showValue?: boolean;
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+}, {
+
+}>;
+export declare const UiPublicNavbar: UiComponent<{
+  /** The name in sight. */
+  name: string;
+  /** The second line, smaller. */
+  detail?: string;
+  /** The address of the logo. */
+  logo?: string;
+  /** Where "Home" leads. */
+  homeHref?: string;
+  /** `{label, href}`; in the public navbar also `active`. */
+  links?: readonly UiLink[];
+}, {
+  /** The sign-in buttons. */
+  default?: (props: any) => any;
+}>;
+export declare const UiRadioGroup: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`. */
+  options?: readonly (string | number | boolean | UiOption)[];
+  /** The key of the value in each option. */
+  valueKey?: string;
+  /** The key of the text in each option. */
+  labelKey?: string;
+  /** The value, with `v-model`. */
+  modelValue?: string | number | boolean | null;
+  /** The `name` of the group in a form sent without JavaScript. */
+  name?: string;
+  /** In a line, inside its box. */
+  inline?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiSegmented: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`. */
+  options?: readonly (string | number | boolean | UiOption)[];
+  /** The key of the value in each option. */
+  valueKey?: string;
+  /** The key of the text in each option. */
+  labelKey?: string;
+  /** The value, with `v-model`. */
+  modelValue?: string | number | boolean | null;
+  /** The name for a screen reader when no title or label is in sight. */
+  ariaLabel?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiSelect: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`. */
+  options?: readonly (string | number | boolean | UiOption)[];
+  /** The key of the value in each option. */
+  valueKey?: string;
+  /** The key of the text in each option. */
+  labelKey?: string;
+  /** The value, with `v-model`. */
+  modelValue?: string | number | boolean;
+  /** An example while it is empty. It does not replace the label. */
+  placeholder?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** Your own `<option>` tags, instead of `options`. */
+  default?: (props: any) => any;
+}>;
+export declare const UiSidebar: UiComponent<{
+  /** `{label, href, icon, badge, children}`, in as many levels as needed. */
+  items?: readonly UiSidebarItem[];
+  /** The `href` of the current page: its branch opens and it is marked. */
+  active?: string;
+  /** The text that names it. */
+  label?: string;
+  /** An option was pressed. Gives the option and the event, which can be stopped. */
+  onNavigate?: (item: any, event: MouseEvent) => any;
+}, {
+  /** Above the menu. */
+  header?: (props: any) => any;
+  /** Below the menu. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiSkeleton: UiComponent<{
+  /** The width, in any CSS unit. */
+  width?: string;
+  /** The height, in any CSS unit. */
+  height?: string;
+}, {
+
+}>;
+export declare const UiSpinner: UiComponent<{
+  /** The size. */
+  size?: '' | 'lg';
+  /** The text that names it. */
+  label?: string;
+}, {
+
+}>;
+export declare const UiStat: UiComponent<{
+  /** The text that names it. */
+  label: string;
+  /** The value. */
+  value?: string | number;
+  /** A small fact under the figure. */
+  note?: string;
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+}, {
+  /** The figure, drawn by the page. */
+  default?: (props: any) => any;
+}>;
+export declare const UiStatus: UiComponent<{
+  /** The color, by what it means. */
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** The text that names it. */
+  label?: string;
+  /** The dot pulses: something is still going on. */
+  pulse?: boolean;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiStepTitle: UiComponent<{
+  /** The number of the step. */
+  number?: number | string;
+  /** The title. */
+  title?: string;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiStepper: UiComponent<{
+  /** The value, with `v-model`. */
+  modelValue?: number;
+  /** The lowest number. */
+  min?: number;
+  /** The highest number. */
+  max?: number;
+  /** The text that names it. */
+  label?: string;
+  /** It can be read and copied, not changed. */
+  readonly?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiSteps: UiComponent<{
+  /** `{label, note, state}`. `state` is `done`, `current`, `pending` or `error`; without it `current` decides. */
+  steps: readonly UiStep[];
+  /** The current step, from 0. */
+  current?: number;
+}, {
+
+}>;
+export declare const UiSwitch: UiComponent<{
+  /** The value, with `v-model`. */
+  modelValue?: boolean;
+  /** The text that names it. */
+  label?: string;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+}>;
+export declare const UiTable: UiComponent<{
+  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  columns: UiColumn[];
+  /** The rows. */
+  rows?: readonly any[];
+  /** The key that tells rows apart, or a function that gives it. */
+  rowKey?: string | ((row: any) => string | number);
+  /** The name of the table for a screen reader. */
+  caption?: string;
+  /** What it says when there are no rows. */
+  empty?: string;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** `{column: value}` for a row of totals that stays at the foot. */
+  totals?: Record<string, any> | null;
+  /** `{key, direction}` of the column it is sorted by. */
+  sort?: UiSort | null;
+  /** Sorts here the rows it has. Without it, the page or the server sorts. */
+  clientSort?: boolean;
+  /** A checkbox on each row. */
+  selectable?: boolean;
+  /** The keys of the selected rows. */
+  selected?: readonly (string | number)[];
+  /** Rows open with a click or Enter. */
+  clickable?: boolean;
+  /** The key of the row that is open or was just seen. */
+  current?: string | number | null;
+  /** `(row) => tone`, or nothing. */
+  rowTone?: ((row: any) => UiTone | "" | undefined) | null;
+  /** Alternate rows. */
+  striped?: boolean;
+  /** Shorter rows. */
+  dense?: boolean;
+  /** Takes the height left on the page and scrolls inside. */
+  fill?: boolean;
+  /** No border or background, for inside a panel. */
+  bare?: boolean;
+  /** The height from which it scrolls inside. */
+  maxHeight?: string;
+  /** A click or Enter on a row. Gives the row. */
+  onRowClick?: (row: any) => any;
+  /** A double click on a row. Gives the row. */
+  onRowDblclick?: (row: any) => any;
+  /** A heading was pressed. Gives `{key, direction}`. */
+  onSort?: (sort: UiSort) => any;
+  /** The selection changed. Gives the list of keys. */
+  onSelect?: (keys: (string | number)[]) => any;
+}, {
+  /** A cell of that column. Gives `row`, `value` and `index`. */
+  [key: `cell-${string}`]: ((props: any) => any) | undefined;
+  /** The heading of that column. Gives `column`. */
+  [key: `head-${string}`]: ((props: any) => any) | undefined;
+  /** What shows with no rows. */
+  empty?: (props: any) => any;
+  /** Your own `<tr>` rows at the foot. */
+  foot?: (props: any) => any;
+}>;
+export declare const UiTabs: UiComponent<{
+  /** The `key` of the open tab. */
+  modelValue?: string;
+  /** `{key, label, icon, count, error, disabled}`. */
+  tabs: readonly UiTab[];
+  /** The text that names it. */
+  label?: string;
+  /** Draws only the open tab. */
+  lazy?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** The content of that tab. Gives `tab`. */
+  [key: `panel-${string}`]: ((props: any) => any) | undefined;
+}>;
+export declare const UiTextarea: UiComponent<{
+  /** The `id` of the control. One is made up if it is missing. */
+  id?: string;
+  /** The text that names it. */
+  label?: string;
+  /** A hint under the field. An error replaces it. */
+  hint?: string;
+  /** A message or a list. With one, the field turns red. */
+  error?: string | readonly any[];
+  /** It has to be filled in. */
+  required?: boolean;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The value, with `v-model`. */
+  modelValue?: string;
+  /** How many lines are in sight. */
+  rows?: string | number;
+  /** How many letters fit. It warns when over, without cutting. */
+  max?: number;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiToaster: UiComponent<{
+
+}, {
+
+}>;
+export declare const UiToolbar: UiComponent<{
+  /** The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled}`. */
+  actions?: readonly (string | false | null | UiAction)[];
+  /** The text that names it. */
+  label?: string;
+  /** An action was pressed. Gives its `key` and the event. */
+  onAction?: (key: string, event: MouseEvent) => any;
+}, {
+  /** More buttons, after the actions. */
+  default?: (props: any) => any;
+  /** On the right, such as the menu search. */
+  end?: (props: any) => any;
+}>;
+export declare const UiTooltip: UiComponent<{
+  /** The text. */
+  text?: string;
+  /** The side it comes from. */
+  side?: 'top' | 'bottom';
+}, {
+  /** What it points at. */
+  default?: (props: any) => any;
+}>;
+export declare const UiTree: UiComponent<{
+  /** `{id, code, label, children}`. With `lazy: true` it shows the arrow before its children load. */
+  nodes?: readonly UiTreeNode[];
+  /** The key that tells nodes apart. */
+  nodeKey?: string;
+  /** The keys of the open nodes. */
+  expanded?: readonly any[];
+  /** The key of the selected node. */
+  selected?: string | number | null;
+  /** The level it starts at. The tree uses it inside. */
+  level?: number;
+  /** A node was opened or closed. Gives the node. */
+  onToggle?: (node: any) => any;
+  /** A node was chosen. Gives the node. */
+  onSelect?: (item: any) => any;
+}, {
+  /** How each node looks. Gives `node`. */
+  node?: (props: any) => any;
+}>;
+export declare const UiAppLayout: UiComponent<{
+  /** The menu is folded. Without it, the frame keeps it by itself. */
+  modelValue?: boolean | null;
+  /** With no white box. */
+  plain?: boolean;
+  /** The name under which this browser remembers if the menu is folded. */
+  storageKey?: string;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** The page. */
+  default?: (props: any) => any;
+  /** The top bar. Gives `toggle`. */
+  navbar?: (props: any) => any;
+  /** The sidebar. */
+  sidebar?: (props: any) => any;
+  /** The actions of the screen. */
+  toolbar?: (props: any) => any;
+}>;
+export declare const UiAuthPage: UiComponent<{
+  /** The title. */
+  title: string;
+  /** A short line above the title. */
+  kicker?: string;
+  /** The address of the logo. */
+  logo?: string;
+  /** What the logo says, for those who cannot see it. */
+  logoAlt?: string;
+  /** A sentence under the title. */
+  lead?: string;
+  /** Why the sign-in failed. */
+  error?: string;
+  /** The name of the first field: User, Email, Document. */
+  userLabel?: string;
+  /** A small line at the foot. */
+  foot?: string;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** The form was sent. Gives `{user, password}`. */
+  onSubmit?: (form: { user: string; password: string }) => any;
+}, {
+  /** Another form or sign-in button. */
+  default?: (props: any) => any;
+  /** Links under the form. */
+  links?: (props: any) => any;
+}>;
+export declare const UiFormPage: UiComponent<{
+  /** The title. */
+  title: string;
+  /** Where it is, above the title. */
+  section?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** What is done on this screen: New, Search, View. */
+  action?: string;
+  /** The number of the document. Without it there are no arrows. */
+  number?: number | null;
+  /** The last number that exists. */
+  lastNumber?: number;
+  /** The status: `{label, tone}`. It colors the line on top. */
+  status?: { label: string; tone?: UiTone } | null;
+  /** The data that identifies it: `[{label, value}]`. */
+  data?: readonly { label: string; value: string | number }[];
+  /** A line that explains what can be done. */
+  note?: string;
+  /** The tone of that note. */
+  noteTone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** Whether it creates or edits, or the document is open or closed. */
+  mode?: '' | 'creating' | 'editing' | 'open' | 'closed';
+  /** There are unsaved changes. */
+  dirty?: boolean;
+  /** The form was sent. */
+  onSubmit?: () => any;
+  /** Another document was asked for. Gives its number. */
+  onGo?: (number: number) => any;
+}, {
+  /** The panels of the form. */
+  default?: (props: any) => any;
+  /** The note, when it holds more than text. */
+  note?: (props: any) => any;
+  /** Above the panels. */
+  top?: (props: any) => any;
+  /** The summary, on the right. */
+  aside?: (props: any) => any;
+  /** At full width, below the panels. */
+  bottom?: (props: any) => any;
+  /** The buttons, always in sight. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiHomePage: UiComponent<{
+  /** The cards: the props of `UiModuleCard`. */
+  modules?: readonly any[];
+  /** `{title, icon, items, empty, href, more, limit}`. */
+  panels?: readonly any[];
+}, {
+  /** More panels. */
+  default?: (props: any) => any;
+  /** Above the modules. */
+  top?: (props: any) => any;
+}>;
+export declare const UiMessagePage: UiComponent<{
+  /** The error code, in large type: 404, 403. */
+  code?: string | number;
+  /** The title. */
+  title: string;
+  /** The text. */
+  text?: string;
+  /** Where "Home" leads. */
+  homeHref?: string;
+  /** In a line, inside its box. */
+  inline?: boolean;
+}, {
+  /** The text, when it holds more than text. */
+  default?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+}>;
+export declare const UiPortalPage: UiComponent<{
+  /** A short line above the title. */
+  kicker?: string;
+  /** The title. */
+  title?: string;
+  /** A sentence under the title. */
+  lead?: string;
+}, {
+  /** The content. */
+  default?: (props: any) => any;
+  /** The public navbar. */
+  navbar?: (props: any) => any;
+  /** Under the title, in the colored band. */
+  hero?: (props: any) => any;
+  /** The footer. */
+  footer?: (props: any) => any;
+}>;
+export declare const UiSearchPage: UiComponent<{
+  /** The title. */
+  title?: string;
+  /** Where it is, above the title. */
+  section?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** The filters can be folded. */
+  foldable?: boolean;
+  /** It waits for an answer and shows as busy. */
+  loading?: boolean;
+  /** The statuses and how many there are: `{value, label, count}`. */
+  statuses?: readonly UiOption[];
+  /** The `value` of the chosen status. */
+  status?: string | number;
+  /** What the colors mean: `{label, tone}`. */
+  legend?: readonly { label: string; tone: UiTone }[];
+  /** The heading of the results. Without it, it says how many there are. */
+  resultsTitle?: string;
+  /** How many results there are on every page. */
+  total?: number | null;
+  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  columns?: UiColumn[];
+  /** The rows. */
+  rows?: readonly any[];
+  /** The key that tells rows apart, or a function that gives it. */
+  rowKey?: string | ((row: any) => string | number);
+  /** `(row) => tone`, or nothing. */
+  rowTone?: ((row: any) => UiTone | "" | undefined) | null;
+  /** The key of the row that is open or was just seen. */
+  current?: string | number | null;
+  /** Rows open with a click or Enter. */
+  clickable?: boolean;
+  /** `{key, direction}` of the column it is sorted by. */
+  sort?: UiSort | null;
+  /** `{column: value}` for a row of totals that stays at the foot. */
+  totals?: Record<string, any> | null;
+  /** What it says when there are no rows. */
+  empty?: string;
+  /** The current page, from 1. */
+  page?: number;
+  /** How many pages there are. */
+  pages?: number;
+  /** How many rows per page. Without it the list does not show. */
+  perPage?: number | null;
+  /** A search was asked for. */
+  onSearch?: () => any;
+  /** Clear was pressed. */
+  onClear?: () => any;
+  /** Another status was chosen. Gives its `value`. */
+  onStatus?: (value: any) => any;
+  /** A heading was pressed. Gives `{key, direction}`. */
+  onSort?: (sort: UiSort) => any;
+  /** A row was opened. Gives the row. */
+  onOpen?: (row: any) => any;
+  /** Another page was asked for. Gives its number. */
+  onPage?: (page: number) => any;
+  /** The rows per page changed. Gives the number. */
+  onPerPage?: (size: number) => any;
+}, {
+  /** The fields of the filters. */
+  filters?: (props: any) => any;
+  /** A second line of filters. */
+  'more-filters'?: (props: any) => any;
+  /** An alert above the filters. */
+  note?: (props: any) => any;
+  /** To the right of the heading of the results. */
+  summary?: (props: any) => any;
+  /** The results, instead of the table. */
+  results?: (props: any) => any;
+  /** A cell, as in `UiTable`. */
+  [key: `cell-${string}`]: ((props: any) => any) | undefined;
+}>;
+/* The names in every template, once the app uses the plugin: app.use(Stylebook). */
+declare module 'vue' {
+  interface GlobalComponents {
+    UiAlert: typeof UiAlert;
+    UiAvatar: typeof UiAvatar;
+    UiBadge: typeof UiBadge;
+    UiBreadcrumb: typeof UiBreadcrumb;
+    UiButton: typeof UiButton;
+    UiButtonGroup: typeof UiButtonGroup;
+    UiCalendar: typeof UiCalendar;
+    UiCheckbox: typeof UiCheckbox;
+    UiCombobox: typeof UiCombobox;
+    UiConfirm: typeof UiConfirm;
+    UiConfirmButton: typeof UiConfirmButton;
+    UiDateInput: typeof UiDateInput;
+    UiDateRange: typeof UiDateRange;
+    UiDetails: typeof UiDetails;
+    UiDocumentHeader: typeof UiDocumentHeader;
+    UiDrawer: typeof UiDrawer;
+    UiDropdown: typeof UiDropdown;
+    UiEmpty: typeof UiEmpty;
+    UiField: typeof UiField;
+    UiFileInput: typeof UiFileInput;
+    UiFilters: typeof UiFilters;
+    UiFooter: typeof UiFooter;
+    UiFormGrid: typeof UiFormGrid;
+    UiFormRow: typeof UiFormRow;
+    UiFormStatus: typeof UiFormStatus;
+    UiIcon: typeof UiIcon;
+    UiInput: typeof UiInput;
+    UiLegend: typeof UiLegend;
+    UiList: typeof UiList;
+    UiLoading: typeof UiLoading;
+    UiLookup: typeof UiLookup;
+    UiMenuSearch: typeof UiMenuSearch;
+    UiModal: typeof UiModal;
+    UiModuleCard: typeof UiModuleCard;
+    UiMoneyInput: typeof UiMoneyInput;
+    UiNavbar: typeof UiNavbar;
+    UiOptionCards: typeof UiOptionCards;
+    UiPagination: typeof UiPagination;
+    UiPanel: typeof UiPanel;
+    UiPanels: typeof UiPanels;
+    UiPortal: typeof UiPortal;
+    UiProgress: typeof UiProgress;
+    UiPublicNavbar: typeof UiPublicNavbar;
+    UiRadioGroup: typeof UiRadioGroup;
+    UiSegmented: typeof UiSegmented;
+    UiSelect: typeof UiSelect;
+    UiSidebar: typeof UiSidebar;
+    UiSkeleton: typeof UiSkeleton;
+    UiSpinner: typeof UiSpinner;
+    UiStat: typeof UiStat;
+    UiStatus: typeof UiStatus;
+    UiStepTitle: typeof UiStepTitle;
+    UiStepper: typeof UiStepper;
+    UiSteps: typeof UiSteps;
+    UiSwitch: typeof UiSwitch;
+    UiTable: typeof UiTable;
+    UiTabs: typeof UiTabs;
+    UiTextarea: typeof UiTextarea;
+    UiToaster: typeof UiToaster;
+    UiToolbar: typeof UiToolbar;
+    UiTooltip: typeof UiTooltip;
+    UiTree: typeof UiTree;
+    UiAppLayout: typeof UiAppLayout;
+    UiAuthPage: typeof UiAuthPage;
+    UiFormPage: typeof UiFormPage;
+    UiHomePage: typeof UiHomePage;
+    UiMessagePage: typeof UiMessagePage;
+    UiPortalPage: typeof UiPortalPage;
+    UiSearchPage: typeof UiSearchPage;
+  }
+  interface ComponentCustomProperties {
+    $ui: { toast: typeof toast; confirm: typeof confirm; alert: typeof alert };
+  }
+}
