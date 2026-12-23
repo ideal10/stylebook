@@ -1,0 +1,232 @@
+import { x } from './text.js';
+
+const receipts = (L) => [
+  { id: 1204, date: '2026-12-22', party: 'Ana María Rojas Peña', document: '1121845990', concept: L('Impuesto predial 2026', 'Property tax 2026'), value: 1254300, status: 'S', statusName: L('Activo', 'Active') },
+  { id: 1203, date: '2026-12-22', party: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware'), document: '900123456', concept: L('Industria y comercio', 'Business tax'), value: 8420000, status: 'P', statusName: L('Pendiente', 'Pending') },
+  { id: 1202, date: '2026-12-21', party: 'Carlos Julio Ávila', document: '86042117', concept: L('Certificado de estratificación', 'Zoning certificate'), value: 18500, status: 'N', statusName: L('Anulado', 'Voided') },
+  { id: 1201, date: '2026-12-20', party: L('Acueducto Rural La Unión', 'La Unión Rural Water'), document: '800200300', concept: L('Arrendamiento de local', 'Shop rental'), value: 640000, status: 'S', statusName: L('Activo', 'Active') },
+];
+const columns = (L) => [
+  { key: 'id', label: L('Recibo', 'Receipt'), sortable: true, nowrap: true },
+  { key: 'date', label: L('Fecha', 'Date'), format: 'date', sortable: true },
+  { key: 'party', label: L('Tercero', 'Party'), secondary: 'document' },
+  { key: 'concept', label: L('Concepto', 'Concept') },
+  { key: 'value', label: L('Valor', 'Amount'), format: 'money', sortable: true },
+  { key: 'statusName', label: L('Estado', 'Status'), align: 'center' },
+];
+
+export default [
+  {
+    component: 'UiTable',
+    title: x('Tabla', 'Table'),
+    summary: x('Filas con encabezado fijo, valores alineados, orden, selección, colores por estado y totales.', 'Rows with a fixed heading, aligned amounts, sorting, selection, a color per status and totals.'),
+    use: [
+      x('`format: "money"` escribe el valor y lo alinea a la derecha; `"date"`, como dd/mm/aaaa.', '`format: "money"` writes the amount and aligns it right; `"date"` writes dd/mm/yyyy.'),
+      x('Con `fill`, la tabla toma el alto que queda y se desplaza ella, no la página.', 'With `fill`, the table takes the height that is left and scrolls itself, not the page.'),
+      x('En una plantilla escrita en la página, el nombre de la ranura va con guiones: `#cell-status-name`.', 'In a template written in the page, the slot name goes with hyphens: `#cell-status-name`.'),
+    ],
+    avoid: [x('Usar el color como única señal del estado: escríbalo también.', 'Color as the only sign of a status: write it too.')],
+    examples: [
+      {
+        id: 'basic', title: x('Con orden, totales y una celda propia', 'With sorting, totals and a cell of your own'),
+        template: `<ui-table caption="«Recibos de caja|Cash receipts»" :columns="columns" :rows="rows" :sort="sort" client-sort :totals="{ concept: '«Total|Total»', value: total }" @sort="sort = $event">
+  <template #cell-status-name="{ row }"><ui-badge :tone="tones[row.status]" :label="row.statusName"></ui-badge></template>
+</ui-table>`,
+        data: (L) => ({ sort: { key: 'id', direction: 'desc' }, tones: { S: 'success', P: 'warning', N: 'danger' }, total: 10332800, columns: columns(L), rows: receipts(L) }),
+      },
+      {
+        id: 'select', title: x('Escoger filas', 'Selecting rows'),
+        template: `<ui-table selectable :selected="selected" :columns="columns" :rows="rows" @select="selected = $event"></ui-table>
+<div class="ui-btn-group" style="margin-top: .5rem">
+  <ui-button variant="primary" :disabled="!selected.length">«Contabilizar|Post» ({{ selected.length }})</ui-button>
+</div>`,
+        data: (L) => ({ selected: [1204, 1201], columns: columns(L).slice(0, 5).map(({ sortable, ...column }) => column), rows: receipts(L) }),
+      },
+      {
+        id: 'open', title: x('Filas que se abren y colores por estado', 'Rows that open and a color per status'),
+        note: x('Clic o Enter en la fila la abre. La fila vista queda marcada con `current`.', 'A click or Enter on the row opens it. The row just seen stays marked with `current`.'),
+        template: `<ui-legend :items="legend" style="margin-bottom: .5rem"></ui-legend>
+<ui-table clickable :columns="columns" :rows="rows" :current="seen" :row-tone="rowTone" @row-click="seen = $event.id"></ui-table>`,
+        data: (L) => ({ seen: 1201, legend: [{ label: L('Pendiente', 'Pending'), tone: 'warning' }, { label: L('Anulado', 'Voided'), tone: 'danger' }], columns: columns(L).map(({ sortable, ...column }) => column), rows: receipts(L) }),
+        methods: { rowTone(row) { return { P: 'warning', N: 'danger' }[row.status]; } },
+      },
+      {
+        id: 'empty', title: x('Sin filas y cargando', 'No rows, and loading'),
+        template: `<div style="display: grid; gap: .75rem">
+  <ui-table :columns="columns" :rows="[]" empty="«Ningún recibo en esas fechas.|No receipts on those dates.»"></ui-table>
+  <ui-table :columns="columns" :rows="[]" loading></ui-table>
+</div>`,
+        data: (L) => ({ columns: columns(L).slice(0, 5).map(({ sortable, ...column }) => column) }),
+      },
+    ],
+  },
+  {
+    component: 'UiPagination',
+    title: x('Paginación', 'Pagination'),
+    summary: x('Las páginas de un resultado. La página actual y el tamaño los guarda la pantalla.', 'The pages of a result. The screen keeps the current page and the size.'),
+    examples: [
+      {
+        id: 'pages', title: x('Con total y tamaño', 'With the total and the size'),
+        template: `<ui-pagination :page="page" :pages="26" :total="1284" :per-page="size" @change="page = $event" @per-page="size = $event"></ui-pagination>`,
+        data: () => ({ page: 4, size: 50 }),
+      },
+    ],
+  },
+  {
+    component: 'UiDetails',
+    title: x('Datos para leer', 'Details'),
+    summary: x('Los datos de un documento que ya no se escriben, con su nombre encima.', 'The data of a document that is only read, each under its name.'),
+    examples: [
+      {
+        id: 'details', title: x('Datos de un tercero', 'The data of a third party'),
+        note: x('Lo que falta sale como una raya. Una ranura con el nombre de `key` dibuja ese valor.', 'What is missing shows as a dash. A slot named after `key` draws that value.'),
+        template: `<ui-details :items="items">
+  <template #status><ui-status tone="success" label="«Activo|Active»"></ui-status></template>
+</ui-details>`,
+        data: (L) => ({ items: [{ label: L('Documento', 'Document'), value: '900.123.456-7' }, { label: L('Razón social', 'Company name'), value: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware') }, { label: L('Teléfono', 'Phone'), value: '' }, { label: L('Estado', 'Status'), key: 'status' }, { label: L('Dirección', 'Address'), value: L('Calle 12 # 4-31, barrio Centro', 'Calle 12 # 4-31, Centro'), wide: true }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiPanel',
+    title: x('Panel', 'Panel'),
+    summary: x('Una tarjeta blanca con título para una parte de la pantalla.', 'A white card with a title for one part of the screen.'),
+    examples: [
+      {
+        id: 'panel', title: x('Con acciones, cuenta y pie', 'With actions, a count and a footer'),
+        template: `<ui-panel title="«Rubros del CDP|Certificate lines»" icon="list" :count="2" description="«Lo que se aparta del presupuesto.|What is set aside from the budget.»">
+  <template #actions><ui-button size="sm" icon="add">«Agregar|Add»</ui-button></template>
+  <ui-table bare :columns="columns" :rows="rows"></ui-table>
+  <template #footer><strong>«Total|Total» $12,500,000.00</strong></template>
+</ui-panel>`,
+        data: (L) => ({ columns: [{ key: 'code', label: L('Rubro', 'Line'), nowrap: true }, { key: 'name', label: L('Nombre', 'Name') }, { key: 'value', label: L('Valor', 'Amount'), format: 'money' }], rows: [{ id: 1, code: '2.1.2.02.01.002', name: L('Productos alimenticios', 'Food products'), value: 4500000 }, { id: 2, code: '2.3.2.02.02.009', name: L('Servicios para la comunidad', 'Community services'), value: 8000000 }] }),
+      },
+      {
+        id: 'flush', title: x('Al borde y sin caja', 'To the edge and with no box'),
+        template: `<div style="display: grid; gap: .75rem">
+  <ui-panel title="flush" flush><ui-list :items="items"></ui-list></ui-panel>
+  <ui-panel title="plain" plain>«Un título y su contenido, sin caja.|A title and its content, with no box.»</ui-panel>
+</div>`,
+        data: (L) => ({ items: [{ label: L('Certificado de disponibilidad 1204', 'Availability certificate 1204'), meta: '22/12/2026' }, { label: L('Registro presupuestal 980', 'Commitment 980'), meta: '21/12/2026' }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiPanels',
+    title: x('Dos paneles', 'Two panels'),
+    summary: x('El formulario a la izquierda y su resumen a la derecha. Uno debajo del otro si no caben.', 'The form on the left and its summary on the right. One under the other when they do not fit.'),
+    examples: [
+      {
+        id: 'two', title: x('Formulario y resumen', 'Form and summary'),
+        template: `<ui-panels>
+  <ui-panel title="«Datos|Data»"><ui-form-grid :columns="2"><ui-date-input v-model="date" label="«Fecha|Date»"></ui-date-input><ui-money-input v-model="value" label="«Valor|Amount»"></ui-money-input></ui-form-grid></ui-panel>
+  <ui-panel title="«Resumen|Summary»"><ui-details :items="[{ label: '«Saldo después|Balance after»', value: '$3,500,000.00' }]"></ui-details></ui-panel>
+</ui-panels>`,
+        data: () => ({ date: '2026-12-23', value: 1500000 }),
+      },
+    ],
+  },
+  {
+    component: 'UiStat',
+    title: x('Cifra', 'Stat'),
+    summary: x('Un número que se mira de un vistazo. Varias van dentro de `ui-stats`.', 'One number to take in at a glance. Several go inside `ui-stats`.'),
+    examples: [
+      {
+        id: 'stats', title: x('Ejecución del mes', 'This month'),
+        template: `<div class="ui-stats">
+  <ui-stat label="«Presupuesto|Budget»" value="$1,250,000,000"></ui-stat>
+  <ui-stat label="«Comprometido|Committed»" value="$830,400,000" note="66%" tone="info"></ui-stat>
+  <ui-stat label="«Pagado|Paid»" value="$512,000,000" note="41%" tone="success"></ui-stat>
+  <ui-stat label="«Vencido|Overdue»" value="$18,900,000" note="«7 cuentas|7 accounts»" tone="danger"></ui-stat>
+</div>`,
+      },
+    ],
+  },
+  {
+    component: 'UiBadge',
+    title: x('Etiqueta', 'Badge'),
+    summary: x('Una palabra con color: el estado, el tipo, una cuenta.', 'One word with color: a status, a kind, a count.'),
+    examples: [
+      {
+        id: 'tones', title: x('Tonos y formas', 'Tones and shapes'),
+        template: `<div style="display: grid; gap: .5rem">
+  <div class="ui-btn-group"><ui-badge v-for="tone in tones" :key="tone" :tone="tone" :label="tone"></ui-badge></div>
+  <div class="ui-btn-group"><ui-badge v-for="tone in tones" :key="tone" :tone="tone" solid :label="tone"></ui-badge></div>
+  <div class="ui-btn-group">
+    <ui-badge tone="success" pill icon="check" label="«Pagado|Paid»"></ui-badge>
+    <ui-badge v-if="isShown" tone="info" removable label="«Vigencia 2026|Year 2026»" @remove="isShown = false"></ui-badge>
+  </div>
+</div>`,
+        data: () => ({ isShown: true, tones: ['neutral', 'primary', 'success', 'warning', 'danger', 'info'] }),
+      },
+    ],
+  },
+  {
+    component: 'UiStatus',
+    title: x('Estado', 'Status'),
+    summary: x('Un punto y el nombre del estado, para donde una etiqueta pesa mucho.', 'A dot and the name of the status, where a badge is too heavy.'),
+    examples: [
+      {
+        id: 'status', title: x('Estados de un documento', 'The statuses of a document'),
+        template: `<div style="display: flex; gap: 1.25rem; flex-wrap: wrap">
+  <ui-status tone="success" label="«Activo|Active»"></ui-status>
+  <ui-status tone="warning" pulse label="«Enviando a la DIAN|Sending to the tax office»"></ui-status>
+  <ui-status tone="danger" label="«Anulado|Voided»"></ui-status>
+  <ui-status label="«Borrador|Draft»"></ui-status>
+</div>`,
+      },
+    ],
+  },
+  {
+    component: 'UiLegend',
+    title: x('Leyenda', 'Legend'),
+    summary: x('Qué quieren decir los colores de las filas de una tabla.', 'What the colors of the rows of a table mean.'),
+    examples: [
+      {
+        id: 'legend', title: x('Colores de una tabla', 'The colors of a table'),
+        template: `<ui-legend :items="items"></ui-legend>`,
+        data: (L) => ({ items: [{ label: L('Al día', 'Up to date'), tone: 'success' }, { label: L('Por vencer', 'Due soon'), tone: 'warning' }, { label: L('Vencido', 'Overdue'), tone: 'danger' }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiAvatar',
+    title: x('Foto o iniciales', 'Avatar'),
+    summary: x('La foto de una persona, o sus iniciales si no hay.', 'A person’s photo, or their initials when there is none.'),
+    examples: [
+      {
+        id: 'avatar', title: x('Tamaños', 'Sizes'),
+        template: `<div class="ui-btn-group">
+  <ui-avatar name="Ana Rojas" size="sm"></ui-avatar>
+  <ui-avatar name="Carlos Ávila"></ui-avatar>
+  <ui-avatar name="Luz Peña" size="lg"></ui-avatar>
+</div>`,
+      },
+    ],
+  },
+  {
+    component: 'UiList',
+    title: x('Lista corta', 'Short list'),
+    summary: x('Tareas, avisos o resultados en renglones.', 'Tasks, notices or results in lines.'),
+    examples: [
+      {
+        id: 'tasks', title: x('Tareas pendientes', 'Pending tasks'),
+        template: `<ui-list :items="items"></ui-list>`,
+        data: (L) => ({ items: [{ label: L('Aprobar CDP 1204', 'Approve certificate 1204'), href: '#/c/UiList', icon: 'tasks', badge: L('Hoy', 'Today'), tone: 'warning' }, { label: L('Revisar cuenta de cobro 88', 'Review invoice 88'), href: '#/c/UiList', icon: 'tasks', meta: '24/12/2026' }, { label: L('Cierre de tesorería', 'Treasury close'), icon: 'calendar', meta: '31/12/2026' }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiTree',
+    title: x('Árbol', 'Tree'),
+    summary: x('Un catálogo por niveles: el plan de cuentas, la clasificación presupuestal.', 'A catalog in levels: the chart of accounts, the budget classification.'),
+    examples: [
+      {
+        id: 'accounts', title: x('Plan de cuentas', 'Chart of accounts'),
+        template: `<ui-tree :nodes="nodes" node-key="code" :expanded="expanded" :selected="selected" @toggle="toggle" @select="selected = $event.code"></ui-tree>`,
+        data: (L) => ({ expanded: ['1', '11'], selected: '1110', nodes: [{ code: '1', label: L('Activos', 'Assets'), children: [{ code: '11', label: L('Efectivo y equivalentes', 'Cash and equivalents'), children: [{ code: '1105', label: L('Caja', 'Cash') }, { code: '1110', label: L('Depósitos en instituciones financieras', 'Bank deposits') }] }, { code: '13', label: L('Cuentas por cobrar', 'Receivables'), children: [{ code: '1305', label: L('Impuestos por cobrar', 'Taxes receivable') }] }] }, { code: '2', label: L('Pasivos', 'Liabilities'), children: [{ code: '24', label: L('Cuentas por pagar', 'Payables') }] }] }),
+        methods: { toggle(node) { this.expanded = this.expanded.includes(node.code) ? this.expanded.filter((code) => code !== node.code) : [...this.expanded, node.code]; } },
+      },
+    ],
+  },
+];
