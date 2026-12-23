@@ -1,0 +1,69 @@
+{
+  "name": "@ideal10/stylebook",
+  "version": "0.1.0",
+  "description": "Ideal 10's styles and UI components for Vue 3 and Tailwind CSS 4, with a bilingual stylebook site",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ideal10/stylebook.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css",
+    "./dist/stylebook.global.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./stylebook.css": "./dist/stylebook.css",
+    "./tailwind.css": "./src/css/tailwind.css",
+    "./theme.css": "./src/css/theme.css",
+    "./tokens.css": "./src/css/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/site",
+    "src",
+    "README.md",
+    "README.es.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "dev": "npm run build:css && vite",
+    "build": "npm run build:css && npm run build:lib && npm run build:types && npm run build:site",
+    "build:css": "node scripts/build-css.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:lib": "node scripts/build.mjs",
+    "build:types": "node scripts/build-types.mjs",
+    "build:site": "vite build",
+    "test": "vitest run",
+    "test:types": "vue-tsc --noEmit -p tests/types/tsconfig.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-400": "^0.51.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.42",
+    "vue-tsc": "^3.4.4"
+  }
+}
