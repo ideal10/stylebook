@@ -1,0 +1,7 @@
+import { createApp } from 'vue';
+import { Stylebook } from '@ideal10/stylebook';
+import '../dist/stylebook.css';
+import './site.css';
+import App from './App.vue';
+
+createApp(App).use(Stylebook).mount('#site');
