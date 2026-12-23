@@ -1,0 +1,73 @@
+/*
+ * The tokens as Tailwind CSS 4 theme keys: bg-primary-solid, text-muted, text-copy,
+ * border-line, rounded-control, h-control, text-body…
+ */
+@theme inline {
+  --color-primary: var(--ui-primary);
+  --color-primary-solid: var(--ui-primary-solid);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-text: var(--ui-primary-text);
+  --color-primary-strong: var(--ui-primary-strong);
+  --color-primary-line: var(--ui-primary-line);
+  --color-primary-soft: var(--ui-primary-soft);
+  --color-primary-tint: var(--ui-primary-tint);
+  --color-danger: var(--ui-danger);
+  --color-danger-hover: var(--ui-danger-hover);
+  --color-danger-text: var(--ui-danger-text);
+  --color-danger-soft: var(--ui-danger-soft);
+  --color-danger-line: var(--ui-danger-line);
+  --color-warning: var(--ui-warning);
+  --color-warning-hover: var(--ui-warning-hover);
+  --color-warning-text: var(--ui-warning-text);
+  --color-warning-soft: var(--ui-warning-soft);
+  --color-warning-line: var(--ui-warning-line);
+  --color-info: var(--ui-info);
+  --color-info-hover: var(--ui-info-hover);
+  --color-info-text: var(--ui-info-text);
+  --color-info-soft: var(--ui-info-soft);
+  --color-info-line: var(--ui-info-line);
+  --color-success: var(--ui-success);
+  --color-success-text: var(--ui-success-text);
+  --color-success-soft: var(--ui-success-soft);
+  --color-success-line: var(--ui-success-line);
+  --color-ink: var(--ui-ink);
+  --color-copy: var(--ui-text);
+  --color-muted: var(--ui-muted);
+  --color-subtle: var(--ui-subtle);
+  --color-control-line: var(--ui-control-line);
+  --color-line: var(--ui-line);
+  --color-line-soft: var(--ui-line-soft);
+  --color-surface: var(--ui-surface);
+  --color-sunken: var(--ui-sunken);
+  --color-neutral-soft: var(--ui-neutral-soft);
+  --color-page: var(--ui-page);
+  --color-inverse: var(--ui-inverse);
+  --color-overlay: var(--ui-overlay);
+
+  --font-ui: var(--ui-font);
+  --font-code: var(--ui-font-mono);
+
+  --text-caption: var(--ui-text-xs);
+  --text-note: var(--ui-text-sm);
+  --text-body: var(--ui-text-base);
+  --text-title: var(--ui-text-lg);
+  --text-heading: var(--ui-text-xl);
+
+  --spacing-control: var(--ui-control-h);
+  --spacing-control-sm: var(--ui-control-h-sm);
+  --spacing-control-lg: var(--ui-control-h-lg);
+  --spacing-control-x: var(--ui-control-px);
+  --spacing-gap: var(--ui-gap);
+  --spacing-pad: var(--ui-pad);
+  --spacing-cell-x: var(--ui-cell-x);
+  --spacing-cell-y: var(--ui-cell-y);
+
+  --radius-tag: var(--ui-radius-sm);
+  --radius-control: var(--ui-radius);
+  --radius-panel: var(--ui-radius-lg);
+  --radius-pop: var(--ui-radius-xl);
+
+  --shadow-card: var(--ui-shadow-card);
+  --shadow-pop: var(--ui-shadow-pop);
+  --shadow-modal: var(--ui-shadow-modal);
+}

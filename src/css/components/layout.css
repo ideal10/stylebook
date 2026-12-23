@@ -1,0 +1,77 @@
+/* ---- App shell: the page stays still and its content scrolls --------------------------- */
+.ui-app { @apply flex flex-col overflow-hidden bg-page font-ui text-body text-copy; height: 100vh; height: 100dvh; line-height: 1.45; }
+.ui-app__row { @apply relative flex min-h-0 flex-1; }
+.ui-app__sidebar { @apply relative shrink-0 border-r border-line-soft bg-surface; width: var(--ui-sidebar-w, 16rem); transition: margin-left 0.25s ease; }
+.ui-app--folded .ui-app__sidebar { margin-left: calc(-1 * var(--ui-sidebar-w, 16rem)); visibility: hidden; }
+.ui-app__edge { @apply relative; width: 0; z-index: 20; }
+.ui-app__handle { @apply absolute flex items-center justify-center border border-line bg-surface p-0 text-muted shadow-card; top: 50%; left: 0; transform: translateY(-50%); width: 1rem; height: 2.75rem; margin: 0; border-left: 0; border-radius: 0 0.375rem 0.375rem 0; cursor: pointer; }
+.ui-app__handle:hover { @apply bg-primary-soft text-primary-strong; }
+.ui-app__handle:focus-visible { outline: 2px solid var(--ui-primary); }
+.ui-app__handle .ui-icon { transition: transform 0.25s; }
+.ui-app--folded .ui-app__handle .ui-icon { transform: rotate(180deg); }
+.ui-app__main { @apply flex min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-2; }
+.ui-app__content { @apply flex min-h-0 flex-1 flex-col gap-gap rounded-panel bg-surface p-2.5 shadow-card; }
+.ui-app__content--plain { @apply bg-transparent p-0; box-shadow: none; }
+.ui-app__backdrop { display: none; }
+@media (max-width: 900px) {
+  .ui-app__sidebar { @apply absolute inset-y-0 left-0 shadow-modal; z-index: var(--ui-z-drawer); }
+  .ui-app__backdrop { @apply absolute inset-0 block bg-overlay; z-index: calc(var(--ui-z-drawer) - 1); }
+  .ui-app--folded .ui-app__backdrop, .ui-app__edge { display: none; }
+}
+/* Inside the content: what stays in view, and the block that scrolls. */
+.ui-page { @apply flex min-h-0 min-w-0 flex-1 flex-col gap-gap; }
+.ui-page__bar { @apply flex shrink-0 items-center gap-2; }
+.ui-page__bar > .ui-alert { flex: 1 1 auto; }
+.ui-page__body { @apply flex flex-col gap-3; flex: 1 1 0; min-height: min(18rem, 30vh); overflow: auto; }
+.ui-page__footer { @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-2; }
+.ui-page__results { @apply flex shrink-0 flex-wrap items-center justify-between gap-2; }
+.ui-page__title { @apply text-title font-semibold text-ink; margin: 0; }
+
+/* ---- Home: module cards and panels --------------------------------------------------------- */
+.ui-modules { @apply grid gap-3; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+.ui-module { @apply relative flex flex-col overflow-hidden rounded-pop border border-line bg-surface text-copy shadow-card; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+a.ui-module:hover { @apply border-primary shadow-pop; }
+a.ui-module:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-module--disabled { opacity: 0.55; }
+.ui-module__cover { @apply flex items-center justify-center overflow-hidden bg-primary-soft text-primary-solid; height: 6rem; font-size: 2.25rem; }
+.ui-module__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-module__body { @apply flex flex-1 flex-col gap-0.5 px-3 py-2; }
+.ui-module__name { @apply font-semibold text-ink; font-size: 0.9375rem; }
+.ui-module__text { @apply text-note text-subtle; margin: 0; }
+.ui-module__badge { @apply absolute top-2 right-2; }
+.ui-home-panels { @apply grid gap-3; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.ui-list { @apply flex flex-col; margin: 0; padding: 0; list-style: none; }
+.ui-list__item { margin: 0; }
+.ui-list__item + .ui-list__item { border-top: 1px solid var(--ui-line-soft); }
+.ui-list__link { @apply flex items-center gap-2 rounded-control px-1.5 py-1.5 text-body text-copy; text-decoration: none; }
+a.ui-list__link:hover { @apply bg-primary-tint; }
+.ui-list__text { @apply min-w-0 flex-1 truncate; font-size: inherit; }
+.ui-list__meta { @apply shrink-0 text-note text-subtle tabular-nums; }
+
+/* ---- Sign-in and full-page messages ------------------------------------------------------------ */
+.ui-auth { @apply flex items-center justify-center bg-page px-4 py-10 font-ui text-body text-copy; min-height: 100vh; min-height: 100dvh; line-height: 1.5; }
+.ui-auth__card { @apply w-full overflow-hidden rounded-pop bg-surface; max-width: 27.5rem; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); }
+.ui-auth__head { @apply bg-inverse px-8 py-7 text-white; }
+.ui-auth__kicker { @apply font-bold uppercase; margin: 0; font-size: 0.8125rem; letter-spacing: 0.08em; color: #6ee7b7; }
+.ui-auth__title { @apply font-extrabold text-white; margin: 0.375rem 0 0; font-size: 1.5rem; line-height: 1.25; }
+.ui-auth__body { @apply flex flex-col gap-4 px-8 py-7; }
+.ui-auth__logo { width: 11.25rem; height: 4.5rem; object-fit: contain; object-position: left center; }
+.ui-auth__lead { @apply text-muted; margin: 0; }
+.ui-auth__form { @apply flex flex-col gap-3; margin: 0; }
+.ui-auth__foot { @apply border-t border-line-soft pt-3 text-note text-subtle; margin: 0; }
+.ui-message { @apply flex flex-col items-center justify-center gap-2 bg-page px-6 py-12 text-center font-ui text-copy; min-height: 100vh; min-height: 100dvh; }
+.ui-message--inline { @apply bg-transparent; min-height: 0; }
+.ui-message__code { @apply font-extrabold text-primary-solid tabular-nums; margin: 0; font-size: 4rem; line-height: 1; }
+.ui-message__title { @apply text-heading font-bold text-ink; margin: 0; }
+.ui-message__text { @apply text-body text-muted; margin: 0; max-width: 32rem; }
+.ui-message__actions { @apply flex flex-wrap justify-center gap-2 pt-3; }
+.ui-page__column { @apply flex min-w-0 flex-col gap-3; }
+
+/* ---- Page for citizens ----------------------------------------------------------------------------- */
+.ui-portal-page { @apply flex flex-col bg-page font-ui text-body text-copy; min-height: 100vh; min-height: 100dvh; line-height: 1.55; }
+.ui-portal-page__inner { @apply mx-auto w-full px-4; max-width: 72rem; }
+.ui-portal-page__main { @apply flex flex-1 flex-col gap-5 py-6; }
+.ui-portal-page__hero { @apply bg-primary-tint py-8; }
+.ui-portal-page__kicker { @apply font-bold text-primary-text uppercase; margin: 0; font-size: 0.8125rem; letter-spacing: 0.08em; }
+.ui-portal-page__title { @apply font-extrabold text-ink; margin: 0.25rem 0 0; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; letter-spacing: -0.01em; }
+.ui-portal-page__lead { @apply text-muted; margin: 0.75rem 0 0; max-width: 42rem; font-size: 1.0625rem; }

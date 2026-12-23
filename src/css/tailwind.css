@@ -1,0 +1,13 @@
+/*
+ * For apps that use Tailwind CSS 4, with or without a prefix. After Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@ideal10/stylebook/tailwind.css";
+ *
+ * The component classes come already compiled, so the app's Tailwind neither
+ * scans the library nor needs the same prefix. They go in the components
+ * layer: the app's utilities win over them.
+ */
+@import "./tokens.css" layer(base);
+@import "./theme.css";
+@import "../../dist/components.css" layer(components);

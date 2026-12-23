@@ -1,0 +1,11 @@
+/*
+ * For pages without Tailwind (Financiero), built into dist/stylebook.css.
+ * Nothing here is in a cascade layer: an unlayered legacy rule such as
+ * `span { font-size: .8rem }` beats any layered rule, whatever its
+ * specificity. The theme is imported by reference, so the file adds only
+ * --ui-* variables and .ui-* classes to the page.
+ */
+@import "tailwindcss/theme" theme(reference);
+@import "./theme.css" theme(reference);
+@import "./tokens.css";
+@import "./components.css";

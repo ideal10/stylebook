@@ -1,0 +1,263 @@
+/* ---- Field: label, control, hint and error ------------------------------- */
+.ui-field { @apply relative flex min-w-0 flex-col gap-1; margin: 0; }
+.ui-field__label {
+  @apply block truncate text-note font-medium text-muted;
+  margin: 0;
+}
+.ui-field__required { @apply text-danger-text; margin-left: 0.125rem; font-size: inherit; }
+.ui-field__foot { @apply flex items-start justify-between gap-2; }
+.ui-field__hint { @apply text-caption text-subtle; margin: 0; }
+.ui-field__error { @apply text-note font-medium text-danger-text; margin: 0; padding: 0; list-style: none; }
+.ui-field__counter { @apply ml-auto shrink-0 text-caption text-subtle tabular-nums; }
+.ui-field__counter--over { @apply font-semibold text-danger-text; }
+
+/* ---- Text controls -------------------------------------------------------- */
+.ui-control {
+  padding-block: 0;
+  @apply block h-control w-full min-w-0 rounded-control border border-control-line bg-surface px-control-x font-ui text-body text-ink;
+  margin: 0;
+  box-shadow: none;
+  line-height: 1.4;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ui-control::placeholder { color: var(--ui-subtle); opacity: 1; }
+.ui-control:hover:not(:disabled):not(:focus) { border-color: var(--ui-subtle); }
+.ui-control:focus,
+.ui-control--focus {
+  outline: none;
+  border-color: var(--ui-primary-solid);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-primary) 25%, transparent);
+}
+.ui-control:disabled,
+.ui-control[readonly],
+.ui-control--disabled { @apply border-line bg-line-soft/60 text-muted; }
+.ui-control:disabled, .ui-control--disabled { cursor: not-allowed; }
+.ui-control--invalid { @apply border-danger; }
+.ui-control--invalid:focus { border-color: var(--ui-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 22%, transparent); }
+.ui-control--sm { @apply h-control-sm px-2 text-note; }
+.ui-control--lg { @apply h-control-lg text-title; }
+.ui-control--number { @apply text-right tabular-nums; }
+.ui-control[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+.ui-control[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
+
+textarea.ui-control { @apply py-2; height: auto; min-height: 4rem; max-height: 20rem; resize: vertical; line-height: 1.5; }
+
+select.ui-control {
+  padding-right: 1.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%2345556c'%3E%3Cpath d='M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.4rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+select.ui-control--placeholder { color: var(--ui-subtle); }
+
+/* A control with something attached at its sides: $, an icon, a button. */
+.ui-input-group { @apply flex w-full items-stretch; }
+.ui-input-group > .ui-control { @apply flex-1; width: auto; }
+.ui-input-group__addon {
+  @apply inline-flex shrink-0 items-center justify-center border border-control-line bg-sunken px-2 text-body text-muted;
+}
+.ui-input-group > :not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+.ui-input-group > :not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ui-input-group > .ui-input-group__addon:first-child { @apply rounded-l-control; }
+.ui-input-group > .ui-input-group__addon:last-child { @apply rounded-r-control; }
+.ui-input-group > .ui-control:focus { z-index: 1; }
+.ui-input-group > .ui-btn { height: auto; }
+
+/* ---- Checkbox, radio, switch ---------------------------------------------- */
+.ui-check { @apply inline-flex items-start gap-2 text-body text-copy; margin: 0; cursor: pointer; }
+.ui-check__input {
+  @apply shrink-0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.1em 0 0;
+  accent-color: var(--ui-primary-solid);
+  cursor: inherit;
+}
+.ui-check__input:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-check__text { @apply min-w-0; font-size: inherit; }
+.ui-check__description { @apply block text-note text-subtle; }
+.ui-check--disabled { cursor: not-allowed; opacity: 0.6; }
+.ui-check-group { @apply flex flex-col gap-1.5; }
+.ui-check-group--inline { @apply flex-row flex-wrap gap-x-4; min-height: var(--ui-control-h); align-items: center; }
+
+.ui-switch { @apply inline-flex items-center gap-2 text-body text-copy; margin: 0; cursor: pointer; }
+.ui-switch__track {
+  @apply relative inline-block shrink-0 rounded-full;
+  width: 2.25rem;
+  height: 1.25rem;
+  background-color: var(--ui-control-line);
+  transition: background-color 0.15s;
+}
+.ui-switch__track::after {
+  content: "";
+  @apply absolute rounded-full bg-surface shadow-card;
+  top: 2px;
+  left: 2px;
+  width: calc(1.25rem - 4px);
+  height: calc(1.25rem - 4px);
+  transition: transform 0.15s;
+}
+.ui-switch__input { @apply sr-only; }
+.ui-switch__input:checked + .ui-switch__track { background-color: var(--ui-primary-solid); }
+.ui-switch__input:checked + .ui-switch__track::after { transform: translateX(1rem); }
+.ui-switch__input:focus-visible + .ui-switch__track { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-switch__text { font-size: inherit; }
+.ui-switch--disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* ---- Segmented: a few options side by side --------------------------------- */
+.ui-segmented { @apply flex w-full overflow-x-auto; min-height: var(--ui-control-h); }
+.ui-segmented__option {
+  flex: 1 0 auto;
+  @apply flex min-w-0 items-center justify-center gap-1.5 border border-control-line bg-surface px-2.5 font-ui text-body whitespace-nowrap text-muted;
+  margin: 0 0 0 -1px;
+  cursor: pointer;
+}
+.ui-segmented__option:first-child { @apply rounded-l-control; margin-left: 0; }
+.ui-segmented__option:last-child { @apply rounded-r-control; }
+.ui-segmented__option:hover:not(:disabled) { @apply bg-primary-tint text-primary-text; }
+.ui-segmented__option--active,
+.ui-segmented__option--active:hover:not(:disabled) { @apply z-1 border-primary-solid bg-primary-solid font-semibold text-white; }
+.ui-segmented__option:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.ui-segmented__option:disabled { cursor: not-allowed; opacity: 0.6; }
+.ui-segmented__count { @apply tabular-nums; font-size: inherit; opacity: 0.85; }
+
+/* ---- Option cards: the choice that changes the form ------------------------- */
+.ui-option-cards { @apply grid gap-gap; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.ui-option-card {
+  @apply relative flex flex-col items-start gap-0.5 rounded-panel border border-control-line bg-surface px-3.5 py-2 text-left font-ui text-body text-muted;
+  margin: 0;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.ui-option-card:hover:not(:disabled) { @apply border-primary; }
+.ui-option-card__title { @apply font-semibold; font-size: inherit; }
+.ui-option-card__text { @apply text-note; }
+.ui-option-card--active { @apply border-primary-solid bg-primary-tint; box-shadow: inset 0 -3px 0 var(--ui-primary-solid); }
+.ui-option-card--active .ui-option-card__title { @apply text-primary-text; }
+.ui-option-card:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-option-card:disabled { cursor: not-allowed; }
+.ui-option-card:disabled:not(.ui-option-card--active) { opacity: 0.55; }
+
+/* ---- Combobox ---------------------------------------------------------------- */
+.ui-combobox { @apply relative; }
+.ui-combobox__trigger {
+  @apply flex w-full items-center gap-1.5 text-left;
+  height: auto;
+  min-height: var(--ui-control-h);
+  padding-right: 0.4rem;
+  cursor: pointer;
+}
+.ui-combobox__value { @apply min-w-0 flex-1 truncate; font-size: inherit; }
+.ui-combobox__placeholder { @apply min-w-0 flex-1 truncate text-subtle; font-size: inherit; }
+.ui-combobox__tags { @apply flex min-w-0 flex-1 flex-wrap gap-1 py-0.5; }
+.ui-combobox__clear {
+  @apply inline-flex shrink-0 items-center rounded-full border-0 bg-transparent p-0.5 text-subtle;
+  margin: 0;
+  cursor: pointer;
+}
+.ui-combobox__clear:hover { @apply bg-line-soft text-ink; }
+.ui-combobox__panel { @apply flex flex-col overflow-hidden; }
+.ui-combobox__search { @apply border-b border-line-soft p-1.5; }
+.ui-combobox__list { @apply overflow-y-auto p-1; margin: 0; max-height: 16rem; list-style: none; }
+.ui-combobox__option {
+  @apply flex items-start gap-2 rounded-control px-2 py-1.5 text-body text-copy;
+  margin: 0;
+  cursor: pointer;
+}
+.ui-combobox__option--active { @apply bg-primary-soft text-primary-strong; }
+.ui-combobox__option--selected { @apply font-semibold; }
+.ui-combobox__option--disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-combobox__check { @apply shrink-0 text-primary-solid; width: 1.1em; }
+.ui-combobox__text { @apply min-w-0 flex-1; font-size: inherit; }
+.ui-combobox__description { @apply block text-note font-normal text-subtle; }
+.ui-combobox__empty { @apply px-2 py-3 text-center text-note text-subtle; margin: 0; }
+
+/* ---- Lookup: a value picked in a search window --------------------------------- */
+.ui-lookup {
+  @apply flex w-full min-w-0 flex-col gap-0.5 rounded-control border border-dashed border-primary-solid bg-surface px-2.5 py-1.5 text-left font-ui text-body text-copy;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.ui-lookup:hover:not(:disabled) { @apply bg-primary-tint; }
+.ui-lookup:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-lookup--chosen { @apply border-solid; border-left-width: 4px; }
+.ui-lookup--invalid { @apply border-danger; }
+.ui-lookup:disabled { @apply border-line bg-line-soft/60; cursor: not-allowed; }
+.ui-lookup__label { @apply text-caption font-semibold tracking-wide text-muted uppercase; }
+.ui-lookup__value { @apply block w-full truncate; font-size: inherit; }
+.ui-lookup__code { @apply font-bold; margin-right: 0.4rem; font-size: inherit; }
+.ui-lookup__empty { @apply block w-full truncate text-subtle; font-size: inherit; }
+
+/* ---- File ------------------------------------------------------------------------ */
+.ui-file {
+  @apply relative flex items-center gap-3 rounded-panel border border-dashed border-control-line bg-sunken px-3 py-2.5;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.ui-file:hover, .ui-file--over { @apply border-primary-solid bg-primary-tint; }
+.ui-file:focus-within { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-file--disabled { opacity: 0.6; }
+.ui-file__input { @apply absolute inset-0 opacity-0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ui-file__input:disabled { cursor: not-allowed; }
+.ui-file__icon { @apply shrink-0 text-primary-solid; font-size: 1.25rem; }
+.ui-file__text { @apply min-w-0 flex-1; }
+.ui-file__title { @apply block font-medium text-ink; font-size: var(--ui-text-base); }
+.ui-file__hint { @apply block text-note text-subtle; }
+.ui-file-list { @apply flex flex-col gap-1; margin: 0; padding: 0; list-style: none; }
+.ui-file-list__item { @apply flex items-center gap-2 rounded-control border border-line-soft bg-surface px-2 py-1 text-body; margin: 0; }
+.ui-file-list__name { @apply min-w-0 flex-1 truncate; font-size: inherit; }
+.ui-file-list__size { @apply shrink-0 text-note text-subtle tabular-nums; }
+
+/* ---- Stepper: a number between its arrows ------------------------------------------ */
+.ui-stepper { @apply inline-flex items-stretch gap-1; }
+.ui-stepper__input { @apply text-center font-semibold tabular-nums; width: 6rem; flex: 0 1 auto; }
+
+/* ---- Form layout ---------------------------------------------------------------------- */
+.ui-form-grid { @apply grid items-start gap-gap; grid-template-columns: repeat(var(--ui-cols, 3), minmax(0, 1fr)); }
+.ui-form-grid > .ui-span-2 { grid-column: span 2; }
+.ui-form-grid > .ui-span-3 { grid-column: span 3; }
+.ui-form-grid > .ui-span-4 { grid-column: span 4; }
+.ui-form-grid > .ui-span-full { grid-column: 1 / -1; }
+.ui-form-row { @apply flex flex-wrap items-end gap-gap; }
+.ui-form-row > * { flex: 1 1 8rem; }
+.ui-form-row > .ui-span-2 { flex: 2.5 1 14rem; }
+.ui-form-row > .ui-span-3 { flex: 3.5 1 20rem; }
+.ui-form-row > .ui-span-full { flex: 1 1 100%; }
+.ui-form-row > .ui-btn, .ui-form-row > .ui-btn-group, .ui-form-row > .ui-span-auto { flex: 0 0 auto; }
+@media (max-width: 700px) {
+  .ui-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ui-form-grid > [class*="ui-span-"] { grid-column: auto; }
+}
+
+/* ---- Date ------------------------------------------------------------------------------------ */
+.ui-date-range { @apply flex flex-wrap items-start gap-1.5; }
+.ui-date-range > .ui-field { flex: 1 1 0; min-width: calc(var(--ui-control-h) * 2 + 5.5 * var(--ui-text-base)); }
+.ui-date-range__dash { @apply text-subtle; line-height: var(--ui-control-h); }
+.ui-calendar { @apply p-2 text-copy; width: 18rem; font-size: 0.8125rem; }
+.ui-calendar__nav { @apply grid gap-1; grid-template-columns: 1fr 1fr 1.7fr 1.7fr 1fr 1fr; }
+.ui-calendar__move, .ui-calendar__open { @apply rounded-control border-0 p-0 font-ui font-semibold; margin: 0; height: 1.75rem; font-size: 1rem; cursor: pointer; }
+.ui-calendar__move { @apply bg-primary-soft text-primary-strong; line-height: 1; }
+.ui-calendar__move:hover:not(:disabled) { @apply bg-primary-solid text-white; }
+.ui-calendar__move:disabled { @apply bg-neutral-soft text-subtle; cursor: default; opacity: 0.6; }
+.ui-calendar__open { @apply border border-line bg-surface text-ink; font-size: 0.8125rem; }
+.ui-calendar__open:hover, .ui-calendar__open[aria-expanded="true"] { @apply border-primary bg-primary-soft text-primary-strong; }
+.ui-calendar__days { width: 100%; margin: 0; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.ui-calendar__head { position: static; }
+.ui-calendar__weekday { @apply p-0 text-center font-semibold text-muted; border: 0; height: 1.6rem; background: none; font-size: 0.6875rem; }
+.ui-calendar__weekday:nth-child(n + 6) { @apply text-danger-text; }
+.ui-calendar__cell { padding: 0; border: 0; background: none; text-align: center; font-size: inherit; }
+.ui-calendar__day { @apply rounded-control border-0 bg-transparent p-0 font-ui text-copy; margin: 0; width: 100%; height: 1.9rem; font-size: inherit; cursor: pointer; }
+.ui-calendar__choices { @apply grid grid-cols-3 gap-1.5 px-0.5 pt-2; height: 13rem; }
+.ui-calendar__choice { @apply rounded-control border-0 bg-transparent p-0 font-ui text-copy; margin: 0; font-size: 0.8125rem; cursor: pointer; }
+.ui-calendar__day:hover:not(:disabled), .ui-calendar__choice:hover:not(:disabled) { @apply bg-primary-soft text-primary-strong; }
+.ui-calendar__day:disabled, .ui-calendar__choice:disabled { @apply text-subtle; opacity: 0.45; cursor: default; }
+.ui-calendar__day--today { @apply font-semibold text-primary-strong; box-shadow: inset 0 0 0 1px var(--ui-primary); }
+.ui-calendar__day--selected, .ui-calendar__day--selected:hover:not(:disabled) { @apply bg-primary-solid font-semibold text-white; }
+.ui-calendar__foot { @apply flex justify-center border-t border-line-soft pt-1.5; margin-top: 0.25rem; }
+.ui-calendar__today { @apply rounded-control border-0 bg-transparent px-3 py-1 font-ui text-note font-semibold text-primary-text; margin: 0; cursor: pointer; }
+.ui-calendar__today:hover:not(:disabled) { @apply bg-primary-soft; }
+.ui-calendar__today:disabled { opacity: 0.45; cursor: default; }
+.ui-calendar button:focus-visible { outline: 2px solid var(--ui-primary-solid); outline-offset: 1px; }
