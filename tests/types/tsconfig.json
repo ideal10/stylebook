@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "lib": ["ESNext", "DOM"],
+    "types": [],
+    "paths": { "@ideal10/stylebook": ["../../dist/index.d.ts"] }
+  },
+  "include": ["*.vue", "*.ts"]
+}
