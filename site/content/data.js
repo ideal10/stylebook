@@ -1,10 +1,10 @@
 import { x } from './text.js';
 
 const receipts = (L) => [
-  { id: 1204, date: '2026-12-22', party: 'Ana María Rojas Peña', document: '1121845990', concept: L('Impuesto predial 2026', 'Property tax 2026'), value: 1254300, status: 'S', statusName: L('Activo', 'Active') },
-  { id: 1203, date: '2026-12-22', party: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware'), document: '900123456', concept: L('Industria y comercio', 'Business tax'), value: 8420000, status: 'P', statusName: L('Pendiente', 'Pending') },
-  { id: 1202, date: '2026-12-21', party: 'Carlos Julio Ávila', document: '86042117', concept: L('Certificado de estratificación', 'Zoning certificate'), value: 18500, status: 'N', statusName: L('Anulado', 'Voided') },
-  { id: 1201, date: '2026-12-20', party: L('Acueducto Rural La Unión', 'La Unión Rural Water'), document: '800200300', concept: L('Arrendamiento de local', 'Shop rental'), value: 640000, status: 'S', statusName: L('Activo', 'Active') },
+  { id: 1204, date: '2026-12-22', party: 'Ana María Rojas Peña', document: '1000000001', concept: L('Impuesto predial 2026', 'Property tax 2026'), value: 1254300, status: 'S', statusName: L('Activo', 'Active') },
+  { id: 1203, date: '2026-12-22', party: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware'), document: '900000001', concept: L('Industria y comercio', 'Business tax'), value: 8420000, status: 'P', statusName: L('Pendiente', 'Pending') },
+  { id: 1202, date: '2026-12-21', party: 'Carlos Julio Ávila', document: '1000000002', concept: L('Certificado de estratificación', 'Zoning certificate'), value: 18500, status: 'N', statusName: L('Anulado', 'Voided') },
+  { id: 1201, date: '2026-12-20', party: L('Acueducto Rural de Ejemplo', 'Example Rural Water'), document: '900000002', concept: L('Arrendamiento de local', 'Shop rental'), value: 640000, status: 'S', statusName: L('Activo', 'Active') },
 ];
 const columns = (L) => [
   { key: 'id', label: L('Recibo', 'Receipt'), sortable: true, nowrap: true },
@@ -83,7 +83,7 @@ export default [
         template: `<ui-details :items="items">
   <template #status><ui-status tone="success" label="«Activo|Active»"></ui-status></template>
 </ui-details>`,
-        data: (L) => ({ items: [{ label: L('Documento', 'Document'), value: '900.123.456-7' }, { label: L('Razón social', 'Company name'), value: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware') }, { label: L('Teléfono', 'Phone'), value: '' }, { label: L('Estado', 'Status'), key: 'status' }, { label: L('Dirección', 'Address'), value: L('Calle 12 # 4-31, barrio Centro', 'Calle 12 # 4-31, Centro'), wide: true }] }),
+        data: (L) => ({ items: [{ label: L('Documento', 'Document'), value: '900.000.001-0' }, { label: L('Razón social', 'Company name'), value: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware') }, { label: L('Teléfono', 'Phone'), value: '' }, { label: L('Estado', 'Status'), key: 'status' }, { label: L('Dirección', 'Address'), value: L('Calle 0 # 0-00, barrio Centro', 'Calle 0 # 0-00, Centro'), wide: true }] }),
       },
     ],
   },

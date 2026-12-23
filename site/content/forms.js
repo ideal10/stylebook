@@ -1,10 +1,10 @@
 import { x } from './text.js';
 
 const thirdParties = (L) => [
-  { code: '900123456', name: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware'), type: L('Jurídica', 'Company') },
-  { code: '1121845990', name: 'Ana María Rojas Peña', type: L('Natural', 'Person') },
-  { code: '86042117', name: 'Carlos Julio Ávila', type: L('Natural', 'Person') },
-  { code: '800200300', name: L('Acueducto Rural La Unión', 'La Unión Rural Water'), type: L('Jurídica', 'Company') },
+  { code: '900000001', name: L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware'), type: L('Jurídica', 'Company') },
+  { code: '1000000001', name: 'Ana María Rojas Peña', type: L('Natural', 'Person') },
+  { code: '1000000002', name: 'Carlos Julio Ávila', type: L('Natural', 'Person') },
+  { code: '900000002', name: L('Acueducto Rural de Ejemplo', 'Example Rural Water'), type: L('Jurídica', 'Company') },
 ];
 
 export default [
