@@ -22,7 +22,7 @@ export default [
         template: `<ui-navbar menu-toggle help product="IDEAL 10" module="«Presupuesto|Budget»" :trail="trail" :entity="entity" :user="user" :user-menu="menu">
   <template #actions><ui-badge tone="info" label="«Vigencia 2026|Year 2026»"></ui-badge></template>
 </ui-navbar>`,
-        data: (L) => ({ trail: [L('Gastos', 'Spending'), L('Crear CDP', 'New certificate')], entity: { name: L('Alcaldía de La Unión', 'La Unión Town Hall'), detail: 'NIT 800.100.200-3' }, user: { name: 'Ana Rojas', detail: L('Secretaria de Hacienda', 'Finance secretary'), note: L('Último ingreso: hoy 7:58 a. m.', 'Last sign-in: today 7:58 AM') }, menu: [{ label: L('Mi cuenta', 'My account'), icon: 'user' }, { label: L('Cambiar contraseña', 'Change password'), icon: 'lock' }, { divider: true }, { label: L('Salir', 'Sign out'), icon: 'logout' }] }),
+        data: (L) => ({ trail: [L('Gastos', 'Spending'), L('Crear CDP', 'New certificate')], entity: { name: L('Alcaldía de Ejemplo', 'Example Town Hall'), detail: 'NIT 900.000.000-0' }, user: { name: 'Ana Rojas', detail: L('Secretaria de Hacienda', 'Finance secretary'), note: L('Último ingreso: hoy 7:58 a. m.', 'Last sign-in: today 7:58 AM') }, menu: [{ label: L('Mi cuenta', 'My account'), icon: 'user' }, { label: L('Cambiar contraseña', 'Change password'), icon: 'lock' }, { divider: true }, { label: L('Salir', 'Sign out'), icon: 'logout' }] }),
       },
       {
         id: 'simple', title: x('Solo el producto y la persona', 'Only the product and the person'),
@@ -38,7 +38,7 @@ export default [
       {
         id: 'public', title: x('Portal de trámites', 'Citizen portal'),
         template: `<div data-ui-theme="portal" data-ui-density="comfortable">
-  <ui-public-navbar name="«Alcaldía de La Unión|La Unión Town Hall»" detail="«Trámites en línea|Online services»" :links="links">
+  <ui-public-navbar name="«Alcaldía de Ejemplo|Example Town Hall»" detail="«Trámites en línea|Online services»" :links="links">
     <ui-button variant="primary" icon="login">«Ingresar|Sign in»</ui-button>
   </ui-public-navbar>
 </div>`,
@@ -204,7 +204,7 @@ export default [
     examples: [
       {
         id: 'footer', title: x('Con enlaces', 'With links'),
-        template: `<ui-footer text="«Alcaldía de La Unión · Carrera 5 # 10-20|La Unión Town Hall · Carrera 5 # 10-20»" :links="[{ label: '«Contacto|Contact»', href: '#/c/UiFooter' }, { label: '«Tratamiento de datos|Data policy»', href: '#/c/UiFooter' }]"></ui-footer>`,
+        template: `<ui-footer text="«Alcaldía de Ejemplo · Carrera 0 # 0-00|Example Town Hall · Carrera 0 # 0-00»" :links="[{ label: '«Contacto|Contact»', href: '#/c/UiFooter' }, { label: '«Tratamiento de datos|Data policy»', href: '#/c/UiFooter' }]"></ui-footer>`,
       },
     ],
   },

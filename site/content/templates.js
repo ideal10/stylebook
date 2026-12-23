@@ -11,7 +11,7 @@ export default [
         id: 'app', height: 560, title: x('Marco completo con una búsqueda', 'The whole frame with a search'),
         note: x('Con `storage-key`, el menú recuerda si estaba plegado. En el teléfono empieza plegado.', 'With `storage-key`, the menu remembers if it was folded. On a phone it starts folded.'),
         template: `<ui-app-layout>
-  <template #navbar="{ toggle }"><ui-navbar menu-toggle module="«Tesorería|Treasury»" :trail="['«Recibos de caja|Cash receipts»']" :entity="{ name: '«Alcaldía de La Unión|La Unión Town Hall»', detail: 'NIT 800.100.200-3' }" :user="{ name: 'Ana Rojas', detail: '«Tesorera|Treasurer»' }" @toggle-menu="toggle"></ui-navbar></template>
+  <template #navbar="{ toggle }"><ui-navbar menu-toggle module="«Tesorería|Treasury»" :trail="['«Recibos de caja|Cash receipts»']" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Tesorera|Treasurer»' }" @toggle-menu="toggle"></ui-navbar></template>
   <template #sidebar><ui-sidebar :items="menu" :active="active" @navigate="go"></ui-sidebar></template>
   <template #toolbar><ui-toolbar :actions="['new', 'search', 'pdf', 'excel']"></ui-toolbar></template>
   <ui-search-page title="«Recibos de caja|Cash receipts»" section="«Tesorería|Treasury»" :columns="columns" :rows="rows" :total="1284" :page="page" :pages="26" @page="page = $event">
@@ -125,7 +125,7 @@ export default [
     examples: [
       {
         id: 'login', height: 560, title: x('Usuario y contraseña', 'User and password'),
-        template: `<ui-auth-page title="«Alcaldía de La Unión|La Unión Town Hall»" lead="«Ingrese con el usuario que le dio su entidad.|Sign in with the user your entity gave you.»" :error="error" :loading="loading" foot="«¿Problemas para ingresar? Escriba a soporte.|Trouble signing in? Write to support.»" @submit="enter"></ui-auth-page>`,
+        template: `<ui-auth-page title="«Alcaldía de Ejemplo|Example Town Hall»" lead="«Ingrese con el usuario que le dio su entidad.|Sign in with the user your entity gave you.»" :error="error" :loading="loading" foot="«¿Problemas para ingresar? Escriba a soporte.|Trouble signing in? Write to support.»" @submit="enter"></ui-auth-page>`,
         data: () => ({ error: '', loading: false }),
         methods: { enter() { this.loading = true; this.error = ''; setTimeout(() => { this.loading = false; this.error = L('El usuario o la contraseña no son correctos.', 'The user or the password is not right.'); }, 900); } },
       },
@@ -143,7 +143,7 @@ export default [
       {
         id: 'portal', height: 680, title: x('Consultar y pagar el predial', 'Look up and pay property tax'),
         template: `<ui-portal-page kicker="«Impuesto predial|Property tax»" title="«Consulte y pague su predial|Look up and pay your property tax»" lead="«Con la cédula catastral o el documento del propietario.|With the property number or the owner’s document.»">
-  <template #navbar><ui-public-navbar name="«Alcaldía de La Unión|La Unión Town Hall»" detail="«Trámites en línea|Online services»" :links="[{ label: '«Predial|Property tax»', href: '#tax', active: true }, { label: '«Certificados|Certificates»', href: '#cert' }]"><ui-button variant="primary">«Ingresar|Sign in»</ui-button></ui-public-navbar></template>
+  <template #navbar><ui-public-navbar name="«Alcaldía de Ejemplo|Example Town Hall»" detail="«Trámites en línea|Online services»" :links="[{ label: '«Predial|Property tax»', href: '#tax', active: true }, { label: '«Certificados|Certificates»', href: '#cert' }]"><ui-button variant="primary">«Ingresar|Sign in»</ui-button></ui-public-navbar></template>
   <ui-panel>
     <ui-form-grid :columns="2">
       <ui-input v-model="code" label="«Cédula catastral|Property number»" placeholder="01-00-0021-0004-000"></ui-input>
@@ -152,7 +152,7 @@ export default [
     <template #footer><ui-button variant="primary" size="lg" icon="search" @click="found = true">«Consultar|Look up»</ui-button></template>
   </ui-panel>
   <ui-alert v-if="found" tone="success" title="«Debe $1,254,300.00 de 2026|You owe $1,254,300.00 for 2026»" message="«Si paga antes del 31/12/2026 no tiene intereses.|Pay before 31/12/2026 and there is no interest.»"><template #actions><ui-button variant="primary">«Pagar en línea|Pay online»</ui-button></template></ui-alert>
-  <template #footer><ui-footer text="«Alcaldía de La Unión · Carrera 5 # 10-20|La Unión Town Hall · Carrera 5 # 10-20»" :links="[{ label: '«Contacto|Contact»', href: '#contact' }]"></ui-footer></template>
+  <template #footer><ui-footer text="«Alcaldía de Ejemplo · Carrera 0 # 0-00|Example Town Hall · Carrera 0 # 0-00»" :links="[{ label: '«Contacto|Contact»', href: '#contact' }]"></ui-footer></template>
 </ui-portal-page>`,
         data: () => ({ code: '', document: '', found: false }),
       },

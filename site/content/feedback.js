@@ -134,7 +134,7 @@ export default [
   <ui-button @click="left = true">«Filtros|Filters»</ui-button>
 </div>
 <ui-drawer v-model="right" title="«Ferretería El Tornillo|El Tornillo Hardware»">
-  <ui-details :items="[{ label: '«Documento|Document»', value: '900.123.456-7' }, { label: '«Ciudad|City»', value: 'Villavicencio' }]"></ui-details>
+  <ui-details :items="[{ label: '«Documento|Document»', value: '900.000.001-0' }, { label: '«Ciudad|City»', value: 'Ejemplo' }]"></ui-details>
 </ui-drawer>
 <ui-drawer v-model="left" side="left" size="sm" title="«Filtros|Filters»">
   <ui-date-range v-model="range" label="«Fechas|Dates»"></ui-date-range>

@@ -29,6 +29,10 @@ readPath();
 window.addEventListener('hashchange', (event) => {
   if (window.location.hash === '' || window.location.hash.startsWith('#/')) {
     readPath();
+    /* A shared link can carry the language and the look: #/c/UiTable?lang=en. */
+    if (window.location.hash.includes('?')) {
+      Object.assign(settings, read());
+    }
   } else {
     window.history.replaceState(null, '', new URL(event.oldURL).hash || '#/');
   }
