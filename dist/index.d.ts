@@ -2,9 +2,9 @@ import type { AllowedComponentProps, App, Component, Plugin, VNodeProps } from '
 
 export type UiTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
 export interface UiOption { value?: any; label?: string; description?: string; disabled?: boolean; icon?: string; count?: number; [key: string]: any }
-export interface UiLink { label: string; href?: string; target?: string; active?: boolean }
-export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; divider?: boolean; [key: string]: any }
-export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; children?: UiSidebarItem[] }
+export interface UiLink { label: string; href?: string; target?: string; active?: boolean; icon?: string; children?: UiMenuItem[] }
+export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; active?: boolean; divider?: boolean; heading?: string; [key: string]: any }
+export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; state?: 'done' | 'current' | 'pending' | 'error' }
@@ -15,6 +15,8 @@ export interface UiColumn {
   label?: string;
   format?: 'money' | 'number' | 'date' | ((value: any, row: any) => string);
   align?: 'right' | 'center' | 'left';
+  /** How many a 'money' (2) or 'number' (0) column shows. */
+  decimals?: number;
   width?: string;
   nowrap?: boolean;
   fit?: boolean;
@@ -40,7 +42,9 @@ export declare const en: UiTexts;
 export interface StylebookOptions {
   /** 'es' (the default), 'en', or the texts to replace. */
   locale?: 'es' | 'en' | UiTexts;
-  /** How amounts are written: 'en-US' gives 1,234.50. */
+  /** What separates thousands, where amounts are shown and typed: ',' gives 1,234.50 and '.' gives 1.234,50. */
+  thousands?: ',' | '.';
+  /** @deprecated Use `thousands`. */
   numberLocale?: string;
   /** What draws the links inside the app, such as Inertia's Link. */
   linkComponent?: Component | null;
@@ -50,7 +54,12 @@ export declare function t(key: string, ...args: any[]): any;
 
 export declare function formatMoney(value: number | string | null | undefined, decimals?: number): string;
 export declare function formatNumber(value: number | string | null | undefined, decimals?: number): string;
-export declare function parseNumber(text: string | number | null | undefined): number;
+/** Reads a value of the server, always with a decimal point. */
+export declare function parseNumber(value: string | number | null | undefined): number;
+/** Reads a text typed with the separators of the user. */
+export declare function parseTyped(text: string | null | undefined): number;
+/** Reads a pasted amount, whichever separators it uses; null when there is none. */
+export declare function readPasted(text: string | null | undefined): number | null;
 export declare function typeMoney(raw: string, caret?: number, options?: { decimals?: number; negative?: boolean }): { text: string; caret: number };
 export declare function formatDate(value: string | null | undefined): string;
 export declare function toDateInput(date: Date): string;
@@ -106,6 +115,8 @@ export declare const UiBadge: UiComponent<{
   label?: string | number;
   /** The name of an icon. */
   icon?: string;
+  /** With a colored dot before the text. */
+  dot?: boolean;
   /** A solid fill, to stand out more. */
   solid?: boolean;
   /** With round ends. */
@@ -354,8 +365,8 @@ export declare const UiDateRange: UiComponent<{
 
 }>;
 export declare const UiDetails: UiComponent<{
-  /** `{label, value, wide, key}`. */
-  items?: readonly { label: string; value?: unknown; wide?: boolean; key?: string }[];
+  /** `{label, value, format, decimals, wide, accent, key}`. `format: "money"` writes it as an amount. */
+  items?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; accent?: boolean; key?: string }[];
 }, {
   /** More data. */
   default?: (props: any) => any;
@@ -378,7 +389,7 @@ export declare const UiDocumentHeader: UiComponent<{
   /** The status: `{label, tone}`. It colors the line on top. */
   status?: { label: string; tone?: UiTone } | null;
   /** The data that identifies it: `[{label, value}]`. */
-  data?: readonly { label: string; value: string | number }[];
+  data?: readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number }[];
   /** Another document was asked for. Gives its number. */
   onGo?: (number: number) => any;
 }, {
@@ -517,7 +528,7 @@ export declare const UiFilters: UiComponent<{
 export declare const UiFooter: UiComponent<{
   /** The text. */
   text?: string;
-  /** `{label, href}`; in the public navbar also `active`. */
+  /** `{label, href}`; in the public navbar also `icon`, `active` and `children`. */
   links?: readonly UiLink[];
 }, {
   /** The text, when it holds more than text. */
@@ -638,7 +649,7 @@ export declare const UiLookup: UiComponent<{
   placeholder?: string;
   /** The example in the search field. */
   searchPlaceholder?: string;
-  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  /** The columns: `{key, label, format, decimals, align, width, nowrap, fit, sortable, secondary, title}`. */
   columns: UiColumn[];
   /** The rows of the catalog, to search in the page. */
   items?: readonly any[];
@@ -714,10 +725,43 @@ export declare const UiModuleCard: UiComponent<{
   image?: string;
   /** A count or a word in the corner. */
   badge?: string | number;
+  /** The icon beside the text instead of above it. */
+  row?: boolean;
   /** It cannot be used. */
   disabled?: boolean;
 }, {
 
+}>;
+export declare const UiModuleNav: UiComponent<{
+  /** The name of the app. */
+  product?: string;
+  /** The letter in the brand square. Without it, the first of the product. */
+  mark?: string;
+  /** Where "Home" leads. */
+  homeHref?: string;
+  /** The modules to change between: `{key, label, icon, href}`. */
+  modules?: readonly { key: string; label: string; icon: string; href: string }[];
+  /** The `key` of the module it is in. */
+  module?: string;
+  /** The entries of the module: `{label, href, children}`. */
+  items?: readonly UiSidebarItem[];
+  /** The `href` of the current page. */
+  active?: string;
+  /** The person: `{name, detail, photo, note}`. */
+  user?: { name: string; detail?: string; photo?: string; note?: string } | null;
+  /** Shows the search, which also opens with Ctrl+K. */
+  searchable?: boolean;
+  /** The version for inside another app: no brand, modules or user. */
+  compact?: boolean;
+  /** An option was pressed. Gives the option and the event, which can be stopped. */
+  onNavigate?: (item: any, event: MouseEvent) => any;
+  /** A search was asked for. */
+  onSearch?: () => any;
+  /** Sign out was pressed. */
+  onLogout?: () => any;
+}, {
+  /** Before the user. */
+  end?: (props: any) => any;
 }>;
 export declare const UiMoneyInput: UiComponent<{
   /** The `id` of the control. One is made up if it is missing. */
@@ -815,6 +859,21 @@ export declare const UiOptionCards: UiComponent<{
 }, {
 
 }>;
+export declare const UiPageTitle: UiComponent<{
+  /** The title. */
+  title: string;
+  /** The module, before the title: “Accounting - New voucher”. */
+  module?: string;
+  /** The icon of the module. Only the styles whose title has one show it. */
+  icon?: string;
+  /** A short line above the title. */
+  kicker?: string;
+  /** The text. */
+  text?: string;
+}, {
+  /** Buttons. */
+  actions?: (props: any) => any;
+}>;
 export declare const UiPagination: UiComponent<{
   /** The current page, from 1. */
   page: number;
@@ -892,7 +951,7 @@ export declare const UiPublicNavbar: UiComponent<{
   logo?: string;
   /** Where "Home" leads. */
   homeHref?: string;
-  /** `{label, href}`; in the public navbar also `active`. */
+  /** `{label, href}`; in the public navbar also `icon`, `active` and `children`. */
   links?: readonly UiLink[];
 }, {
   /** The sign-in buttons. */
@@ -927,6 +986,26 @@ export declare const UiRadioGroup: UiComponent<{
   inline?: boolean;
   /** The value changed. `v-model` uses it. */
   'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
+}>;
+export declare const UiRecordCard: UiComponent<{
+  /** The title. */
+  title: string;
+  /** The number that identifies it. */
+  code?: string;
+  /** The name of an icon. */
+  icon?: string;
+  /** The data under the title: `[{icon, text}]`. */
+  lines?: readonly { icon?: string; text: string }[];
+  /** The last line, set apart: `{icon, text}`. */
+  foot?: { icon?: string; text: string } | null;
+  /** `{label, tone}`. */
+  status?: { label: string; tone?: UiTone } | null;
+  /** Turns it into a link. */
+  href?: string;
+  /** The card was pressed. Gives the event. */
+  onOpen?: (event: MouseEvent) => any;
 }, {
 
 }>;
@@ -1031,6 +1110,10 @@ export declare const UiStat: UiComponent<{
   note?: string;
   /** The color, by what it means. */
   tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  /** How the value is written. */
+  format?: 'money' | 'number' | 'date';
+  /** How many decimals the value has. */
+  decimals?: number;
 }, {
   /** The figure, drawn by the page. */
   default?: (props: any) => any;
@@ -1081,6 +1164,12 @@ export declare const UiSteps: UiComponent<{
 }, {
 
 }>;
+export declare const UiSummary: UiComponent<{
+  /** `{label, value, format, decimals, strong}`. `strong` is the total; `format: "money"` writes it as an amount. */
+  items?: readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number; strong?: boolean }[];
+}, {
+
+}>;
 export declare const UiSwitch: UiComponent<{
   /** The value, with `v-model`. */
   modelValue?: boolean;
@@ -1095,7 +1184,7 @@ export declare const UiSwitch: UiComponent<{
   default?: (props: any) => any;
 }>;
 export declare const UiTable: UiComponent<{
-  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  /** The columns: `{key, label, format, decimals, align, width, nowrap, fit, sortable, secondary, title}`. */
   columns: UiColumn[];
   /** The rows. */
   rows?: readonly any[];
@@ -1123,6 +1212,8 @@ export declare const UiTable: UiComponent<{
   current?: string | number | null;
   /** `(row) => tone`, or nothing. */
   rowTone?: ((row: any) => UiTone | "" | undefined) | null;
+  /** The lines of each row, with the same columns, small under it: `(row) => [...]`. `null` is written as —. */
+  details?: ((row: any) => readonly any[] | undefined) | null;
   /** Alternate rows. */
   striped?: boolean;
   /** Shorter rows. */
@@ -1144,6 +1235,8 @@ export declare const UiTable: UiComponent<{
 }, {
   /** A cell of that column. Gives `row`, `value` and `index`. */
   [key: `cell-${string}`]: ((props: any) => any) | undefined;
+  /** A cell of a detail line. Gives `row` and `value`. */
+  [key: `detail-${string}`]: ((props: any) => any) | undefined;
   /** The heading of that column. Gives `column`. */
   [key: `head-${string}`]: ((props: any) => any) | undefined;
   /** What shows with no rows. */
@@ -1198,7 +1291,7 @@ export declare const UiToaster: UiComponent<{
 
 }>;
 export declare const UiToolbar: UiComponent<{
-  /** The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled}`. */
+  /** The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled, shortcut}`. `shortcut: "Alt+G"` presses the button from the keyboard. */
   actions?: readonly (string | false | null | UiAction)[];
   /** The text that names it. */
   label?: string;
@@ -1243,6 +1336,8 @@ export declare const UiAppLayout: UiComponent<{
   modelValue?: boolean | null;
   /** With no white box. */
   plain?: boolean;
+  /** The menu takes the whole height and the bar goes beside it, as in the admin panel. */
+  tall?: boolean;
   /** The name under which this browser remembers if the menu is folded. */
   storageKey?: string;
   /** The value changed. `v-model` uses it. */
@@ -1300,7 +1395,7 @@ export declare const UiFormPage: UiComponent<{
   /** The status: `{label, tone}`. It colors the line on top. */
   status?: { label: string; tone?: UiTone } | null;
   /** The data that identifies it: `[{label, value}]`. */
-  data?: readonly { label: string; value: string | number }[];
+  data?: readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number }[];
   /** A line that explains what can be done. */
   note?: string;
   /** The tone of that note. */
@@ -1393,7 +1488,7 @@ export declare const UiSearchPage: UiComponent<{
   resultsTitle?: string;
   /** How many results there are on every page. */
   total?: number | null;
-  /** The columns: `{key, label, format, align, width, nowrap, fit, sortable, secondary, title}`. */
+  /** The columns: `{key, label, format, decimals, align, width, nowrap, fit, sortable, secondary, title}`. */
   columns?: UiColumn[];
   /** The rows. */
   rows?: readonly any[];
@@ -1482,9 +1577,11 @@ declare module 'vue' {
     UiMenuSearch: typeof UiMenuSearch;
     UiModal: typeof UiModal;
     UiModuleCard: typeof UiModuleCard;
+    UiModuleNav: typeof UiModuleNav;
     UiMoneyInput: typeof UiMoneyInput;
     UiNavbar: typeof UiNavbar;
     UiOptionCards: typeof UiOptionCards;
+    UiPageTitle: typeof UiPageTitle;
     UiPagination: typeof UiPagination;
     UiPanel: typeof UiPanel;
     UiPanels: typeof UiPanels;
@@ -1492,6 +1589,7 @@ declare module 'vue' {
     UiProgress: typeof UiProgress;
     UiPublicNavbar: typeof UiPublicNavbar;
     UiRadioGroup: typeof UiRadioGroup;
+    UiRecordCard: typeof UiRecordCard;
     UiSegmented: typeof UiSegmented;
     UiSelect: typeof UiSelect;
     UiSidebar: typeof UiSidebar;
@@ -1502,6 +1600,7 @@ declare module 'vue' {
     UiStepTitle: typeof UiStepTitle;
     UiStepper: typeof UiStepper;
     UiSteps: typeof UiSteps;
+    UiSummary: typeof UiSummary;
     UiSwitch: typeof UiSwitch;
     UiTable: typeof UiTable;
     UiTabs: typeof UiTabs;
