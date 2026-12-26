@@ -1,0 +1,311 @@
+/*
+ * The six candidates for the one style of AMS and Financiero, while the
+ * choice is open: data-ui-style="1" to "6" on <html> or on any block. Their
+ * shapes (title, button bar, menu) are in components/styles.css. Inside a
+ * candidate, data-ui-theme changes nothing: the portal and the sign-in take
+ * its colors.
+ */
+[data-ui-style],
+[data-ui-style] [data-ui-theme] {
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
+  --ui-danger-text: #b91c1c;
+  --ui-danger-soft: #fef2f2;
+  --ui-danger-line: #fecaca;
+  --ui-warning: #f59e0b;
+  --ui-warning-hover: #d97706;
+  --ui-warning-text: #92400e;
+  --ui-warning-soft: #fffbeb;
+  --ui-warning-line: #fde68a;
+  --ui-info: #1d4ed8;
+  --ui-info-hover: #1e40af;
+  --ui-info-text: #1d4ed8;
+  --ui-info-soft: #eff6ff;
+  --ui-info-line: #bfdbfe;
+  --ui-success: #059669;
+  --ui-success-solid: #047857;
+  --ui-success-text: #065f46;
+  --ui-success-soft: #ecfdf5;
+  --ui-success-line: #a7f3d0;
+  --ui-ink: #0f172a;
+  --ui-text: #334155;
+  --ui-muted: #475569;
+  --ui-subtle: #64748b;
+  --ui-control-line: #94a3b8;
+  --ui-line: #dde2ea;
+  --ui-line-soft: #e8ecf2;
+  --ui-surface: #ffffff;
+  --ui-sunken: #f8fafc;
+  --ui-neutral-soft: #f1f5f9;
+}
+
+/* 1. Financiero, refined: its density and green headings, with softer grays. */
+[data-ui-style="1"],
+[data-ui-style="1"] [data-ui-theme] {
+  --ui-primary: #00bc7d;
+  --ui-primary-solid: #00855a;
+  --ui-primary-hover: #006e4a;
+  --ui-primary-text: #007a55;
+  --ui-primary-strong: #006040;
+  --ui-primary-soft: #d0fae5;
+  --ui-primary-tint: #effbf5;
+  --ui-primary-soft-hover: #b5f2d6;
+  --ui-primary-line: #a4e8cb;
+  --ui-page: #eef1f5;
+  --ui-head-bg: #d0fae5;
+  --ui-head-text: #314158;
+  --ui-head-line: #a4e8cb;
+  --ui-head-case: none;
+  --ui-head-tracking: 0;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --ui-shadow-card: 0 0 0 transparent;
+  --ui-radius-sm: 0.25rem;
+  --ui-radius: 0.375rem;
+  --ui-radius-lg: 0.5rem;
+  --ui-radius-xl: 0.5rem;
+}
+[data-ui-style="1"],
+[data-ui-style="1"] [data-ui-density="compact"] {
+  --ui-control-h: 1.875rem;
+  --ui-control-h-sm: 1.5rem;
+  --ui-control-h-lg: 2.25rem;
+  --ui-control-px: 0.625rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.75rem;
+  --ui-text-base: 0.8125rem;
+  --ui-text-lg: 0.9375rem;
+  --ui-text-xl: 1.125rem;
+  --ui-gap: 0.5rem;
+  --ui-pad: 0.75rem;
+  --ui-cell-y: 0.2rem;
+  --ui-cell-x: 0.5rem;
+}
+
+/* 2. Middle ground: Financiero's density with AMS's cards and title. */
+[data-ui-style="2"],
+[data-ui-style="2"] [data-ui-theme] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #007a55;
+  --ui-primary-hover: #006045;
+  --ui-primary-text: #007a55;
+  --ui-primary-strong: #006045;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #a7f3d0;
+  --ui-page: #f1f5f9;
+  --ui-head-bg: #ecfdf5;
+  --ui-head-text: #334155;
+  --ui-head-line: #a7f3d0;
+  --ui-head-case: none;
+  --ui-head-tracking: 0;
+  --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --ui-radius-sm: 0.3125rem;
+  --ui-radius: 0.5rem;
+  --ui-radius-lg: 0.625rem;
+  --ui-radius-xl: 0.625rem;
+}
+[data-ui-style="2"],
+[data-ui-style="2"] [data-ui-density="compact"] {
+  --ui-control-h: 2rem;
+  --ui-control-h-sm: 1.625rem;
+  --ui-control-h-lg: 2.375rem;
+  --ui-control-px: 0.6875rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.78125rem;
+  --ui-text-base: 0.84375rem;
+  --ui-text-lg: 0.9375rem;
+  --ui-text-xl: 1.25rem;
+  --ui-gap: 0.625rem;
+  --ui-pad: 0.875rem;
+  --ui-cell-y: 0.28125rem;
+  --ui-cell-x: 0.625rem;
+}
+
+/* 3. AMS, compact: its cards and gray headings, with tighter rows. */
+[data-ui-style="3"],
+[data-ui-style="3"] [data-ui-theme] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #065f46;
+  --ui-primary-text: #047857;
+  --ui-primary-strong: #065f46;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #a7f3d0;
+  --ui-page: #f1f5f9;
+  --ui-head-bg: #f8fafc;
+  --ui-head-text: #475569;
+  --ui-head-line: #dde2ea;
+  --ui-head-case: uppercase;
+  --ui-head-tracking: 0.04em;
+  --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --ui-radius-sm: 0.375rem;
+  --ui-radius: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-radius-xl: 0.75rem;
+}
+[data-ui-style="3"],
+[data-ui-style="3"] [data-ui-density="compact"] {
+  --ui-control-h: 2.125rem;
+  --ui-control-h-sm: 1.75rem;
+  --ui-control-h-lg: 2.5rem;
+  --ui-control-px: 0.75rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-base: 0.875rem;
+  --ui-text-lg: 0.9375rem;
+  --ui-text-xl: 1.25rem;
+  --ui-gap: 0.75rem;
+  --ui-pad: 1rem;
+  --ui-cell-y: 0.40625rem;
+  --ui-cell-x: 0.7rem;
+}
+
+/* 4. Flat lines: thin borders, no shadows, the most data per screen. */
+[data-ui-style="4"],
+[data-ui-style="4"] [data-ui-theme] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #00805a;
+  --ui-primary-hover: #006045;
+  --ui-primary-text: #007a55;
+  --ui-primary-strong: #006045;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #f0fdf7;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #a7f3d0;
+  --ui-page: #ffffff;
+  --ui-head-bg: #ffffff;
+  --ui-head-text: #1d293d;
+  --ui-head-line: #62748e;
+  --ui-head-case: none;
+  --ui-head-tracking: 0;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --ui-shadow-card: 0 0 0 transparent;
+  --ui-radius-sm: 0.125rem;
+  --ui-radius: 0.25rem;
+  --ui-radius-lg: 0.25rem;
+  --ui-radius-xl: 0.25rem;
+}
+[data-ui-style="4"],
+[data-ui-style="4"] [data-ui-density="compact"] {
+  --ui-control-h: 1.75rem;
+  --ui-control-h-sm: 1.4375rem;
+  --ui-control-h-lg: 2.125rem;
+  --ui-control-px: 0.5625rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.75rem;
+  --ui-text-base: 0.8125rem;
+  --ui-text-lg: 0.875rem;
+  --ui-text-xl: 1.125rem;
+  --ui-gap: 0.5rem;
+  --ui-pad: 0.625rem;
+  --ui-cell-y: 0.125rem;
+  --ui-cell-x: 0.5rem;
+}
+
+/* 5. Admin panel: mint capital headings, solid green buttons, a marked menu item. */
+[data-ui-style="5"],
+[data-ui-style="5"] [data-ui-theme] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #065f46;
+  --ui-primary-text: #047857;
+  --ui-primary-strong: #065f46;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #d1fae5;
+  --ui-page: #f8fafc;
+  --ui-head-bg: #ecfdf5;
+  --ui-head-text: #047857;
+  --ui-head-line: #d1fae5;
+  --ui-head-case: uppercase;
+  --ui-head-tracking: 0.05em;
+  --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --ui-radius-sm: 0.375rem;
+  --ui-radius: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-radius-xl: 0.75rem;
+}
+[data-ui-style="5"],
+[data-ui-style="5"] [data-ui-density="compact"] {
+  --ui-control-h: 2.25rem;
+  --ui-control-h-sm: 1.875rem;
+  --ui-control-h-lg: 2.625rem;
+  --ui-control-px: 0.75rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-base: 0.875rem;
+  --ui-text-lg: 1rem;
+  --ui-text-xl: 1.5rem;
+  --ui-gap: 0.875rem;
+  --ui-pad: 1.125rem;
+  --ui-cell-y: 0.59375rem;
+  --ui-cell-x: 0.875rem;
+}
+
+/* 6. Blend of 1 and 2: the green headings and tight rows of 1 with the white cards of 2. */
+[data-ui-style="6"],
+[data-ui-style="6"] [data-ui-theme] {
+  --ui-primary: #10b981;
+  --ui-primary-solid: #007a55;
+  --ui-primary-hover: #006045;
+  --ui-primary-text: #007a55;
+  --ui-primary-strong: #006045;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-primary-line: #a4e8cb;
+  --ui-page: #eff2f6;
+  --ui-head-bg: #dcfaea;
+  --ui-head-text: #314158;
+  --ui-head-line: #a4e8cb;
+  --ui-head-case: none;
+  --ui-head-tracking: 0;
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ui-radius-sm: 0.25rem;
+  --ui-radius: 0.4375rem;
+  --ui-radius-lg: 0.5625rem;
+  --ui-radius-xl: 0.5625rem;
+}
+[data-ui-style="6"],
+[data-ui-style="6"] [data-ui-density="compact"] {
+  --ui-control-h: 1.9375rem;
+  --ui-control-h-sm: 1.5625rem;
+  --ui-control-h-lg: 2.3125rem;
+  --ui-control-px: 0.625rem;
+  --ui-text-xs: 0.71875rem;
+  --ui-text-sm: 0.78125rem;
+  --ui-text-base: 0.84375rem;
+  --ui-text-lg: 0.9375rem;
+  --ui-text-xl: 1.1875rem;
+  --ui-gap: 0.5625rem;
+  --ui-pad: 0.8125rem;
+  --ui-cell-y: 0.21875rem;
+  --ui-cell-x: 0.5625rem;
+}
+
+/*
+ * The font of 6: data-ui-font="both" (or nothing), "plex", "noto" or "inter".
+ * With both, who works in it all day (dense and compact) reads IBM Plex Sans
+ * Condensed, and who comes now and then (comfortable, the portal) Noto Sans
+ * Condensed. The page has to load the fonts.
+ */
+[data-ui-style="6"] {
+  --ui-font-plex: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --ui-font-noto: "Noto Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --ui-font: var(--ui-font-plex);
+}
+[data-ui-style="6"][data-ui-density="comfortable"],
+[data-ui-style="6"] [data-ui-density="comfortable"] { --ui-font: var(--ui-font-noto); }
+[data-ui-style="6"][data-ui-font="plex"],
+[data-ui-style="6"][data-ui-font="plex"] [data-ui-density] { --ui-font: var(--ui-font-plex); }
+[data-ui-style="6"][data-ui-font="noto"],
+[data-ui-style="6"][data-ui-font="noto"] [data-ui-density] { --ui-font: var(--ui-font-noto); }
+[data-ui-style="6"][data-ui-font="inter"],
+[data-ui-style="6"][data-ui-font="inter"] [data-ui-density] { --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

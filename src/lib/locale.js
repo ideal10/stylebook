@@ -65,6 +65,11 @@ export const es = {
   showPassword: 'Mostrar la contraseña',
   hidePassword: 'Ocultar la contraseña',
   menu: 'Menú',
+  more: 'Más',
+  modules: 'Módulos',
+  homeAll: 'Inicio general',
+  goTo: 'Ir a…',
+  signOut: 'Cerrar sesión',
   toggleMenu: 'Mostrar u ocultar el menú',
   toggleFilters: 'Mostrar u ocultar los filtros',
   myAccount: 'Mi cuenta',
@@ -163,6 +168,11 @@ export const en = {
   showPassword: 'Show password',
   hidePassword: 'Hide password',
   menu: 'Menu',
+  more: 'More',
+  modules: 'Modules',
+  homeAll: 'General home',
+  goTo: 'Go to…',
+  signOut: 'Sign out',
   toggleMenu: 'Show or hide the menu',
   toggleFilters: 'Show or hide the filters',
   myAccount: 'My account',
@@ -200,26 +210,29 @@ export const en = {
   },
 };
 
-const settings = reactive({ texts: es, numberLocale: 'en-US' });
+const settings = reactive({ texts: es, thousands: ',' });
 const link = shallowRef(null);
 
 /**
- * @param {{locale?: 'es' | 'en' | object, numberLocale?: string, linkComponent?: object}} options
+ * @param {{locale?: 'es' | 'en' | object, thousands?: ',' | '.', numberLocale?: string, linkComponent?: object}} options
  *   locale: a built-in language, or an object with the texts to replace.
- *   numberLocale: how money is written. 'en-US' gives 1,234.50, as
- *   Financiero does; 'es-CO' gives 1.234,50 (display only: money fields
- *   always type with commas for thousands and a point for decimals).
+ *   thousands: what the user chose to separate thousands, ',' (1,234.50) or
+ *   '.' (1.234,50), where amounts are shown and where they are typed. It can
+ *   change with the page open.
+ *   numberLocale: the setting before `thousands`: 'es-CO' is '.', 'en-US' is ','.
  *   linkComponent: what draws the links inside the app, such as Inertia's
  *   Link. It gets `href`, like an <a>.
  */
-export function configure({ locale, numberLocale, linkComponent } = {}) {
+export function configure({ locale, thousands, numberLocale, linkComponent } = {}) {
   if (locale === 'es' || locale === 'en') {
     settings.texts = locale === 'es' ? es : en;
   } else if (locale) {
     settings.texts = { ...settings.texts, ...locale, actions: { ...settings.texts.actions, ...(locale.actions || {}) } };
   }
-  if (numberLocale) {
-    settings.numberLocale = numberLocale;
+  if (thousands === ',' || thousands === '.') {
+    settings.thousands = thousands;
+  } else if (numberLocale) {
+    settings.thousands = (1234567).toLocaleString(numberLocale).includes('.') ? '.' : ',';
   }
   if (linkComponent !== undefined) {
     link.value = linkComponent;
@@ -235,4 +248,5 @@ export function t(key, ...args) {
   return typeof text === 'function' ? text(...args) : text;
 }
 
-export const numberLocale = () => settings.numberLocale;
+/** What the user reads and types amounts with. */
+export const separators = () => (settings.thousands === '.' ? { thousands: '.', decimal: ',' } : { thousands: ',', decimal: '.' });

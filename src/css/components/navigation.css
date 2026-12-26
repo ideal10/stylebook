@@ -108,10 +108,11 @@
 .ui-public-nav__name { @apply block font-bold text-ink; font-size: 1rem; line-height: 1.2; }
 .ui-public-nav__detail { @apply block text-note text-subtle; }
 .ui-public-nav__menu { @apply flex items-center gap-1; }
-.ui-public-nav__link { @apply rounded-control px-3 py-2 text-body font-medium text-muted; text-decoration: none; }
+.ui-public-nav__link { @apply inline-flex items-center gap-1.5 rounded-control border-0 bg-transparent px-3 py-2 font-ui text-body font-medium text-muted; margin: 0; cursor: pointer; text-decoration: none; }
 .ui-public-nav__link:hover { @apply bg-primary-tint text-primary-text; }
 .ui-public-nav__link:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
 .ui-public-nav__link--active { @apply font-semibold text-primary-text; }
+[data-ui-style] .ui-public-nav__link--active { @apply rounded-none; box-shadow: inset 0 -2px 0 var(--ui-primary-solid); }
 .ui-public-nav__toggle { display: none; }
 @media (max-width: 800px) {
   .ui-public-nav__inner { @apply flex-wrap py-2; }
@@ -125,3 +126,29 @@
 .ui-footer__text { @apply text-note; margin: 0; }
 .ui-public-nav__mark { @apply inline-flex shrink-0 items-center justify-center rounded-control bg-primary-solid text-white; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
 .ui-public-nav__title { @apply min-w-0; font-size: inherit; }
+.ui-sidebar__group { @apply block px-2 pt-3 pb-1 text-caption font-semibold tracking-wide text-subtle uppercase; }
+
+/* ---- Navbar with the menu on top (AMS) --------------------------------------------------------------------------- */
+.ui-module-nav { @apply flex shrink-0 items-center gap-1 border-b border-line-soft bg-surface px-3 text-body text-copy; min-height: 3.25rem; z-index: var(--ui-z-header); }
+.ui-module-nav__brand { @apply flex shrink-0 items-center gap-2 pr-2 text-ink; text-decoration: none; }
+.ui-module-nav__mark { @apply inline-flex items-center justify-center rounded-control font-bold text-white; width: 1.875rem; height: 1.875rem; font-size: 0.9375rem; background: linear-gradient(135deg, var(--ui-primary-solid), var(--ui-primary-hover)); }
+.ui-module-nav__name { @apply font-bold; font-size: 1rem; }
+.ui-module-nav__area { @apply relative min-w-0 flex-1 self-stretch overflow-hidden; }
+.ui-module-nav__list { @apply flex h-full items-center gap-0.5; margin: 0; padding: 0; list-style: none; }
+.ui-module-nav__ruler { @apply invisible absolute top-0 left-0; width: max-content; pointer-events: none; }
+.ui-module-nav__item { @apply flex shrink-0 items-center self-stretch; margin: 0; }
+.ui-module-nav__item > .ui-dropdown, .ui-module-nav__item > .ui-dropdown > .ui-dropdown { @apply items-center self-stretch; }
+.ui-module-nav__link { @apply inline-flex shrink-0 items-center gap-1 rounded-control border-0 bg-transparent px-2.5 py-1.5 font-ui text-body font-medium whitespace-nowrap text-muted; margin: 0; cursor: pointer; text-decoration: none; line-height: 1.35; }
+.ui-module-nav__link:hover { @apply bg-primary-tint text-primary-strong; }
+.ui-module-nav__link:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ui-module-nav__link--active, .ui-module-nav__link--active:hover { @apply bg-primary-soft font-semibold text-primary-strong; }
+.ui-module-nav__link--module { @apply mr-1 gap-1.5 border border-solid border-line font-semibold text-ink; }
+.ui-module-nav__link--module > .ui-icon:first-child { @apply text-primary-solid; }
+.ui-module-nav__end { @apply flex shrink-0 items-center gap-2; }
+.ui-module-nav__search { @apply border border-solid border-line gap-1.5 text-subtle; }
+.ui-module-nav__user { @apply truncate font-medium text-ink; max-width: 12rem; }
+.ui-module-nav--compact { @apply px-2; min-height: 2.5rem; }
+@media (max-width: 1100px) { .ui-module-nav__hint { display: none; } }
+@media (max-width: 700px) {
+  .ui-module-nav__name, .ui-module-nav__user, .ui-module-nav__link--module > .ui-module-nav__label { display: none; }
+}

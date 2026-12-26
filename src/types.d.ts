@@ -3,9 +3,9 @@ import type { AllowedComponentProps, App, Component, Plugin, VNodeProps } from '
 
 export type UiTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
 export interface UiOption { value?: any; label?: string; description?: string; disabled?: boolean; icon?: string; count?: number; [key: string]: any }
-export interface UiLink { label: string; href?: string; target?: string; active?: boolean }
-export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; divider?: boolean; [key: string]: any }
-export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; children?: UiSidebarItem[] }
+export interface UiLink { label: string; href?: string; target?: string; active?: boolean; icon?: string; children?: UiMenuItem[] }
+export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; active?: boolean; divider?: boolean; heading?: string; [key: string]: any }
+export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; state?: 'done' | 'current' | 'pending' | 'error' }
@@ -16,6 +16,8 @@ export interface UiColumn {
   label?: string;
   format?: 'money' | 'number' | 'date' | ((value: any, row: any) => string);
   align?: 'right' | 'center' | 'left';
+  /** How many a 'money' (2) or 'number' (0) column shows. */
+  decimals?: number;
   width?: string;
   nowrap?: boolean;
   fit?: boolean;
@@ -41,7 +43,9 @@ export declare const en: UiTexts;
 export interface StylebookOptions {
   /** 'es' (the default), 'en', or the texts to replace. */
   locale?: 'es' | 'en' | UiTexts;
-  /** How amounts are written: 'en-US' gives 1,234.50. */
+  /** What separates thousands, where amounts are shown and typed: ',' gives 1,234.50 and '.' gives 1.234,50. */
+  thousands?: ',' | '.';
+  /** @deprecated Use `thousands`. */
   numberLocale?: string;
   /** What draws the links inside the app, such as Inertia's Link. */
   linkComponent?: Component | null;
@@ -51,7 +55,12 @@ export declare function t(key: string, ...args: any[]): any;
 
 export declare function formatMoney(value: number | string | null | undefined, decimals?: number): string;
 export declare function formatNumber(value: number | string | null | undefined, decimals?: number): string;
-export declare function parseNumber(text: string | number | null | undefined): number;
+/** Reads a value of the server, always with a decimal point. */
+export declare function parseNumber(value: string | number | null | undefined): number;
+/** Reads a text typed with the separators of the user. */
+export declare function parseTyped(text: string | null | undefined): number;
+/** Reads a pasted amount, whichever separators it uses; null when there is none. */
+export declare function readPasted(text: string | null | undefined): number | null;
 export declare function typeMoney(raw: string, caret?: number, options?: { decimals?: number; negative?: boolean }): { text: string; caret: number };
 export declare function formatDate(value: string | null | undefined): string;
 export declare function toDateInput(date: Date): string;

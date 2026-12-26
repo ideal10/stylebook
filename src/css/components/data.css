@@ -183,3 +183,33 @@
 .ui-steps__item--done .ui-steps__mark { @apply border-primary-solid text-primary-solid; }
 .ui-steps__item--error { @apply border-danger; }
 .ui-steps__item--error .ui-steps__mark { @apply border-danger bg-danger text-white; }
+
+/* ---- Lines under a row, a dot in a badge, a value that stands out ------------------------------------- */
+.ui-table .ui-table__body > .ui-table__row--detail { background-color: var(--ui-sunken); }
+.ui-table .ui-table__row--detail > .ui-table__td { @apply text-note text-muted; }
+.ui-table .ui-table__row--detail > .ui-table__cell--fit + .ui-table__td, .ui-table .ui-table__row--detail > .ui-table__td:first-child:not(.ui-table__cell--fit) { padding-left: 1.5rem; }
+.ui-badge__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background-color: var(--tone-accent); }
+.ui-details__item--accent > .ui-details__value { @apply font-bold text-primary-text; }
+
+/* ---- Record card ---------------------------------------------------------------------------------------- */
+.ui-records { @apply grid gap-3; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); }
+.ui-record { @apply flex min-w-0 flex-col gap-1 rounded-panel border border-line bg-surface p-pad text-left font-ui text-body text-copy shadow-card; margin: 0; cursor: pointer; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.ui-record:hover { @apply border-primary shadow-pop; }
+.ui-record:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-record__top { @apply flex items-start justify-between gap-2; }
+.ui-record__head { @apply flex min-w-0 flex-col; }
+.ui-record__code { @apply flex items-center gap-1.5 text-body font-semibold text-primary-text tabular-nums; overflow-wrap: anywhere; }
+.ui-record__title { @apply font-semibold text-ink; font-size: inherit; }
+.ui-record__line { @apply flex items-center gap-1.5 text-note text-muted; }
+.ui-record__line .ui-icon { @apply text-subtle; }
+.ui-record__foot { @apply mt-1 flex items-center gap-1.5 border-t border-line-soft pt-2 text-note font-medium text-copy; }
+.ui-record__foot .ui-icon { @apply text-subtle; }
+
+/* ---- Totals strip ------------------------------------------------------------------------------------------ */
+.ui-summary { @apply flex flex-wrap rounded-control border border-line bg-sunken; margin: 0; }
+.ui-summary__item { @apply flex min-w-0 flex-1 flex-col px-3 py-1.5; flex-basis: 8.5rem; }
+.ui-summary__item + .ui-summary__item { border-left: 1px solid var(--ui-line-soft); }
+.ui-summary__label { @apply text-note text-subtle; margin: 0; }
+.ui-summary__value { @apply text-title font-semibold text-ink tabular-nums; margin: 0; }
+.ui-summary__item--strong { @apply bg-primary-tint; }
+.ui-summary__item--strong > .ui-summary__value { @apply font-bold text-primary-strong; }

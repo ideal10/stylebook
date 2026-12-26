@@ -11,7 +11,7 @@ afterEach(unmountAll);
 describe('money', () => {
   it('writes amounts as Financiero does', () => {
     configure({ numberLocale: 'en-US' });
-    expect([formatMoney(1234.5), formatMoney(-3), formatMoney('1,200'), formatMoney(null)]).toEqual(['$1,234.50', '-$3.00', '$1,200.00', '$0.00']);
+    expect([formatMoney(1234.5), formatMoney(-3), formatMoney('1,200'), formatMoney(null)]).toEqual(['$\u00a01,234.50', '-$\u00a03.00', '$\u00a01,200.00', '$\u00a00.00']);
   });
 
   it('puts the commas in while typing and gives the page a number', async () => {

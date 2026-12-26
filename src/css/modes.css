@@ -1,0 +1,95 @@
+/*
+ * What an app or a block turns on over any look: more or less room, or dark. This
+ * file comes after the looks, so it wins over them.
+ */
+[data-ui-density="comfortable"] {
+  --ui-control-h: 2.5rem;
+  --ui-control-h-sm: 2rem;
+  --ui-control-h-lg: 3rem;
+  --ui-control-px: 0.875rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-base: 0.9375rem;
+  --ui-text-lg: 1.0625rem;
+  --ui-text-xl: 1.5rem;
+  --ui-gap: 0.875rem;
+  --ui-pad: 1.25rem;
+  --ui-cell-y: 0.625rem;
+  --ui-cell-x: 0.875rem;
+}
+
+/*
+ * Dense: for power users, who know the screen and work with the keyboard. The
+ * text keeps the size of Financiero; what goes is the space around it. Its
+ * shapes (striped rows, the shortcuts on the buttons) are in components/modes.css.
+ */
+[data-ui-density="dense"] {
+  --ui-control-h: 1.625rem;
+  --ui-control-h-sm: 1.5rem;
+  --ui-control-h-lg: 1.875rem;
+  --ui-control-px: 0.4375rem;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.75rem;
+  --ui-text-base: 0.8125rem;
+  --ui-text-lg: 0.84375rem;
+  --ui-text-xl: 1rem;
+  --ui-gap: 0.375rem;
+  --ui-pad: 0.5rem;
+  --ui-cell-y: 0.0625rem;
+  --ui-cell-x: 0.4375rem;
+}
+
+/*
+ * Dark: the `.dark` class AMS's Admin and site use, or data-ui-mode="dark"
+ * on any block.
+ */
+.dark,
+.dark [data-ui-theme],
+.dark [data-ui-style],
+[data-ui-mode="dark"] [data-ui-theme],
+[data-ui-mode="dark"] [data-ui-style],
+[data-ui-mode="dark"] {
+  color-scheme: dark;
+  --ui-primary: #34d399;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #065f46;
+  --ui-primary-text: #6ee7b7;
+  --ui-primary-strong: #a7f3d0;
+  --ui-primary-soft: #064e3b;
+  --ui-primary-tint: #0b2f2a;
+  --ui-primary-soft-hover: #065f46;
+  --ui-primary-line: #065f46;
+  --ui-danger-text: #fca5a5;
+  --ui-danger-soft: #3f1518;
+  --ui-danger-line: #7f1d1d;
+  --ui-warning-text: #fcd34d;
+  --ui-warning-soft: #382a08;
+  --ui-warning-line: #78560b;
+  --ui-info: #2563eb;
+  --ui-info-hover: #1d4ed8;
+  --ui-info-text: #93c5fd;
+  --ui-info-soft: #14264d;
+  --ui-info-line: #1e40af;
+  --ui-success-text: #6ee7b7;
+  --ui-success-soft: #0b2f2a;
+  --ui-success-line: #065f46;
+  --ui-ink: #f8fafc;
+  --ui-text: #e2e8f0;
+  --ui-muted: #cbd5e1;
+  --ui-subtle: #94a3b8;
+  --ui-control-line: #64748b;
+  --ui-line: #334155;
+  --ui-line-soft: #1e293b;
+  --ui-surface: #0f172a;
+  --ui-sunken: #131e33;
+  --ui-neutral-soft: #1e293b;
+  --ui-page: #020617;
+  --ui-inverse: #1e293b;
+  --ui-overlay: rgba(2, 6, 23, 0.7);
+  --ui-wash: rgba(226, 232, 240, 0.12);
+  --ui-veil: rgba(2, 6, 23, 0.45);
+  --ui-head-bg: #1e293b;
+  --ui-head-text: #cbd5e1;
+  --ui-head-line: #334155;
+  --ui-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
+}

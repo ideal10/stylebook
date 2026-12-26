@@ -11,11 +11,13 @@
           <slot name="header" />
           <div v-for="(item, index) in items" :key="index" role="none">
             <hr v-if="item.divider" class="ui-menu__divider">
+            <span v-else-if="item.heading" class="ui-menu__group">{{ item.heading }}</span>
             <component
               :is="item.href ? linkTag(item.target) : 'button'"
               v-else
               class="ui-menu__item"
-              :class="item.danger ? 'ui-menu__item--danger' : null"
+              :class="[item.danger ? 'ui-menu__item--danger' : null, item.active ? 'ui-menu__item--active' : null]"
+              :aria-current="item.active ? 'page' : null"
               role="menuitem"
               :type="item.href ? null : 'button'"
               :href="item.href || null"
@@ -44,7 +46,7 @@ import UiButton from './UiButton.vue';
 import UiIcon from './UiIcon.vue';
 import UiPortal from './UiPortal.vue';
 
-/** A button that opens a menu. items: {label, icon, href, target, danger, disabled} or {divider: true}. */
+/** A button that opens a menu. items: {label, icon, href, target, danger, disabled, active}, {divider: true} or {heading}. */
 export default {
   name: 'UiDropdown',
   components: { UiButton, UiIcon, UiPortal },

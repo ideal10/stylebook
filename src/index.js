@@ -36,9 +36,11 @@ import UiLookup from './components/UiLookup.vue';
 import UiMenuSearch from './components/UiMenuSearch.vue';
 import UiModal from './components/UiModal.vue';
 import UiModuleCard from './components/UiModuleCard.vue';
+import UiModuleNav from './components/UiModuleNav.vue';
 import UiMoneyInput from './components/UiMoneyInput.vue';
 import UiNavbar from './components/UiNavbar.vue';
 import UiOptionCards from './components/UiOptionCards.vue';
+import UiPageTitle from './components/UiPageTitle.vue';
 import UiPagination from './components/UiPagination.vue';
 import UiPanel from './components/UiPanel.vue';
 import UiPanels from './components/UiPanels.vue';
@@ -46,6 +48,7 @@ import UiPortal from './components/UiPortal.vue';
 import UiProgress from './components/UiProgress.vue';
 import UiPublicNavbar from './components/UiPublicNavbar.vue';
 import UiRadioGroup from './components/UiRadioGroup.vue';
+import UiRecordCard from './components/UiRecordCard.vue';
 import UiSegmented from './components/UiSegmented.vue';
 import UiSelect from './components/UiSelect.vue';
 import UiSidebar from './components/UiSidebar.vue';
@@ -56,6 +59,7 @@ import UiStatus from './components/UiStatus.vue';
 import UiStepTitle from './components/UiStepTitle.vue';
 import UiStepper from './components/UiStepper.vue';
 import UiSteps from './components/UiSteps.vue';
+import UiSummary from './components/UiSummary.vue';
 import UiSwitch from './components/UiSwitch.vue';
 import UiTable from './components/UiTable.vue';
 import UiTabs from './components/UiTabs.vue';
@@ -73,6 +77,7 @@ import UiPortalPage from './templates/UiPortalPage.vue';
 import UiSearchPage from './templates/UiSearchPage.vue';
 import { configure } from './lib/locale.js';
 import { separateIds } from './lib/instance.js';
+import { formatDate, formatMoney, formatNumber } from './lib/format.js';
 import { alert, confirm, toast } from './lib/services.js';
 
 export {
@@ -110,9 +115,11 @@ export {
   UiMenuSearch,
   UiModal,
   UiModuleCard,
+  UiModuleNav,
   UiMoneyInput,
   UiNavbar,
   UiOptionCards,
+  UiPageTitle,
   UiPagination,
   UiPanel,
   UiPanels,
@@ -120,6 +127,7 @@ export {
   UiProgress,
   UiPublicNavbar,
   UiRadioGroup,
+  UiRecordCard,
   UiSegmented,
   UiSelect,
   UiSidebar,
@@ -130,6 +138,7 @@ export {
   UiStepTitle,
   UiStepper,
   UiSteps,
+  UiSummary,
   UiSwitch,
   UiTable,
   UiTabs,
@@ -147,7 +156,7 @@ export {
   UiSearchPage,
 };
 export { configure, en, es, t } from './lib/locale.js';
-export { formatBytes, formatDate, formatMoney, formatNumber, matchesWords, normalize, parseNumber, toDateInput, typeMoney } from './lib/format.js';
+export { formatBytes, formatDate, formatMoney, formatNumber, matchesWords, normalize, parseNumber, parseTyped, readPasted, toDateInput, typeMoney } from './lib/format.js';
 export { alert, confirm, toast } from './lib/services.js';
 export { iconNames, icons, registerIcons } from './icons/index.js';
 export { tones } from './lib/tones.js';
@@ -187,9 +196,11 @@ export const components = {
   UiMenuSearch,
   UiModal,
   UiModuleCard,
+  UiModuleNav,
   UiMoneyInput,
   UiNavbar,
   UiOptionCards,
+  UiPageTitle,
   UiPagination,
   UiPanel,
   UiPanels,
@@ -197,6 +208,7 @@ export const components = {
   UiProgress,
   UiPublicNavbar,
   UiRadioGroup,
+  UiRecordCard,
   UiSegmented,
   UiSelect,
   UiSidebar,
@@ -207,6 +219,7 @@ export const components = {
   UiStepTitle,
   UiStepper,
   UiSteps,
+  UiSummary,
   UiSwitch,
   UiTable,
   UiTabs,
@@ -237,7 +250,7 @@ export const Stylebook = {
     configure(options);
     separateIds(app);
     Object.entries(components).forEach(([name, component]) => app.component(name, component));
-    app.config.globalProperties.$ui = { toast, confirm, alert };
+    app.config.globalProperties.$ui = { toast, confirm, alert, formatMoney, formatNumber, formatDate };
   },
 };
 

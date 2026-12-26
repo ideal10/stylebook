@@ -8,7 +8,7 @@
 <script>
 import { onMounted, reactive, ref } from 'vue';
 
-const SCOPES = ['data-ui-theme', 'data-ui-density', 'data-ui-mode'];
+const SCOPES = ['data-ui-style', 'data-ui-theme', 'data-ui-density', 'data-ui-mode', 'data-ui-title', 'data-ui-font'];
 
 /**
  * Shows its content at the end of <body>, over the page and outside any box

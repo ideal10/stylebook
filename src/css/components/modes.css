@@ -1,0 +1,20 @@
+/*
+ * The shapes of the dense mode, over any style. The values are in ../modes.css.
+ */
+.ui-btn__keys { @apply ml-1.5; display: none; }
+[data-ui-density="dense"] .ui-btn__keys { display: inline-block; }
+[data-ui-density="dense"] .ui-app__main { @apply gap-1.5 p-1.5; --main-gap: 0.375rem; }
+[data-ui-density="dense"] .ui-app__main > .ui-toolbar { @apply -mx-1.5 -mt-1.5 rounded-none px-1.5 py-1; }
+[data-ui-density="dense"] .ui-toolbar { @apply p-1; }
+[data-ui-density="dense"] .ui-navbar { height: 2.5rem; }
+[data-ui-density="dense"] .ui-navbar__logo, [data-ui-density="dense"] .ui-navbar__shield, [data-ui-density="dense"] .ui-navbar__divider { height: 1.625rem; }
+[data-ui-density="dense"] .ui-module-nav { min-height: 2.25rem; }
+[data-ui-density="dense"] .ui-sidebar__link { @apply py-0.5; }
+[data-ui-density="dense"] .ui-page__body, [data-ui-density="dense"] .ui-panels, [data-ui-density="dense"] .ui-page__column { @apply gap-1.5; }
+[data-ui-density="dense"] .ui-title { @apply gap-y-0; padding-block: 0.125rem; }
+[data-ui-density="dense"] .ui-table__th { @apply py-0.5; }
+[data-ui-density="dense"] .ui-table__td + .ui-table__td { border-left: 1px solid var(--ui-line-soft); }
+[data-ui-density="dense"] .ui-table__body > .ui-table__row:where(:nth-child(even):not(.ui-table__row--selected, .ui-table__row--toned, .ui-table__row--detail, :hover)) { background-color: var(--ui-sunken); }
+[data-ui-density="dense"] .ui-table .ui-btn--sm { @apply w-auto; height: 1.125rem; min-width: 1.5rem; vertical-align: middle; }
+[data-ui-density="dense"] .ui-table :is(.ui-badge, .ui-status) { line-height: 1.4; vertical-align: middle; }
+[data-ui-density="dense"] .ui-tabs__tab { @apply py-1; }

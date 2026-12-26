@@ -45,7 +45,7 @@ export function mount(template, { data = {}, ...options } = {}) {
   const root = document.createElement('div');
   document.body.appendChild(root);
   const app = Vue.createApp({ template, data: () => data, ...options });
-  app.use(library.Stylebook, { locale: 'es', numberLocale: 'en-US' });
+  app.use(library.Stylebook, { locale: 'es' });
   const vm = app.mount(root);
   mounted.push(app);
   return { root, vm, app, unmount: () => app.unmount() };

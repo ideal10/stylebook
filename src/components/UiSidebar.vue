@@ -13,7 +13,8 @@ import UiSidebarList from './UiSidebarList.vue';
 /**
  * The menu of a module, in as many levels as it has. items: {label, href,
  * icon, badge, target, active, children}. The branch of the current page
- * (`active`, its href) opens by itself. `navigate` gives the item and the
+ * (`active`, its href) opens by itself. {group: true, label} is a heading
+ * over the ones that follow. `navigate` gives the item and the
  * click, so a page can stop it and move without reloading.
  */
 export default {

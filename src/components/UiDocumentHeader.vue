@@ -19,13 +19,14 @@
       </div>
       <div v-for="(item, index) in data" :key="index" class="ui-doc__datum">
         <dt class="ui-details__term">{{ item.label }}</dt>
-        <dd class="ui-details__value">{{ item.value }}</dd>
+        <dd class="ui-details__value">{{ writeValue(item) }}</dd>
       </div>
     </dl>
   </header>
 </template>
 
 <script>
+import { writeValue } from '../lib/format.js';
 import { t } from '../lib/locale.js';
 import UiIcon from './UiIcon.vue';
 import UiStepper from './UiStepper.vue';
@@ -47,10 +48,10 @@ export default {
     lastNumber: { type: Number, default: 0 },
     /** {label, tone} */
     status: { type: Object, default: null },
-    /** [{label, value}] */
+    /** [{label, value, format, decimals}] */
     data: { type: Array, default: () => [] },
   },
   emits: ['go'],
-  setup: () => ({ t }),
+  setup: () => ({ t, writeValue }),
 };
 </script>

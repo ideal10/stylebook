@@ -8,7 +8,12 @@
       </component>
       <ui-button class="ui-public-nav__toggle" :icon="isOpen ? 'close' : 'menu'" icon-only :label="t('menu')" :aria-expanded="isOpen ? 'true' : 'false'" :aria-controls="uid" @click="isOpen = !isOpen" />
       <nav :id="uid" class="ui-public-nav__menu" :class="isOpen ? 'ui-public-nav__menu--open' : null" :aria-label="t('menu')">
-        <component :is="linkTag(link.target)" v-for="(link, index) in links" :key="index" class="ui-public-nav__link" :class="link.active ? 'ui-public-nav__link--active' : null" :href="link.href" :target="link.target || null" :aria-current="link.active ? 'page' : null" @click="isOpen = false">{{ link.label }}</component>
+        <template v-for="(link, index) in links" :key="index">
+          <ui-dropdown v-if="link.children" :items="link.children">
+            <template #trigger="{ open }"><button type="button" class="ui-public-nav__link" :class="link.active ? 'ui-public-nav__link--active' : null" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'"><ui-icon v-if="link.icon" :name="link.icon" />{{ link.label }}<ui-icon name="chevron-down" size="sm" /></button></template>
+          </ui-dropdown>
+          <component :is="linkTag(link.target)" v-else class="ui-public-nav__link" :class="link.active ? 'ui-public-nav__link--active' : null" :href="link.href" :target="link.target || null" :aria-current="link.active ? 'page' : null" @click="isOpen = false"><ui-icon v-if="link.icon" :name="link.icon" />{{ link.label }}</component>
+        </template>
         <slot />
       </nav>
     </div>
@@ -20,12 +25,13 @@ import { ref } from 'vue';
 import { nextId } from '../lib/instance.js';
 import { linkTag, t } from '../lib/locale.js';
 import UiButton from './UiButton.vue';
+import UiDropdown from './UiDropdown.vue';
 import UiIcon from './UiIcon.vue';
 
-/** The bar of the pages citizens see. links: {label, href, active}; the slot takes the sign-in buttons. On a phone it folds into a button. */
+/** The bar of the pages citizens see. links: {label, href, icon, active, children}; the slot takes the sign-in buttons. On a phone it folds into a button. */
 export default {
   name: 'UiPublicNavbar',
-  components: { UiButton, UiIcon },
+  components: { UiButton, UiDropdown, UiIcon },
   props: {
     name: { type: String, required: true },
     detail: { type: String, default: '' },

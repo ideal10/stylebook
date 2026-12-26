@@ -32,7 +32,7 @@ describe.each(Object.entries(examples))('%s', (_name, example) => {
 describe('the stylebook covers the library', () => {
   const internal = [];
   it('has an entry for every component', () => {
-    const shown = entries.map((entry) => entry.component);
+    const shown = entries.filter((entry) => !entry.screen).map((entry) => entry.component);
     expect(Object.keys(components).filter((name) => !shown.includes(name) && !internal.includes(name))).toEqual([]);
     expect(new Set(shown).size).toBe(shown.length);
   });
@@ -48,7 +48,7 @@ describe('the stylebook covers the library', () => {
       const drawn = [...source.matchAll(/<slot\b((?:"[^"]*"|[^">])*)>/g)].map(([, attributes]) => {
         const bound = attributes.match(/:name="([^"]*)"/);
         if (bound) {
-          return bound[1].match(/'(cell-|head-|panel-)'/)?.[1] ?? '<';
+          return bound[1].match(/'(cell-|head-|panel-|detail-)'/)?.[1] ?? '<';
         }
         return attributes.match(/(?:^|\s)name="([^"]*)"/)?.[1] ?? 'default';
       });

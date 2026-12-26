@@ -7,6 +7,9 @@ export const focusable = (root) => [...root.querySelectorAll(FOCUSABLE)].filter(
 const stack = [];
 let bodyOverflow = '';
 
+/** A modal or a drawer is open. */
+export const hasOverlay = () => stack.length > 0;
+
 /** Only the overlay on top answers to Escape and holds the focus. */
 export const isTop = (id) => stack[stack.length - 1] === id;
 

@@ -1,7 +1,8 @@
 <template>
   <ul class="ui-sidebar__list">
     <li v-for="(item, index) in items" :key="item.key || item.label + index" class="ui-sidebar__item">
-      <button v-if="hasChildren(item)" type="button" class="ui-sidebar__link" :class="isOpen(item, index) ? 'ui-sidebar__link--open' : null" :aria-expanded="isOpen(item, index) ? 'true' : 'false'" @click="toggle(item, index)">
+      <span v-if="item.group" class="ui-sidebar__group">{{ item.label }}</span>
+      <button v-else-if="hasChildren(item)" type="button" class="ui-sidebar__link" :class="isOpen(item, index) ? 'ui-sidebar__link--open' : null" :aria-expanded="isOpen(item, index) ? 'true' : 'false'" @click="toggle(item, index)">
         <ui-icon v-if="item.icon" :name="item.icon" /><span class="ui-sidebar__label">{{ item.label }}</span><span v-if="item.badge" class="ui-sidebar__badge">{{ item.badge }}</span><ui-icon class="ui-sidebar__caret" :class="isOpen(item, index) ? 'ui-sidebar__caret--open' : null" name="chevron-down" />
       </button>
       <component :is="linkTag(item.target)" v-else class="ui-sidebar__link" :class="isActive(item) ? 'ui-sidebar__link--active' : null" :href="item.href || '#'" :target="item.target || null" :aria-current="isActive(item) ? 'page' : null" @click="$emit('navigate', item, $event)">

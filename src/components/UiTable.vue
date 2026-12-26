@@ -1,6 +1,6 @@
 <template>
   <div class="ui-table-wrap" :class="[fill ? 'ui-table-wrap--fill' : null, bare ? 'ui-table-wrap--bare' : null]" :style="maxHeight ? { maxHeight: maxHeight } : null" :tabindex="focusable ? 0 : null" :role="focusable ? 'region' : null" :aria-label="focusable ? caption || null : null">
-    <table class="ui-table" :class="{ 'ui-table--striped': striped, 'ui-table--loading': loading && rows.length > 0, 'ui-table--sm': dense }" :aria-busy="loading ? 'true' : null">
+    <table class="ui-table" :class="{ 'ui-table--striped': striped && !details, 'ui-table--loading': loading && rows.length > 0, 'ui-table--sm': dense }" :aria-busy="loading ? 'true' : null">
       <caption v-if="caption" class="ui-sr-only">{{ caption }}</caption>
       <thead class="ui-table__head">
         <tr>
@@ -12,12 +12,18 @@
         </tr>
       </thead>
       <tbody class="ui-table__body">
-        <tr v-for="(row, index) in sorted" :key="keyOf(row, index)" class="ui-table__row" :class="rowClasses(row)" :tabindex="clickable ? 0 : null" @click="onRow('row-click', row, $event)" @dblclick="onRow('row-dblclick', row, $event)" @keydown.enter="onRow('row-click', row, $event)">
+        <template v-for="(row, index) in sorted" :key="keyOf(row, index)">
+        <tr class="ui-table__row" :class="rowClasses(row)" :tabindex="clickable ? 0 : null" @click="onRow('row-click', row, $event)" @dblclick="onRow('row-dblclick', row, $event)" @keydown.enter="onRow('row-click', row, $event)">
           <td v-if="selectable" class="ui-table__td ui-table__cell--fit" @click.stop><ui-checkbox :model-value="isSelected(row, index)" :aria-label="t('selectRow')" @update:modelValue="selectRow(row, index, $event)" /></td>
           <td v-for="column in list" :key="column.key" class="ui-table__td" :class="column.classes">
             <slot :name="slotName(slots, 'cell-', column.key)" :row="row" :value="row[column.key]" :index="index">{{ write(column, row) }}<span v-if="column.secondary && row[column.secondary]" class="ui-secondary">{{ row[column.secondary] }}</span></slot>
           </td>
         </tr>
+        <tr v-for="(line, position) in details ? details(row) || [] : []" :key="'detail' + position" class="ui-table__row ui-table__row--detail">
+          <td v-if="selectable" class="ui-table__td ui-table__cell--fit"></td>
+          <td v-for="column in list" :key="column.key" class="ui-table__td" :class="column.classes"><slot :name="slotName(slots, 'detail-', column.key)" :row="line" :value="line[column.key]">{{ writeDetail(column, line) }}<span v-if="column.secondary && line[column.secondary]" class="ui-secondary">{{ line[column.secondary] }}</span></slot></td>
+        </tr>
+        </template>
         <tr v-if="!rows.length" class="ui-table__row">
           <td class="ui-table__td ui-table__cell--empty" :colspan="list.length + (selectable ? 1 : 0)"><ui-spinner v-if="loading" /> <slot v-if="!loading" name="empty">{{ empty || t('noResults') }}</slot><span v-else>{{ t('loading') }}</span></td>
         </tr>
@@ -36,24 +42,21 @@
 
 <script>
 import { computed } from 'vue';
-import { formatDate, formatMoney, formatNumber } from '../lib/format.js';
+import { writeValue } from '../lib/format.js';
 import { t } from '../lib/locale.js';
 import { slotName } from '../lib/slots.js';
 import UiCheckbox from './UiCheckbox.vue';
 import UiIcon from './UiIcon.vue';
 import UiSpinner from './UiSpinner.vue';
 
-const formats = {
-  money: (value) => (value === null || value === undefined || value === '' ? '' : formatMoney(value)),
-  number: (value) => (value === null || value === undefined || value === '' ? '' : formatNumber(value, 0)),
-  date: formatDate,
-};
 
 /**
  * columns: {key, label, format: 'money' | 'number' | 'date' | (value, row) => text,
- *   align: 'right' | 'center', width, nowrap, sortable, secondary, title}.
+ *   align: 'right' | 'center', decimals, width, nowrap, sortable, secondary, title}.
+ *   `decimals` is how many a money (2) or number (0) column shows.
  *   `secondary` is another key of the row, written small under the value.
- * A slot `cell-<key>` draws a cell and `head-<key>` a heading. In a template
+ * A slot `cell-<key>` draws a cell, `detail-<key>` one of a detail line and
+ * `head-<key>` a heading. In a template
  * written in the page, write the key in kebab-case: `cell-status-name`.
  *
  * With `sort` and @sort the page sorts (on the server, or `clientSort` here).
@@ -82,6 +85,8 @@ export default {
     current: { type: [String, Number], default: null },
     /** (row) => a tone ('danger', 'warning'…), or nothing. */
     rowTone: { type: Function, default: null },
+    /** (row) => the lines it is made of, with the same columns, small under it. */
+    details: { type: Function, default: null },
     striped: { type: Boolean, default: true },
     dense: { type: Boolean, default: false },
     /** Takes the height left in a column (ui-page, ui-app__content). */
@@ -91,6 +96,13 @@ export default {
   },
   emits: ['row-click', 'row-dblclick', 'sort', 'select'],
   setup(props, { emit, slots }) {
+    const write = (column, row) => {
+      const value = row[column.key];
+      if (typeof column.format === 'function') {
+        return column.format(value, row, column);
+      }
+      return column.format ? writeValue({ value, format: column.format, decimals: column.decimals }) : value;
+    };
     const list = computed(() => props.columns.map((column) => {
       const isNumber = column.format === 'money' || column.format === 'number';
       const align = column.align || (isNumber ? 'right' : '');
@@ -123,10 +135,11 @@ export default {
     return {
       t, slots, slotName, list, sorted, keyOf, isAllSelected,
       focusable: computed(() => !props.clickable && !props.bare),
-      write: (column, row) => {
-        const value = row[column.key];
-        const format = typeof column.format === 'function' ? column.format : formats[column.format];
-        return format ? format(value, row) : value;
+      write,
+      /** A line has only some of the columns; '—' says that one does not apply. */
+      writeDetail(column, line) {
+        const value = line[column.key];
+        return value === undefined ? '' : value === null ? '—' : write(column, line);
       },
       ariaSort: (column) => {
         if (!column.sortable) {
