@@ -2,10 +2,11 @@
 
 The styles and screen parts of Ideal 10: one set of components for Financiero, AMS and the citizen portals.
 
-- **69 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
+- **73 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
 - **Two ways to use them, one build:** `.vue` files with `<script setup>` (AMS), and pages with Vue from a script, the Options API and the template in the page (Financiero).
 - **A Tailwind CSS 4 theme** with the same colors and sizes, for apps that use Tailwind.
-- **Three looks** (Financiero, AMS, portal), two densities, light and dark.
+- **Six candidate styles** for the one style AMS and Financiero will share, on whole screens of both apps. Until one is chosen, the three looks of today (Financiero, AMS, portal) stay.
+- **Two densities**, light and dark.
 - **A stylebook site** in Spanish and English: every variant, live, with the code to copy for each app.
 
 [En español](README.es.md)
@@ -17,6 +18,23 @@ Open `dist/site/index.html` in a browser. It is a single file and needs no serve
 It is also published on GitHub Pages after each push to `main` (`.github/workflows/pages.yml`), once Pages is on in the repository's settings. That address is public even though the repository is private, so the examples use only made-up people, entities and numbers. Keep it that way.
 
 To work on it, with changes showing as you save: `npm install`, then `npm run dev`.
+
+## The six styles
+
+In the site, the style selector changes everything, **Screens** shows the real screens of AMS and Financiero, and **Compare styles** puts two side by side. The address keeps the choice, so a link can be shared: `#/compare/ScreenAms/invoice?a=2&b=3`.
+
+Style 6 blends 1 and 2, and still has two things to choose, both on `<html>` next to `data-ui-style="6"`:
+
+- `data-ui-title`: `band` (default), `tab`, `line`, `module`, `icon` or `inline`.
+- `data-ui-font`: `both` (default), `plex`, `noto` or `inter`. With `both`, the office reads IBM Plex Sans Condensed and the comfortable density and the portal read Noto Sans Condensed. The app has to load the fonts for now; `site/font.css` shows how.
+
+**Blend of 1 and 2** in the site shows them all side by side.
+
+For power users, `data-ui-density="dense"` works over any candidate: rows of about 22 px, striped, and the keyboard shortcuts written on the buttons of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`). Each user can have their own density.
+
+To compare with where each app comes from, the selector also has two baselines: **AMS v0.1.x** and **Financiero master**. They are only in the site (`site/baselines.css`) and are not candidates.
+
+To try one in an app: `<html data-ui-style="2">`. The values are in `src/css/styles.css` and the shapes in `src/css/components/styles.css`. These are provisional: once one is chosen it becomes the default and the attribute goes away.
 
 ## Use it
 
@@ -89,7 +107,8 @@ Pages that still run Vue 2 cannot run the components, but can use the classes (`
 
 - Every class starts with `ui-` and every variable with `--ui-`. jQuery UI uses `ui-` too, so do not load its style sheet on the same page.
 - To change a color, change the variable: `:root { --ui-primary-solid: #0e7490; }`. In `stylebook.css` the rules weigh two classes, so that Financiero's own do not win over them.
-- Amounts are written 1,234.50 and dates dd/mm/yyyy. `configure({ numberLocale: 'es-CO' })` writes 1.234,50 where amounts are only shown.
+- Amounts are written `$ 1,234.50` and dates dd/mm/yyyy. `configure({ thousands: '.' })` shows and types them as `$ 1.234,50`; pass the choice of each user, and what is on screen follows. What the server sends always has a decimal point. `numberLocale` still works and will be removed.
+- Decimals depend on the screen: `decimals` on a table column, a money field, a stat, or an item of a summary or a details list. Two by default.
 
 ## Work on it
 
