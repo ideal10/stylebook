@@ -17,6 +17,35 @@ const columns = (L) => [
 
 export default [
   {
+    component: 'UiRecordCard',
+    title: x('Tarjeta de resultado', 'Record card'),
+    summary: x('Un resultado de una búsqueda cuando una fila no alcanza: un predio, un contribuyente.', 'One result of a search when a row falls short: a property, a taxpayer.'),
+    use: [x('Varias van dentro de `<div class="ui-records">`.', 'Several go inside `<div class="ui-records">`.')],
+    avoid: [x('Para comparar valores entre filas: use una tabla.', 'To compare values between rows: use a table.')],
+    examples: [
+      {
+        id: 'properties', title: x('Predios', 'Properties'),
+        template: `<div class="ui-records"><ui-record-card v-for="item in properties" :key="item.code" icon="home" :code="item.code" :title="item.title" :lines="[{ icon: 'pin', text: item.address }]" :foot="{ icon: 'user', text: item.owner }" :status="item.status" @open="opened = item.code"></ui-record-card></div>
+<p class="ui-field__hint" style="margin-top: .5rem">«Abierto|Opened»: {{ opened || '—' }}</p>`,
+        data: (L) => ({ opened: '', properties: [
+          { code: '010000210004000', title: '001-10234', address: L('Calle 0 # 1-23', '1 Example Street'), owner: 'Ana María Rojas Peña', status: { label: L('Activo', 'Active'), tone: 'success' } },
+          { code: '010000210005000', title: L('Sin matrícula', 'No registration'), address: L('Carrera 0 # 4-56', '4 Example Avenue'), owner: 'Carlos Julio Ávila', status: { label: L('Inactivo', 'Inactive'), tone: 'neutral' } },
+        ] }),
+      },
+    ],
+  },
+  {
+    component: 'UiSummary',
+    title: x('Franja de totales', 'Totals strip'),
+    summary: x('Los totales de lo que hay en la página, en una sola línea.', 'The totals of what is on the page, in one line.'),
+    examples: [
+      {
+        id: 'invoice', title: x('Sobre una factura', 'Above an invoice'),
+        template: `<ui-summary :items="[{ label: '«Vigencias|Years»', value: 2 }, { label: '«Intereses|Interest»', value: 35548, format: 'money', decimals: 0 }, { label: '«Total a pagar|Total to pay»', value: 860548, format: 'money', decimals: 0, strong: true }]"></ui-summary>`,
+      },
+    ],
+  },
+  {
     component: 'UiTable',
     title: x('Tabla', 'Table'),
     summary: x('Filas con encabezado fijo, valores alineados, orden, selección, colores por estado y totales.', 'Rows with a fixed heading, aligned amounts, sorting, selection, a color per status and totals.'),
@@ -41,6 +70,13 @@ export default [
   <ui-button variant="primary" :disabled="!selected.length">«Contabilizar|Post» ({{ selected.length }})</ui-button>
 </div>`,
         data: (L) => ({ selected: [1204, 1201], columns: columns(L).slice(0, 5).map(({ sortable, ...column }) => column), rows: receipts(L) }),
+      },
+      {
+        id: 'details', title: x('Filas con sus líneas', 'Rows with their lines'),
+        note: x('`details` da las líneas de una fila. Lo que no aplica va en `null` y se escribe "—".', '`details` gives the lines of a row. What does not apply is `null` and shows as "—".'),
+        template: `<ui-table :columns="columns" :rows="rows" row-key="year" :details="linesOf" selectable :selected="selected" @select="selected = $event"></ui-table>`,
+        data: (L) => ({ selected: [2026], columns: [{ key: 'year', label: L('Vigencia', 'Year') }, { key: 'rate', label: L('Tipo de tasa', 'Rate'), secondary: 'note' }, { key: 'interest', label: L('Interés', 'Interest'), format: 'money', decimals: 0 }, { key: 'total', label: 'Total', format: 'money', decimals: 0 }], rows: [{ year: 2026, rate: L('Resumen anual', 'Year summary'), interest: 35548, total: 310548, lines: [{ rate: L('Ambiental', 'Environmental'), note: '10 %', interest: 3232, total: 28232 }, { rate: L('Predial', 'Property'), note: L('5 x mil', '5 per thousand'), interest: 32316, total: 282316 }] }, { year: 2025, rate: L('Resumen anual', 'Year summary'), interest: 0, total: 550000, lines: [{ rate: L('Predial', 'Property'), note: L('5 x mil', '5 per thousand'), interest: null, total: 550000 }] }] }),
+        methods: { linesOf(row) { return row.lines; } },
       },
       {
         id: 'open', title: x('Filas que se abren y colores por estado', 'Rows that open and a color per status'),
@@ -97,9 +133,10 @@ export default [
         template: `<ui-panel title="«Rubros del CDP|Certificate lines»" icon="list" :count="2" description="«Lo que se aparta del presupuesto.|What is set aside from the budget.»">
   <template #actions><ui-button size="sm" icon="add">«Agregar|Add»</ui-button></template>
   <ui-table bare :columns="columns" :rows="rows"></ui-table>
-  <template #footer><strong>«Total|Total» $12,500,000.00</strong></template>
+  <template #footer><strong>«Total|Total» {{ money(12500000) }}</strong></template>
 </ui-panel>`,
         data: (L) => ({ columns: [{ key: 'code', label: L('Rubro', 'Line'), nowrap: true }, { key: 'name', label: L('Nombre', 'Name') }, { key: 'value', label: L('Valor', 'Amount'), format: 'money' }], rows: [{ id: 1, code: '2.1.2.02.01.002', name: L('Productos alimenticios', 'Food products'), value: 4500000 }, { id: 2, code: '2.3.2.02.02.009', name: L('Servicios para la comunidad', 'Community services'), value: 8000000 }] }),
+        methods: { money(value) { return this.$ui.formatMoney(value); } },
       },
       {
         id: 'flush', title: x('Al borde y sin caja', 'To the edge and with no box'),
@@ -120,7 +157,7 @@ export default [
         id: 'two', title: x('Formulario y resumen', 'Form and summary'),
         template: `<ui-panels>
   <ui-panel title="«Datos|Data»"><ui-form-grid :columns="2"><ui-date-input v-model="date" label="«Fecha|Date»"></ui-date-input><ui-money-input v-model="value" label="«Valor|Amount»"></ui-money-input></ui-form-grid></ui-panel>
-  <ui-panel title="«Resumen|Summary»"><ui-details :items="[{ label: '«Saldo después|Balance after»', value: '$3,500,000.00' }]"></ui-details></ui-panel>
+  <ui-panel title="«Resumen|Summary»"><ui-details :items="[{ label: '«Saldo después|Balance after»', value: 3500000, format: 'money' }]"></ui-details></ui-panel>
 </ui-panels>`,
         data: () => ({ date: '2026-12-23', value: 1500000 }),
       },
@@ -134,10 +171,10 @@ export default [
       {
         id: 'stats', title: x('Ejecución del mes', 'This month'),
         template: `<div class="ui-stats">
-  <ui-stat label="«Presupuesto|Budget»" value="$1,250,000,000"></ui-stat>
-  <ui-stat label="«Comprometido|Committed»" value="$830,400,000" note="66%" tone="info"></ui-stat>
-  <ui-stat label="«Pagado|Paid»" value="$512,000,000" note="41%" tone="success"></ui-stat>
-  <ui-stat label="«Vencido|Overdue»" value="$18,900,000" note="«7 cuentas|7 accounts»" tone="danger"></ui-stat>
+  <ui-stat label="«Presupuesto|Budget»" :value="1250000000" format="money" :decimals="0"></ui-stat>
+  <ui-stat label="«Comprometido|Committed»" :value="830400000" format="money" :decimals="0" note="66%" tone="info"></ui-stat>
+  <ui-stat label="«Pagado|Paid»" :value="512000000" format="money" :decimals="0" note="41%" tone="success"></ui-stat>
+  <ui-stat label="«Vencido|Overdue»" :value="18900000" format="money" :decimals="0" note="«7 cuentas|7 accounts»" tone="danger"></ui-stat>
 </div>`,
       },
     ],

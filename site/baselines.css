@@ -1,0 +1,361 @@
+/*
+ * Two looks to compare the candidates with: AMS v0.1.x (read at tag v0.1.17)
+ * and Financiero at `master` (33b215bd9). They are only for this site and do
+ * not ship with the library. The values are the ones in the code of each app;
+ * AMS v0.1 used Tailwind 3 with the Flowbite palette. #site makes the shapes
+ * win over the components without repeating classes. Menus and windows open
+ * outside #site, so they only take the values.
+ */
+
+/* ==== AMS v0.1.x: white page, Flowbite blue, large light titles, roomy rows ==== */
+:root[data-ui-theme="ams-0.1"],
+:root[data-ui-theme="ams-0.1"] [data-ui-theme] {
+  --ui-primary: #3f83f8;
+  --ui-primary-solid: #1a56db;
+  --ui-primary-hover: #1e429f;
+  --ui-primary-text: #1c64f2;
+  --ui-primary-strong: #1e429f;
+  --ui-primary-soft: #e1effe;
+  --ui-primary-tint: #f9fafb;
+  --ui-primary-soft-hover: #c3ddfd;
+  --ui-primary-line: #a4cafe;
+  --ui-danger: #c81e1e;
+  --ui-danger-hover: #9b1c1c;
+  --ui-danger-text: #9b1c1c;
+  --ui-danger-soft: #fde8e8;
+  --ui-danger-line: #fde8e8;
+  --ui-warning: #faca15;
+  --ui-warning-hover: #e3a008;
+  --ui-warning-text: #723b13;
+  --ui-warning-soft: #fdf6b2;
+  --ui-warning-line: #fdf6b2;
+  --ui-info: #1a56db;
+  --ui-info-hover: #1e429f;
+  --ui-info-text: #1e429f;
+  --ui-info-soft: #ebf5ff;
+  --ui-info-line: #ebf5ff;
+  --ui-success: #0e9f6e;
+  --ui-success-solid: #046c4e;
+  --ui-success-text: #03543f;
+  --ui-success-soft: #def7ec;
+  --ui-success-line: #def7ec;
+  --ui-ink: #111928;
+  --ui-text: #374151;
+  --ui-muted: #374151;
+  --ui-subtle: #6b7280;
+  --ui-control-line: #d1d5db;
+  --ui-line: #e5e7eb;
+  --ui-line-soft: #e5e7eb;
+  --ui-surface: #ffffff;
+  --ui-sunken: #f9fafb;
+  --ui-neutral-soft: #f3f4f6;
+  --ui-page: #ffffff;
+  --ui-head-bg: #f9fafb;
+  --ui-head-text: #374151;
+  --ui-head-line: #f9fafb;
+  --ui-head-case: uppercase;
+  --ui-head-tracking: 0;
+  --ui-font: ui-sans-serif, system-ui, sans-serif;
+  --ui-shadow-card: 0 0 0 transparent;
+  --ui-radius-sm: 0.25rem;
+  --ui-radius: 0.5rem;
+  --ui-radius-lg: 0.5rem;
+  --ui-radius-xl: 0.5rem;
+}
+/* It had a dark mode: Tailwind's gray-900 page with gray-800 rows. */
+:root[data-ui-theme="ams-0.1"][data-ui-mode="dark"],
+:root[data-ui-theme="ams-0.1"][data-ui-mode="dark"] [data-ui-theme] {
+  --ui-primary-solid: #1c64f2;
+  --ui-primary-hover: #1a56db;
+  --ui-primary-text: #3f83f8;
+  --ui-primary-strong: #c3ddfd;
+  --ui-primary-soft: #1e429f;
+  --ui-primary-tint: #4b5563;
+  --ui-danger-text: #f8b4b4;
+  --ui-danger-soft: #771d1d;
+  --ui-danger-line: #771d1d;
+  --ui-warning-text: #faca15;
+  --ui-warning-soft: #633112;
+  --ui-warning-line: #633112;
+  --ui-info-text: #76a9fa;
+  --ui-info-soft: #1f2a37;
+  --ui-info-line: #1f2a37;
+  --ui-success-text: #84e1bc;
+  --ui-success-soft: #014737;
+  --ui-success-line: #014737;
+  --ui-ink: #ffffff;
+  --ui-text: #d1d5db;
+  --ui-muted: #9ca3af;
+  --ui-subtle: #9ca3af;
+  --ui-control-line: #4b5563;
+  --ui-line: #374151;
+  --ui-line-soft: #374151;
+  --ui-surface: #1f2a37;
+  --ui-sunken: #374151;
+  --ui-neutral-soft: #374151;
+  --ui-page: #111928;
+  --ui-head-bg: #374151;
+  --ui-head-text: #9ca3af;
+  --ui-head-line: #374151;
+}
+:root[data-ui-theme="ams-0.1"]:not([data-ui-density="comfortable"]) {
+  --ui-control-h: 2.625rem;
+  --ui-control-h-sm: 2rem;
+  --ui-control-h-lg: 3rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.75rem;
+  --ui-text-base: 0.875rem;
+  --ui-text-lg: 1.125rem;
+  --ui-text-xl: 1.875rem;
+  --ui-gap: 1.25rem;
+  --ui-pad: 1rem;
+  --ui-cell-y: 1rem;
+  --ui-cell-x: 1.5rem;
+}
+:root[data-ui-theme="ams-0.1"] #site :is(.frame, .example__stage) {
+  .ui-app__main { gap: 0.5rem; padding: 1rem; }
+  .ui-app__content { padding: 0; background: transparent; }
+
+  /* The bar only said where you were; the menu was the one of Financiero, around it. */
+  .ui-module-nav { min-height: 4.0625rem; padding: 0 0.75rem; }
+  .ui-module-nav__mark, .ui-module-nav__link--module, .ui-module-nav__area, .ui-module-nav__end { display: none; }
+  .ui-module-nav__name { display: block; font-size: 2.25rem; line-height: 2.5rem; }
+  .ui-module-nav--compact { display: none; }
+  .ui-sidebar { background: var(--ui-sunken); }
+  .ui-sidebar__link { padding: 0.5rem; color: var(--ui-ink); font-size: 1rem; font-weight: 500; }
+  .ui-sidebar__link:hover, .ui-sidebar__link--active { background: var(--ui-neutral-soft); }
+
+  /* Titles were plain text over a double line, and so was each section. */
+  .ui-title { padding-bottom: 0.5rem; border-bottom: 2px solid var(--ui-line); }
+  .ui-title__heading, .ui-doc__title { padding: 0; font-size: 1.875rem; font-weight: 400; line-height: 2.25rem; }
+  .ui-title__heading::before { content: none; }
+  .ui-doc { overflow: visible; border: 0; border-bottom: 2px solid var(--ui-line); border-radius: 0; background: transparent; }
+  .ui-doc__top { padding: 0 0 0.5rem; }
+  .ui-doc__icon { display: none; }
+  .ui-panel:not(.ui-panel--plain) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .ui-panel__title { font-size: 1.5rem; font-weight: 400; line-height: 2rem; }
+  .ui-panel__title > .ui-icon { display: none; }
+  .ui-panel--flush > .ui-panel__header { padding: 0 0 1.25rem; }
+  .ui-filters__edge { border-top-width: 2px; }
+
+  .ui-btn:not(.ui-btn--sm, .ui-btn--icon, .ui-btn--link) { padding-inline: 1.25rem; }
+  .ui-field__label { color: var(--ui-ink); font-size: 0.875rem; }
+  .ui-control { background-color: var(--ui-sunken); }
+
+  /* Data in a table: gray cells for the names, white for the values. */
+  .ui-details { gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+  .ui-details__item { display: flex; border-bottom: 1px solid var(--ui-surface); background: var(--ui-surface); }
+  .ui-details__term { flex: 0 0 10rem; padding: 0.75rem 1.5rem; background: var(--ui-neutral-soft); color: var(--ui-muted); font-weight: 700; letter-spacing: 0; }
+  .ui-details__value { align-self: center; padding: 0.75rem 1.5rem; font-weight: 500; }
+  .ui-doc__data { border: 0; background: transparent; }
+  .ui-doc__datum { padding: 0; border: 0; }
+  .ui-doc__datum .ui-details__term { padding: 0.75rem 1rem; }
+  .ui-doc__datum .ui-details__value { padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; }
+
+  .ui-table-wrap { border: 0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+  .ui-table__th { padding: 0.75rem 1.5rem; font-weight: 700; }
+  .ui-table__td { color: var(--ui-subtle); vertical-align: middle; }
+  .ui-table__td:first-child { color: var(--ui-ink); font-weight: 500; }
+  .ui-table__foot .ui-table__td { background: var(--ui-surface); color: var(--ui-ink); font-weight: 600; }
+  .ui-table__body > .ui-table__row--selected { background-color: var(--ui-surface); }
+  .ui-table__row--selected > .ui-table__td:first-child { box-shadow: none; }
+  .ui-table--striped .ui-table__body > .ui-table__row:nth-child(even) { background-color: var(--ui-surface); }
+  .ui-badge, .ui-status { padding: 0.125rem 0.625rem; border: 0; border-radius: 9999px; font-weight: 500; line-height: 1rem; }
+
+  /* What is found came in a table, not in cards. */
+  .ui-records { gap: 0; grid-template-columns: minmax(0, 1fr); border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+  .ui-record { padding: 1rem 1.5rem; border-width: 0 0 1px; border-radius: 0; color: var(--ui-subtle); box-shadow: none; }
+  .ui-record:hover { border-color: var(--ui-line); background: var(--ui-primary-tint); }
+  .ui-record__code { color: var(--ui-ink); font-weight: 500; }
+  .ui-record__title { color: inherit; font-weight: 400; }
+  .ui-record__foot { margin: 0; padding: 0; border: 0; }
+  .ui-record .ui-icon { display: none; }
+
+  .ui-pagination__pages { gap: 0; }
+  .ui-pagination__item + .ui-pagination__item { margin-left: -1px; }
+  .ui-pagination__page { min-width: 2rem; height: 2rem; border-color: var(--ui-control-line); border-radius: 0; color: var(--ui-subtle); }
+  .ui-pagination__item:first-child .ui-pagination__page { border-radius: 0.5rem 0 0 0.5rem; }
+  .ui-pagination__item:last-child .ui-pagination__page { border-radius: 0 0.5rem 0.5rem 0; }
+  .ui-pagination__page--active { border-color: var(--ui-control-line); background: var(--ui-info-soft); color: var(--ui-primary-text); }
+
+  .ui-public-nav__inner { max-width: none; min-height: 6.5rem; }
+  .ui-public-nav__link { padding: 0.625rem; color: var(--ui-ink); }
+  .ui-public-nav__link:hover { background: #1c64f2; color: #fff; }
+  .ui-portal-page__hero { background: var(--ui-sunken); }
+}
+@media (min-width: 701px) {
+  /* The buttons of the window were blue, with only their icon, at the end of the bar. */
+  :root[data-ui-theme="ams-0.1"] #site .frame .ui-app:has(.ui-module-nav):not(:has(.ui-navbar)) .ui-app__main > .ui-toolbar {
+    position: fixed; top: 0.6875rem; right: 1.25rem; z-index: calc(var(--ui-z-header) + 1); padding: 0; background: transparent;
+    .ui-toolbar__actions { gap: 0.75rem; }
+    .ui-toolbar__end, .ui-btn__label { display: none; }
+    .ui-btn { height: 2.5rem; padding: 0 1rem; border-color: var(--ui-primary-solid); background: var(--ui-primary-solid); color: #fff; font-size: 1.125rem; }
+    .ui-btn:hover { border-color: var(--ui-primary-hover); background: var(--ui-primary-hover); }
+  }
+}
+
+/* ==== Financiero, master: blue bar, menu on top, light blue headings, white grid ==== */
+:root[data-ui-theme="financiero-master"],
+:root[data-ui-theme="financiero-master"] [data-ui-theme] {
+  /* It had no dark mode, so it stays light. */
+  color-scheme: light;
+  --ui-primary: #004aad;
+  --ui-primary-solid: #004aad;
+  --ui-primary-hover: #033474;
+  --ui-primary-text: #004aad;
+  --ui-primary-strong: #004aad;
+  --ui-primary-soft: #dbeafe;
+  --ui-primary-tint: #dbeafe;
+  --ui-primary-soft-hover: #d1f0ff;
+  --ui-primary-line: #cccccc;
+  --ui-danger: #dc3545;
+  --ui-danger-hover: #b30a0a;
+  --ui-danger-text: #dc3545;
+  --ui-danger-soft: #fdecea;
+  --ui-danger-line: #dc3545;
+  --ui-warning: #f8ba00;
+  --ui-warning-hover: #eeb302;
+  --ui-warning-text: #444444;
+  --ui-warning-soft: #fff8e1;
+  --ui-warning-line: #f8ba00;
+  --ui-info: #004aad;
+  --ui-info-hover: #033474;
+  --ui-info-text: #004aad;
+  --ui-info-soft: #dbeafe;
+  --ui-info-line: #99ddff;
+  --ui-success: #198754;
+  --ui-success-solid: #198754;
+  --ui-success-text: #198754;
+  --ui-success-soft: #e6f4ea;
+  --ui-success-line: #198754;
+  --ui-ink: #000000;
+  --ui-text: #000000;
+  --ui-muted: #444444;
+  --ui-subtle: #666666;
+  --ui-control-line: #cccccc;
+  --ui-line: #cccccc;
+  --ui-line-soft: #cccccc;
+  --ui-surface: #ffffff;
+  --ui-sunken: #eeeeee;
+  --ui-neutral-soft: #eeeeee;
+  --ui-page: #ffffff;
+  --ui-inverse: #004aad;
+  --ui-overlay: rgba(0, 0, 0, 0.4);
+  --ui-wash: rgba(0, 0, 0, 0.08);
+  --ui-veil: rgba(255, 255, 255, 0.45);
+  --ui-head-bg: #dbeafe;
+  --ui-head-text: #444444;
+  --ui-head-line: #ffffff;
+  --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --ui-shadow-card: 0 0 0 transparent;
+  --ui-shadow-pop: 0 0 0 transparent;
+  --ui-radius-sm: 0.375rem;
+  --ui-radius: 5px;
+  --ui-radius-lg: 5px;
+  --ui-radius-xl: 10px;
+}
+:root[data-ui-theme="financiero-master"]:not([data-ui-density="comfortable"]) {
+  --ui-control-h: 1.8rem;
+  --ui-control-h-sm: 1.5rem;
+  --ui-control-px: 1rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.8rem;
+  --ui-text-base: 0.8rem;
+  --ui-text-lg: 1rem;
+  --ui-text-xl: 1.25rem;
+  --ui-cell-y: 0.2rem;
+  --ui-cell-x: 0.2rem;
+}
+:root[data-ui-theme="financiero-master"] #site :is(.frame, .example__stage) {
+  .ui-app__main { gap: 0.25rem; padding: 0 0.25rem 0.25rem; }
+  .ui-app__content { padding: 0; border-radius: 0; }
+
+  .ui-navbar { --ui-navbar-h: 4rem; border: 0; background: #004aad; }
+  .ui-navbar__title { flex-direction: column-reverse; }
+  .ui-navbar__module, .ui-navbar__product, .ui-navbar__name, .ui-navbar__detail { color: #fff; }
+  .ui-navbar__module { font-size: 1.25rem; }
+  .ui-navbar__module::before { content: "IDEAL 10 SAS - "; }
+  .ui-navbar__product { font-size: 0; letter-spacing: 0; }
+  .ui-navbar__product::after { content: "Información Digital Estratégica Administrativa en Línea"; font-size: 0.875rem; font-weight: 400; }
+  .ui-navbar .ui-breadcrumb { display: none; }
+  .ui-navbar .ui-btn--ghost { color: #fff; }
+  .ui-navbar .ui-btn--ghost:hover { color: #004aad; }
+  .ui-module-nav { border: 0; background: #004aad; }
+  .ui-module-nav__name, .ui-module-nav__user { color: #fff; }
+  .ui-module-nav__mark { border-radius: 50%; background: #fff; color: #004aad; }
+  .ui-module-nav__link { background: #dbeafe; color: #004aad; font-weight: 400; }
+  .ui-module-nav__link:hover { background: #004aad; color: #fff; }
+
+  .ui-title { padding: 0.25rem; background: #dbeafe; }
+  .ui-title__heading { padding: 0; color: #444; }
+  .ui-title__heading::before { content: none; }
+  .ui-toolbar { padding: 0.25rem 0; border-bottom: 1px solid #ccc; border-radius: 0; }
+  .ui-toolbar .ui-btn { border-color: #ccc; background: #fff; color: #000; }
+  .ui-toolbar .ui-btn:hover { background: #ccc; }
+
+  .ui-panel:not(.ui-panel--plain) { padding: 0; border: 0; border-radius: 0; }
+  .ui-panel__title { font-size: 1rem; font-weight: 700; }
+  .ui-filters__edge { display: none; }
+  .ui-tabs__list { gap: 0.25rem; border: 0; }
+  .ui-tabs__tab { margin: 0; border: 0; border-radius: 5px; background: #dbeafe; color: #444; font-weight: 700; }
+  .ui-tabs__tab--active, .ui-tabs__tab:hover:not(:disabled) { background: #004aad; color: #fff; }
+
+  /* A field that opened a window on double click was yellow. */
+  .ui-lookup { border: 1px solid #ccc; background: #f8ba00; }
+  .ui-lookup:hover:not(:disabled) { background: #f8ba00; }
+  .ui-lookup__label { color: #000; font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+  .ui-table-wrap { border: 0; border-radius: 0; }
+  .ui-table__th, .ui-table__td { border: 3px solid #fff; vertical-align: middle; }
+  .ui-table { border-collapse: collapse; }
+  .ui-table__th { padding: 0.2rem; font-weight: 700; }
+  .ui-table__body > .ui-table__row:nth-child(odd) { background-color: #eee; }
+  .ui-table__body > .ui-table__row:nth-child(even) { background-color: #fff; }
+  .ui-table__body > .ui-table__row:is(:hover, .ui-table__row--selected) { background-color: #dbeafe; }
+  .ui-table__foot .ui-table__td { background: #fff; }
+
+  .ui-badge, .ui-status { padding: 0.35em 0.65em; border: 0; border-radius: 0.375rem; background: var(--tone-solid); color: var(--tone-solid-fg); font-weight: 700; line-height: 1; }
+  .ui-pagination__page { min-width: 2rem; border-radius: 10px; }
+
+  /* Seven cards in a row: the image, and the name over it in a dark band. */
+  .ui-module:not(.ui-module--row) { border-radius: 10px; }
+  .ui-module:not(.ui-module--row) .ui-module__cover { height: 12.5rem; font-size: 4rem; }
+  .ui-module:not(.ui-module--row) .ui-module__body { position: absolute; inset: auto 0 0; background: #00000090; text-align: center; }
+  .ui-module:not(.ui-module--row) :is(.ui-module__name, .ui-module__text) { color: #fff; }
+  .ui-home-panels .ui-list { min-height: 7rem; padding: 0.25rem; border: 1px solid #ccc; border-radius: 5px; }
+}
+@media (min-width: 901px) {
+  /* The menu went under the bar, not at the side. */
+  :root[data-ui-theme="financiero-master"] #site .frame {
+    .ui-modules:not(:has(> .ui-module--row)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .ui-navbar__start > .ui-btn, .ui-app__edge { display: none; }
+    .ui-app__row { flex-direction: column; }
+    .ui-app__column { min-height: 0; }
+    .ui-app__sidebar { z-index: 30; width: 100%; margin: 0; border: 0; visibility: visible; }
+    .ui-sidebar { flex-flow: row wrap; align-items: center; width: 100%; height: auto; padding: 0.25rem; overflow: visible; background: #dbeafe; }
+    .ui-sidebar > .ui-sidebar__list { flex-flow: row wrap; gap: 0.75rem; }
+    .ui-sidebar__group { display: none; }
+    .ui-sidebar__item { position: relative; }
+    .ui-sidebar__link { width: auto; background: transparent; color: #004aad; font-weight: 400; white-space: nowrap; }
+    .ui-sidebar__link:hover { background: #004aad; color: #fff; }
+    .ui-sidebar__link > .ui-icon:first-child { display: none; }
+    .ui-sidebar__list .ui-sidebar__list { position: absolute; top: 100%; left: 0; min-width: 15rem; margin: 0; padding: 0; border: 1px solid #ccc; border-radius: 10px; background: #fff; }
+    .ui-sidebar__list .ui-sidebar__list .ui-sidebar__list { position: static; border: 0; }
+    .ui-sidebar__list .ui-sidebar__list .ui-sidebar__link { width: 100%; border-radius: 10px; color: #000; }
+    .ui-sidebar__list .ui-sidebar__list .ui-sidebar__link:hover { color: #fff; }
+    /* The branch of the page is open from the start; here it waits for the pointer or the keyboard. */
+    .ui-sidebar > .ui-sidebar__list > .ui-sidebar__item:not(:hover, :focus-within) > .ui-sidebar__list { display: none; }
+  }
+}
+@media (min-width: 768px) and (max-width: 1599px) {
+  /* On the screens most people have, master tightened everything and turned the title blue. */
+  :root[data-ui-theme="financiero-master"]:not([data-ui-density="comfortable"]) { --ui-control-h: 1.5rem; --ui-control-px: 0.7rem; }
+  :root[data-ui-theme="financiero-master"] #site :is(.frame, .example__stage) {
+    .ui-title { background: #004aad; }
+    .ui-title__heading { font-size: 14px; }
+    .ui-title :is(.ui-title__heading, .ui-title__kicker, .ui-title__lead) { color: #fff; }
+    .ui-navbar { --ui-navbar-h: 3.375rem; }
+    .ui-navbar__module { font-size: 15px; }
+    .ui-navbar__product::after { font-size: 12px; }
+  }
+}

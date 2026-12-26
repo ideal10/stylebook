@@ -5,7 +5,17 @@
       <p class="page__lead">{{ L('Los valores de donde sale todo. Son variables de CSS: una aplicación, una entidad o una sola sección puede cambiarlas sin tocar los componentes.', 'The values everything comes from. They are CSS variables: an app, an entity or a single section can change them without touching the components.') }}</p>
     </header>
 
-    <h2 class="page__subtitle">{{ L('Aspectos', 'Looks') }}</h2>
+    <h2 class="page__subtitle">{{ L('Los seis estilos por escoger', 'The six styles to choose from') }}</h2>
+    <p><rich-text :text="L('Uno de ellos será el único estilo de AMS y Financiero. Se prueban con `data-ui-style`, de 1 a 6, en `<html>`; arriba, el selector de estilo los pone en todo el sitio.', 'One of them will be the only style of AMS and Financiero. Try them with `data-ui-style`, 1 to 6, on `<html>`; the style selector above sets them on the whole site.')" /></p>
+    <div class="candidates">
+      <section v-for="look in candidates" :key="look.value" class="candidates__item">
+        <h3>{{ L(look.label) }}</h3>
+        <p class="ui-field__hint">{{ L(look.text) }}</p>
+        <div class="compare__box"><iframe :src="frame(look.value)" :title="L(look.label)" loading="lazy"></iframe></div>
+      </section>
+    </div>
+
+    <h2 class="page__subtitle">{{ L('Los aspectos de hoy', 'The looks of today') }}</h2>
     <div class="looks">
       <section v-for="look in looks" :key="look.title" class="looks__item ui-root" :data-ui-theme="look.theme" :data-ui-density="look.density">
         <strong>{{ look.title }}</strong>
@@ -31,9 +41,9 @@
     </ul>
 
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
-    <p>{{ L('Compacta para las pantallas de oficina, que se usan todo el día; cómoda para ciudadanos y pantallas táctiles.', 'Compact for the office screens, which are used all day; comfortable for citizens and touch screens.') }}</p>
+    <p>{{ L('Densa para usuarios expertos, con los atajos escritos en los botones; compacta para la oficina; cómoda para ciudadanos y pantallas táctiles.', 'Dense for power users, with the shortcuts written on the buttons; compact for the office; comfortable for citizens and touch screens.') }}</p>
     <div class="looks">
-      <section v-for="density in ['compact', 'comfortable']" :key="density" class="looks__item ui-root" :data-ui-density="density">
+      <section v-for="density in ['dense', 'compact', 'comfortable']" :key="density" class="looks__item ui-root" :data-ui-density="density">
         <code class="inline-code">data-ui-density="{{ density }}"</code>
         <ui-select :label="L('Banco', 'Bank')" :options="[L('Banco Agrario', 'Banco Agrario')]" :model-value="L('Banco Agrario', 'Banco Agrario')" />
         <ui-button variant="primary">{{ L('Continuar', 'Continue') }}</ui-button>
@@ -50,7 +60,7 @@
 
     <h2 class="page__subtitle">{{ L('Cómo se escribe', 'How things are written') }}</h2>
     <ul class="page__list">
-      <li>{{ L('Valores: $1,234,500.00, con comas en los miles y punto en los centavos, como ya los muestra Financiero.', 'Amounts: $1,234,500.00, with commas for thousands and a point for cents, as Financiero already shows them.') }}</li>
+      <li>{{ L('Valores: $ 1,234,500.00, con el signo aparte. Cada persona escoge si los miles van con coma o con punto. Los decimales dependen de la pantalla: dos en lo contable, ninguno en el predial.', 'Amounts: $ 1,234,500.00, with the sign apart. Each person chooses commas or dots for thousands. Decimals depend on the screen: two in accounting, none in property tax.') }}</li>
       <li>{{ L('Fechas: 23/12/2026 en la pantalla; 2026-12-23 en el código y hacia el servidor.', 'Dates: 23/12/2026 on the screen; 2026-12-23 in the code and to the server.') }}</li>
       <li>{{ L('Los botones llevan un verbo y la cosa: "Anular recibo". Los errores dicen cómo arreglarlo.', 'Buttons carry a verb and the thing: "Void receipt". Errors say how to fix it.') }}</li>
       <li>{{ L('Mayúscula solo al comienzo: "Recibo de caja", no "Recibo De Caja".', 'A capital only at the start: "Cash receipt", not "Cash Receipt".') }}</li>
@@ -63,8 +73,14 @@ import { computed } from 'vue';
 import { iconNames, toast } from '@ideal10/stylebook';
 import CodeBlock from '../CodeBlock.vue';
 import RichText from '../RichText.vue';
-import { L } from '../state.js';
+import { candidates } from '../looks.js';
+import { L, query } from '../state.js';
 
+const frame = (value) => {
+  const settings = new URLSearchParams(query.value);
+  settings.set('look', value);
+  return `#/frame/ScreenAms/invoice?${settings}`;
+};
 const looks = computed(() => [
   { title: 'Financiero', theme: 'financiero', density: 'compact', text: L('El de siempre. No hay que poner nada.', 'The usual one. Nothing to set.'), code: L('(por defecto)', '(default)') },
   { title: 'AMS', theme: 'ams', density: 'compact', text: L('Office y Admin.', 'Office and Admin.'), code: 'data-ui-theme="ams"' },

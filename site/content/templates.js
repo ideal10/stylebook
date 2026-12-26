@@ -95,7 +95,7 @@ export default [
         <ui-money-input v-model="value" label="«Valor|Amount»" required></ui-money-input>
       </ui-form-grid>
     </ui-panel>
-    <template #aside><ui-panel title="«Resumen|Summary»"><ui-details :items="[{ label: '«Saldo del rubro|Line balance»', value: '$20,000,000.00' }, { label: '«Queda|Left»', value: '$7,500,000.00' }]"></ui-details></ui-panel></template>
+    <template #aside><ui-panel title="«Resumen|Summary»"><ui-details :items="[{ label: '«Saldo del rubro|Line balance»', value: 20000000, format: 'money' }, { label: '«Queda|Left»', value: 7500000, format: 'money' }]"></ui-details></ui-panel></template>
     <template #footer><ui-button>«Cancelar|Cancel»</ui-button><ui-button type="submit" variant="primary" icon="save" :loading="saving">«Guardar|Save»</ui-button></template>
   </ui-form-page>
 </div></div></div>`,
@@ -110,7 +110,7 @@ export default [
       {
         id: 'view', height: 420, title: x('Ver un documento cerrado', 'View a closed document'),
         template: `<div class="ui-app"><div class="ui-app__main"><div class="ui-app__content">
-  <ui-form-page title="«Certificado de disponibilidad|Availability certificate»" icon="document" action="«Ver|View»" :number="number" :last-number="1204" :status="{ label: '«Anulado|Voided»', tone: 'danger' }" :data="[{ label: '«Fecha|Date»', value: '20/12/2026' }, { label: '«Valor|Amount»', value: '$7,400,000.00' }]" mode="closed" note-tone="danger" note="«Anulado el 21/12/2026. Solo se puede consultar.|Voided on 21/12/2026. It can only be viewed.»" @go="number = $event">
+  <ui-form-page title="«Certificado de disponibilidad|Availability certificate»" icon="document" action="«Ver|View»" :number="number" :last-number="1204" :status="{ label: '«Anulado|Voided»', tone: 'danger' }" :data="[{ label: '«Fecha|Date»', value: '20/12/2026' }, { label: '«Valor|Amount»', value: 7400000, format: 'money' }]" mode="closed" note-tone="danger" note="«Anulado el 21/12/2026. Solo se puede consultar.|Voided on 21/12/2026. It can only be viewed.»" @go="number = $event">
     <ui-panel title="«Datos|Data»"><ui-details :items="[{ label: '«Objeto|Purpose»', value: '«Compra de equipos|Equipment purchase»', wide: true }]"></ui-details></ui-panel>
   </ui-form-page>
 </div></div></div>`,
@@ -151,10 +151,11 @@ export default [
     </ui-form-grid>
     <template #footer><ui-button variant="primary" size="lg" icon="search" @click="found = true">«Consultar|Look up»</ui-button></template>
   </ui-panel>
-  <ui-alert v-if="found" tone="success" title="«Debe $1,254,300.00 de 2026|You owe $1,254,300.00 for 2026»" message="«Si paga antes del 31/12/2026 no tiene intereses.|Pay before 31/12/2026 and there is no interest.»"><template #actions><ui-button variant="primary">«Pagar en línea|Pay online»</ui-button></template></ui-alert>
+  <ui-alert v-if="found" tone="success" :title="«'Debe ' + money(1254300) + ' de 2026'|'You owe ' + money(1254300) + ' for 2026'»" message="«Si paga antes del 31/12/2026 no tiene intereses.|Pay before 31/12/2026 and there is no interest.»"><template #actions><ui-button variant="primary">«Pagar en línea|Pay online»</ui-button></template></ui-alert>
   <template #footer><ui-footer text="«Alcaldía de Ejemplo · Carrera 0 # 0-00|Example Town Hall · Carrera 0 # 0-00»" :links="[{ label: '«Contacto|Contact»', href: '#contact' }]"></ui-footer></template>
 </ui-portal-page>`,
         data: () => ({ code: '', document: '', found: false }),
+        methods: { money(value) { return this.$ui.formatMoney(value, 0); } },
       },
     ],
   },

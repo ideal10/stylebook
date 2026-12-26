@@ -152,6 +152,13 @@ export default [
         data: () => ({ last: '' }),
       },
       {
+        id: 'shortcuts', title: x('Con atajos de teclado', 'With keyboard shortcuts'),
+        note: x('Funcionan siempre y salen al pasar el cursor. Con la densidad densa se leen en el botón. Evite los del navegador, como Ctrl+N o Ctrl+W.', 'They always work and show on hover. In the dense density they are written on the button. Avoid the ones of the browser, such as Ctrl+N or Ctrl+W.'),
+        template: `<div data-ui-density="dense"><ui-toolbar :actions="[{ key: 'new', shortcut: 'Alt+N' }, { key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }]" @action="last = $event"></ui-toolbar></div>
+<p class="ui-field__hint" style="padding: .5rem">action: {{ last || '—' }}</p>`,
+        data: () => ({ last: '' }),
+      },
+      {
         id: 'own', title: x('Con acciones propias y el buscador del menú', 'With its own actions and the menu search'),
         template: `<ui-toolbar :actions="actions">
   <template #end><ui-menu-search :items="menu" starred :favorites="favorites" @favorite="toggle"></ui-menu-search></template>

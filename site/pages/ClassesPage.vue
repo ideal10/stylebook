@@ -46,8 +46,8 @@ const items = computed(() => [
                 <tr><th class="ui-table__th">${L('Recibo', 'Receipt')}</th><th class="ui-table__th ui-table__cell--right">${L('Valor', 'Amount')}</th><th class="ui-table__th">${L('Estado', 'Status')}</th></tr>
             </thead>
             <tbody class="ui-table__body">
-                <tr class="ui-table__row"><td class="ui-table__td">1204</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">$1,254,300.00</td><td class="ui-table__td"><span class="ui-badge ui-tone-success">${L('Activo', 'Active')}</span></td></tr>
-                <tr class="ui-table__row"><td class="ui-table__td">1203</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">$8,420,000.00</td><td class="ui-table__td"><span class="ui-badge ui-tone-danger">${L('Anulado', 'Voided')}</span></td></tr>
+                <tr class="ui-table__row"><td class="ui-table__td">1204</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">$&nbsp;1,254,300.00</td><td class="ui-table__td"><span class="ui-badge ui-tone-success">${L('Activo', 'Active')}</span></td></tr>
+                <tr class="ui-table__row"><td class="ui-table__td">1203</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">$&nbsp;8,420,000.00</td><td class="ui-table__td"><span class="ui-badge ui-tone-danger">${L('Anulado', 'Voided')}</span></td></tr>
             </tbody>
         </table>
     </div>

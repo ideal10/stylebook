@@ -1,7 +1,7 @@
 <template>
   <article class="page">
     <header class="page__head">
-      <p class="page__kicker">{{ entry.kind === 'function' ? entry.component + '()' : entry.component }}</p>
+      <p v-if="!entry.screen" class="page__kicker">{{ entry.kind === 'function' ? entry.component + '()' : entry.component }}</p>
       <h1 class="page__title">{{ L(entry.title) }}</h1>
       <p class="page__lead"><rich-text :text="L(entry.summary)" /></p>
     </header>

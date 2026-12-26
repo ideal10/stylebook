@@ -122,14 +122,15 @@ export default [
     examples: [
       {
         id: 'typing', title: x('Mientras se escribe', 'While typing'),
-        note: x('Escriba 1500000.5 y salga del campo.', 'Type 1500000.5 and leave the field.'),
+        note: x('El separador lo escoge cada persona: cámbielo arriba. La tecla decimal del teclado numérico siempre pone los decimales.', 'Each person chooses the separator: change it above. The decimal key of the number pad always starts the decimals.'),
         template: `<ui-form-grid>
   <ui-money-input v-model="value" label="«Valor|Amount»" required></ui-money-input>
-  <ui-money-input v-model="over" label="«Valor a pagar|Amount to pay»" error="«Supera el saldo de $1,200,000.00.|It is over the $1,200,000.00 balance.»"></ui-money-input>
+  <ui-money-input v-model="over" label="«Valor a pagar|Amount to pay»" :error="«'Supera el saldo de ' + money(1200000) + '.'|'It is over the ' + money(1200000) + ' balance.'»"></ui-money-input>
   <ui-money-input :model-value="350000" label="«Saldo|Balance»" disabled></ui-money-input>
 </ui-form-grid>
 <p class="ui-field__hint" style="margin-top: .5rem">v-model: {{ value === null ? 'null' : value }}</p>`,
         data: () => ({ value: 1500000, over: 1450000 }),
+        methods: { money(value) { return this.$ui.formatMoney(value); } },
       },
     ],
   },

@@ -1,12 +1,13 @@
-/* What the reader chose, in the address and in this browser: language, look, density and mode. */
+/* What the reader chose, in the address and in this browser: language, look, title and font of style 6, density, mode and thousands separator. */
 import { computed, reactive, watch } from 'vue';
 import { configure } from '@ideal10/stylebook';
+import { candidates, fonts, looks, titles } from './looks.js';
 
 const KEY = 'ideal10-stylebook';
-const choices = { lang: ['es', 'en'], look: ['financiero', 'ams', 'portal'], density: ['compact', 'comfortable'], mode: ['light', 'dark'] };
+const choices = { lang: ['es', 'en'], look: ['6', ...looks.map((look) => look.value)], title: titles.map((item) => item.value), font: fonts.map((item) => item.value), density: ['compact', 'dense', 'comfortable'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
-  const kept = { lang: 'es', look: 'financiero', density: 'compact', mode: 'light' };
+  const kept = { lang: 'es', look: '6', title: 'band', font: 'both', density: 'compact', mode: 'light', thousands: 'comma' };
   try {
     Object.assign(kept, JSON.parse(localStorage.getItem(KEY) || '{}'));
   } catch {
@@ -44,10 +45,23 @@ export const query = computed(() => new URLSearchParams(settings).toString());
 watch(settings, () => {
   const root = document.documentElement;
   root.lang = settings.lang;
-  root.dataset.uiTheme = settings.look === 'financiero' ? '' : settings.look;
+  const isCandidate = candidates.some((look) => look.value === settings.look);
+  root.dataset.uiTheme = isCandidate || settings.look === 'financiero' ? '' : settings.look;
+  if (isCandidate) {
+    root.dataset.uiStyle = settings.look;
+  } else {
+    delete root.dataset.uiStyle;
+  }
+  ['Title', 'Font'].forEach((name) => {
+    if (settings.look === '6') {
+      root.dataset[`ui${name}`] = settings[name.toLowerCase()];
+    } else {
+      delete root.dataset[`ui${name}`];
+    }
+  });
   root.dataset.uiDensity = settings.density;
   root.dataset.uiMode = settings.mode;
-  configure({ locale: settings.lang });
+  configure({ locale: settings.lang, thousands: settings.thousands === 'dot' ? '.' : ',' });
   if (!isFrame.value) {
     try {
       localStorage.setItem(KEY, JSON.stringify(settings));

@@ -81,6 +81,6 @@ function save() {
 </template>`);
 const utilities = `<div class="tw:bg-surface tw:border tw:border-line tw:rounded-panel tw:p-pad">
     <p class="tw:text-body tw:text-muted">…</p>
-    <strong class="tw:text-primary-text">$1,250,000.00</strong>
+    <strong class="tw:text-primary-text">$&nbsp;1,250,000.00</strong>
 </div>`;
 </script>

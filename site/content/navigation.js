@@ -10,7 +10,51 @@ const menu = (L) => [
   { label: L('Contratos', 'Contracts'), icon: 'contract', href: '#contracts' },
 ];
 
+/* The entries of the property tax module of AMS. */
+const modules = (L) => [
+  { key: 'treasury', label: L('Tesorería', 'Treasury'), icon: 'building', href: '#treasury' },
+  { key: 'people', label: L('Recursos humanos', 'Human resources'), icon: 'users', href: '#people' },
+  { key: 'admin', label: L('Administración', 'Administration'), icon: 'shield', href: '#admin' },
+];
+const treasury = (L) => [
+  { label: L('Inicio', 'Home'), href: '#treasury' },
+  { label: L('Predios', 'Properties'), href: '#properties' },
+  { label: L('Documentos', 'Documents'), children: [{ label: L('Facturas', 'Invoices'), href: '#invoices' }, { label: L('Estados de cuenta', 'Account statements'), href: '#statements' }, { label: L('Paz y salvos', 'Clearance certificates'), href: '#clearance' }] },
+  { label: L('Actos administrativos', 'Administrative acts'), children: [{ label: L('Acuerdos de pago', 'Payment agreements'), href: '#agreements' }, { label: L('Exoneraciones', 'Exemptions'), href: '#exemptions' }] },
+  { label: L('Procesos', 'Processes'), children: [{ label: L('Mutaciones', 'Mutations'), href: '#mutations' }, { label: L('Importaciones', 'Imports'), href: '#imports' }] },
+  { label: L('Parametrización', 'Settings'), children: [{ label: L('Estatutos', 'Statutes'), href: '#statutes' }, { label: L('Conceptos', 'Concepts'), href: '#concepts' }] },
+];
+
 export default [
+  {
+    component: 'UiModuleNav',
+    title: x('Barra con el menú arriba', 'Navbar with the menu on top'),
+    summary: x('La barra de AMS: el módulo, sus entradas, el buscador y la persona. Lo que no cabe pasa a "Más"; en el teléfono, todo.', 'The bar of AMS: the module, its entries, the search and the person. What does not fit goes into "More"; on a phone, everything.'),
+    use: [x('En AMS. Financiero lleva sus menús al lado, con `UiSidebar`, porque tienen más niveles.', 'In AMS. Financiero keeps its menus on the side, with `UiSidebar`, because they have more levels.')],
+    examples: [
+      {
+        id: 'office', title: x('Completa', 'Complete'),
+        template: `<ui-module-nav product="AMS" :modules="modules" module="treasury" :items="items" :active="active" :user="{ name: 'Ana Rojas' }" searchable @navigate="go"></ui-module-nav>`,
+        data: (L) => ({ active: '#properties', modules: modules(L), items: treasury(L) }),
+        methods: { go(item, event) { event.preventDefault(); this.active = item.href; } },
+      },
+      {
+        id: 'compact', title: x('Dentro de Financiero', 'Inside Financiero'),
+        template: `<ui-module-nav compact :items="items" active="#invoices" searchable></ui-module-nav>`,
+        data: (L) => ({ items: treasury(L) }),
+      },
+    ],
+  },
+  {
+    component: 'UiPageTitle',
+    title: x('Título de la página', 'Page title'),
+    summary: x('El título de una pantalla. Su forma la da el estilo: una franja, una barra verde o una línea.', 'The title of a screen. The style gives its form: a band, a green bar or a line.'),
+    examples: [
+      { id: 'plain', title: x('Solo el título', 'Only the title'), template: `<ui-page-title title="«Lista de Predios|Property list»"></ui-page-title>` },
+      { id: 'module', title: x('Con su módulo y su ícono', 'With its module and icon'), note: x('El estilo decide si el módulo va antes del título o en una etiqueta, y si el ícono se ve.', 'The style decides if the module goes before the title or in a tag, and if the icon shows.'), template: `<ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Crear comprobante contable|New accounting voucher»"></ui-page-title>` },
+      { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title kicker="«Contenido|Content»" title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
+    ],
+  },
   {
     component: 'UiNavbar',
     title: x('Barra superior', 'Navbar'),
@@ -56,6 +100,11 @@ export default [
         template: `<div style="width: 16rem"><ui-sidebar :items="items" :active="active" @navigate="go"></ui-sidebar></div>`,
         data: (L) => ({ active: '#cdp', items: menu(L) }),
         methods: { go(item, event) { event.preventDefault(); this.active = item.href; } },
+      },
+      {
+        id: 'groups', title: x('Con grupos', 'With groups'), note: x('Como en el panel de administración de AMS.', 'As in the admin panel of AMS.'),
+        template: `<div style="width: 16rem"><ui-sidebar :items="items" active="#clients"></ui-sidebar></div>`,
+        data: (L) => ({ items: [{ label: L('Inicio', 'Home'), icon: 'home', href: '#home' }, { group: true, label: L('Contenido', 'Content') }, { label: L('Servicios', 'Services'), icon: 'briefcase', href: '#services' }, { label: L('Clientes', 'Clients'), icon: 'users', href: '#clients' }, { group: true, label: L('Contacto', 'Contact') }, { label: L('Mensajes', 'Messages'), icon: 'mail', href: '#messages', badge: 2 }] }),
       },
     ],
   },
@@ -141,7 +190,7 @@ export default [
         id: 'document', title: x('Un documento', 'A document'),
         note: x('El estado le da el color a la línea de arriba.', 'The status colors the line on top.'),
         template: `<ui-document-header section="«Presupuesto · Gastos|Budget · Spending»" title="«Certificado de disponibilidad|Availability certificate»" icon="document" action="«Ver|View»" :number="number" :last-number="1210" :status="status" :data="data" @go="number = $event"></ui-document-header>`,
-        data: (L) => ({ number: 1204, status: { label: L('Activo', 'Active'), tone: 'success' }, data: [{ label: L('Fecha', 'Date'), value: '22/12/2026' }, { label: L('Valor', 'Amount'), value: '$12,500,000.00' }, { label: L('Saldo', 'Balance'), value: '$4,100,000.00' }] }),
+        data: (L) => ({ number: 1204, status: { label: L('Activo', 'Active'), tone: 'success' }, data: [{ label: L('Fecha', 'Date'), value: '22/12/2026' }, { label: L('Valor', 'Amount'), value: 12500000, format: 'money' }, { label: L('Saldo', 'Balance'), value: 4100000, format: 'money' }] }),
       },
       {
         id: 'search', title: x('Una pantalla de búsqueda', 'A search screen'),
@@ -193,6 +242,13 @@ export default [
   <ui-module-card name="«Presupuesto|Budget»" text="«CDP, RP y obligaciones|Certificates and commitments»" icon="chart" href="#/c/UiModuleCard"></ui-module-card>
   <ui-module-card name="«Tesorería|Treasury»" text="«Recaudos y pagos|Receipts and payments»" icon="money" :badge="3" href="#/c/UiModuleCard"></ui-module-card>
   <ui-module-card name="«Nómina|Payroll»" text="«Sin permiso|No permission»" icon="users" disabled></ui-module-card>
+</div>`,
+      },
+      {
+        id: 'rows', title: x('En fila, como en AMS', 'In a row, as in AMS'),
+        template: `<div class="ui-modules">
+  <ui-module-card row name="«Tesorería|Treasury»" text="«Predios, documentos de cobro y procesos|Properties, bills and processes»" icon="building" href="#treasury"></ui-module-card>
+  <ui-module-card row name="«Administración|Administration»" text="«Roles, usuarios y auditoría|Roles, users and audit log»" icon="shield" href="#admin"></ui-module-card>
 </div>`,
       },
     ],
