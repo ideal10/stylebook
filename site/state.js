@@ -1,13 +1,13 @@
-/* What the reader chose, in the address and in this browser: language, look, title and font of style 6, density, mode and thousands separator. */
+/* What the reader chose, in the address and in this browser: language, density, mode and thousands separator. */
 import { computed, reactive, watch } from 'vue';
 import { configure } from '@ideal10/stylebook';
-import { candidates, fonts, looks, titles } from './looks.js';
 
-const KEY = 'ideal10-stylebook';
-const choices = { lang: ['es', 'en'], look: ['6', ...looks.map((look) => look.value)], title: titles.map((item) => item.value), font: fonts.map((item) => item.value), density: ['compact', 'dense', 'comfortable'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
+/* Another name than when there were several styles, so what was kept then does not change the density. */
+const KEY = 'ideal10-stylebook-2';
+const choices = { lang: ['es', 'en'], density: ['dense', 'compact', 'comfortable'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
-  const kept = { lang: 'es', look: '6', title: 'band', font: 'both', density: 'compact', mode: 'light', thousands: 'comma' };
+  const kept = Object.fromEntries(Object.entries(choices).map(([key, [first]]) => [key, first]));
   try {
     Object.assign(kept, JSON.parse(localStorage.getItem(KEY) || '{}'));
   } catch {
@@ -30,7 +30,7 @@ readPath();
 window.addEventListener('hashchange', (event) => {
   if (window.location.hash === '' || window.location.hash.startsWith('#/')) {
     readPath();
-    /* A shared link can carry the language and the look: #/c/UiTable?lang=en. */
+    /* A shared link can carry the language and the density: #/c/UiTable?lang=en. */
     if (window.location.hash.includes('?')) {
       Object.assign(settings, read());
     }
@@ -45,20 +45,6 @@ export const query = computed(() => new URLSearchParams(settings).toString());
 watch(settings, () => {
   const root = document.documentElement;
   root.lang = settings.lang;
-  const isCandidate = candidates.some((look) => look.value === settings.look);
-  root.dataset.uiTheme = isCandidate || settings.look === 'financiero' ? '' : settings.look;
-  if (isCandidate) {
-    root.dataset.uiStyle = settings.look;
-  } else {
-    delete root.dataset.uiStyle;
-  }
-  ['Title', 'Font'].forEach((name) => {
-    if (settings.look === '6') {
-      root.dataset[`ui${name}`] = settings[name.toLowerCase()];
-    } else {
-      delete root.dataset[`ui${name}`];
-    }
-  });
   root.dataset.uiDensity = settings.density;
   root.dataset.uiMode = settings.mode;
   configure({ locale: settings.lang, thousands: settings.thousands === 'dot' ? '.' : ',' });

@@ -5,30 +5,8 @@
       <p class="page__lead">{{ L('Los valores de donde sale todo. Son variables de CSS: una aplicación, una entidad o una sola sección puede cambiarlas sin tocar los componentes.', 'The values everything comes from. They are CSS variables: an app, an entity or a single section can change them without touching the components.') }}</p>
     </header>
 
-    <h2 class="page__subtitle">{{ L('Los seis estilos por escoger', 'The six styles to choose from') }}</h2>
-    <p><rich-text :text="L('Uno de ellos será el único estilo de AMS y Financiero. Se prueban con `data-ui-style`, de 1 a 6, en `<html>`; arriba, el selector de estilo los pone en todo el sitio.', 'One of them will be the only style of AMS and Financiero. Try them with `data-ui-style`, 1 to 6, on `<html>`; the style selector above sets them on the whole site.')" /></p>
-    <div class="candidates">
-      <section v-for="look in candidates" :key="look.value" class="candidates__item">
-        <h3>{{ L(look.label) }}</h3>
-        <p class="ui-field__hint">{{ L(look.text) }}</p>
-        <div class="compare__box"><iframe :src="frame(look.value)" :title="L(look.label)" loading="lazy"></iframe></div>
-      </section>
-    </div>
-
-    <h2 class="page__subtitle">{{ L('Los aspectos de hoy', 'The looks of today') }}</h2>
-    <div class="looks">
-      <section v-for="look in looks" :key="look.title" class="looks__item ui-root" :data-ui-theme="look.theme" :data-ui-density="look.density">
-        <strong>{{ look.title }}</strong>
-        <p class="ui-field__hint">{{ look.text }}</p>
-        <ui-input :label="L('Tercero', 'Party')" model-value="Ana María Rojas" />
-        <div class="ui-btn-group"><ui-button variant="primary">{{ L('Guardar', 'Save') }}</ui-button><ui-button>{{ L('Cancelar', 'Cancel') }}</ui-button></div>
-        <ui-badge tone="success" :label="L('Activo', 'Active')" />
-        <code class="inline-code">{{ look.code }}</code>
-      </section>
-    </div>
-
     <h2 class="page__subtitle">{{ L('Colores', 'Colors') }}</h2>
-    <p><rich-text :text="L('Los botones llenos usan `--ui-primary-solid`, un verde más oscuro que el de la marca: sobre #00bc7d el texto blanco no se alcanza a leer bien (2.5:1; el mínimo es 4.5:1).', 'Solid buttons use `--ui-primary-solid`, a darker green than the brand’s: on #00bc7d white text is hard to read (2.5:1; the minimum is 4.5:1).')" /></p>
+    <p><rich-text :text="L('Hay dos verdes y ningún otro: `--ui-primary`, #00bc7d, llena los botones y dibuja los bordes; `--ui-primary-soft`, #d0fae5, va detrás de los encabezados y de lo escogido. El texto es blanco sobre el primero, aunque su contraste es bajo (2.5:1; el mínimo es 4.5:1), y oscuro sobre el segundo.', 'There are two greens and no other: `--ui-primary`, #00bc7d, fills buttons and draws borders; `--ui-primary-soft`, #d0fae5, goes behind headings and what is chosen. Text is white on the first, although its contrast is low (2.5:1; the minimum is 4.5:1), and dark on the second.')" /></p>
     <section v-for="family in colors" :key="family.title">
       <h3 class="api__title">{{ family.title }}</h3>
       <ul class="swatches"><li v-for="name in family.names" :key="name" class="swatch"><span class="swatch__color" :style="{ background: `var(--ui-${name})` }"></span><code>--ui-{{ name }}</code></li></ul>
@@ -41,7 +19,7 @@
     </ul>
 
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
-    <p>{{ L('Densa para usuarios expertos, con los atajos escritos en los botones; compacta para la oficina; cómoda para ciudadanos y pantallas táctiles.', 'Dense for power users, with the shortcuts written on the buttons; compact for the office; comfortable for citizens and touch screens.') }}</p>
+    <p>{{ L('Densa por defecto, con los atajos escritos en los botones; compacta, con un poco más de espacio; cómoda para ciudadanos y pantallas táctiles. La barra de arriba y el menú siempre son cómodos.', 'Dense by default, with the shortcuts written on the buttons; compact, with a little more room; comfortable for citizens and touch screens. The top bar and the menu are always comfortable.') }}</p>
     <div class="looks">
       <section v-for="density in ['dense', 'compact', 'comfortable']" :key="density" class="looks__item ui-root" :data-ui-density="density">
         <code class="inline-code">data-ui-density="{{ density }}"</code>
@@ -73,19 +51,8 @@ import { computed } from 'vue';
 import { iconNames, toast } from '@ideal10/stylebook';
 import CodeBlock from '../CodeBlock.vue';
 import RichText from '../RichText.vue';
-import { candidates } from '../looks.js';
-import { L, query } from '../state.js';
+import { L } from '../state.js';
 
-const frame = (value) => {
-  const settings = new URLSearchParams(query.value);
-  settings.set('look', value);
-  return `#/frame/ScreenAms/invoice?${settings}`;
-};
-const looks = computed(() => [
-  { title: 'Financiero', theme: 'financiero', density: 'compact', text: L('El de siempre. No hay que poner nada.', 'The usual one. Nothing to set.'), code: L('(por defecto)', '(default)') },
-  { title: 'AMS', theme: 'ams', density: 'compact', text: L('Office y Admin.', 'Office and Admin.'), code: 'data-ui-theme="ams"' },
-  { title: L('Portal', 'Portal'), theme: 'portal', density: 'comfortable', text: L('Ciudadanos, sitio e ingreso.', 'Citizens, site and sign-in.'), code: 'data-ui-theme="portal"' },
-]);
 const colors = computed(() => [
   { title: L('Marca', 'Brand'), names: ['primary', 'primary-solid', 'primary-hover', 'primary-text', 'primary-soft', 'primary-tint', 'primary-line'] },
   { title: L('Significado', 'Meaning'), names: ['success', 'success-soft', 'warning', 'warning-soft', 'danger', 'danger-soft', 'info', 'info-soft'] },

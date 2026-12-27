@@ -7,11 +7,6 @@
         <a class="top__brand" href="#/"><span class="top__mark">10</span><span><strong>Stylebook</strong><span class="top__version">v{{ version }}</span></span></a>
         <div class="top__search"><ui-menu-search :items="everything" :placeholder="L('Buscar un componente', 'Find a component')" /></div>
         <div class="top__controls">
-          <div class="top__look"><ui-select v-model="settings.look" :aria-label="L('Estilo', 'Style')" :options="looks" /></div>
-          <template v-if="settings.look === '6'">
-            <div class="top__look"><ui-select v-model="settings.title" :aria-label="L('Título', 'Title')" :options="named(titles)" /></div>
-            <div class="top__look"><ui-select v-model="settings.font" :aria-label="L('Letra', 'Font')" :options="named(fonts)" /></div>
-          </template>
           <ui-segmented v-model="settings.thousands" :aria-label="L('Separador de miles', 'Thousands separator')" :options="[{ value: 'comma', label: '1,234.5' }, { value: 'dot', label: '1.234,5' }]" />
           <ui-segmented v-model="settings.density" :aria-label="L('Densidad', 'Density')" :options="[{ value: 'dense', label: L('Densa', 'Dense') }, { value: 'compact', label: L('Compacta', 'Compact') }, { value: 'comfortable', label: L('Cómoda', 'Comfortable') }]" />
           <ui-segmented v-model="settings.mode" :aria-label="L('Modo', 'Mode')" :options="[{ value: 'light', label: L('Claro', 'Light') }, { value: 'dark', label: L('Oscuro', 'Dark') }]" />
@@ -32,11 +27,8 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { version } from '../package.json';
 import Preview from './Preview.vue';
-import { fonts, looks as allLooks, titles } from './looks.js';
 import { entries, groups } from './content/index.js';
 import AmsPage from './pages/AmsPage.vue';
-import BlendPage from './pages/BlendPage.vue';
-import ComparePage from './pages/ComparePage.vue';
 import ClassesPage from './pages/ClassesPage.vue';
 import ComponentPage from './pages/ComponentPage.vue';
 import FinancieroPage from './pages/FinancieroPage.vue';
@@ -50,15 +42,11 @@ const scroller = ref(null);
 
 const frameEntry = computed(() => isFrame.value && entries.some((item) => item.component === route.path[1] && item.examples.some((example) => example.id === route.path[2])));
 const entry = computed(() => (route.path[0] === 'c' ? entries.find((item) => item.component === route.path[1]) : null));
-const page = computed(() => ({ review: ReviewPage, compare: ComparePage, blend: BlendPage }[route.path[0]] || pages[route.path.join('/')]));
-const active = computed(() => (entry.value ? `#/c/${entry.value.component}` : `#/${['review', 'compare', 'blend'].includes(route.path[0]) ? route.path[0] : route.path.join('/')}`));
+const page = computed(() => ({ review: ReviewPage }[route.path[0]] || pages[route.path.join('/')]));
+const active = computed(() => (entry.value ? `#/c/${entry.value.component}` : `#/${route.path.join('/')}`));
 
-const named = (list) => list.map((item) => ({ value: item.value, label: L(item.label) }));
-const looks = computed(() => named(allLooks));
 const menu = computed(() => [
   { label: L('Inicio', 'Start'), icon: 'home', href: '#/' },
-  { label: L('Comparar estilos', 'Compare styles'), icon: 'eye', href: '#/compare' },
-  { label: L('Mezcla de 1 y 2', 'Blend of 1 and 2'), icon: 'star', href: '#/blend' },
   { label: L('Guías', 'Guides'), icon: 'book', children: [
     { label: L('Usarlo en AMS', 'Use it in AMS'), href: '#/guide/ams' },
     { label: L('Usarlo en Financiero', 'Use it in Financiero'), href: '#/guide/financiero' },

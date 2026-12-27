@@ -1,12 +1,12 @@
 /* The stylebook site itself. What it shows comes from the library. */
 body { margin: 0; background: var(--ui-page); }
-/* Three times, to win over the rules of the candidates. */
+/* Three times, to win over the rules of the style. */
 .site .ui-app__main.ui-app__main.ui-app__main { gap: 0; padding: 0; overflow: hidden; }
 .site__scroll { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; background: var(--ui-surface); }
 
 .top { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--ui-line-soft); background: var(--ui-surface); color: var(--ui-text); font-family: var(--ui-font); font-size: 0.8125rem; }
 .top__brand { display: flex; align-items: center; gap: 0.5rem; color: var(--ui-ink); text-decoration: none; font-size: 1rem; }
-.top__mark { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 0.5rem; background: var(--ui-primary-solid); color: #fff; font-weight: 800; font-size: 0.875rem; }
+.top__mark { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 0.5rem; background: var(--ui-primary-solid); color: var(--ui-on-primary); font-weight: 800; font-size: 0.875rem; }
 .top__version { margin-left: 0.375rem; color: var(--ui-subtle); font-size: 0.75rem; }
 .top__search { flex: 0 1 18rem; min-width: 8rem; }
 .top__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-left: auto; }
@@ -92,22 +92,4 @@ body { margin: 0; background: var(--ui-page); }
 .icons__item { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; width: 100%; padding: 0.75rem 0.25rem; border: 1px solid var(--ui-line-soft); border-radius: 0.5rem; background: transparent; color: var(--ui-text); font: inherit; font-size: 0.75rem; cursor: pointer; }
 .icons__item:hover { border-color: var(--ui-primary); background: var(--ui-primary-tint); }
 
-.top__look { width: 12.5rem; }
 .page--full { max-width: none; }
-.compare__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); align-items: end; gap: 0.75rem; max-width: 64rem; }
-.compare { display: grid; align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1rem; }
-.compare__controls--side { margin-bottom: 0.75rem; }
-.blend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr)); gap: 1.25rem; }
-.blend__box { overflow: hidden; border: 1px solid var(--ui-line); border-radius: 0.5rem; }
-.candidates__item .blend__box iframe { max-width: none; }
-.compare__side { min-width: 0; }
-.compare__title { margin: 0 0 0.375rem; font-size: 1rem; font-weight: 600; }
-.compare__title a { color: var(--ui-ink); }
-.compare__box { overflow: hidden; border: 1px solid var(--ui-line); border-radius: 0.5rem; }
-.compare__frame { display: block; height: 900px; border: 0; transform-origin: 0 0; }
-.candidates { display: grid; gap: 1.25rem; }
-.candidates__item h3 { margin: 0; color: var(--ui-ink); font-size: 1rem; }
-.candidates__item h3 a { color: inherit; }
-.candidates__item p { margin: 0.125rem 0 0.5rem; }
-.candidates__item .compare__box { height: 420px; }
-.candidates__item .compare__box iframe { display: block; width: 100%; height: 420px; border: 0; }

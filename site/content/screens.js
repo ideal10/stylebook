@@ -88,7 +88,7 @@ const financieroMenu = (L) => [
   { label: L('Herramientas', 'Tools'), icon: 'calculator', href: '#tools' },
 ];
 const financiero = ({ module, trail, active, actions, plain = false, body }) => `<ui-app-layout${plain ? ' plain' : ''}>
-  <template #navbar="{ toggle }"><ui-navbar menu-toggle help product="IDEAL 10" module="${module}" :trail="${trail}" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Contadora|Accountant»' }" @toggle-menu="toggle"></ui-navbar></template>
+  <template #navbar="{ toggle }"><ui-navbar menu-toggle help logo="/assets/img/logo_ideal.jpeg" home-href="#home" product="IDEAL 10" module="${module}" :trail="${trail}" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Contadora|Accountant»' }" @toggle-menu="toggle"></ui-navbar></template>
   <template #sidebar><ui-sidebar :items="menu" active="${active}"></ui-sidebar></template>
   ${actions ? `<template #toolbar><ui-toolbar :actions="${actions}"><template #end><ui-menu-search :items="[]" placeholder="«Buscar en el menú|Search the menu»"></ui-menu-search><ui-button variant="ghost" icon="star" icon-only label="«Favoritos|Favorites»"></ui-button></template></ui-toolbar></template>` : ''}
   ${body}

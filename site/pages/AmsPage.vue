@@ -17,7 +17,7 @@
       <li><strong>{{ L('Solo con Tailwind (Site, Admin, Counter nuevo):', 'With Tailwind only (Site, Admin, the new Counter):') }}</strong> <rich-text :text="L('`tailwind.css`, después de Tailwind. Funciona igual con el prefijo `tw:` o sin él.', '`tailwind.css`, after Tailwind. It works the same with the `tw:` prefix or without it.')" /></li>
     </ul>
     <code-block :code="styles" />
-    <p>{{ L('Y el aspecto, en la etiqueta html de la vista Blade:', 'And the look, on the html tag of the Blade view:') }}</p>
+    <p>{{ L('Y la densidad, en la etiqueta html de la vista Blade:', 'And the density, on the html tag of the Blade view:') }}</p>
     <code-block :code="html" />
 
     <h2 class="page__subtitle">3. {{ L('Una vez por aplicación', 'Once per app') }}</h2>
@@ -33,7 +33,7 @@
     </ul>
 
     <h2 class="page__subtitle">5. {{ L('Los colores y medidas como utilidades', 'The colors and sizes as utilities') }}</h2>
-    <p>{{ L('Con tailwind.css, el tema agrega utilidades con los mismos valores que usan los componentes, y cambian con el aspecto y el modo oscuro:', 'With tailwind.css, the theme adds utilities with the values the components use, and they change with the look and dark mode:') }}</p>
+    <p>{{ L('Con tailwind.css, el tema agrega utilidades con los mismos valores que usan los componentes, y cambian con la densidad y el modo oscuro:', 'With tailwind.css, the theme adds utilities with the values the components use, and they change with the density and dark mode:') }}</p>
     <code-block :code="utilities" />
   </article>
 </template>
@@ -50,11 +50,11 @@ const styles = computed(() => `/* ${L('Site, Admin o Counter: en su archivo .css
 
 /* ${L('Office: en su archivo .js o .ts, después de Bootstrap', 'Office: in its .js or .ts file, after Bootstrap')} */
 import '@ideal10/stylebook/stylebook.css';`);
-const html = computed(() => `<!-- ${L('Office y Admin', 'Office and Admin')} -->
-<html lang="es" data-ui-theme="ams">
+const html = computed(() => `<!-- ${L('Office y Admin: nada, es lo normal', 'Office and Admin: nothing, it is the default')} -->
+<html lang="es">
 
 <!-- Counter, Site ${L('e ingreso', 'and sign-in')} -->
-<html lang="es" data-ui-theme="portal" data-ui-density="comfortable">`);
+<html lang="es" data-ui-density="comfortable">`);
 const setup = computed(() => `import { Link } from '@inertiajs/vue3';
 import { configure } from '@ideal10/stylebook';
 

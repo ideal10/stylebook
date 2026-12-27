@@ -2,7 +2,7 @@
   <article class="page page--wide">
     <header class="page__head">
       <h1 class="page__title">{{ L('Revisión completa', 'Full review') }}</h1>
-      <p class="page__lead">{{ L('Todos los componentes y todas sus variantes, uno tras otro. Cambie el aspecto, la densidad o el modo arriba y recorra la página.', 'Every component and every variant, one after another. Change the look, the density or the mode above and go down the page.') }}</p>
+      <p class="page__lead">{{ L('Todos los componentes y todas sus variantes, uno tras otro. Cambie la densidad o el modo arriba y recorra la página.', 'Every component and every variant, one after another. Change the density or the mode above and go down the page.') }}</p>
       <ui-segmented :model-value="only" @update:model-value="open" :aria-label="L('Grupo', 'Group')" :options="options" />
     </header>
     <section v-for="group in shown" :key="group.id" class="review">

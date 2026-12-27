@@ -48,10 +48,10 @@ export default [
   {
     component: 'UiPageTitle',
     title: x('Título de la página', 'Page title'),
-    summary: x('El título de una pantalla. Su forma la da el estilo: una franja, una barra verde o una línea.', 'The title of a screen. The style gives its form: a band, a green bar or a line.'),
+    summary: x('El título de una pantalla. Va en una franja verde.', 'The title of a screen. It goes in a green band.'),
     examples: [
       { id: 'plain', title: x('Solo el título', 'Only the title'), template: `<ui-page-title title="«Lista de Predios|Property list»"></ui-page-title>` },
-      { id: 'module', title: x('Con su módulo y su ícono', 'With its module and icon'), note: x('El estilo decide si el módulo va antes del título o en una etiqueta, y si el ícono se ve.', 'The style decides if the module goes before the title or in a tag, and if the icon shows.'), template: `<ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Crear comprobante contable|New accounting voucher»"></ui-page-title>` },
+      { id: 'module', title: x('Con su módulo y su ícono', 'With its module and icon'), note: x('El estilo de hoy no los muestra: el módulo ya lo dice la barra de arriba.', 'The style of today does not show them: the bar above already says the module.'), template: `<ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Crear comprobante contable|New accounting voucher»"></ui-page-title>` },
       { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title kicker="«Contenido|Content»" title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
     ],
   },
@@ -81,7 +81,7 @@ export default [
     examples: [
       {
         id: 'public', title: x('Portal de trámites', 'Citizen portal'),
-        template: `<div data-ui-theme="portal" data-ui-density="comfortable">
+        template: `<div data-ui-density="comfortable">
   <ui-public-navbar name="«Alcaldía de Ejemplo|Example Town Hall»" detail="«Trámites en línea|Online services»" :links="links">
     <ui-button variant="primary" icon="login">«Ingresar|Sign in»</ui-button>
   </ui-public-navbar>
