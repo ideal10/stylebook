@@ -5,8 +5,8 @@ The styles and screen parts of Ideal 10: one set of components for Financiero, A
 - **73 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
 - **Two ways to use them, one build:** `.vue` files with `<script setup>` (AMS), and pages with Vue from a script, the Options API and the template in the page (Financiero).
 - **A Tailwind CSS 4 theme** with the same colors and sizes, for apps that use Tailwind.
-- **Six candidate styles** for the one style AMS and Financiero will share, on whole screens of both apps. Until one is chosen, the three looks of today (Financiero, AMS, portal) stay.
-- **Two densities**, light and dark.
+- **One style** for AMS, Financiero and the portals, shown on whole screens of the apps.
+- **Three densities**, light and dark.
 - **A stylebook site** in Spanish and English: every variant, live, with the code to copy for each app.
 
 [En español](README.es.md)
@@ -19,22 +19,15 @@ It is also published on GitHub Pages after each push to `main` (`.github/workflo
 
 To work on it, with changes showing as you save: `npm install`, then `npm run dev`.
 
-## The six styles
+## The style
 
-In the site, the style selector changes everything, **Screens** shows the real screens of AMS and Financiero, and **Compare styles** puts two side by side. The address keeps the choice, so a link can be shared: `#/compare/ScreenAms/invoice?a=2&b=3`.
+It is the default: there is no attribute to set. It has two greens and no other shade: `#00bc7d`, the primary, and `#d0fae5`, the secondary. Text is white on the first, by choice although its contrast is low (2.5:1; the minimum is 4.5:1), and dark on the second.
 
-Style 6 blends 1 and 2, and still has two things to choose, both on `<html>` next to `data-ui-style="6"`:
+- **Font.** Noto Sans Condensed. The app has to load it for now; `site/font.css` shows how.
+- **Density.** `dense` by default: rows of about 22 px, striped, and the keyboard shortcuts written on the buttons of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`). `data-ui-density="compact"` gives a little more room, and `"comfortable"` is for citizens and touch screens. It goes on `<html>` or on any block, so each user can have their own.
+- **Dark.** The class `dark`, or `data-ui-mode="dark"`, on `<html>` or on any block.
 
-- `data-ui-title`: `band` (default), `tab`, `line`, `module`, `icon` or `inline`.
-- `data-ui-font`: `both` (default), `plex`, `noto` or `inter`. With `both`, the office reads IBM Plex Sans Condensed and the comfortable density and the portal read Noto Sans Condensed. The app has to load the fonts for now; `site/font.css` shows how.
-
-**Blend of 1 and 2** in the site shows them all side by side.
-
-For power users, `data-ui-density="dense"` works over any candidate: rows of about 22 px, striped, and the keyboard shortcuts written on the buttons of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`). Each user can have their own density.
-
-To compare with where each app comes from, the selector also has two baselines: **AMS v0.1.x** and **Financiero master**. They are only in the site (`site/baselines.css`) and are not candidates.
-
-To try one in an app: `<html data-ui-style="2">`. The values are in `src/css/styles.css` and the shapes in `src/css/components/styles.css`. These are provisional: once one is chosen it becomes the default and the attribute goes away.
+The values are in `src/css/tokens.css` and the shapes in `src/css/components/look.css`. The styles it was chosen from are in the history of [docs/HANDOFF.md](docs/HANDOFF.md). `examples/obligaciones-crear.html` is a whole page of Financiero with made-up data, in one file.
 
 ## Use it
 
@@ -71,7 +64,7 @@ const value = ref<number | null>(null);
 </template>
 ```
 
-Once per app: `configure({ locale: 'es', linkComponent: Link })`, so links move with Inertia. The look goes on the `<html>` tag: `data-ui-theme="ams"` or `data-ui-theme="portal"`.
+Once per app: `configure({ locale: 'es', linkComponent: Link })`, so links move with Inertia. Pages for citizens add `data-ui-density="comfortable"` to `<html>`.
 
 ### Financiero: PHP and JS pages
 

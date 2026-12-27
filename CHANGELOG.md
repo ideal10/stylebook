@@ -2,10 +2,12 @@
 
 ## Unreleased
 
-- Six candidate styles for the one style of AMS and Financiero: `data-ui-style="1"` to `"6"`. The looks of today do not change.
-- Style 6 blends 1 and 2, with six page titles (`data-ui-title`) and a choice of condensed fonts (`data-ui-font`).
-- For power users: `data-ui-density="dense"` over any style, and `shortcut` in the actions of `UiToolbar`. `module` and `icon` in `UiPageTitle`.
-- Whole screens of AMS (office, admin, portal) and Financiero in the site, and a page to compare two styles. Two baselines to compare with, only in the site: AMS v0.1.x and Financiero `master`.
+- **Changed: one style, by default.** Two greens, `#00bc7d` and `#d0fae5`, white cards on a gray page, the title in a band, and Noto Sans Condensed, which the app has to load. **An app changes its look when it updates.**
+- **Removed:** `data-ui-theme` with its looks `ams` and `portal`. The attribute does nothing now; citizens' pages keep `data-ui-density="comfortable"`.
+- **Changed:** the default density is the new `dense`. The one of before is `data-ui-density="compact"`, with slightly larger sizes.
+- New variables: `--ui-on-primary`, the text on the primary color, and `--ui-text-up`, added to every text.
+- For the keyboard: `shortcut` in the actions of `UiToolbar`. `module` and `icon` in `UiPageTitle`.
+- Whole screens of AMS (office, admin, portal) and Financiero in the site, and a whole page of Financiero in `examples/`.
 - New: `UiModuleNav`, `UiPageTitle`, `UiRecordCard`, `UiSummary`; lines under a row in `UiTable` (`details`); groups in `UiSidebar`; `row` in `UiModuleCard`; `tall` in `UiAppLayout`; icons and submenus in `UiPublicNavbar`; `format` and `decimals` in stats, details and document headers.
 - Amounts: `configure({ thousands })` sets the comma or the dot, also while typing. `numberLocale` is deprecated.
 - **Changed:** amounts carry a space after the sign, `$ 1,234.50`.
