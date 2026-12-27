@@ -1461,7 +1461,7 @@ function _sfc_render$10(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 const UiField = /* @__PURE__ */ _export_sfc(_sfc_main$10, [["render", _sfc_render$10]]);
-const SCOPES = ["data-ui-style", "data-ui-theme", "data-ui-density", "data-ui-mode", "data-ui-title", "data-ui-font"];
+const SCOPES = ["data-ui-density", "data-ui-mode"];
 const _sfc_main$$ = {
   name: "UiPortal",
   inheritAttrs: false,
@@ -5100,41 +5100,59 @@ const _sfc_main$x = {
 };
 const _hoisted_1$t = { class: "ui-navbar" };
 const _hoisted_2$r = { class: "ui-navbar__start" };
-const _hoisted_3$p = ["src", "alt"];
-const _hoisted_4$k = { class: "ui-navbar__title" };
-const _hoisted_5$e = {
+const _hoisted_3$p = ["title", "aria-label"];
+const _hoisted_4$k = ["src", "alt"];
+const _hoisted_5$e = { class: "ui-navbar__title" };
+const _hoisted_6$c = {
   key: 0,
   class: "ui-navbar__product"
 };
-const _hoisted_6$c = { class: "ui-navbar__heading" };
-const _hoisted_7$8 = { class: "ui-navbar__module" };
-const _hoisted_8$5 = { class: "ui-navbar__end" };
-const _hoisted_9$4 = ["title"];
-const _hoisted_10$1 = ["src"];
-const _hoisted_11$1 = { class: "ui-navbar__text" };
-const _hoisted_12$1 = { class: "ui-navbar__name" };
-const _hoisted_13$1 = { class: "ui-navbar__detail" };
-const _hoisted_14$1 = { class: "ui-navbar__who" };
-const _hoisted_15$1 = { class: "ui-navbar__text ui-navbar__text--end" };
-const _hoisted_16$1 = { class: "ui-navbar__name" };
-const _hoisted_17 = { class: "ui-navbar__detail" };
-const _hoisted_18 = ["aria-expanded", "aria-label", "title"];
-const _hoisted_19 = { class: "ui-menu__heading" };
+const _hoisted_7$8 = { class: "ui-navbar__heading" };
+const _hoisted_8$5 = { class: "ui-navbar__module" };
+const _hoisted_9$4 = { class: "ui-navbar__end" };
+const _hoisted_10$1 = ["title"];
+const _hoisted_11$1 = ["src"];
+const _hoisted_12$1 = { class: "ui-navbar__text" };
+const _hoisted_13$1 = { class: "ui-navbar__name" };
+const _hoisted_14$1 = { class: "ui-navbar__detail" };
+const _hoisted_15$1 = { class: "ui-navbar__who" };
+const _hoisted_16$1 = { class: "ui-navbar__text ui-navbar__text--end" };
+const _hoisted_17 = { class: "ui-navbar__name" };
+const _hoisted_18 = { class: "ui-navbar__detail" };
+const _hoisted_19 = ["aria-expanded", "aria-label", "title"];
+const _hoisted_20 = { class: "ui-menu__heading" };
 function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_breadcrumb = resolveComponent("ui-breadcrumb");
+  const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_avatar = resolveComponent("ui-avatar");
   const _component_ui_dropdown = resolveComponent("ui-dropdown");
   return openBlock(), createElementBlock("header", _hoisted_1$t, [
     createElementVNode("div", _hoisted_2$r, [
-      $props.menuToggle ? (openBlock(), createBlock(_component_ui_button, {
+      $props.menuToggle ? (openBlock(), createElementBlock("button", {
         key: 0,
-        variant: "primary",
-        icon: "menu",
-        "icon-only": "",
-        label: _ctx.t("toggleMenu"),
+        type: "button",
+        class: "ui-btn ui-btn--primary ui-btn--icon ui-navbar__toggle",
+        title: _ctx.t("toggleMenu"),
+        "aria-label": _ctx.t("toggleMenu"),
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("toggle-menu"))
-      }, null, 8, ["label"])) : createCommentVNode("v-if", true),
+      }, [
+        createCommentVNode(" The one of Financiero. Font Awesome Free v7.3.1, https://fontawesome.com/license/free, copyright 2026 Fonticons, Inc. "),
+        _cache[3] || (_cache[3] = createElementVNode(
+          "svg",
+          {
+            class: "ui-icon",
+            xmlns: "http://www.w3.org/2000/svg",
+            viewBox: "0 0 640 640",
+            "aria-hidden": "true",
+            focusable: "false"
+          },
+          [
+            createElementVNode("path", { d: "M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z" })
+          ],
+          -1
+          /* CACHED */
+        ))
+      ], 8, _hoisted_3$p)) : createCommentVNode("v-if", true),
       $props.logo ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.linkTag()), {
         key: 1,
         class: "ui-navbar__home",
@@ -5146,23 +5164,23 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
             class: "ui-navbar__logo",
             src: $props.logo,
             alt: $props.product
-          }, null, 8, _hoisted_3$p)
+          }, null, 8, _hoisted_4$k)
         ]),
         _: 1
         /* STABLE */
       }, 8, ["href", "title"])) : createCommentVNode("v-if", true),
-      createElementVNode("div", _hoisted_4$k, [
+      createElementVNode("div", _hoisted_5$e, [
         $props.module && $props.product ? (openBlock(), createElementBlock(
           "span",
-          _hoisted_5$e,
+          _hoisted_6$c,
           toDisplayString($props.product),
           1
           /* TEXT */
         )) : createCommentVNode("v-if", true),
-        createElementVNode("span", _hoisted_6$c, [
+        createElementVNode("span", _hoisted_7$8, [
           createElementVNode(
             "strong",
-            _hoisted_7$8,
+            _hoisted_8$5,
             toDisplayString($props.module || $props.product),
             1
             /* TEXT */
@@ -5176,7 +5194,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       renderSlot(_ctx.$slots, "start")
     ]),
-    createElementVNode("div", _hoisted_8$5, [
+    createElementVNode("div", _hoisted_9$4, [
       renderSlot(_ctx.$slots, "actions"),
       $props.help ? (openBlock(), createBlock(_component_ui_button, {
         key: 0,
@@ -5190,7 +5208,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
         Fragment,
         { key: 1 },
         [
-          _cache[3] || (_cache[3] = createElementVNode(
+          _cache[4] || (_cache[4] = createElementVNode(
             "span",
             {
               class: "ui-navbar__divider",
@@ -5209,24 +5227,24 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
               class: "ui-navbar__shield",
               src: $props.entity.logo,
               alt: ""
-            }, null, 8, _hoisted_10$1)) : createCommentVNode("v-if", true),
-            createElementVNode("div", _hoisted_11$1, [
+            }, null, 8, _hoisted_11$1)) : createCommentVNode("v-if", true),
+            createElementVNode("div", _hoisted_12$1, [
               createElementVNode(
                 "span",
-                _hoisted_12$1,
+                _hoisted_13$1,
                 toDisplayString($props.entity.name),
                 1
                 /* TEXT */
               ),
               createElementVNode(
                 "span",
-                _hoisted_13$1,
+                _hoisted_14$1,
                 toDisplayString($props.entity.detail),
                 1
                 /* TEXT */
               )
             ])
-          ], 8, _hoisted_9$4)
+          ], 8, _hoisted_10$1)
         ],
         64
         /* STABLE_FRAGMENT */
@@ -5235,7 +5253,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
         Fragment,
         { key: 2 },
         [
-          _cache[4] || (_cache[4] = createElementVNode(
+          _cache[5] || (_cache[5] = createElementVNode(
             "span",
             {
               class: "ui-navbar__divider",
@@ -5245,18 +5263,18 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
             -1
             /* CACHED */
           )),
-          createElementVNode("div", _hoisted_14$1, [
-            createElementVNode("div", _hoisted_15$1, [
+          createElementVNode("div", _hoisted_15$1, [
+            createElementVNode("div", _hoisted_16$1, [
               createElementVNode(
                 "span",
-                _hoisted_16$1,
+                _hoisted_17,
                 toDisplayString($props.user.name),
                 1
                 /* TEXT */
               ),
               createElementVNode(
                 "span",
-                _hoisted_17,
+                _hoisted_18,
                 toDisplayString($props.user.detail),
                 1
                 /* TEXT */
@@ -5280,7 +5298,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
                     name: $props.user.name,
                     src: $props.user.photo || ""
                   }, null, 8, ["name", "src"])
-                ], 8, _hoisted_18)
+                ], 8, _hoisted_19)
               ]),
               _: 2
               /* DYNAMIC */
@@ -5290,7 +5308,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
                 fn: withCtx(() => [
                   createElementVNode(
                     "div",
-                    _hoisted_19,
+                    _hoisted_20,
                     toDisplayString($props.user.note),
                     1
                     /* TEXT */
@@ -7468,7 +7486,6 @@ const _sfc_main$6 = {
 };
 const _hoisted_1$5 = {
   class: "ui-auth",
-  "data-ui-theme": "portal",
   "data-ui-density": "comfortable"
 };
 const _hoisted_2$5 = { class: "ui-auth__card" };
@@ -7866,7 +7883,6 @@ const _sfc_main$2 = {
 };
 const _hoisted_1$1 = {
   class: "ui-portal-page",
-  "data-ui-theme": "portal",
   "data-ui-density": "comfortable"
 };
 const _hoisted_2$1 = {

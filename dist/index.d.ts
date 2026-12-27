@@ -862,9 +862,9 @@ export declare const UiOptionCards: UiComponent<{
 export declare const UiPageTitle: UiComponent<{
   /** The title. */
   title: string;
-  /** The module, before the title: “Accounting - New voucher”. */
+  /** The module of the screen. The style of today does not show it: the bar above already says it. */
   module?: string;
-  /** The icon of the module. Only the styles whose title has one show it. */
+  /** The icon of the module. The style of today does not show it. */
   icon?: string;
   /** A short line above the title. */
   kicker?: string;
