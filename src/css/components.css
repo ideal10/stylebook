@@ -6,5 +6,5 @@
 @import "./components/feedback.css";
 @import "./components/navigation.css";
 @import "./components/layout.css";
-@import "./components/styles.css";
-@import "./components/modes.css";
+@import "./components/look.css";
+@import "./components/dense.css";

@@ -1,5 +1,5 @@
 <template>
-  <div class="ui-portal-page" data-ui-theme="portal" data-ui-density="comfortable">
+  <div class="ui-portal-page" data-ui-density="comfortable">
     <slot name="navbar" />
     <section v-if="title" class="ui-portal-page__hero"><div class="ui-portal-page__inner"><p v-if="kicker" class="ui-portal-page__kicker">{{ kicker }}</p><h1 class="ui-portal-page__title">{{ title }}</h1><p v-if="lead" class="ui-portal-page__lead">{{ lead }}</p><slot name="hero" /></div></section>
     <main class="ui-portal-page__inner ui-portal-page__main"><slot /></main>

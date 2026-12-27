@@ -7,74 +7,86 @@
  *
  * The names start with --ui- because Financiero already defines
  * --color-primary, --color-success and others with its own meaning.
+ *
+ * There is one style. How it came to be is in docs/HANDOFF.md.
  */
-:root,
-[data-ui-theme="financiero"] {
-  /* Brand. `primary` is the Ideal 10 green: accents, borders, focus. Solid
-     buttons use `primary-solid`, the nearest green on which white text meets
-     WCAG AA (4.5:1); on #00bc7d it only reaches 2.5:1. */
+:root {
+  /* Brand: two greens and no other shade. #00bc7d, the primary, fills buttons and draws
+     borders; #d0fae5, the secondary, is behind headings and what is chosen. Text on the
+     primary is white, as in Financiero and by choice, although its contrast is low (2.5:1;
+     the minimum is 4.5:1). On the secondary, and where a text could be green, it is ink. */
   --ui-primary: #00bc7d;
-  --ui-primary-solid: #00855a;
-  --ui-primary-hover: #006e4a;
-  --ui-primary-text: #007a55;
-  --ui-primary-strong: #006e4a;
+  --ui-primary-solid: #00bc7d;
+  --ui-primary-hover: #d0fae5;
+  --ui-on-primary: #ffffff;
+  --ui-primary-text: #0f172a;
+  --ui-primary-strong: #0f172a;
   --ui-primary-soft: #d0fae5;
-  --ui-primary-tint: #effbf5;
-  --ui-primary-soft-hover: #b5f2d6;
-  --ui-primary-line: #a4e8cb;
+  --ui-primary-tint: #d0fae5;
+  --ui-primary-soft-hover: #d0fae5;
+  --ui-primary-line: #00bc7d;
+  --ui-halo: var(--ui-primary-soft);
 
-  --ui-danger: #dc3545;
-  --ui-danger-hover: #b30a0a;
-  --ui-danger-text: #b3261e;
-  --ui-danger-soft: #fdecea;
-  --ui-danger-line: #f5c2c0;
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
+  --ui-danger-text: #b91c1c;
+  --ui-danger-soft: #fef2f2;
+  --ui-danger-line: #fecaca;
 
-  --ui-warning: #f8ba00;
-  --ui-warning-hover: #eeb302;
-  --ui-warning-text: #7a5800;
-  --ui-warning-soft: #fff8e1;
-  --ui-warning-line: #ffe08a;
+  --ui-warning: #f59e0b;
+  --ui-warning-hover: #d97706;
+  --ui-warning-text: #92400e;
+  --ui-warning-soft: #fffbeb;
+  --ui-warning-line: #fde68a;
 
-  --ui-info: #004aad;
-  --ui-info-hover: #003a88;
-  --ui-info-text: #1a4fbf;
-  --ui-info-soft: #e8f0fe;
-  --ui-info-line: #a4c2f4;
+  --ui-info: #1d4ed8;
+  --ui-info-hover: #1e40af;
+  --ui-info-text: #1d4ed8;
+  --ui-info-soft: #eff6ff;
+  --ui-info-line: #bfdbfe;
 
-  --ui-success: #009966;
-  --ui-success-solid: #00804f;
-  --ui-success-text: #137333;
-  --ui-success-soft: #e6f4ea;
-  --ui-success-line: #a8dab5;
+  --ui-success: #00bc7d;
+  --ui-success-solid: #00bc7d;
+  --ui-success-text: #0f172a;
+  --ui-success-soft: #d0fae5;
+  --ui-success-line: #00bc7d;
 
-  /* Neutrals: the slate scale the new screens already use. */
-  --ui-ink: #1d293d;
-  --ui-text: #314158;
-  --ui-muted: #45556c;
-  --ui-subtle: #62748e;
-  --ui-control-line: #90a1b9;
-  --ui-line: #cad5e2;
-  --ui-line-soft: #e2e8f0;
+  /* Neutrals: the slate scale, on a gray page. */
+  --ui-ink: #0f172a;
+  --ui-text: #334155;
+  --ui-muted: #475569;
+  --ui-subtle: #64748b;
+  --ui-control-line: #94a3b8;
+  --ui-line: #dde2ea;
+  --ui-line-soft: #e8ecf2;
   --ui-surface: #ffffff;
   --ui-sunken: #f8fafc;
   --ui-neutral-soft: #f1f5f9;
-  --ui-page: #eef1f5;
+  --ui-page: #eeeeee;
   --ui-inverse: #0f172a;
   --ui-overlay: rgba(15, 23, 42, 0.45);
   --ui-wash: rgba(15, 23, 42, 0.08);
   --ui-veil: rgba(255, 255, 255, 0.45);
 
   /* Table headings. */
-  --ui-head-bg: var(--ui-primary-soft);
-  --ui-head-text: var(--ui-muted);
-  --ui-head-line: var(--ui-primary-line);
+  --ui-head-bg: #d0fae5;
+  --ui-head-text: #0f172a;
+  --ui-head-line: #00bc7d;
   --ui-head-case: none;
   --ui-head-tracking: 0;
 
-  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  /* The page has to load Noto Sans Condensed; site/font.css shows how. */
+  --ui-font: "Noto Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Every text is this much larger than its density says. The few that do not follow --ui-text-* add it too. */
+  --ui-text-up: 1.5px;
 
-  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ui-radius-sm: 0.25rem;
+  --ui-radius: 0.4375rem;
+  --ui-radius-lg: 0.5625rem;
+  --ui-radius-xl: 0.5625rem;
+
+  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
   --ui-shadow-pop: 0 10px 30px rgba(15, 23, 42, 0.14);
   --ui-shadow-modal: 0 20px 45px -12px rgba(15, 23, 42, 0.35);
 
@@ -88,90 +100,102 @@
 }
 
 /*
- * Density. Compact is the default: the office screens are dense and used all
- * day. Put data-ui-density="comfortable" (modes.css) on <html> or on any
- * block for public pages and touch screens.
+ * Density. Dense is the default: who works here all day knows the screen and uses the
+ * keyboard. `compact` leaves a little more room. data-ui-density="comfortable" is for
+ * public pages and touch screens. Each goes on <html> or on any block.
  */
 :root,
-[data-ui-density="compact"] {
-  --ui-control-h: 1.875rem;
+[data-ui-density="dense"] {
+  --ui-control-h: 1.625rem;
   --ui-control-h-sm: 1.5rem;
-  --ui-control-h-lg: 2.25rem;
+  --ui-control-h-lg: 1.875rem;
+  --ui-control-px: 0.4375rem;
+  --ui-text-xs: calc(0.6875rem + var(--ui-text-up));
+  --ui-text-sm: calc(0.75rem + var(--ui-text-up));
+  --ui-text-base: calc(0.8125rem + var(--ui-text-up));
+  --ui-text-lg: calc(0.84375rem + var(--ui-text-up));
+  --ui-text-xl: calc(1rem + var(--ui-text-up));
+  --ui-gap: 0.375rem;
+  --ui-pad: 0.5rem;
+  --ui-cell-y: 0.0625rem;
+  --ui-cell-x: 0.4375rem;
+}
+[data-ui-density="compact"] {
+  --ui-control-h: 1.9375rem;
+  --ui-control-h-sm: 1.5625rem;
+  --ui-control-h-lg: 2.3125rem;
   --ui-control-px: 0.625rem;
-  --ui-text-xs: 0.6875rem;
-  --ui-text-sm: 0.75rem;
-  --ui-text-base: 0.8125rem;
-  --ui-text-lg: 0.9375rem;
-  --ui-text-xl: 1.25rem;
-  --ui-gap: 0.5rem;
-  --ui-pad: 0.75rem;
-  --ui-cell-y: 0.3rem;
-  --ui-cell-x: 0.5rem;
-  --ui-radius-sm: 0.25rem;
-  --ui-radius: 0.375rem;
-  --ui-radius-lg: 0.5rem;
-  --ui-radius-xl: 0.625rem;
+  --ui-text-xs: calc(0.71875rem + var(--ui-text-up));
+  --ui-text-sm: calc(0.78125rem + var(--ui-text-up));
+  --ui-text-base: calc(0.84375rem + var(--ui-text-up));
+  --ui-text-lg: calc(0.9375rem + var(--ui-text-up));
+  --ui-text-xl: calc(1.1875rem + var(--ui-text-up));
+  --ui-gap: 0.5625rem;
+  --ui-pad: 0.8125rem;
+  --ui-cell-y: 0.21875rem;
+  --ui-cell-x: 0.5625rem;
+}
+/* The bars and the menu always have this room, whatever the density of the page. */
+[data-ui-density="comfortable"],
+:root :is(.ui-navbar, .ui-module-nav, .ui-sidebar) {
+  --ui-control-h: 2.5rem;
+  --ui-control-h-sm: 2rem;
+  --ui-control-h-lg: 3rem;
+  --ui-control-px: 0.875rem;
+  --ui-text-xs: calc(0.75rem + var(--ui-text-up));
+  --ui-text-sm: calc(0.8125rem + var(--ui-text-up));
+  --ui-text-base: calc(0.9375rem + var(--ui-text-up));
+  --ui-text-lg: calc(1.0625rem + var(--ui-text-up));
+  --ui-text-xl: calc(1.5rem + var(--ui-text-up));
+  --ui-gap: 0.875rem;
+  --ui-pad: 1.25rem;
+  --ui-cell-y: 0.625rem;
+  --ui-cell-x: 0.875rem;
 }
 
 /*
- * Looks. With no data-ui-theme the components look like Financiero. The other
- * two are the ones AMS uses: `ams` for Office and Admin, `portal` for the
- * Counter, the site and the sign-in pages (use it with comfortable density).
- * Both expect the page to load Inter; without it the system font is used.
+ * Dark: the `.dark` class AMS's Admin and site use, or data-ui-mode="dark" on any
+ * block. The same two greens: the secondary goes to the text, and the fills are gray.
  */
-[data-ui-theme="ams"],
-[data-ui-theme="portal"] {
-  --ui-primary: #10b981;
-  --ui-primary-solid: #047857;
-  --ui-primary-hover: #065f46;
-  --ui-primary-text: #047857;
-  --ui-primary-strong: #065f46;
-  --ui-primary-soft: #d1fae5;
-  --ui-primary-tint: #ecfdf5;
-  --ui-primary-soft-hover: #a7f3d0;
-  --ui-primary-line: #a7f3d0;
-  --ui-danger: #dc2626;
-  --ui-danger-hover: #b91c1c;
-  --ui-danger-text: #b91c1c;
-  --ui-danger-soft: #fef2f2;
-  --ui-danger-line: #fecaca;
-  --ui-warning-soft: #fffbeb;
-  --ui-warning-line: #fde68a;
-  --ui-warning-text: #92400e;
-  --ui-warning: #f59e0b;
-  --ui-warning-hover: #d97706;
-  --ui-info: #1d4ed8;
-  --ui-info-hover: #1e40af;
-  --ui-info-text: #1d4ed8;
-  --ui-info-soft: #eff6ff;
-  --ui-info-line: #bfdbfe;
-  --ui-success: #059669;
-  --ui-success-solid: #047857;
-  --ui-success-text: #065f46;
-  --ui-success-soft: #ecfdf5;
-  --ui-success-line: #a7f3d0;
-  --ui-ink: #0f172a;
-  --ui-text: #334155;
-  --ui-muted: #475569;
-  --ui-subtle: #64748b;
-  --ui-control-line: #94a3b8;
-  --ui-line: #dde2ea;
-  --ui-line-soft: #e2e8f0;
-  --ui-page: #f1f5f9;
-  --ui-head-bg: #f8fafc;
-  --ui-head-text: #475569;
-  --ui-head-line: #dde2ea;
-  --ui-head-case: uppercase;
-  --ui-head-tracking: 0.04em;
-  --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ui-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
-  --ui-radius-sm: 0.375rem;
-  --ui-radius: 0.5rem;
-  --ui-radius-lg: 0.75rem;
-  --ui-radius-xl: 0.75rem;
-}
-[data-ui-theme="portal"] {
-  --ui-radius: 0.625rem;
-  --ui-radius-lg: 1rem;
-  --ui-radius-xl: 1.25rem;
+.dark,
+[data-ui-mode="dark"] {
+  color-scheme: dark;
+  --ui-primary-text: #d0fae5;
+  --ui-primary-strong: #d0fae5;
+  --ui-primary-soft: #334155;
+  --ui-primary-tint: #1e293b;
+  --ui-primary-soft-hover: #475569;
+  --ui-danger-text: #fca5a5;
+  --ui-danger-soft: #3f1518;
+  --ui-danger-line: #7f1d1d;
+  --ui-warning-text: #fcd34d;
+  --ui-warning-soft: #382a08;
+  --ui-warning-line: #78560b;
+  --ui-info: #2563eb;
+  --ui-info-hover: #1d4ed8;
+  --ui-info-text: #93c5fd;
+  --ui-info-soft: #14264d;
+  --ui-info-line: #1e40af;
+  --ui-success-text: #d0fae5;
+  --ui-success-soft: #1e293b;
+  --ui-ink: #f8fafc;
+  --ui-text: #e2e8f0;
+  --ui-muted: #cbd5e1;
+  --ui-subtle: #94a3b8;
+  --ui-control-line: #64748b;
+  --ui-line: #334155;
+  --ui-line-soft: #1e293b;
+  --ui-surface: #0f172a;
+  --ui-sunken: #131e33;
+  --ui-neutral-soft: #1e293b;
+  --ui-page: #020617;
+  --ui-inverse: #1e293b;
+  --ui-overlay: rgba(2, 6, 23, 0.7);
+  --ui-wash: rgba(226, 232, 240, 0.12);
+  --ui-veil: rgba(2, 6, 23, 0.45);
+  --ui-head-bg: #1e293b;
+  --ui-head-text: #cbd5e1;
+  --ui-head-line: #334155;
+  --ui-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --ui-halo: var(--ui-primary-soft);
 }

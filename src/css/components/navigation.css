@@ -6,14 +6,14 @@
 .ui-navbar__home { @apply flex shrink-0 items-center; text-decoration: none; }
 .ui-navbar__logo { display: block; width: auto; height: 2.5rem; }
 .ui-navbar__title { @apply flex min-w-0 flex-col; line-height: 1.2; }
-.ui-navbar__product { @apply font-semibold text-subtle; font-size: 0.7rem; letter-spacing: 0.06em; }
+.ui-navbar__product { @apply font-semibold text-subtle; font-size: calc(0.7rem + var(--ui-text-up)); letter-spacing: 0.06em; }
 .ui-navbar__heading { @apply flex min-w-0 items-baseline gap-2 whitespace-nowrap; font-size: inherit; }
-.ui-navbar__module { @apply shrink-0 font-bold text-ink; font-size: 1.1rem; }
+.ui-navbar__module { @apply shrink-0 font-bold text-ink; font-size: calc(1.1rem + var(--ui-text-up)); }
 .ui-navbar__who { @apply flex min-w-0 items-center gap-2; }
 .ui-navbar__text { @apply flex min-w-0 flex-col; line-height: 1.25; }
 .ui-navbar__text--end { @apply items-end; }
-.ui-navbar__name { @apply truncate font-semibold text-ink; max-width: 16rem; font-size: 0.8125rem; }
-.ui-navbar__detail { @apply truncate text-subtle; max-width: 16rem; font-size: 0.75rem; }
+.ui-navbar__name { @apply truncate font-semibold text-ink; max-width: 16rem; font-size: calc(0.8125rem + var(--ui-text-up)); }
+.ui-navbar__detail { @apply truncate text-subtle; max-width: 16rem; font-size: calc(0.75rem + var(--ui-text-up)); }
 .ui-navbar__shield { width: auto; height: 2.25rem; }
 .ui-navbar__divider { @apply shrink-0 bg-line-soft; width: 1px; height: 2rem; }
 .ui-navbar__user { @apply inline-flex rounded-full border-0 bg-transparent p-0; margin: 0; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; }
@@ -105,14 +105,14 @@
 .ui-public-nav__inner { @apply mx-auto flex items-center justify-between gap-4 px-4; max-width: 72rem; min-height: 4rem; }
 .ui-public-nav__brand { @apply flex min-w-0 items-center gap-3 text-ink; text-decoration: none; }
 .ui-public-nav__logo { width: auto; height: 2.5rem; }
-.ui-public-nav__name { @apply block font-bold text-ink; font-size: 1rem; line-height: 1.2; }
+.ui-public-nav__name { @apply block font-bold text-ink; font-size: calc(1rem + var(--ui-text-up)); line-height: 1.2; }
 .ui-public-nav__detail { @apply block text-note text-subtle; }
 .ui-public-nav__menu { @apply flex items-center gap-1; }
 .ui-public-nav__link { @apply inline-flex items-center gap-1.5 rounded-control border-0 bg-transparent px-3 py-2 font-ui text-body font-medium text-muted; margin: 0; cursor: pointer; text-decoration: none; }
 .ui-public-nav__link:hover { @apply bg-primary-tint text-primary-text; }
 .ui-public-nav__link:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
 .ui-public-nav__link--active { @apply font-semibold text-primary-text; }
-[data-ui-style] .ui-public-nav__link--active { @apply rounded-none; box-shadow: inset 0 -2px 0 var(--ui-primary-solid); }
+:root .ui-public-nav__link--active { @apply rounded-none; box-shadow: inset 0 -2px 0 var(--ui-primary-solid); }
 .ui-public-nav__toggle { display: none; }
 @media (max-width: 800px) {
   .ui-public-nav__inner { @apply flex-wrap py-2; }
@@ -124,15 +124,15 @@
 .ui-footer__inner { @apply mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-4; max-width: 72rem; }
 .ui-footer__links { @apply flex flex-wrap gap-x-4 gap-y-1; }
 .ui-footer__text { @apply text-note; margin: 0; }
-.ui-public-nav__mark { @apply inline-flex shrink-0 items-center justify-center rounded-control bg-primary-solid text-white; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
+.ui-public-nav__mark { @apply inline-flex shrink-0 items-center justify-center rounded-control bg-primary-solid text-(--ui-on-primary); width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
 .ui-public-nav__title { @apply min-w-0; font-size: inherit; }
 .ui-sidebar__group { @apply block px-2 pt-3 pb-1 text-caption font-semibold tracking-wide text-subtle uppercase; }
 
 /* ---- Navbar with the menu on top (AMS) --------------------------------------------------------------------------- */
 .ui-module-nav { @apply flex shrink-0 items-center gap-1 border-b border-line-soft bg-surface px-3 text-body text-copy; min-height: 3.25rem; z-index: var(--ui-z-header); }
 .ui-module-nav__brand { @apply flex shrink-0 items-center gap-2 pr-2 text-ink; text-decoration: none; }
-.ui-module-nav__mark { @apply inline-flex items-center justify-center rounded-control font-bold text-white; width: 1.875rem; height: 1.875rem; font-size: 0.9375rem; background: linear-gradient(135deg, var(--ui-primary-solid), var(--ui-primary-hover)); }
-.ui-module-nav__name { @apply font-bold; font-size: 1rem; }
+.ui-module-nav__mark { @apply inline-flex items-center justify-center rounded-control font-bold text-(--ui-on-primary); width: 1.875rem; height: 1.875rem; font-size: 0.9375rem; background: linear-gradient(135deg, var(--ui-primary-solid), var(--ui-primary-hover)); }
+.ui-module-nav__name { @apply font-bold; font-size: calc(1rem + var(--ui-text-up)); }
 .ui-module-nav__area { @apply relative min-w-0 flex-1 self-stretch overflow-hidden; }
 .ui-module-nav__list { @apply flex h-full items-center gap-0.5; margin: 0; padding: 0; list-style: none; }
 .ui-module-nav__ruler { @apply invisible absolute top-0 left-0; width: max-content; pointer-events: none; }

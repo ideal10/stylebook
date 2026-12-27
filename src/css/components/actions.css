@@ -39,8 +39,8 @@
 .ui-btn .ui-icon { width: 1.35em; height: 1.35em; }
 
 .ui-btn--primary {
-  --btn-bg: var(--ui-primary-solid); --btn-fg: #fff; --btn-line: var(--ui-primary-solid);
-  --btn-bg-hover: var(--ui-primary-hover); --btn-fg-hover: #fff; --btn-line-hover: var(--ui-primary-hover);
+  --btn-bg: var(--ui-primary-solid); --btn-fg: var(--ui-on-primary); --btn-line: var(--ui-primary-solid);
+  --btn-bg-hover: var(--ui-primary-hover); --btn-fg-hover: var(--ui-on-primary); --btn-line-hover: var(--ui-primary-hover);
 }
 .ui-btn--soft {
   --btn-bg: var(--ui-primary-soft); --btn-fg: var(--ui-primary-strong); --btn-line: transparent;

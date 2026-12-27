@@ -3,10 +3,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mount, settle, unmountAll } from './helpers.js';
 
 const read = (file) => fs.readFileSync(`src/css/${file}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-/** The variables of every rule one of whose selectors is asked for, in the order of the sheets. */
+/** The variables of every rule one of whose selectors is asked for, in the order of the sheet. */
 function values(...asked) {
   const found = {};
-  [...`${read('tokens.css')}${read('styles.css')}${read('modes.css')}`.matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selectors, body]) => {
+  [...read('tokens.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selectors, body]) => {
     if (selectors.split(',').some((selector) => asked.includes(selector.trim()))) {
       [...body.matchAll(/(--ui-[\w-]+):\s*([^;]+);/g)].forEach(([, name, value]) => { found[name.slice(5)] = value.trim(); });
     }
@@ -23,45 +23,50 @@ const contrast = (one, other) => {
 };
 
 const pairs = [
-  ['#ffffff', 'primary-solid'], ['#ffffff', 'primary-hover'],
+  /* The hovered main button is light: its text is ink, set in components/look.css. */
+  ['#0f172a', 'primary-hover'],
   ['ink', 'surface'], ['text', 'surface'], ['muted', 'surface'], ['subtle', 'surface'], ['subtle', 'sunken'], ['muted', 'page'], ['muted', 'neutral-soft'],
   ['head-text', 'head-bg'], ['primary-strong', 'primary-soft'], ['primary-strong', 'primary-tint'], ['primary-text', 'surface'], ['primary-text', 'primary-tint'],
   ['success-text', 'success-soft'], ['warning-text', 'warning-soft'], ['danger-text', 'danger-soft'], ['info-text', 'info-soft'],
 ];
+const modes = [['light', []], ['dark', ['[data-ui-mode="dark"]']]];
 
-describe.each(['1', '2', '3', '4', '5', '6'])('style %s', (style) => {
-  it.each(['light', 'dark'])('can be read in %s', (mode) => {
-    const found = values(':root', '[data-ui-style]', `[data-ui-style="${style}"]`, ...(mode === 'dark' ? ['[data-ui-mode="dark"]'] : []));
+describe('the style', () => {
+  it.each(modes)('can be read in %s', (_mode, more) => {
+    const found = values(':root', ...more);
     const color = (name) => (name.startsWith('#') ? name : found[name]);
     expect(pairs.map(([text, back]) => [`${text} on ${back}`, contrast(color(text), color(back))]).filter(([, ratio]) => ratio < 4.5)).toEqual([]);
   });
-});
 
-describe('the font of style 6', () => {
-  /* The last rule that applies wins: they all weigh the same or come in order of weight. */
-  const fontOf = (...asked) => values(...asked).font;
-  it('is Plex for who works all day and Noto for the rest', () => {
-    expect(fontOf('[data-ui-style="6"]')).toBe('var(--ui-font-plex)');
-    expect(fontOf('[data-ui-style="6"]', '[data-ui-style="6"] [data-ui-density="comfortable"]')).toBe('var(--ui-font-noto)');
-    expect(fontOf('[data-ui-style="6"]', '[data-ui-style="6"] [data-ui-density="comfortable"]', '[data-ui-style="6"][data-ui-font="plex"] [data-ui-density]')).toBe('var(--ui-font-plex)');
+  it.each(modes)('writes in white on its primary in %s, by choice', (_mode, more) => {
+    const found = values(':root', ...more);
+    expect([found['on-primary'], found['primary-solid']]).toEqual(['#ffffff', '#00bc7d']);
+  });
+
+  const greens = ['#00bc7d', '#d0fae5'];
+  const isGreen = (hex) => { const [r, g, b] = hex.match(/[\da-f]{2}/gi).map((part) => parseInt(part, 16)); return g > r + 8 && g > b + 8; };
+  it.each(modes)('has two greens and no other in %s', (_mode, more) => {
+    expect(Object.entries(values(':root', ...more)).filter(([, value]) => /^#[\da-f]{6}$/i.test(value) && isGreen(value) && !greens.includes(value))).toEqual([]);
   });
 });
 
-describe('the dense density', () => {
-  it.each(['1', '2', '3', '4', '5', '6'])('takes less room than style %s and keeps its text readable', (style) => {
-    const own = values(':root', '[data-ui-style]', `[data-ui-style="${style}"]`);
-    const dense = values('[data-ui-density="dense"]');
-    ['control-h', 'cell-y', 'pad', 'gap'].forEach((name) => expect([name, parseFloat(dense[name]) < parseFloat(own[name])]).toEqual([name, true]));
-    expect(parseFloat(dense['text-base'])).toBeGreaterThanOrEqual(0.8125);
-    expect(parseFloat(dense['control-h-sm'])).toBeGreaterThanOrEqual(1.5);
+describe('the densities', () => {
+  const rem = (value) => parseFloat(value.replace('calc(', ''));
+  it('go from less to more room, and the dense one, the default, keeps its text readable', () => {
+    const [dense, compact, comfortable] = [values(':root'), values('[data-ui-density="compact"]'), values('[data-ui-density="comfortable"]')];
+    ['control-h', 'cell-y', 'pad', 'gap', 'text-base'].forEach((name) => {
+      expect([name, rem(dense[name]) < rem(compact[name]), rem(compact[name]) < rem(comfortable[name])]).toEqual([name, true, true]);
+    });
+    expect(rem(dense['text-base'])).toBeGreaterThanOrEqual(0.8125);
+    expect(rem(dense['control-h-sm'])).toBeGreaterThanOrEqual(1.5);
   });
 });
 
-describe('the scope of a style', () => {
+describe('the scope of a density', () => {
   afterEach(unmountAll);
   it('goes with what is drawn at the end of the page', async () => {
-    mount('<div data-ui-style="3"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
+    mount('<div data-ui-density="comfortable"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
     await settle();
-    expect(document.querySelector('.ui-portal').getAttribute('data-ui-style')).toBe('3');
+    expect(document.querySelector('.ui-portal').getAttribute('data-ui-density')).toBe('comfortable');
   });
 });

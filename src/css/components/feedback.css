@@ -46,7 +46,7 @@
 
 .ui-confirm { @apply flex flex-col items-center gap-2 px-5 pt-5 pb-4 text-center; }
 .ui-confirm__icon { @apply inline-flex items-center justify-center rounded-full; width: 3.25rem; height: 3.25rem; font-size: 1.5rem; color: var(--tone-fg); background-color: var(--tone-bg); border: 1px solid var(--tone-line); }
-.ui-confirm__title { @apply font-semibold text-ink; margin: 0.25rem 0 0; font-size: 1.125rem; line-height: 1.35; }
+.ui-confirm__title { @apply font-semibold text-ink; margin: 0.25rem 0 0; font-size: calc(1.125rem + var(--ui-text-up)); line-height: 1.35; }
 .ui-confirm__message { @apply text-body text-muted; margin: 0; white-space: pre-line; }
 .ui-confirm__actions { @apply flex flex-wrap justify-center gap-2 pt-2; }
 

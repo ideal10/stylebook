@@ -1,0 +1,73 @@
+/*
+ * The shapes of the style: title, button bar, menus and cards. Its values are in
+ * ../tokens.css. `:root` is there so that these rules win over those of each component.
+ */
+:root .ui-table__td { vertical-align: middle; }
+:root .ui-table__body > .ui-table__row--selected { background-color: var(--ui-primary-tint); }
+:root .ui-toolbar__end { @apply min-w-0 justify-end; flex: 1 1 11rem; }
+:root .ui-toolbar__end > .ui-menu-search { @apply min-w-0; }
+@media (min-width: 801px) {
+  :root .ui-public-nav__menu { flex: 1; }
+  :root .ui-public-nav__menu > :last-child:not(.ui-public-nav__link) { @apply ml-auto; }
+}
+
+/* White cards straight on the page, underlined tabs, and the buttons in a white strip. */
+:root .ui-app__content { @apply rounded-none bg-transparent p-0; box-shadow: none; }
+:root .ui-filters { @apply rounded-panel border border-line bg-surface px-pad pt-pad shadow-card; }
+:root .ui-filters__edge { border-top-color: transparent; }
+:root .ui-tabs__tab { border-bottom-width: 2px; }
+:root .ui-tabs__tab--active { background-color: transparent; }
+:root .ui-panel__title > .ui-icon { @apply text-primary-solid; }
+:root .ui-details__term { @apply text-note font-medium normal-case; letter-spacing: 0; }
+:root .ui-app__main > .ui-toolbar { @apply rounded-none border-b border-line; box-shadow: none; }
+:root .ui-doc { border-top-width: 3px; }
+:root .ui-panel__title { @apply text-primary-strong; }
+
+/* The title: a green band with a bar, without the module, which the bar above already says. */
+:root .ui-title { @apply rounded-panel bg-primary-soft py-1 pr-3 pl-4; box-shadow: inset 5px 0 0 var(--ui-primary-solid); }
+:root .ui-title__heading { @apply text-primary-strong; padding-left: 0; }
+:root .ui-title__heading::before { content: none; }
+:root .ui-title__module { display: none; }
+/* Only its two greens: a hover that is not the active one is gray, and nothing fades from one green to another. */
+:root :is(.ui-sidebar__link:not(.ui-sidebar__link--active), .ui-module-nav__link:not(.ui-module-nav__link--active)):hover { @apply bg-neutral-soft; }
+:root .ui-btn--primary { --btn-fg-hover: #0f172a; --btn-line-hover: var(--ui-primary); }
+:root .ui-btn--soft { --btn-line-hover: var(--ui-primary); }
+:root .ui-calendar__move:hover:not(:disabled) { @apply bg-primary-solid; }
+:root .ui-module-nav__mark { background: var(--ui-primary-solid); }
+:root .ui-auth__kicker { color: #d0fae5; }
+:root .ui-message__code { @apply text-ink; }
+/* The gray of the small texts is too light on the secondary green. */
+:root :is(.ui-table__row--selected, .ui-table__row--clickable:hover, .ui-summary__item--strong, .ui-title, .ui-steps__item--current, .ui-option-card--active) { --ui-subtle: var(--ui-muted); }
+/* The bars and the menu: the room they have when comfortable, over the dense shapes. */
+:root .ui-app .ui-navbar { height: var(--ui-navbar-h, 3.375rem); }
+:root .ui-navbar .ui-navbar__logo { height: 42px; }
+:root .ui-navbar .ui-navbar__shield { height: 2.25rem; }
+:root .ui-navbar .ui-navbar__divider { height: 2rem; }
+:root .ui-app .ui-module-nav:not(.ui-module-nav--compact) { min-height: 3.25rem; }
+:root .ui-sidebar .ui-sidebar__link { @apply py-1.5; }
+/* The gray page shows around and between the cards. */
+:root .ui-app .ui-app__main { @apply gap-3 p-4; }
+:root .ui-app .ui-app__main > .ui-toolbar { @apply -mx-4 -mt-4 px-4 py-1.5; }
+:root .ui-app :is(.ui-app__content, .ui-page, .ui-page__body) { @apply gap-3; }
+/* The pages have a card of their own, away from the edges of the window. */
+:root .ui-pagination { @apply rounded-panel bg-surface px-4 py-2; }
+:root .ui-app .ui-pagination { @apply mx-2 mb-2; }
+/* What is written straight on the page: a darker gray, and the tabs and the legend on a card. */
+:root .ui-page__results > .ui-legend { @apply rounded-panel bg-surface px-3 py-1; }
+:root :is(.ui-app__main, .ui-portal-page) .ui-tabs__list:not(.ui-panel *) { @apply rounded-panel bg-surface px-2; }
+:root :is(.ui-app__main, .ui-portal-page) :is(.ui-page__title, .ui-field__hint, .ui-breadcrumb):not(:is(.ui-panel, .ui-title, .ui-filters, .ui-doc, .ui-navbar, .ui-public-navbar, .ui-field) *),
+:root .ui-message:not(.ui-message--inline) > :is(.ui-message__code, .ui-message__title, .ui-message__text) { --ui-subtle: var(--ui-muted); }
+@media (max-width: 640px) {
+  :root .ui-app .ui-app__main { @apply p-2.5; }
+  :root .ui-app .ui-app__main > .ui-toolbar { @apply -mx-2.5 -mt-2.5 px-2.5; }
+  :root .ui-app .ui-pagination { @apply mx-0 mb-1; }
+}
+/* The action buttons, and the search beside them: 4px taller than the dense controls. */
+:root .ui-toolbar { --ui-control-h: 1.875rem; }
+/* The button that folds the menu: the same as in the top bar of Financiero, white icon included. */
+:root .ui-navbar .ui-navbar__toggle { width: auto; height: auto; padding: 0.18rem 0.2rem; border-radius: 5px; --btn-fg: #fff; --btn-fg-hover: #45556c; --btn-bg-hover: #d0fae5; }
+:root .ui-navbar .ui-navbar__toggle > .ui-icon { width: 1.2rem; height: 1.4rem; margin-inline: 0.3rem; }
+/* Where the page is, for which entity and who: one size larger than comfortable. */
+:root .ui-navbar :is(.ui-breadcrumb, .ui-navbar__name) { font-size: var(--ui-text-base); }
+:root .ui-navbar .ui-navbar__detail { font-size: var(--ui-text-sm); }
+:root .ui-navbar .ui-navbar__product { font-size: var(--ui-text-xs); }

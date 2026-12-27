@@ -9,7 +9,5 @@
  * layer: the app's utilities win over them.
  */
 @import "./tokens.css" layer(base);
-@import "./styles.css" layer(base);
-@import "./modes.css" layer(base);
 @import "./theme.css";
 @import "../../dist/components.css" layer(components);

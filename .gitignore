@@ -1,3 +1,6 @@
 node_modules/
 *.tgz
 .DS_Store
+
+# Local copies of real screens: they carry real people and amounts, never publish them.
+/local/
