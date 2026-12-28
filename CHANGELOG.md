@@ -1,14 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-28)
 
 - **Changed:** in a table, `UiStatus` and `UiStatusToggle` are a colored box inside the cell, with a constant gap to its edges, and no longer color the whole cell.
-- **Removed:** `data-ui-density="comfortable"`. A page that still asks for it gets `dense`; citizens' pages take `compact`, as `UiPortalPage` and `UiAuthPage` now do.
+- **Removed:** `data-ui-density="comfortable"`. A page that still asks for it gets `normal`.
+- **Changed:** the density `compact` is now `normal`, and it is the default. For the rows of before, `data-ui-density="dense"`.
+- **Fixed:** `UiSidebar` opens the branch of the page when `active` changes, also if the user had opened another.
 - **Changed:** `UiSidebar` looks and works like the menu of Financiero: a solid arrow, green for what is open, current or hovered, lines between the menus, and a number before each entry inside them (1, 2, 2.1…). Opening a menu closes the ones beside it.
 - New: the variable `--ui-nav`, the green of the text of the side menu, and the icon `caret-down`.
 - **Changed:** `UiCalendar`, also the one `UiDateInput` opens, looks like the calendar of Financiero and AMS: a title with the IDEAL 10 wordmark, their colors and spacing, and one arrow at each side to go through the years. **The Hoy button at its foot is gone**; `quick` in `UiDateInput` still gives Ayer and Hoy.
 - New: `cards` in `UiStepForm`, for steps with a card for each question; `UiTotal`, the value of a document in large with where it comes from; and `UiChecklist`, what something needs and what of it is there.
 - **Fixed:** a `UiMoneyInput` in an amount column of `UiTable` pushed the other columns out on a narrow page.
+- **Changed:** closer to the screens of Financiero from before the stylebook: the names in `UiDetails` in small capitals, larger gray titles in `UiPanel`, lines between the facts of `UiDocumentCard` and between the columns of `UiTable`, stripes on the odd rows, with the new variable `--ui-stripe`, and the edge of the done steps of `UiSteps` in green.
 - New: `closable` and the event `close` in `UiCalendar`, and the variables `--ui-calendar-text` and `--ui-calendar-weekend`.
 
 ## 0.1.0 (2026-12-28)

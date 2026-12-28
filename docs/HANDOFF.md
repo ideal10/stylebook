@@ -8,7 +8,7 @@ What was decided, and why, is in [DECISIONS.md](DECISIONS.md).
 
 There is one style, and it is the default: an app sets nothing to get it. The other candidates, the three looks of before (`data-ui-theme`), the baselines and the pages that compared them are gone from the code. What they were, and where to find them, is in [History](#history).
 
-Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository, and run with made-up data. The first version with a tag is `v0.1.0`.
+Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository, and run with made-up data. The version it needs is `v0.2.0`.
 
 ## The style
 
@@ -16,7 +16,7 @@ Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it
 - **Page:** `#eeeeee`, with white cards 16 px from its edges and 12 px apart. Pages, tabs and legends that would be straight on it have a white bar.
 - **Title:** a green band with a bar on its left. It says what the screen does, and beside it only the notice of unsaved changes.
 - **Font:** Noto Sans Condensed, every text 1.5 px larger than its density says (`--ui-text-up`), and four sizes for the user (`data-ui-text`). It comes with the library.
-- **Density:** `dense` by default; `compact` with `data-ui-density`. The top bar and the side menu always have the same room. The action buttons are 4 px taller than the rest.
+- **Density:** `normal` by default; `dense` with `data-ui-density`. The top bar and the side menu always have the same room. The action buttons are 4 px taller than the rest.
 - **Menu button and logo:** as in the top bar of Financiero.
 - **Dark:** the same greens on slate, with `.dark` or `data-ui-mode="dark"`.
 
@@ -45,7 +45,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 1. Fold `look.css` into the file of each component. It is apart, with `:root` before each rule, to keep the exact weight the rules had while there were several styles.
 2. Remove `numberLocale`, which `thousands` replaced.
-3. Update AMS to `v0.1.0`; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
+3. Update AMS to `v0.2.0`; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
 4. Later, in each app: store each user's text size, density and thousands separator.
 5. Decide which proposals for AMS are built.
 
