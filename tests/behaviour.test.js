@@ -67,6 +67,28 @@ describe('dates', () => {
     expect(document.activeElement).toBe($('input'));
   });
 
+  it('closes the calendar with its button, without a change, and gives the focus back', async () => {
+    const { vm } = mount('<ui-date-input v-model="date"></ui-date-input>', { data: { date: '2026-12-23' } });
+    $('.ui-btn').click();
+    await settle();
+    expect($('.ui-calendar__logo').getAttribute('aria-label')).toBe('IDEAL 10');
+    $('.ui-calendar__close').click();
+    await settle();
+    expect([$('.ui-btn').getAttribute('aria-expanded'), vm.date, document.activeElement]).toEqual(['false', '2026-12-23', $('input')]);
+  });
+
+  it('goes twelve years at a time in the grid of years, and has no close button on its own', async () => {
+    mount('<ui-calendar value="2026-12-23"></ui-calendar>');
+    expect($('.ui-calendar__close')).toBe(null);
+    $$('.ui-calendar__open')[1].click();
+    await nextTick();
+    const years = () => $$('.ui-calendar__choice').map((choice) => choice.textContent);
+    expect([years()[0], years()[11], $$('.ui-calendar__move').length]).toEqual(['2019', '2030', 2]);
+    $$('.ui-calendar__move')[0].click();
+    await nextTick();
+    expect([years()[0], years()[11]]).toEqual(['2007', '2018']);
+  });
+
   it('limits each date of a range with the other', () => {
     mount('<ui-date-range v-model="range" label="Fechas"></ui-date-range>', { data: { range: { from: '2026-12-10', to: '2026-12-20' } } });
     expect($$('input').map((input) => input.value)).toEqual(['10/12/2026', '20/12/2026']);

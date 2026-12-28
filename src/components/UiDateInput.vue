@@ -8,7 +8,7 @@
     <ui-portal>
       <transition name="ui-fade">
         <div v-if="isOpen" ref="panel" class="ui-popover" role="dialog" :aria-label="t('calendar')" @keydown.esc.stop.prevent="closeAndReturn">
-          <ui-calendar ref="calendar" :value="modelValue || ''" :min="min" :max="max" @choose="choose" />
+          <ui-calendar ref="calendar" :value="modelValue || ''" :min="min" :max="max" closable @choose="choose" @close="closeAndReturn" />
         </div>
       </transition>
     </ui-portal>

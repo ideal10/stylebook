@@ -1,12 +1,26 @@
 <template>
   <div ref="root" class="ui-calendar" role="group" :aria-label="t('calendar')" @keydown="onKeydown">
+    <div class="ui-calendar__top">
+      <span class="ui-calendar__title"><ui-icon name="calendar" />{{ t('calendar') }}</span>
+      <svg class="ui-calendar__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 950 1267 220" role="img" aria-label="IDEAL 10">
+        <path class="ui-calendar__logo-name" fill-rule="evenodd" :d="wordmark.name" />
+        <path class="ui-calendar__logo-ten" fill-rule="evenodd" :d="wordmark.ten" />
+      </svg>
+      <button v-if="closable" type="button" class="ui-calendar__close" :aria-label="t('close')" :title="t('close')" @click="$emit('close')">×</button>
+    </div>
     <div class="ui-calendar__nav">
-      <button type="button" class="ui-calendar__move" :aria-label="t('previousYear')" :title="t('previousYear')" :disabled="!canMove(view === 'years' ? -144 : -12)" @click="move(view === 'years' ? -144 : -12)">«</button>
-      <button type="button" class="ui-calendar__move" :aria-label="t('previousMonth')" :title="t('previousMonth')" :disabled="view !== 'days' || !canMove(-1)" @click="move(-1)">‹</button>
+      <button v-if="view === 'years'" type="button" class="ui-calendar__move ui-calendar__move--wide" :aria-label="t('previousYears')" :title="t('previousYears')" :disabled="!canMove(-144)" @click="move(-144)">‹</button>
+      <template v-else>
+        <button type="button" class="ui-calendar__move" :aria-label="t('previousYear')" :title="t('previousYear')" :disabled="!canMove(-12)" @click="move(-12)">«</button>
+        <button type="button" class="ui-calendar__move" :aria-label="t('previousMonth')" :title="t('previousMonth')" :disabled="!canMove(-1)" @click="move(-1)">‹</button>
+      </template>
       <button type="button" class="ui-calendar__open" :aria-label="t('pickMonth')" :aria-expanded="view === 'months' ? 'true' : 'false'" @click="toggle('months')">{{ t('months')[shown.month - 1] }}</button>
       <button type="button" class="ui-calendar__open" :aria-label="t('pickYear')" :aria-expanded="view === 'years' ? 'true' : 'false'" @click="toggle('years')">{{ shown.year }}</button>
-      <button type="button" class="ui-calendar__move" :aria-label="t('nextMonth')" :title="t('nextMonth')" :disabled="view !== 'days' || !canMove(1)" @click="move(1)">›</button>
-      <button type="button" class="ui-calendar__move" :aria-label="t('nextYear')" :title="t('nextYear')" :disabled="!canMove(view === 'years' ? 144 : 12)" @click="move(view === 'years' ? 144 : 12)">»</button>
+      <button v-if="view === 'years'" type="button" class="ui-calendar__move ui-calendar__move--wide" :aria-label="t('nextYears')" :title="t('nextYears')" :disabled="!canMove(144)" @click="move(144)">›</button>
+      <template v-else>
+        <button type="button" class="ui-calendar__move" :aria-label="t('nextMonth')" :title="t('nextMonth')" :disabled="!canMove(1)" @click="move(1)">›</button>
+        <button type="button" class="ui-calendar__move" :aria-label="t('nextYear')" :title="t('nextYear')" :disabled="!canMove(12)" @click="move(12)">»</button>
+      </template>
     </div>
     <table v-if="view === 'days'" class="ui-calendar__days">
       <thead class="ui-calendar__head">
@@ -23,9 +37,6 @@
     <div v-else class="ui-calendar__choices">
       <button v-for="choice in choices" :key="choice.value" type="button" class="ui-calendar__choice" :class="choice.isShown ? 'ui-calendar__day--selected' : null" :disabled="!choice.isEnabled" @click="pick(choice.value)">{{ choice.label }}</button>
     </div>
-    <div class="ui-calendar__foot">
-      <button type="button" class="ui-calendar__today" :disabled="!isWithin(today, min, max)" @click="$emit('choose', today)">{{ t('today') }}</button>
-    </div>
   </div>
 </template>
 
@@ -33,20 +44,25 @@
 import { computed, nextTick, ref } from 'vue';
 import { addDays, addMonths, clamp, daysInMonth, isWithin, monthWeeks, parseIso, toDayFirst, todayIso, toIso, weekday } from '../lib/calendar.js';
 import { t } from '../lib/locale.js';
+import { WORDMARK } from '../lib/wordmark.js';
+import UiIcon from './UiIcon.vue';
 
 /**
- * A month to choose a day from. The arrows move by day and week, Page Up and
+ * A month to choose a day from, with the look of the calendar of Financiero
+ * (css/calendario.css there) and of AMS. The arrows move by day and week, Page Up and
  * Page Down by month (with Shift, by year), Home and End to the ends of the
  * week. The month and the year open a grid in place of the days.
  */
 export default {
   name: 'UiCalendar',
+  components: { UiIcon },
   props: {
     value: { type: String, default: '' },
     min: { type: String, default: '' },
     max: { type: String, default: '' },
+    closable: { type: Boolean, default: false },
   },
-  emits: ['choose'],
+  emits: ['choose', 'close'],
   setup(props) {
     const root = ref(null);
     const today = todayIso();
@@ -69,6 +85,7 @@ export default {
     const go = (iso) => { cursor.value = clamp(iso, props.min, props.max); };
 
     return {
+      wordmark: WORDMARK,
       t, root, today, cursor, view, shown, isWithin, toDayFirst, canMove, focusCursor,
       weeks: computed(() => monthWeeks(shown.value.year, shown.value.month)),
       choices: computed(() => {
