@@ -48,11 +48,19 @@ export default [
   {
     component: 'UiPageTitle',
     title: x('Título de la página', 'Page title'),
-    summary: x('El título de una pantalla. Va en una franja verde.', 'The title of a screen. It goes in a green band.'),
+    summary: x('El título de una pantalla, en una franja verde. Dice completo lo que hace la pantalla.', 'The title of a screen, in a green band. It says in full what the screen does.'),
+    use: [x('Todas las pantallas llevan uno: «Crear Solicitud de CDP», «Editar Solicitud de CDP», «Buscar Solicitud de CDP».', 'Every screen has one: “New CDP Request”, “Edit CDP Request”, “Find CDP Request”.')],
+    avoid: [x('El módulo o la ruta del menú: ya los dice la barra de arriba. Y «Crear» o «Editar» en una etiqueta aparte: son parte del título.', 'The module or the path of the menu: the bar above already says them. And “New” or “Edit” in a label of its own: they are part of the title.')],
     examples: [
-      { id: 'plain', title: x('Solo el título', 'Only the title'), template: `<ui-page-title title="«Lista de Predios|Property list»"></ui-page-title>` },
-      { id: 'module', title: x('Con su módulo y su ícono', 'With its module and icon'), note: x('El estilo de hoy no los muestra: el módulo ya lo dice la barra de arriba.', 'The style of today does not show them: the bar above already says the module.'), template: `<ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Crear comprobante contable|New accounting voucher»"></ui-page-title>` },
-      { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title kicker="«Contenido|Content»" title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
+      { id: 'plain', title: x('Solo el título', 'Only the title'), template: `<ui-page-title title="«Crear Solicitud de CDP|New CDP Request»"></ui-page-title>` },
+      {
+        id: 'dirty', title: x('Con cambios sin guardar', 'With unsaved changes'),
+        note: x('El aviso aparece con el primer cambio y se va al guardar. Sirve igual al crear y al editar.', 'The notice shows with the first change and goes away on saving. It is the same for new and edit screens.'),
+        template: `<ui-page-title title="«Editar Solicitud de CDP|Edit CDP Request»" :dirty="purpose !== saved"></ui-page-title>
+<ui-input v-model="purpose" label="«Objeto|Purpose»" style="margin-top: .75rem"></ui-input>`,
+        data: (L) => ({ purpose: L('Suministro de papelería y tóner', 'Paper and toner'), saved: L('Suministro de papelería', 'Paper') }),
+      },
+      { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
     ],
   },
   {
@@ -148,7 +156,7 @@ export default [
     examples: [
       {
         id: 'steps', title: x('Avanzar por los pasos', 'Moving through the steps'),
-        template: `<ui-steps :steps="steps" :current="current"></ui-steps>
+        template: `<ui-steps clickable :steps="steps" :current="current" @go="current = $event"></ui-steps>
 <div class="ui-btn-group" style="margin-top: .75rem">
   <ui-button :disabled="current === 0" @click="current = current - 1">«Anterior|Back»</ui-button>
   <ui-button variant="primary" :disabled="current === 3" @click="current = current + 1">«Siguiente|Next»</ui-button>
@@ -159,6 +167,26 @@ export default [
         id: 'error', title: x('Con un paso devuelto', 'With a step sent back'),
         template: `<ui-steps :steps="steps"></ui-steps>`,
         data: (L) => ({ steps: [{ label: L('Recibido', 'Received'), state: 'done' }, { label: L('Devuelto', 'Sent back'), note: L('Falta la firma', 'The signature is missing'), state: 'error' }, { label: L('Aprobado', 'Approved'), state: 'pending' }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiStepForm',
+    title: x('Formulario por pasos', 'Form in steps'),
+    summary: x('La tarjeta de los pasos y, debajo, la del paso actual con sus totales y botones al pie.', 'The card of the steps and, under it, the one of the current step with its totals and buttons at the bottom.'),
+    use: [x('Las dos tarjetas miden lo mismo: 768px, 1152px, 1536px… lo mayor que quepa, de a medio 768. Por debajo de 768px toman todo el ancho.', 'Both cards measure the same: 768px, 1152px, 1536px… the largest that fits, in halves of 768. Under 768px they take the whole width.')],
+    examples: [
+      {
+        id: 'form', title: x('Tres pasos', 'Three steps'),
+        note: x('La página decide en `go` si se puede salir del paso.', 'The page decides on `go` whether the step can be left.'),
+        template: `<ui-step-form :steps="steps" :current="current" :saving="saving" @go="current = $event" @save="save">
+  <ui-form-grid v-if="current === 0" :columns="2"><ui-date-input v-model="date" quick label="«Fecha|Date»" required></ui-date-input><ui-input v-model="purpose" label="«Objeto|Purpose»" required></ui-input></ui-form-grid>
+  <ui-money-input v-else-if="current === 1" v-model="value" label="«Valor|Amount»" required></ui-money-input>
+  <ui-details v-else :items="[{ label: '«Objeto|Purpose»', value: purpose }, { label: '«Valor|Amount»', value: value, format: 'money' }]"></ui-details>
+  <template #footer><ui-summary :items="[{ label: '«Total|Total»', value: value, format: 'money', strong: true }]"></ui-summary></template>
+</ui-step-form>`,
+        data: (L) => ({ current: 0, saving: false, date: '2026-12-22', purpose: L('Suministro de papelería', 'Office supplies'), value: 12500000, steps: [{ label: L('Datos', 'Data') }, { label: L('Rubros', 'Budget lines') }, { label: L('Revisar y guardar', 'Review and save') }] }),
+        methods: { save() { this.saving = true; setTimeout(() => { this.saving = false; }, 800); } },
       },
     ],
   },
@@ -182,35 +210,33 @@ export default [
     ],
   },
   {
-    component: 'UiDocumentHeader',
-    title: x('Encabezado de pantalla', 'Document header'),
-    summary: x('Con lo que abre cada pantalla: qué es, qué se hace aquí, en qué estado está y sus datos clave.', 'What every screen opens with: what it is, what is done here, its status and its key data.'),
+    component: 'UiDocumentCard',
+    title: x('Tarjeta del documento', 'Document card'),
+    summary: x('Los datos del documento que está abierto, con las flechas para pasar al anterior y al siguiente. Va debajo del título.', 'The data of the document that is open, with the arrows to the previous and the next one. It goes under the title.'),
     examples: [
       {
         id: 'document', title: x('Un documento', 'A document'),
-        note: x('El estado le da el color a la línea de arriba.', 'The status colors the line on top.'),
-        template: `<ui-document-header section="«Presupuesto · Gastos|Budget · Spending»" title="«Certificado de disponibilidad|Availability certificate»" icon="document" action="«Ver|View»" :number="number" :last-number="1210" :status="status" :data="data" @go="number = $event"></ui-document-header>`,
-        data: (L) => ({ number: 1204, status: { label: L('Activo', 'Active'), tone: 'success' }, data: [{ label: L('Fecha', 'Date'), value: '22/12/2026' }, { label: L('Valor', 'Amount'), value: 12500000, format: 'money' }, { label: L('Saldo', 'Balance'), value: 4100000, format: 'money' }] }),
+        note: x('El estado le da el color a la línea de arriba. Escriba otro número y pulse Enter para abrirlo.', 'The status colors the line on top. Type another number and press Enter to open it.'),
+        template: `<ui-document-card label="«Solicitud|Request»" :number="number" :last-number="1210" :status="status" :data="data" @go="number = $event"></ui-document-card>`,
+        data: (L) => ({ number: 1204, status: { label: L('Activo', 'Active'), tone: 'success' }, data: [{ label: L('Fecha', 'Date'), value: '2026-12-22', format: 'date' }, { label: L('Valor', 'Amount'), value: 12500000, format: 'money' }, { label: L('Saldo', 'Balance'), value: 4100000, format: 'money' }] }),
       },
       {
-        id: 'search', title: x('Una pantalla de búsqueda', 'A search screen'),
-        template: `<ui-document-header section="«Tesorería|Treasury»" title="«Recibos de caja|Cash receipts»" icon="receipt" action="«Buscar|Search»"></ui-document-header>`,
+        id: 'gaps', title: x('Cuando faltan números', 'When there are gaps'),
+        note: x('`previous` y `next` dicen a cuál va cada flecha; con null se apaga.', '`previous` and `next` say where each arrow goes; null turns it off.'),
+        template: `<ui-document-card label="«Solicitud|Request»" :number="1204" :previous="1198" :next="null" :last-number="1204" :status="{ label: '«Anulado|Voided»', tone: 'danger' }" :data="[{ label: '«Anulado el|Voided on»', value: '2026-12-23', format: 'date' }]"></ui-document-card>`,
       },
     ],
   },
   {
     component: 'UiFormStatus',
-    title: x('Estado del formulario', 'Form status'),
-    summary: x('Si se crea o se edita, y si hay cambios sin guardar.', 'Whether it creates or edits, and whether there are unsaved changes.'),
+    title: x('Cambios sin guardar', 'Unsaved changes'),
+    summary: x('Avisa que hay cambios sin guardar, y no muestra nada si no los hay. El título de la página ya lo trae.', 'Says that there are unsaved changes, and shows nothing when there are none. The page title already has it.'),
     examples: [
       {
-        id: 'modes', title: x('Los cuatro modos', 'The four modes'),
-        template: `<div style="display: grid; gap: .5rem; justify-items: start">
-  <ui-form-status mode="creating"></ui-form-status>
-  <ui-form-status mode="editing" dirty></ui-form-status>
-  <ui-form-status mode="open"></ui-form-status>
-  <ui-form-status mode="closed"></ui-form-status>
-</div>`,
+        id: 'dirty', title: x('Con un cambio', 'With a change'),
+        template: `<ui-form-status :dirty="dirty"></ui-form-status>
+<ui-switch v-model="dirty" label="«Hay cambios|There are changes»" style="margin-top: .5rem"></ui-switch>`,
+        data: () => ({ dirty: true }),
       },
     ],
   },
@@ -220,14 +246,14 @@ export default [
     summary: x('Los filtros de una búsqueda, con Buscar y Limpiar. Enter en cualquier campo busca.', 'The filters of a search, with Search and Clear. Enter in any field searches.'),
     examples: [
       {
-        id: 'filters', title: x('Que se pliegan', 'That fold'),
+        id: 'filters', title: x('Siempre se pliegan', 'They always fold'),
         note: x('La pestaña de abajo los guarda para que la tabla tenga más alto.', 'The tab below puts them away so the table gets more height.'),
-        template: `<ui-filters v-model="folded" foldable @search="asked = number || '*'" @clear="number = ''">
+        template: `<ui-filters @search="asked = number || '*'" @clear="number = ''">
   <ui-input v-model="number" label="«Número|Number»"></ui-input>
   <ui-date-range v-model="range" class="ui-span-2" label="«Fechas|Dates»"></ui-date-range>
 </ui-filters>
 <p class="ui-field__hint">search: {{ asked || '—' }}</p>`,
-        data: () => ({ folded: false, asked: '', number: '', range: { from: '2026-12-01', to: '2026-12-23' } }),
+        data: () => ({ asked: '', number: '', range: { from: '2026-12-01', to: '2026-12-23' } }),
       },
     ],
   },

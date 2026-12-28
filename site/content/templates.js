@@ -14,7 +14,7 @@ export default [
   <template #navbar="{ toggle }"><ui-navbar menu-toggle module="«Tesorería|Treasury»" :trail="['«Recibos de caja|Cash receipts»']" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Tesorera|Treasurer»' }" @toggle-menu="toggle"></ui-navbar></template>
   <template #sidebar><ui-sidebar :items="menu" :active="active" @navigate="go"></ui-sidebar></template>
   <template #toolbar><ui-toolbar :actions="['new', 'search', 'pdf', 'excel']"></ui-toolbar></template>
-  <ui-search-page title="«Recibos de caja|Cash receipts»" section="«Tesorería|Treasury»" :columns="columns" :rows="rows" :total="1284" :page="page" :pages="26" @page="page = $event">
+  <ui-search-page title="«Buscar Recibo de Caja|Find Cash Receipt»" :columns="columns" :rows="rows" :total="1284" :page="page" :pages="26" @page="page = $event">
     <template #filters><ui-input v-model="number" label="«Número|Number»"></ui-input><ui-input v-model="party" class="ui-span-2" label="«Tercero|Party»"></ui-input></template>
   </ui-search-page>
 </ui-app-layout>`,
@@ -49,12 +49,12 @@ export default [
   {
     component: 'UiSearchPage', frame: true,
     title: x('Pantalla de búsqueda', 'Search screen'),
-    summary: x('Encabezado, filtros, estados con su cuenta, resultados y páginas. Los datos los pone la pantalla.', 'Header, filters, statuses with their count, results and pages. The screen brings the data.'),
+    summary: x('Título, filtros, estados con su cuenta, resultados y páginas. Doble clic en una fila la abre. Los datos los pone la pantalla.', 'Title, filters, statuses with their count, results and pages. A double click opens a row. The screen brings the data.'),
     examples: [
       {
         id: 'search', height: 540, title: x('Buscar certificados', 'Find certificates'),
         template: `<div class="ui-app"><div class="ui-app__main"><div class="ui-app__content">
-  <ui-search-page title="«Certificados de disponibilidad|Availability certificates»" section="«Presupuesto · Gastos|Budget · Spending»" icon="document" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="shown.length" :loading="loading" :current="seen" :row-tone="rowTone" :legend="[{ label: '«Anulado|Voided»', tone: 'danger' }]" @status="status = $event" @search="search" @clear="number = ''" @open="seen = $event.id">
+  <ui-search-page title="«Buscar CDP|Find Certificate»" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="shown.length" :loading="loading" :current="seen" :row-tone="rowTone" :legend="[{ label: '«Anulado|Voided»', tone: 'danger' }]" @status="status = $event" @search="search" @clear="number = ''" @open="seen = $event.id">
     <template #filters><ui-input v-model="number" label="«Número|Number»"></ui-input><ui-date-range v-model="range" class="ui-span-2" label="«Fechas|Dates»"></ui-date-range></template>
     <template #cell-status-name="{ row }"><ui-badge :tone="row.status === 'N' ? 'danger' : 'success'" :label="row.statusName"></ui-badge></template>
   </ui-search-page>
@@ -76,12 +76,12 @@ export default [
   {
     component: 'UiFormPage', frame: true,
     title: x('Pantalla de formulario', 'Form screen'),
-    summary: x('Crear, editar o ver un documento: encabezado, nota de lo que se puede hacer, paneles y botones al pie.', 'Create, edit or view a document: header, a note on what can be done, panels and the buttons at the foot.'),
+    summary: x('Crear, editar o ver un documento: título, tarjeta del documento, nota de lo que se puede hacer, paneles y botones al pie.', 'Create, edit or view a document: title, the card of the document, a note on what can be done, panels and the buttons at the foot.'),
     examples: [
       {
         id: 'create', height: 620, title: x('Crear un certificado', 'New certificate'),
         template: `<div class="ui-app"><div class="ui-app__main"><div class="ui-app__content">
-  <ui-form-page title="«Certificado de disponibilidad|Availability certificate»" section="«Presupuesto · Gastos|Budget · Spending»" icon="document" action="«Crear|New»" mode="creating" :dirty="purpose !== ''" note="«Al guardar se aparta el saldo de los rubros.|Saving sets aside the balance of the lines.»" @submit="save">
+  <ui-form-page title="«Crear CDP|New Certificate»" :dirty="purpose !== ''" note="«Al guardar se aparta el saldo de los rubros.|Saving sets aside the balance of the lines.»" @submit="save">
     <ui-panel title="«Datos|Data»">
       <ui-form-grid :columns="2">
         <ui-date-input v-model="date" label="«Fecha|Date»" required></ui-date-input>
@@ -110,7 +110,7 @@ export default [
       {
         id: 'view', height: 420, title: x('Ver un documento cerrado', 'View a closed document'),
         template: `<div class="ui-app"><div class="ui-app__main"><div class="ui-app__content">
-  <ui-form-page title="«Certificado de disponibilidad|Availability certificate»" icon="document" action="«Ver|View»" :number="number" :last-number="1204" :status="{ label: '«Anulado|Voided»', tone: 'danger' }" :data="[{ label: '«Fecha|Date»', value: '20/12/2026' }, { label: '«Valor|Amount»', value: 7400000, format: 'money' }]" mode="closed" note-tone="danger" note="«Anulado el 21/12/2026. Solo se puede consultar.|Voided on 21/12/2026. It can only be viewed.»" @go="number = $event">
+  <ui-form-page title="«Ver CDP|View Certificate»" label="CDP" :number="number" :last-number="1204" :status="{ label: '«Anulado|Voided»', tone: 'danger' }" :data="[{ label: '«Fecha|Date»', value: '20/12/2026' }, { label: '«Valor|Amount»', value: 7400000, format: 'money' }]" note-tone="danger" note="«Anulado el 21/12/2026. Solo se puede consultar.|Voided on 21/12/2026. It can only be viewed.»" @go="number = $event">
     <ui-panel title="«Datos|Data»"><ui-details :items="[{ label: '«Objeto|Purpose»', value: '«Compra de equipos|Equipment purchase»', wide: true }]"></ui-details></ui-panel>
   </ui-form-page>
 </div></div></div>`,

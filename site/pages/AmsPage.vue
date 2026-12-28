@@ -8,7 +8,7 @@
 
     <h2 class="page__subtitle">1. {{ L('Instalar', 'Install') }}</h2>
     <code-block code="npm install github:ideal10/stylebook" />
-    <p>{{ L('El repositorio es privado: quien instala (también el servidor que compila) necesita acceso a él en GitHub.', 'The repository is private: whoever installs it, the build server included, needs access to it on GitHub.') }}</p>
+    <p>{{ L('El repositorio es público: quien instala, también el servidor que compila, no necesita permisos.', 'The repository is public: whoever installs it, the build server included, needs no permission.') }}</p>
 
     <h2 class="page__subtitle">2. {{ L('Los estilos', 'The styles') }}</h2>
     <p>{{ L('Cuál se importa depende de lo que ya tenga la página:', 'Which one to import depends on what the page already has:') }}</p>

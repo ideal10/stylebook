@@ -1,0 +1,117 @@
+<ui-app-layout storage-key="obligaciones-menu">
+  <template #navbar="{ toggle }"><ui-navbar menu-toggle help logo="%LOGO%" home-href="#/principal/inicio" product="IDEAL 10" module="Tesorería" :trail="['Pago', 'Obligaciones nuevo']" :entity="{ ...entity, logo: shield }" :user="{ name: 'Ideal10', detail: 'Administrador' }" @toggle-menu="toggle" @help="notHere('La ayuda')"></ui-navbar></template>
+  <template #sidebar><ui-sidebar :items="menu" active="#/tesoreria/pagos/obligaciones/crear" @navigate="navigate"></ui-sidebar></template>
+  <template #toolbar><ui-toolbar :actions="actions" @action="act"><template #end><ui-button icon="star" @click="notHere('Favoritos')">Favoritos</ui-button><ui-menu-search :items="menuItems" placeholder="Buscar en el menú"></ui-menu-search></template></ui-toolbar></template>
+
+  <ui-form-page title="Crear Obligación" :dirty="hasChanges">
+    <ui-step-form :steps="steps" :current="step - 1" :savable="hasChanges" :missing="missingText" save-text="Guardar obligación" @go="goTo($event + 1)" @save="save">
+      <ui-alert v-if="visibleError" tone="danger" :message="visibleError"></ui-alert>
+
+      <!-- 1. Compromiso -->
+      <div v-show="step === 1" class="step">
+        <ui-panel plain title="¿Qué compromiso va a obligar?">
+          <ui-form-grid :columns="3">
+            <ui-date-input v-model="date" quick label="Fecha" required></ui-date-input>
+            <ui-details class="ui-span-2" :items="[{ label: 'Periodo', key: 'period' }]"><template #period><ui-badge v-if="date" tone="success" label="Abierto"></ui-badge> {{ longDate }}</template></ui-details>
+            <ui-lookup :model-value="rp" class="ui-span-full" label="Registro presupuestal (RP)" required :title="'RP por obligar · vigencia ' + date.slice(0, 4)" placeholder="Clic para buscar un RP con saldo" search-placeholder="Número del RP, CDP o contrato, tercero u objeto" name-key="description" :columns="rpColumns" :items="rpsOfYear" @update:model-value="chooseRp"></ui-lookup>
+          </ui-form-grid>
+          <ui-details v-if="rp" :items="rpDetails"></ui-details>
+        </ui-panel>
+        <ui-panel plain v-if="rp" title="¿A quién y por qué concepto?">
+          <ui-lookup v-model="party" label="Tercero" required title="Terceros" search-placeholder="Documento o nombre" :columns="[{ key: 'code', label: 'Documento' }, { key: 'name', label: 'Nombre' }]" :items="parties"></ui-lookup>
+          <ui-textarea v-model="concept" label="Concepto" required :rows="3" :max="300" maxlength="300"></ui-textarea>
+          <ui-form-grid :columns="3">
+            <ui-segmented v-model="isAdvance" label="¿Es un anticipo?" :options="yesNo"></ui-segmented>
+            <ui-segmented v-model="isCommission" label="¿Es una comisión?" :options="yesNo" title="Los viáticos y gastos de viaje que el tercero debe legalizar"></ui-segmented>
+          </ui-form-grid>
+        </ui-panel>
+      </div>
+
+      <!-- 2. Valor -->
+      <div v-show="step === 2" class="step">
+        <ui-panel plain title="¿Cuánto va a obligar de cada rubro?" :count="lines.length">
+          <template #actions><ui-button size="sm" variant="primary" title="Pone en cada rubro todo su saldo" @click="fillBalance">Obligar todo el saldo</ui-button><ui-button size="sm" title="Deja todos los rubros sin valor" @click="clearLines">Dejar en cero</ui-button></template>
+          <ui-table bare row-key="line" :columns="lineColumns" :rows="lines">
+            <template #cell-rubro="{ row }">{{ row.rubro }}<span class="ui-secondary">{{ row.rubro_name || row.account_name }}</span><span class="ui-secondary">{{ row.section }} - {{ row.section_name }} · {{ row.validity_name }} · {{ row.medium }}</span></template>
+            <template #cell-value="{ row }"><ui-money-input v-model="row.value" :aria-label="'Valor a obligar del rubro ' + row.account" :error="exceeds(row) ? 'Supera el saldo' : ''"></ui-money-input></template>
+            <template #foot><tr><td class="ui-table__td ui-table__cell--right">Total:</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">{{ money(sum(lines, 'balance')) }}</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">{{ money(total) }}</td></tr></template>
+          </ui-table>
+        </ui-panel>
+        <ui-panel plain title="IVA">
+          <ui-form-grid :columns="3">
+            <ui-money-input v-model="vat" label="IVA incluido" required placeholder="Escriba 0 si no lleva" :error="rp && vat === null ? 'Escriba el IVA, o 0 si no lleva' : ''"></ui-money-input>
+            <ui-segmented v-if="vat > 0" v-model="isVatDeductible" label="¿El IVA es descontable?" :options="yesNo"></ui-segmented>
+            <ui-lookup v-if="vat > 0 && isVatDeductible" v-model="vatAccount" class="ui-span-full" label="Cuenta del IVA descontable" required placeholder="Clic para buscar la cuenta" search-placeholder="Comienzo de la cuenta o parte del nombre" code-key="account" :columns="[{ key: 'account', label: 'Cuenta' }, { key: 'name', label: 'Nombre' }]" :items="accounts"></ui-lookup>
+          </ui-form-grid>
+        </ui-panel>
+        <ui-panel plain>
+          <template v-if="areOthersVisible">
+            <h2 class="ui-panel__title">Otros valores que suman a la base de las retenciones</h2>
+            <ui-form-grid :columns="3"><ui-money-input v-model="paidBefore" label="Pago de vigencia anterior" title="Lo que se pagó en otra vigencia y también es base de las retenciones de esta obligación"></ui-money-input></ui-form-grid>
+            <template v-if="payments.length">
+              <p class="text">Obligaciones anteriores del RP: marque las que esta amortiza</p>
+              <ui-table bare row-key="order" :columns="paymentColumns" :rows="payments">
+                <template #cell-mark="{ row }"><ui-checkbox :model-value="row.isMarked" :disabled="!canAmortize(row)" :aria-label="'Amortizar la obligación ' + row.order" @update:model-value="mark(row)"></ui-checkbox></template>
+                <template #cell-order="{ row }">{{ row.order }}<span v-if="row.is_advance" class="ui-secondary">Anticipo</span></template>
+                <template #cell-amortized="{ row }"><ui-money-input v-model="row.amortized" :disabled="!row.isMarked" :aria-label="'Valor que se amortiza de la obligación ' + row.order"></ui-money-input></template>
+              </ui-table>
+            </template>
+          </template>
+          <button v-if="!hasOthers" type="button" class="fold" :aria-expanded="areOthersVisible ? 'true' : 'false'" @click="areOthersOpen = !areOthersOpen"><span>{{ areOthersVisible ? 'Ocultar' : '¿Tiene un pago de vigencia anterior o amortiza otra obligación?' }}</span><ui-icon :name="areOthersVisible ? 'chevron-up' : 'chevron-down'"></ui-icon></button>
+        </ui-panel>
+      </div>
+
+      <!-- 3. Retenciones -->
+      <div v-show="step === 3" class="step">
+        <ui-alert v-if="withoutValue" tone="warning" :message="withoutValue"></ui-alert>
+        <ui-panel plain title="Retenciones que se aplican" :count="withholdings.length">
+          <template v-if="changes.length" #actions><ui-button size="sm" title="Deja solo las sugeridas, con lo calculado" @click="backToSuggested">Volver a las sugeridas</ui-button></template>
+          <p v-if="rp" class="text"><template v-if="suggested.length">La radicación del destino de compra del RP {{ rp.number }} sugiere <strong>{{ suggested.length }}</strong>. Puede ajustarlas, quitarlas o agregar otras.</template><template v-else>La radicación del destino de compra del RP {{ rp.number }} no sugiere retenciones. Agréguelas si aplican.</template><strong v-if="changes.length"> Frente a lo sugerido: {{ changes.join(', ') }}.</strong></p>
+          <p v-if="!withholdingRows.length" class="empty">La obligación no tiene retenciones.</p>
+          <ui-table v-else bare :columns="withholdingColumns" :rows="withholdingRows">
+            <template #cell-name="{ row }"><component :is="row.isApplied ? 'span' : 'del'">{{ row.item.code }} - {{ row.item.name }}</component><span class="ui-secondary">{{ row.isApplied ? describe(row.item) : 'La sugiere el destino de compra, pero no se va a descontar' }}</span></template>
+            <template #cell-origin="{ row }"><ui-badge :tone="row.tone" :label="row.origin"></ui-badge></template>
+            <template #cell-percentage="{ row }">{{ row.item.percentage }}</template>
+            <template #cell-base="{ row }"><template v-if="!row.isApplied">—</template><template v-else-if="!isAdjusted(row.item)">{{ money(calculated(row.item, 'base')) }}</template><ui-money-input v-else :model-value="row.item.base ?? calculated(row.item, 'base')" :aria-label="'Base de ' + row.item.name" @update:model-value="write(row.item, 'base', $event)"></ui-money-input></template>
+            <template #cell-value="{ row }"><template v-if="!row.isApplied">—</template><template v-else-if="!isAdjusted(row.item)">{{ money(calculated(row.item, 'value')) }}</template><ui-money-input v-else :model-value="row.item.value ?? calculated(row.item, 'value')" :aria-label="'Valor de ' + row.item.name" @update:model-value="write(row.item, 'value', $event)"></ui-money-input></template>
+            <template #cell-actions="{ row }"><span class="ui-btn-group">
+              <template v-if="row.isApplied">
+                <ui-button v-if="!isAdjusted(row.item)" size="sm" title="Escribir la base o el valor a mano" @click="row.item.isOpen = true">Ajustar</ui-button>
+                <ui-button v-else-if="row.item.percentage > 0 || row.item.base !== null || row.item.value !== null" size="sm" title="Volver a la base y al valor calculados" @click="recalculate(row.item)">Calcular</ui-button>
+                <ui-button size="sm" variant="ghost" icon="trash" icon-only :label="'Quitar ' + row.item.name" @click="removeWithholding(row.item)"></ui-button>
+              </template>
+              <ui-button v-else size="sm" variant="primary" title="Volver a aplicarla, como la sugiere el destino de compra" @click="apply(row.item.id)">Aplicar</ui-button>
+            </span></template>
+            <template #foot><tr><td class="ui-table__td ui-table__cell--right" colspan="4">Total retenido:</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">{{ money(result.withheld) }}</td><td class="ui-table__td"></td></tr></template>
+          </ui-table>
+          <ui-select :key="'add' + withholdings.length" model-value="" label="Agregar otra retención que no está en el destino de compra" placeholder="Seleccione" :options="available" @update:model-value="apply"></ui-select>
+        </ui-panel>
+      </div>
+
+      <!-- 4. Revisar y guardar -->
+      <div v-show="step === 4" class="step">
+        <ui-alert v-if="withoutValue" tone="warning" :message="withoutValue"></ui-alert>
+        <ui-panel plain v-if="rp" title="Lo que va a guardar">
+          <template v-if="isAdvance || isCommission" #actions><ui-badge :label="[isAdvance ? 'Anticipo' : '', isCommission ? 'Comisión' : ''].filter(Boolean).join(' y ')"></ui-badge></template>
+          <div class="net">
+            <div class="net__value"><span>Neto a pagar</span><strong>{{ money(result.net) }}</strong><span v-if="result.net > 0" class="net__words">{{ result.words }}</span></div>
+            <dl class="net__sum">
+              <div><dt>Valor de la obligación<span class="ui-secondary">{{ vat > 0 ? 'Incluye IVA de ' + money(vat) : 'Sin IVA' }}</span></dt><dd>{{ money(total) }}</dd></div>
+              <div><dt>Menos retenciones ({{ withholdings.length }})<span class="ui-secondary">Sobre una base de {{ money(result.base) }}</span><span v-if="changes.length" class="ui-secondary">Frente a lo sugerido: {{ changes.join(', ') }}</span></dt><dd>−{{ money(result.withheld) }}</dd></div>
+            </dl>
+          </div>
+          <ui-details :items="reviewDetails"></ui-details>
+        </ui-panel>
+        <ui-panel plain title="Comprobante contable que quedará">
+          <template v-if="result.voucher.length" #actions><ui-badge solid :tone="result.error ? 'danger' : 'success'" :label="result.error ? 'Por revisar' : 'Cuadrado'"></ui-badge></template>
+          <p v-if="!result.voucher.length" class="empty">{{ total > 0 ? 'No se puede armar el comprobante: el motivo está en el aviso.' : 'Aquí verá las cuentas que se van a afectar.' }}</p>
+          <ui-table v-else bare :row-key="() => null" :columns="voucherColumns" :rows="result.voucher">
+            <template #cell-debit="{ value }">{{ value ? money(value) : '' }}</template><template #cell-credit="{ value }">{{ value ? money(value) : '' }}</template>
+            <template #foot><tr><td class="ui-table__td ui-table__cell--right" colspan="3">Total:</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">{{ money(sum(result.voucher, 'debit')) }}</td><td class="ui-table__td ui-table__cell--right ui-table__cell--money">{{ money(sum(result.voucher, 'credit')) }}</td></tr></template>
+          </ui-table>
+        </ui-panel>
+      </div>
+      <template v-if="rp" #footer><ui-details :items="footDetails"><template #left><span :class="left < 0 ? 'bad' : null">{{ money(left) }}</span></template></ui-details></template>
+    </ui-step-form>
+  </ui-form-page>
+</ui-app-layout>

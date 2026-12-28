@@ -100,8 +100,8 @@ export default [
       {
         id: 'form', title: x('Con un formulario', 'With a form'),
         note: x('El foco entra a la ventana, no se sale con Tab y vuelve al botón al cerrar.', 'Focus moves into the window, Tab does not leave it, and it goes back to the button on closing.'),
-        template: `<ui-button variant="primary" @click="isOpen = true">«Nuevo tercero|New third party»</ui-button>
-<ui-modal v-model="isOpen" title="«Nuevo tercero|New third party»" description="«Queda disponible en todos los módulos.|It becomes available in every module.»">
+        template: `<ui-button variant="primary" @click="isOpen = true">«Crear tercero|New third party»</ui-button>
+<ui-modal v-model="isOpen" title="«Crear tercero|New third party»" description="«Queda disponible en todos los módulos.|It becomes available in every module.»">
   <ui-form-grid :columns="2">
     <ui-input v-model="code" label="«Documento|Document»" required></ui-input>
     <ui-input v-model="name" label="«Nombre|Name»" required></ui-input>

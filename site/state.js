@@ -1,10 +1,10 @@
-/* What the reader chose, in the address and in this browser: language, density, mode and thousands separator. */
+/* What the reader chose, in the address and in this browser: language, density, text size, mode and thousands separator. */
 import { computed, reactive, watch } from 'vue';
 import { configure } from '@ideal10/stylebook';
 
 /* Another name than when there were several styles, so what was kept then does not change the density. */
 const KEY = 'ideal10-stylebook-2';
-const choices = { lang: ['es', 'en'], density: ['dense', 'compact', 'comfortable'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
+const choices = { lang: ['es', 'en'], density: ['dense', 'compact', 'comfortable'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
   const kept = Object.fromEntries(Object.entries(choices).map(([key, [first]]) => [key, first]));
@@ -46,6 +46,7 @@ watch(settings, () => {
   const root = document.documentElement;
   root.lang = settings.lang;
   root.dataset.uiDensity = settings.density;
+  root.dataset.uiText = settings.text;
   root.dataset.uiMode = settings.mode;
   configure({ locale: settings.lang, thousands: settings.thousands === 'dot' ? '.' : ',' });
   if (!isFrame.value) {
@@ -65,3 +66,11 @@ export const L = (es, en) => {
 
 /** A sentence with `code` in it, in parts. */
 export const parts = (text) => String(text).split('`').map((part, index) => ({ text: part, isCode: index % 2 === 1 }));
+
+/** The four sizes a user can choose, from the smallest. */
+export const textSizes = computed(() => [
+  { value: 'small', label: L('Letra pequeña', 'Small text') },
+  { value: 'normal', label: L('Letra normal', 'Normal text') },
+  { value: 'large', label: L('Letra grande', 'Large text') },
+  { value: 'larger', label: L('Letra más grande', 'Larger text') },
+]);

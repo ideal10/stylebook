@@ -80,9 +80,9 @@ export default [
       },
       {
         id: 'open', title: x('Filas que se abren y colores por estado', 'Rows that open and a color per status'),
-        note: x('Clic o Enter en la fila la abre. La fila vista queda marcada con `current`.', 'A click or Enter on the row opens it. The row just seen stays marked with `current`.'),
+        note: x('Doble clic o Enter en la fila la abre. La fila vista queda marcada con `current`.', 'A double click or Enter on the row opens it. The row just seen stays marked with `current`.'),
         template: `<ui-legend :items="legend" style="margin-bottom: .5rem"></ui-legend>
-<ui-table clickable :columns="columns" :rows="rows" :current="seen" :row-tone="rowTone" @row-click="seen = $event.id"></ui-table>`,
+<ui-table openable :columns="columns" :rows="rows" :current="seen" :row-tone="rowTone" @open="seen = $event.id"></ui-table>`,
         data: (L) => ({ seen: 1201, legend: [{ label: L('Pendiente', 'Pending'), tone: 'warning' }, { label: L('Anulado', 'Voided'), tone: 'danger' }], columns: columns(L).map(({ sortable, ...column }) => column), rows: receipts(L) }),
         methods: { rowTone(row) { return { P: 'warning', N: 'danger' }[row.status]; } },
       },

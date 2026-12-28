@@ -18,6 +18,16 @@
       <li v-for="item in type" :key="item.name"><span :style="{ fontSize: `var(--ui-text-${item.name})` }">{{ item.text }}</span><code class="inline-code">--ui-text-{{ item.name }}</code></li>
     </ul>
 
+    <h3 class="api__title">{{ L('Cuatro tamaños, a gusto de cada persona', 'Four sizes, for each person to choose') }}</h3>
+    <p><rich-text :text="L('La aplicación guarda el que cada usuario escoge y lo pone en `<html>`. Cada uno es un píxel mayor que el anterior; los campos y botones crecen con él, en cualquier densidad.', 'The app keeps the one each user chooses and puts it on `<html>`. Each is one pixel larger than the one before; fields and buttons grow with it, at any density.')" /></p>
+    <div class="looks">
+      <section v-for="size in textSizes" :key="size.value" class="looks__item ui-root" :data-ui-density="settings.density" :data-ui-text="size.value">
+        <code class="inline-code">data-ui-text="{{ size.value }}"</code>
+        <ui-input :label="L('Objeto', 'Purpose')" :model-value="L('Suministro de papelería', 'Office supplies')" />
+        <ui-button variant="primary">{{ size.label }}</ui-button>
+      </section>
+    </div>
+
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
     <p>{{ L('Densa por defecto, con los atajos escritos en los botones; compacta, con un poco más de espacio; cómoda para ciudadanos y pantallas táctiles. La barra de arriba y el menú siempre son cómodos.', 'Dense by default, with the shortcuts written on the buttons; compact, with a little more room; comfortable for citizens and touch screens. The top bar and the menu are always comfortable.') }}</p>
     <div class="looks">
@@ -51,7 +61,7 @@ import { computed } from 'vue';
 import { iconNames, toast } from '@ideal10/stylebook';
 import CodeBlock from '../CodeBlock.vue';
 import RichText from '../RichText.vue';
-import { L } from '../state.js';
+import { L, settings, textSizes } from '../state.js';
 
 const colors = computed(() => [
   { title: L('Marca', 'Brand'), names: ['primary', 'primary-solid', 'primary-hover', 'primary-text', 'primary-soft', 'primary-tint', 'primary-line'] },

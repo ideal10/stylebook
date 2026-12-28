@@ -1,3 +1,4 @@
+import { modules, treasury, officeNav, years, yearColumns, yearTable, yearData, yearLogic, invoiceBody, financieroMenu, financiero, adminMenu, admin, portal, screen } from './screens-shared.js';
 import { x } from './text.js';
 
 /*
@@ -6,129 +7,6 @@ import { x } from './text.js';
  * Financiero; people, entities and numbers are made up.
  */
 
-/* ---- Data the screens share ------------------------------------------------------------- */
-const modules = (L) => [
-  { key: 'treasury', label: L('Tesorería', 'Treasury'), icon: 'building', href: '#treasury' },
-  { key: 'people', label: L('Recursos humanos', 'Human resources'), icon: 'users', href: '#people' },
-  { key: 'admin', label: L('Administración', 'Administration'), icon: 'shield', href: '#admin' },
-];
-const treasury = (L) => [
-  { label: L('Inicio', 'Home'), href: '#treasury' },
-  { label: L('Predios', 'Properties'), href: '#properties' },
-  { label: L('Documentos', 'Documents'), children: [{ label: L('Facturas', 'Invoices'), href: '#invoices' }, { label: L('Estados de cuenta', 'Account statements'), href: '#statements' }, { label: L('Paz y salvos', 'Clearance certificates'), href: '#clearance' }] },
-  { label: L('Actos administrativos', 'Administrative acts'), children: [{ label: L('Acuerdos de pago', 'Payment agreements'), href: '#agreements' }, { label: L('Prescripciones', 'Forgiveness'), href: '#forgiveness' }, { label: L('Exoneraciones', 'Exemptions'), href: '#exemptions' }] },
-  { label: L('Procesos', 'Processes'), children: [{ label: L('Mutaciones prediales', 'Property mutations'), href: '#mutations' }, { label: L('Importación de predios', 'Property imports'), href: '#imports' }] },
-  { label: L('Parametrización', 'Settings'), children: [{ label: L('Estatutos', 'Statutes'), href: '#statutes' }, { label: L('Conceptos', 'Concepts'), href: '#concepts' }, { label: L('Tasas de interés', 'Interest rates'), href: '#rates' }] },
-];
-const officeNav = (active) => `<ui-module-nav product="AMS" :modules="modules" module="${active ? 'treasury' : ''}" :items="items" active="${active}" :user="{ name: 'Ana Rojas' }" searchable></ui-module-nav>`;
-
-const years = (L) => [
-  { year: 2026, note: L('2 tasas · 166 días de mora', '2 rates · 166 days late'), rate: L('Resumen anual', 'Year summary'), base: 200000000, interest: 35548, less: 0, incentive: 0, total: 310548, lines: [
-    { rate: L('Ambiental', 'Environmental'), rateNote: '10 %', gross: 25000, net: 25000, interest: 3232, less: null, incentive: null, total: 28232 },
-    { rate: L('Predial', 'Property'), rateNote: L('5 x mil', '5 per thousand'), gross: 1000000, net: 250000, interest: 32316, less: null, incentive: null, total: 282316 },
-  ] },
-  { year: 2025, note: L('2 tasas', '2 rates'), rate: L('Resumen anual', 'Year summary'), base: 100000000, interest: 0, less: 0, incentive: 0, total: 550000, lines: [
-    { rate: L('Ambiental', 'Environmental'), rateNote: '10 %', gross: 50000, net: 50000, interest: null, less: null, incentive: null, total: 50000 },
-    { rate: L('Predial', 'Property'), rateNote: L('5 x mil', '5 per thousand'), gross: 500000, net: 500000, interest: null, less: null, incentive: null, total: 500000 },
-  ] },
-];
-const yearColumns = (L) => [
-  { key: 'year', label: L('Vigencia', 'Year'), secondary: 'note' },
-  { key: 'rate', label: L('Tipo de tasa', 'Rate'), secondary: 'rateNote' },
-  { key: 'base', label: L('Avalúo / Valor', 'Assessment / Amount'), format: 'money', decimals: 0 },
-  { key: 'interest', label: L('Interés mora', 'Late interest'), format: 'money', decimals: 0 },
-  { key: 'less', label: L('Desc. interés', 'Interest discount'), format: 'money', decimals: 0 },
-  { key: 'incentive', label: L('Desc. incentivo', 'Early discount'), format: 'money', decimals: 0 },
-  { key: 'total', label: 'Total', format: 'money', decimals: 0 },
-];
-const yearTable = `<ui-table :columns="columns" :rows="rows" row-key="year" :details="linesOf" selectable :selected="selected" @select="selected = $event">
-        <template #cell-total="{ row }"><strong class="ui-link">{{ money(row.total) }}</strong></template>
-        <template #detail-year><ui-icon name="corner"></ui-icon></template>
-        <template #detail-base="{ row }">«Bruto|Gross»: {{ money(row.gross) }}<span class="ui-secondary">«Neto|Net»: {{ money(row.net) }}</span></template>
-      </ui-table>`;
-const yearData = (L) => ({ selected: [2026, 2025], columns: yearColumns(L), rows: years(L) });
-const yearLogic = {
-  computed: {
-    summary() {
-      const chosen = this.rows.filter((row) => this.selected.includes(row.year));
-      const sum = (key) => chosen.reduce((total, row) => total + row[key], 0);
-      return [
-        { label: L('Vigencias seleccionadas', 'Selected years'), value: chosen.length },
-        { label: L('Intereses', 'Interest'), value: sum('interest'), format: 'money', decimals: 0 },
-        { label: L('Desc. interés', 'Interest discount'), value: sum('less'), format: 'money', decimals: 0 },
-        { label: L('Desc. incentivo', 'Early discount'), value: sum('incentive'), format: 'money', decimals: 0 },
-        { label: L('Total a pagar', 'Total to pay'), value: sum('total'), format: 'money', decimals: 0, strong: true },
-      ];
-    },
-  },
-  methods: {
-    money(value) { return this.$ui.formatMoney(value, 0); },
-    linesOf(row) { return row.lines; },
-  },
-};
-
-const invoiceBody = `<ui-page-title icon="receipt" title="«Generar Factura Predial|New Property Tax Invoice»"></ui-page-title>
-  <div class="ui-page__body">
-    <ui-panel><ui-details :items="[{ label: '«Cédula Catastral|Property number»', value: '010000210004000' }, { label: '«Matrícula Inmobiliaria|Registration»', value: 'N/A' }]"></ui-details></ui-panel>
-    <ui-tabs v-model="tab" :tabs="[{ key: 'bill', label: '«Liquidación|Assessment»' }, { key: 'property', label: '«Información Predio|Property data»' }]">
-      <template #panel-bill>
-        <ui-panel><ui-input label="«Fecha|Date»" model-value="«24 de diciembre de 2026|24 December 2026»" disabled></ui-input></ui-panel>
-        <ui-summary :items="summary"></ui-summary>
-      ${yearTable}
-      </template>
-      <template #panel-property><ui-panel><ui-details :items="[{ label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }, { label: '«Avalúo|Assessment»', value: 200000000, format: 'money', decimals: 0, accent: true }]"></ui-details></ui-panel></template>
-    </ui-tabs>
-  </div>`;
-
-/* ---- Financiero ----------------------------------------------------------------------------- */
-const financieroMenu = (L) => [
-  { label: L('Parametrización', 'Settings'), icon: 'settings', children: [{ label: L('Catálogo de cuentas', 'Chart of accounts'), href: '#accounts' }, { label: L('Centros de costo', 'Cost centers'), href: '#centers' }] },
-  { label: L('Procesos', 'Processes'), icon: 'tasks', children: [{ label: L('Comprobante contable', 'Accounting voucher'), href: '#voucher' }, { label: L('Radicar destino de compra', 'Purchase destination'), href: '#destination' }, { label: L('Cierre mensual', 'Monthly close'), href: '#close' }] },
-  { label: L('Informes', 'Reports'), icon: 'chart', children: [{ label: L('Libro auxiliar', 'Ledger'), href: '#ledger' }, { label: L('Balance de prueba', 'Trial balance'), href: '#balance' }] },
-  { label: L('Herramientas', 'Tools'), icon: 'calculator', href: '#tools' },
-];
-const financiero = ({ module, trail, active, actions, plain = false, body }) => `<ui-app-layout${plain ? ' plain' : ''}>
-  <template #navbar="{ toggle }"><ui-navbar menu-toggle help logo="/assets/img/logo_ideal.jpeg" home-href="#home" product="IDEAL 10" module="${module}" :trail="${trail}" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Contadora|Accountant»' }" @toggle-menu="toggle"></ui-navbar></template>
-  <template #sidebar><ui-sidebar :items="menu" active="${active}"></ui-sidebar></template>
-  ${actions ? `<template #toolbar><ui-toolbar :actions="${actions}"><template #end><ui-menu-search :items="[]" placeholder="«Buscar en el menú|Search the menu»"></ui-menu-search><ui-button variant="ghost" icon="star" icon-only label="«Favoritos|Favorites»"></ui-button></template></ui-toolbar></template>` : ''}
-  ${body}
-</ui-app-layout>`;
-
-/* ---- Admin -------------------------------------------------------------------------------------- */
-const adminMenu = (L) => [
-  { label: L('Inicio', 'Home'), icon: 'home', href: '#home' },
-  { group: true, label: L('Entidades', 'Entities') },
-  { label: L('Directorio de entidades', 'Entity directory'), icon: 'grid', href: '#entities' },
-  { group: true, label: L('Contenido', 'Content') },
-  { label: L('Servicios', 'Services'), icon: 'briefcase', href: '#services' },
-  { label: L('Clientes', 'Clients'), icon: 'users', href: '#clients' },
-  { label: L('Componentes', 'Components'), icon: 'box', href: '#components' },
-  { label: L('Enlaces de interés', 'Links of interest'), icon: 'link', href: '#links' },
-  { label: L('Teléfonos de contacto', 'Contact phones'), icon: 'phone', href: '#phones' },
-  { group: true, label: L('Contacto', 'Contact') },
-  { label: L('Mensajes de contacto', 'Contact messages'), icon: 'mail', href: '#messages', badge: 2 },
-  { label: L('Política de datos', 'Data policy'), icon: 'document', href: '#policy' },
-  { group: true, label: L('Sistema', 'System') },
-  { label: L('Usuarios', 'Users'), icon: 'shield', href: '#users' },
-  { label: 'Roles', icon: 'lock', href: '#roles' },
-  { label: L('Auditoría', 'Audit log'), icon: 'history', href: '#audit' },
-];
-const admin = (title, active, body) => `<ui-app-layout plain tall>
-  <template #sidebar><ui-sidebar :items="menu" active="${active}"><template #header><strong class="ui-page__title" style="padding: .75rem .5rem">IDEAL.10</strong></template></ui-sidebar></template>
-  <template #navbar="{ toggle }"><ui-navbar :menu-toggle="false" product="" module="${title}"><template #end><ui-dropdown variant="ghost" label="«Administrador|Administrator»" align="end" :items="[{ label: '«Mi perfil|My profile»', icon: 'user' }, { label: '«Cerrar sesión|Sign out»', icon: 'logout' }]"></ui-dropdown></template></ui-navbar></template>
-  <div class="ui-page__body">
-${body}
-  </div>
-</ui-app-layout>`;
-
-/* ---- Portal ------------------------------------------------------------------------------------- */
-const portal = (active, body) => `<ui-portal-page>
-  <template #navbar><ui-public-navbar name="«Municipio de Ejemplo|Example Municipality»" detail="«Portal de servicios|Service portal»" :links="[{ label: '«Inicio|Home»', icon: 'home', href: '#home', active: ${active === 'home'} }, { label: '«Impuesto Predial|Property Tax»', icon: 'document', active: ${active === 'tax'}, children: [{ label: '«Consultar y pagar predios|Look up and pay»', href: '#tax' }, { label: '«Notificaciones jurídicas|Legal notices»', href: '#legal' }] }, { label: '«Ayuda|Help»', icon: 'help', href: '#help' }]"><ui-dropdown label="Ana Rojas" icon="user" align="end" :items="[{ label: '«Cerrar sesión|Sign out»', icon: 'logout' }]"></ui-dropdown></ui-public-navbar></template>
-${body}
-  <template #footer><ui-footer text="© 2026 IDEAL 10 S.A.S. «Todos los derechos reservados.|All rights reserved.»" :links="[{ label: 'contacto@example.com', href: '#mail' }, { label: '«Carrera 0 # 0-00|0 Example Avenue»', href: '#map' }]"></ui-footer></template>
-</ui-portal-page>`;
-
-const screen = { screen: true, frame: true };
 
 export default [
   {
@@ -140,7 +18,7 @@ export default [
         id: 'home', height: 720, title: x('Inicio', 'Home'),
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('')}</template>
-  <ui-page-title icon="home" title="«Inicio|Home»"></ui-page-title>
+  <ui-page-title title="«Inicio|Home»"></ui-page-title>
   <div class="ui-page__body">
     <div style="max-width: 36rem"><ui-input icon="search" type="search" aria-label="«Ir a|Go to»" placeholder="«Ir a… (ej. facturas, mutaciones, roles)|Go to… (e.g. invoices, mutations, roles)»"></ui-input></div>
     <div class="ui-modules">
@@ -165,14 +43,14 @@ export default [
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('#properties')}</template>
   <template #toolbar><ui-toolbar :actions="[{ key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate']"></ui-toolbar></template>
-  <ui-page-title icon="home" title="«Lista de Predios|Property List»"></ui-page-title>
+  <ui-page-title title="«Buscar Predios|Find Properties»"></ui-page-title>
   <div class="ui-page__body">
-    <ui-panel><ui-input v-model="term" icon="search" type="search" label="«Buscar predio|Find a property»" placeholder="«Matrícula, cédula catastral, propietario o dirección|Registration, property number, owner or address»" hint="«Busca por matrícula inmobiliaria, cédula catastral, nombre del propietario o dirección.|Searches by registration, property number, name of the owner or address.»"></ui-input></ui-panel>
+    <ui-filters v-model="folded"><ui-input v-model="term" class="ui-span-3" icon="search" type="search" label="«Buscar predio|Find a property»" placeholder="«Matrícula, cédula catastral, propietario o dirección|Registration, property number, owner or address»"></ui-input></ui-filters>
     <div class="ui-records"><ui-record-card v-for="item in properties" :key="item.code" icon="home" :code="item.code" :title="item.title" :lines="[{ icon: 'pin', text: item.address }]" :foot="{ icon: 'user', text: item.owner }" :status="{ label: '«Activo|Active»', tone: 'success' }" href="#property"></ui-record-card></div>
   </div>
 </ui-app-layout>`,
         data: (L) => ({
-          term: '', modules: modules(L), items: treasury(L),
+          term: '', folded: false, modules: modules(L), items: treasury(L),
           properties: Array.from({ length: 10 }, (_, index) => ({ code: `0100002100${String(40 + index)}000`, title: index === 2 ? '001-10234' : L('Sin matrícula', 'No registration'), address: L(`Calle 0 # ${index + 1}-23`, `${index + 1} Example Street`), owner: ['Ana María Rojas Peña', 'Carlos Julio Ávila', 'Luz Dary Ortega', 'Pedro Nel Suárez', L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware')][index % 5] })),
         }),
       },
@@ -181,7 +59,8 @@ export default [
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('#properties')}</template>
   <template #toolbar><ui-toolbar :actions="[{ key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'pdf', label: '«Descargar PDF|Download PDF»', variant: 'soft' }, { key: 'back', shortcut: 'Alt+R' }]"></ui-toolbar></template>
-  <ui-page-title icon="home" title="«Ver Predio|View Property» (ID: 010000210040000)"></ui-page-title>
+  <ui-page-title title="«Ver Predio|View Property»"></ui-page-title>
+  <ui-document-card :status="{ label: '«Activo|Active»', tone: 'success' }" :data="identity"></ui-document-card>
   <div class="ui-page__body">
     <ui-tabs v-model="tab" :tabs="tabs">
       <template #panel-general>
@@ -199,7 +78,8 @@ export default [
         data: (L) => ({
           tab: 'general', modules: modules(L), items: treasury(L),
           tabs: [{ key: 'general', label: 'General' }, { key: 'history', label: L('Histórico Predial', 'Property history') }, { key: 'owners', label: L('Histórico de Propietarios', 'Owner history') }, { key: 'invoices', label: L('Facturas', 'Invoices') }],
-          current: [{ label: L('Cédula Catastral', 'Property number'), value: '010000210040000' }, { label: L('Avalúo', 'Assessment'), value: 200000000, format: 'money', decimals: 0, accent: true }, { label: L('Dirección', 'Address'), value: L('Calle 0 # 1-23', '1 Example Street'), wide: true }, { label: L('Tipo de predio', 'Property type'), value: '' }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área del terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }],
+          identity: [{ label: L('Cédula Catastral', 'Property number'), value: '010000210040000' }, { label: L('Matrícula', 'Registration'), value: L('Sin matrícula', 'No registration') }, { label: L('Dirección', 'Address'), value: L('Calle 0 # 1-23', '1 Example Street') }, { label: L('Avalúo', 'Assessment'), value: 200000000, format: 'money', decimals: 0, accent: true }],
+          current: [{ label: L('Tipo de predio', 'Property type'), value: '' }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área del terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }],
           owner: [{ label: L('Nombre completo', 'Full name'), value: 'Ana María Rojas Peña', wide: true }, { label: L('Documento', 'Document'), value: 'CC 1000000001' }, { label: L('Orden', 'Order'), value: 1 }],
           columns: [{ key: 'year', label: L('Vigencia', 'Year') }, { key: 'value', label: L('Avalúo', 'Assessment'), format: 'money', decimals: 0 }],
           history: [{ year: 2026, value: 200000000 }, { year: 2025, value: 100000000 }],
@@ -239,7 +119,7 @@ export default [
     examples: [
       {
         id: 'home', height: 860, title: x('Inicio', 'Home'),
-        template: admin('«Panel de administración|Admin panel»', '#home', `    <ui-page-title icon="grid" title="«Hola, Administrador|Hello, Administrator»" text="24/12/2026 · «40 elementos de contenido en total|40 content items in all»"></ui-page-title>
+        template: admin('«Panel de administración|Admin panel»', '#home', `    <ui-page-title title="«Hola, Administrador|Hello, Administrator»" text="24/12/2026 · «40 elementos de contenido en total|40 content items in all»"></ui-page-title>
     <ui-panel title="«Entrar a una entidad|Enter an entity»"><template #actions><a class="ui-link" href="#entities">«Ver directorio|See directory» <ui-icon name="arrow-right"></ui-icon></a></template>
       <ui-input icon="search" type="search" aria-label="«Buscar entidad|Find entity»" placeholder="«Buscar municipio o subentidad…|Find a municipality or office…»"></ui-input>
       <div class="ui-btn-group"><ui-button v-for="name in entities" :key="name" size="sm" icon="building">{{ name }}</ui-button></div>
@@ -265,15 +145,14 @@ export default [
       },
       {
         id: 'clients', height: 680, title: x('Clientes', 'Clients'),
-        template: admin('«Clientes|Clients»', '#clients', `    <div class="ui-page__results"><ui-button icon-end="external">«Ver en el sitio|View on the site»</ui-button><ui-button variant="primary">«Nuevo cliente|New client»</ui-button></div>
-    <ui-table :columns="columns" :rows="rows" :striped="false">
+        template: admin('«Clientes|Clients»', '#clients', `    <ui-page-title title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio. Doble clic para editar.|The entities shown on the site. Double click to edit.»"><template #actions><ui-button icon-end="external" href="#site" target="_blank">«Ver en el sitio|View on the site»</ui-button><ui-button variant="primary" icon="add">«Crear cliente|New client»</ui-button></template></ui-page-title>
+    <ui-table openable removable remove-text="«Eliminar el cliente|Delete the client»" open-text="«Doble clic para editar|Double click to edit»" :columns="columns" :rows="rows" :striped="false">
       <template #cell-id="{ row, index }">{{ row.id }} <ui-button size="sm" variant="ghost" icon="chevron-up" icon-only label="«Subir|Move up»" :disabled="index === 0"></ui-button><ui-button size="sm" variant="ghost" icon="chevron-down" icon-only label="«Bajar|Move down»" :disabled="index === rows.length - 1"></ui-button></template>
       <template #cell-image="{ row }"><ui-avatar size="sm" :name="row.initials"></ui-avatar></template>
-      <template #cell-actions><ui-button size="sm" variant="ghost" icon="edit" icon-only label="«Editar|Edit»"></ui-button><ui-button size="sm" variant="ghost" icon="trash" icon-only label="«Eliminar|Delete»"></ui-button></template>
     </ui-table>`),
         data: (L) => ({
           menu: adminMenu(L),
-          columns: [{ key: 'id', label: L('Orden', 'Order'), nowrap: true }, { key: 'name', label: L('Nombre', 'Name') }, { key: 'image', label: L('Imagen', 'Image') }, { key: 'ticker', label: L('Solo ticker', 'Ticker only') }, { key: 'actions', label: '', align: 'right', nowrap: true }],
+          columns: [{ key: 'id', label: L('Orden', 'Order'), nowrap: true }, { key: 'name', label: L('Nombre', 'Name') }, { key: 'image', label: L('Imagen', 'Image') }, { key: 'ticker', label: L('Solo ticker', 'Ticker only') }],
           rows: ['Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'].map((name, index) => ({ id: index + 1, name: L(`Municipio de Ejemplo ${name}`, `Example Municipality ${index + 1}`), initials: `M ${name}`, ticker: index > 5 ? L('Sí', 'Yes') : 'No' })),
         }),
       },
@@ -286,7 +165,7 @@ export default [
     examples: [
       {
         id: 'home', height: 900, title: x('Inicio', 'Home'),
-        template: portal('home', `  <ui-page-title icon="building" kicker="«Portal de trámites|Service portal»" title="«Secretaría de Hacienda Municipio de Ejemplo|Treasury Office, Example Municipality»" text="«Departamento de Ejemplo · NIT 900.000.000-0|Example Province · NIT 900.000.000-0»"></ui-page-title>
+        template: portal('home', `  <ui-page-title title="«Secretaría de Hacienda Municipio de Ejemplo|Treasury Office, Example Municipality»" text="«Departamento de Ejemplo · NIT 900.000.000-0|Example Province · NIT 900.000.000-0»"></ui-page-title>
   <div class="ui-page__results"><div><h2 class="ui-page__title">«Módulos|Modules»</h2><p class="ui-field__hint">«Selecciona un módulo para iniciar una consulta o pago.|Choose a module to look something up or pay.»</p></div><ui-badge label="«1 de 3 disponibles|1 of 3 available»"></ui-badge></div>
   <ui-form-grid :columns="3">
     <ui-panel v-for="item in modules" :key="item.title" :icon="item.icon" :title="item.title"><template #actions><ui-badge :tone="item.on ? 'success' : 'neutral'" :label="item.on ? '«Disponible|Available»' : '«Próximamente|Coming soon»'"></ui-badge></template><p class="ui-field__hint">{{ item.text }}</p><ui-list :items="item.links"></ui-list></ui-panel>
@@ -300,8 +179,8 @@ export default [
       },
       {
         id: 'property', height: 1100, title: x('Detalle del predio y pago', 'Property detail and payment'),
-        template: portal('tax', `  <ui-breadcrumb :items="[{ label: '«Inicio|Home»', href: '#home' }, { label: '«Impuesto Predial|Property Tax»', href: '#tax' }, '«Detalle|Detail»']"></ui-breadcrumb>
-  <ui-page-title icon="home" kicker="«Detalle del predio|Property detail»" title="«Sin matrícula|No registration»" text="«Cédula catastral|Property number»: 010000210040000 · «Calle 0 # 1-23|1 Example Street»"></ui-page-title>
+        template: portal('tax', `  <ui-page-title title="«Ver y pagar un predio|View and pay for a property»"></ui-page-title>
+  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Matrícula|Registration»', value: '«Sin matrícula|No registration»' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }]"></ui-document-card>
   <ui-tabs v-model="tab" :tabs="[{ key: 'general', label: '«Información general|General data»' }, { key: 'values', label: '«Avalúos|Assessments»' }]">
     <template #panel-general>
       <ui-panels>
@@ -320,7 +199,7 @@ export default [
     </template>
     <template #panel-bills><ui-empty title="«Todavía no hay liquidaciones|No bills yet»"></ui-empty></template>
   </ui-tabs>`),
-        data: (L) => ({ tab: 'general', part: 'years', current: [{ label: L('Cédula catastral', 'Property number'), value: '010000210040000' }, { label: L('Avalúo catastral', 'Assessment'), value: 200000000, format: 'money', decimals: 0 }, { label: L('Dirección', 'Address'), value: L('Calle 0 # 1-23', '1 Example Street'), wide: true }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }], ...yearData(L) }),
+        data: (L) => ({ tab: 'general', part: 'years', current: [{ label: L('Avalúo catastral', 'Assessment'), value: 200000000, format: 'money', decimals: 0 }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }], ...yearData(L) }),
         ...yearLogic,
       },
     ],
@@ -341,66 +220,62 @@ export default [
       },
       {
         id: 'search', height: 720, title: x('Buscar con filtros', 'Search with filters'),
-        template: financiero({ module: '«Contabilidad|Accounting»', trail: "['«Procesos|Processes»', '«Radicar destino de compra|Purchase destination»']", active: '#destination', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', 'pdf', 'excel']", body: `<div class="ui-page">
-    <ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Buscar destino de compra|Find purchase destination»"></ui-page-title>
-    <ui-filters v-model="folded" foldable>
+        template: financiero({ module: '«Contabilidad|Accounting»', trail: "['«Procesos|Processes»', '«Radicar destino de compra|Purchase destination»']", active: '#destination', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', 'pdf', 'excel']", body: `<ui-search-page title="«Buscar Destinos de Compra|Find Purchase Destinations»" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="284" :page="page" :pages="12" :per-page="25" :per-page-options="[25, 50, 100, 250, 500, 1000, 0]" :current="seen" @status="status = $event" @open="seen = $event.id" @page="page = $event">
+    <template #filters>
       <ui-input label="«Código|Code»"></ui-input><ui-input label="RP"></ui-input><ui-input class="ui-span-2" label="«Objeto|Purpose»"></ui-input><ui-input class="ui-span-2" label="«Tercero|Party»" placeholder="«Documento o nombre|Document or name»"></ui-input>
       <ui-date-input v-model="from" label="«Fecha inicial|From»"></ui-date-input><ui-date-input v-model="to" label="«Fecha final|To»"></ui-date-input>
-      <ui-select v-model="status" label="«Estado|Status»" :options="statuses"></ui-select>
-    </ui-filters>
-    <ui-table fill clickable :columns="columns" :rows="rows" :current="seen" @row-click="seen = $event.id">
-      <template #cell-status="{ row }"><ui-badge :tone="row.status === 'S' ? 'success' : 'danger'" :label="row.status === 'S' ? '«Activo|Active»' : '«Anulado|Voided»'"></ui-badge></template>
-      <template #cell-actions><ui-button size="sm" icon="edit" icon-only label="«Editar|Edit»"></ui-button></template>
-    </ui-table>
-    <ui-pagination :page="page" :pages="12" :total="284" :per-page="25" @change="page = $event"></ui-pagination>
-  </div>` }),
+    </template>
+    <template #cell-status="{ row }"><ui-status :tone="row.status === 'S' ? 'success' : 'danger'" :label="row.status === 'S' ? '«Activo|Active»' : '«Anulado|Voided»'"></ui-status></template>
+  </ui-search-page>` }),
         data: (L) => ({
-          menu: financieroMenu(L), folded: false, from: '2026-01-01', to: '2026-12-24', status: '', page: 1, seen: null,
-          statuses: [{ value: '', label: L('Todos', 'All') }, { value: 'S', label: L('Activo', 'Active') }, { value: 'N', label: L('Anulado', 'Voided') }],
-          columns: [{ key: 'id', label: L('Código radicado', 'Code'), align: 'center' }, { key: 'date', label: L('Fecha', 'Date'), format: 'date' }, { key: 'commitment', label: 'RP', align: 'center' }, { key: 'contract', label: L('Número contrato', 'Contract'), align: 'center' }, { key: 'party', label: L('Tercero', 'Party') }, { key: 'purpose', label: L('Objeto', 'Purpose') }, { key: 'value', label: L('Valor', 'Amount'), format: 'money' }, { key: 'status', label: L('Estado', 'Status'), align: 'center' }, { key: 'actions', label: L('Opciones', 'Options'), align: 'center' }],
+          menu: financieroMenu(L), from: '2026-01-01', to: '2026-12-24', status: '', page: 1, seen: null,
+          statuses: [{ value: '', label: L('Todos', 'All'), count: 284 }, { value: 'S', label: L('Activos', 'Active'), count: 237 }, { value: 'N', label: L('Anulados', 'Voided'), count: 47 }],
+          columns: [{ key: 'id', label: L('Código radicado', 'Code'), align: 'center' }, { key: 'date', label: L('Fecha', 'Date'), format: 'date' }, { key: 'commitment', label: 'RP', align: 'center' }, { key: 'contract', label: L('Número contrato', 'Contract'), align: 'center' }, { key: 'party', label: L('Tercero', 'Party') }, { key: 'purpose', label: L('Objeto', 'Purpose') }, { key: 'value', label: L('Valor', 'Amount'), format: 'money' }, { key: 'status', label: L('Estado', 'Status'), align: 'center' }],
           rows: Array.from({ length: 18 }, (_, index) => ({ id: 284 - index, date: `2026-12-${String(23 - index).padStart(2, '0')}`, commitment: 1500 - index * 3, contract: `${120 - index}-2026`, party: ['1000000001 - Ana María Rojas Peña', L('900000001 - Ferretería El Tornillo S.A.S.', '900000001 - El Tornillo Hardware'), '1000000002 - Carlos Julio Ávila'][index % 3], purpose: [L('Suministro de papelería', 'Office supplies'), L('Mantenimiento de vías terciarias', 'Rural road maintenance'), L('Apoyo a la gestión', 'Management support')][index % 3], value: 1250000.5 * (index + 1), status: index % 6 === 4 ? 'N' : 'S' })),
         }),
+        computed: { shown() { return this.rows.filter((row) => this.status === '' || row.status === this.status); } },
       },
       {
-        id: 'form', height: 820, title: x('Formulario en paneles', 'Form in panels'),
-        template: financiero({ module: 'MIPG', trail: "['«Procesos|Processes»', '«Atención al ciudadano|Citizen service»']", active: '#citizens', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'back', shortcut: 'Alt+R' }]", body: `<div class="ui-page">
-    <ui-page-title module="MIPG" icon="inbox" title="«Crear radicación|New filing»"></ui-page-title>
-    <div class="ui-page__bar"><ui-alert tone="warning" message="«El número se asigna al guardar. Los campos con * son obligatorios.|The number is given on saving. Fields with * are required.»"></ui-alert><ui-form-status mode="creating" :dirty="text !== ''"></ui-form-status></div>
-    <div class="ui-page__body"><ui-panels>
-      <div class="ui-page__column">
-        <ui-panel><template #title><span class="ui-step__number">1</span>«Documento que se radica|Document to file»</template><template #actions><ui-badge label="«Plazo: 15 días|Due: 15 days»"></ui-badge></template>
-          <ui-form-grid :columns="3">
-            <ui-select v-model="kind" class="ui-span-2" label="«Tipo de radicación|Kind of filing»" required :options="kinds"></ui-select><ui-input v-model="sheets" label="«N° de folios|Sheets»" required></ui-input>
-            <ui-segmented v-model="way" class="ui-span-full" label="«Medio de recepción|Received by»" required :options="ways"></ui-segmented>
-            <ui-textarea v-model="text" class="ui-span-full" label="«Descripción|Description»" required :rows="2" placeholder="«Qué pide o entrega el ciudadano|What the citizen asks for or hands in»"></ui-textarea>
-          </ui-form-grid>
-        </ui-panel>
-        <ui-panel><template #title><span class="ui-step__number">2</span>«Tercero que radica|Who files it»</template>
-          <ui-lookup v-model="party" label="«Tercero|Party»" required :columns="partyColumns" :items="parties"></ui-lookup>
-          <ui-form-grid :columns="2"><ui-input label="«Dirección|Address»"></ui-input><ui-input label="«Correo electrónico|Email»"></ui-input><ui-input label="«Teléfono|Phone»"></ui-input><ui-input label="«Celular|Mobile»"></ui-input></ui-form-grid>
-        </ui-panel>
-        <ui-panel><template #title><span class="ui-step__number">3</span>«Respuesta y responsables|Answer and people in charge»</template><template #actions><span class="ui-count">1</span></template>
-          <ui-segmented v-model="answer" label="«¿Cómo pide la respuesta?|How do they want the answer?»" :options="answers"></ui-segmented>
-          <ui-list :items="[{ label: '«Carlos Julio Ávila · Secretaría de Planeación|Carlos Julio Ávila · Planning office»', icon: 'user', badge: '«Responde|Answers»', tone: 'primary' }]"></ui-list>
-        </ui-panel>
-      </div>
-      <ui-panel title="«Guía|Guide»" :count="2"><ui-steps :steps="steps"></ui-steps><template #footer><span class="ui-field__hint">«Complete lo que falta para guardar.|Fill in what is missing to save.»</span><ui-button variant="primary" :disabled="text === ''">«Radicar|File»</ui-button></template></ui-panel>
-    </ui-panels></div>
-  </div>` }),
+        id: 'form', height: 760, title: x('Crear, por pasos', 'New, in steps'),
+        note: x('Cada paso dice qué le falta. El total y los botones van al pie de su tarjeta.', 'Each step says what it lacks. The total and the buttons go at the foot of its card.'),
+        template: financiero({ module: 'MIPG', trail: "['«Procesos|Processes»', '«Atención al ciudadano|Citizen service»']", active: '#citizens', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate']", body: `<ui-form-page title="«Crear Radicación|New Filing»" :dirty="text !== ''">
+    <ui-step-form :steps="steps" :current="current" :missing="missing" save-text="«Radicar|File»" @go="go" @save="save">
+      <ui-form-grid v-if="current === 0" :columns="3">
+        <ui-select v-model="kind" class="ui-span-2" label="«Tipo de radicación|Kind of filing»" required :options="kinds"></ui-select><ui-input v-model="sheets" label="«N.º de folios|Sheets»" required></ui-input>
+        <ui-segmented v-model="way" class="ui-span-full" label="«Medio de recepción|Received by»" required :options="ways"></ui-segmented>
+        <ui-textarea v-model="text" class="ui-span-full" label="«Descripción|Description»" required :rows="3" placeholder="«Qué pide o entrega el ciudadano|What the citizen asks for or hands in»"></ui-textarea>
+      </ui-form-grid>
+      <template v-else-if="current === 1">
+        <ui-lookup v-model="party" label="«Tercero|Party»" required :columns="partyColumns" :items="parties"></ui-lookup>
+        <ui-form-grid :columns="2"><ui-input label="«Dirección|Address»"></ui-input><ui-input label="«Correo electrónico|Email»"></ui-input><ui-input label="«Teléfono|Phone»"></ui-input><ui-input label="«Celular|Mobile»"></ui-input></ui-form-grid>
+      </template>
+      <template v-else-if="current === 2">
+        <ui-segmented v-model="answer" label="«¿Cómo pide la respuesta?|How do they want the answer?»" :options="answers"></ui-segmented>
+        <ui-table removable :columns="officerColumns" :rows="officers" @remove="officers = []"></ui-table>
+      </template>
+      <ui-details v-else :items="[{ label: '«Tercero|Party»', value: party ? party.name : '' }, { label: '«Folios|Sheets»', value: sheets }, { label: '«Descripción|Description»', value: text, wide: true }]"></ui-details>
+      <template #footer><ui-details :items="[{ label: '«Plazo|Due»', value: '«15 días|15 days»' }, { label: '«Número|Number»', value: '«Se asigna al guardar|Given on saving»' }]"></ui-details></template>
+    </ui-step-form>
+  </ui-form-page>` }),
         data: (L) => ({
           menu: [{ label: L('Procesos', 'Processes'), icon: 'tasks', children: [{ label: L('Atención al ciudadano', 'Citizen service'), href: '#citizens' }, { label: L('Bandeja de respuestas', 'Answers inbox'), href: '#inbox' }] }, { label: L('Informes', 'Reports'), icon: 'chart', href: '#reports' }],
-          kind: 'P', sheets: '3', way: 'V', text: '', answer: 'E', party: { code: '1000000001', name: 'Ana María Rojas Peña' },
+          current: 0, missing: '', kind: 'P', sheets: '3', way: 'V', text: '', answer: 'E', party: { code: '1000000001', name: 'Ana María Rojas Peña' },
           kinds: [{ value: 'P', label: L('Derecho de petición (15 días)', 'Formal request (15 days)') }, { value: 'Q', label: L('Queja (15 días)', 'Complaint (15 days)') }], ways: [{ value: 'V', label: L('Ventanilla', 'Counter') }, { value: 'C', label: L('Correo', 'Email') }, { value: 'T', label: L('Teléfono', 'Phone') }], answers: [{ value: 'N', label: L('No pide', 'None') }, { value: 'E', label: L('Escrita', 'Written') }, { value: 'C', label: L('Correo', 'Email') }],
           partyColumns: [{ key: 'code', label: L('Documento', 'Document') }, { key: 'name', label: L('Nombre', 'Name') }], parties: [{ code: '1000000001', name: 'Ana María Rojas Peña' }, { code: '1000000002', name: 'Carlos Julio Ávila' }],
-          steps: [{ label: L('Documento que se radica', 'Document to file'), note: L('Falta la descripción', 'The description is missing'), state: 'current' }, { label: L('Tercero que radica', 'Who files it'), note: 'Ana María Rojas Peña', state: 'done' }, { label: L('Respuesta y responsables', 'Answer and people in charge'), note: L('1 responsable', '1 person'), state: 'done' }, { label: L('Archivos adjuntos', 'Attached files'), note: L('Opcional', 'Optional'), state: 'pending' }],
+          officerColumns: [{ key: 'name', label: L('Responsable', 'Person in charge') }, { key: 'office', label: L('Dependencia', 'Office') }, { key: 'task', label: L('Qué hace', 'Task') }], officers: [{ id: 1, name: 'Carlos Julio Ávila', office: L('Secretaría de Planeación', 'Planning office'), task: L('Responde', 'Answers') }],
+          steps: [{ label: L('Documento', 'Document'), note: L('Qué se radica', 'What is filed') }, { label: L('Tercero', 'Party'), note: 'Ana María Rojas Peña' }, { label: L('Respuesta', 'Answer'), note: L('1 responsable', '1 person') }, { label: L('Revisar y radicar', 'Review and file') }],
         }),
+        methods: {
+          go(step) { this.missing = step > 0 && this.text === '' ? L('Falta: descripción', 'Missing: description') : ''; this.current = this.missing ? 0 : step; },
+          save() { this.$ui.toast.success(L('Radicación guardada.', 'Filing saved.')); },
+        },
       },
       {
         id: 'voucher', height: 760, title: x('Comprobante con su detalle', 'Voucher with its lines'),
         note: x('Dos decimales, como todo lo contable.', 'Two decimals, like everything in accounting.'),
         template: financiero({ module: '«Contabilidad|Accounting»', trail: "['«Procesos|Processes»', '«Comprobante contable|Accounting voucher»']", active: '#voucher', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'back', shortcut: 'Alt+R' }]", body: `<div class="ui-page">
-    <ui-page-title module="«Contabilidad|Accounting»" icon="book" title="«Crear comprobante contable|New accounting voucher»"><template #actions><ui-form-status mode="creating" dirty></ui-form-status></template></ui-page-title>
-    <ui-filters v-model="folded" foldable :buttons="false">
+    <ui-page-title title="«Crear Comprobante Contable|New Accounting Voucher»" dirty></ui-page-title>
+    <ui-filters v-model="folded" :buttons="false">
       <ui-select v-model="kind" class="ui-span-2" label="«Tipo comprobante|Voucher type»" required :options="kinds"></ui-select><ui-input label="«Número|Number»" model-value="1205" disabled></ui-input><ui-date-input v-model="date" label="«Fecha|Date»" required></ui-date-input>
       <ui-input v-model="concept" class="ui-span-3" label="«Concepto|Description»" required></ui-input>
     </ui-filters>
@@ -410,20 +285,22 @@ export default [
       <ui-money-input v-model="debit" label="«Débito|Debit»"></ui-money-input><ui-money-input v-model="credit" label="«Crédito|Credit»"></ui-money-input>
       <ui-button variant="primary" icon="add" @click="add">«Agregar línea|Add line»</ui-button>
     </ui-form-row></ui-panel>
-    <div class="ui-page__results"><h2 class="ui-page__title">«Detalle|Lines»: {{ rows.length }}</h2></div>
-    <ui-table fill :columns="columns" :rows="rows" :totals="totals"><template #cell-actions="{ row }"><ui-button size="sm" variant="ghost" icon="trash" icon-only label="«Quitar|Remove»" @click="remove(row)"></ui-button></template></ui-table>
+    <ui-table fill removable remove-text="«Quitar la línea|Remove the line»" :columns="columns" :rows="rows" :totals="totals" @remove="remove"></ui-table>
   </div>` }),
         data: (L) => ({
           menu: financieroMenu(L), folded: false, kind: 'C', date: '2026-12-24', concept: L('Causación de servicios de diciembre', 'December services'), center: '01', debit: null, credit: null, account: { code: '110505', name: L('Caja principal', 'Main cash') },
           kinds: [{ value: 'C', label: L('Causación', 'Accrual') }, { value: 'A', label: L('Ajuste', 'Adjustment') }], centers: [{ value: '01', label: L('01 - Administración', '01 - Administration') }, { value: '02', label: L('02 - Planeación', '02 - Planning') }],
           accountColumns: [{ key: 'code', label: L('Cuenta', 'Account') }, { key: 'name', label: L('Nombre', 'Name') }], accounts: [{ code: '110505', name: L('Caja principal', 'Main cash') }, { code: '511117', name: L('Servicios públicos', 'Utilities') }],
-          columns: [{ key: 'account', label: L('Cuenta', 'Account'), secondary: 'accountName' }, { key: 'party', label: L('Tercero', 'Party') }, { key: 'center', label: L('Centro de costo', 'Cost center') }, { key: 'detail', label: L('Detalle', 'Detail') }, { key: 'debit', label: L('Débito', 'Debit'), format: 'money' }, { key: 'credit', label: L('Crédito', 'Credit'), format: 'money' }, { key: 'actions', label: '', fit: true }],
+          columns: [{ key: 'account', label: L('Cuenta', 'Account'), secondary: 'accountName' }, { key: 'party', label: L('Tercero', 'Party') }, { key: 'center', label: L('Centro de costo', 'Cost center') }, { key: 'detail', label: L('Detalle', 'Detail') }, { key: 'debit', label: L('Débito', 'Debit'), format: 'money' }, { key: 'credit', label: L('Crédito', 'Credit'), format: 'money' }],
           rows: [{ id: 1, account: '511117', accountName: L('Servicios públicos', 'Utilities'), party: L('Empresa de Servicios Públicos', 'Utilities Company'), center: '01', detail: L('Energía de diciembre', 'December power'), debit: 4218350.75, credit: 0 }, { id: 2, account: '511117', accountName: L('Servicios públicos', 'Utilities'), party: L('Empresa de Servicios Públicos', 'Utilities Company'), center: '02', detail: L('Acueducto de diciembre', 'December water'), debit: 1036900, credit: 0 }, { id: 3, account: '240101', accountName: L('Bienes y servicios por pagar', 'Goods and services payable'), party: L('Empresa de Servicios Públicos', 'Utilities Company'), center: '01', detail: L('Por pagar', 'Payable'), debit: 0, credit: 5255250.75 }],
         }),
         computed: { totals() { return { detail: L('Sumas iguales', 'Totals'), debit: this.rows.reduce((sum, row) => sum + row.debit, 0), credit: this.rows.reduce((sum, row) => sum + row.credit, 0) }; } },
         methods: {
           add() { this.rows = [...this.rows, { id: Date.now(), account: this.account.code, accountName: this.account.name, party: 'Ana María Rojas Peña', center: this.center, detail: this.concept, debit: this.debit || 0, credit: this.credit || 0 }]; this.debit = null; this.credit = null; },
-          remove(row) { this.rows = this.rows.filter((item) => item !== row); },
+          async remove(row) {
+            const isSure = !(row.debit || row.credit) || await this.$ui.confirm({ title: L('¿Quitar la línea?', 'Remove the line?'), message: row.accountName, tone: 'danger', confirmText: L('Quitar', 'Remove') });
+            if (isSure) { this.rows = this.rows.filter((item) => item !== row); }
+          },
         },
       },
     ],

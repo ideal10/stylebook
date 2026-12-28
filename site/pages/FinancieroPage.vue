@@ -27,6 +27,7 @@
 
     <h2 class="page__subtitle">{{ L('Junto a lo que ya hay', 'Next to what is there') }}</h2>
     <ul class="page__list">
+      <li><rich-text :text="L('Una pantalla que pasa a la librería se escribe de nuevo desde cero, sin `css/style.css` ni la barra de botones de antes, e importa lo compartido de un solo lugar.', 'A screen that moves to the library is written again from the start, without `css/style.css` or the old button bar, and imports what is shared from one place.')" /></li>
       <li><rich-text :text="L('Todas las clases empiezan por `ui-` y las variables por `--ui-`: `css/style.css` sigue igual y las pantallas viejas no cambian.', 'Every class starts with `ui-` and every variable with `--ui-`: `css/style.css` stays the same and the old screens do not change.')" /></li>
       <li><rich-text :text="L('En las páginas con Vue 2 no corren los componentes. Sí sirven los estilos: vea Clases sin Vue.', 'The components do not run on pages with Vue 2. The styles do work there: see Classes without Vue.')" /></li>
       <li><rich-text :text="L('`toast`, `confirm` y `alert` están en `Stylebook.toast(…)` y, dentro de la aplicación, en `this.$ui`.', '`toast`, `confirm` and `alert` are in `Stylebook.toast(…)` and, inside the app, in `this.$ui`.')" /></li>
@@ -40,7 +41,7 @@ import CodeBlock from '../CodeBlock.vue';
 import RichText from '../RichText.vue';
 import { L } from '../state.js';
 
-const page = computed(() => `<!-- ${L('En el head, después de css/style.css', 'In the head, after css/style.css')} -->
+const page = computed(() => `<!-- ${L('En el head. Una pantalla nueva no carga css/style.css', 'In the head. A new screen does not load css/style.css')} -->
 <link rel="stylesheet" href="node_modules/@ideal10/stylebook/dist/stylebook.min.css">
 
 <div id="myapp" class="ui-root" v-cloak>
