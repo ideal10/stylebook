@@ -1,0 +1,83 @@
+# Decisions about the look of every screen
+
+What was decided for Financiero, AMS and the portals, and why. A new screen follows this page; if something here has to change, change it here first.
+
+Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de CDP), unless it says otherwise.
+
+## Color
+
+- **Two greens and no other:** `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
+- An app does not put its own green on top. The pilot had kept `#009966` for the buttons, and that is what made it look different.
+
+## Size of the text
+
+Each user chooses one of four sizes, in the settings of the app: `data-ui-text` on `<html>`.
+
+| Value | Size |
+| --- | --- |
+| `small` | One pixel under the normal one |
+| `normal` | The one of the style; it is the default |
+| `large` | One pixel more |
+| `larger` | Two pixels more |
+
+Fields, buttons and rows grow with the text. In the pilot of Financiero the choice stays in the browser; that is **only for the pilot**, and later it goes with the settings of the user.
+
+## Title of the page
+
+- **It says what the screen does:** "Crear Solicitud de CDP", "Editar Solicitud de CDP", "Buscar Solicitudes de CDP". It is how the titles were written before and how users look for them. A "Crear" pill beside a bare name hides the most important word.
+- **No breadcrumb and no module.** The top bar already has them.
+- **The free space is for the notice of unsaved changes,** and only while there are some. It is large enough to be seen, does not blink, and says "Cambios sin guardar", not "En creación", so it also serves an edit.
+
+## The document that is open
+
+- **Its data goes in a card of its own, under the title** (`UiDocumentCard`): the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
+- What the card or the foot of the steps already shows is not repeated in the page.
+
+## Screens in steps
+
+- **The total and the buttons go at the foot of the card of the step** (`UiStepForm`), always in sight, and not in a card apart at the bottom.
+- **Both cards have the same width, a multiple of 768 px, halves included:** 768, 1,152, 1,536… the largest that fits. On a 1,440 px screen with the menu open that is 1,152; on a 1,920 px one, 1,536.
+- **Opening or folding the menu slides the page** to its new size, without a jump, also when the cards go from one width to another.
+- A step that is not complete does not let one go on, and says what is missing.
+
+## Lists
+
+- **The filters can always be folded.**
+- **A row opens with a double click** or with Enter. There are no pencil buttons. The row says so in its tooltip, and a row that needs attention has a notice above the table that says it too.
+- The button that takes a row out is the one of `UiTable` (`removable`), the same everywhere. **It asks first only when the row has a value to lose**; an empty one goes at once.
+- **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
+
+## Links and keys
+
+- **Links are underlined.** With only two greens, a bold text did not say it could be pressed.
+- **A link to another document opens another tab,** so what is being written is not lost.
+- **`Alt+N`, `Alt+G`, `Alt+B` and `Alt+R`** stay for now, the same in every app. They are told only in the tooltip of the button, not on it.
+
+## Names
+
+- One document has one name in every screen. The certificate of the procurement plan is **"Certificado PAA"**.
+
+## Notices
+
+Taken from the review of the first screens, so one color always means one thing:
+
+- **Red** is for what prevents saving, **amber** for what should be looked at but lets one go on, and **blue** for how the page works.
+
+## How a screen is migrated
+
+- **It is written again from the start** on the library. It does not load the old style sheets or the old button bar, and it does not translate their classes: the pilot did, and mixed the two looks.
+- **Everything shared is made and imported in one place,** one module for each thing: the frame, the search, the steps, the unsaved changes, the requests. In Financiero that is `assets/js/stylebook/index.js`.
+- **DRY, KISS and a single responsibility for each piece.** What a screen lacks and others will need goes to the library.
+- Reviews look for breaks of these rules and for anything that strays from the style. What they find outside this page is proposed, not applied.
+
+## AMS
+
+The site has one reworked screen for each type AMS has (**Pantallas > AMS: propuestas**). They are **proposals, not decided yet**.
+
+## The repository
+
+It is public, and so is its site: only made-up people, entities and numbers.
+
+## Decided before
+
+On 2026-12-24 to 26: each app keeps its menu where it is (AMS on top, Financiero on the side); the currency symbol goes apart from the amount; decimals depend on the context; the thousands separator is a setting of each user; the font is Noto Sans Condensed. The styles that were not chosen are in the [history](HANDOFF.md#history).

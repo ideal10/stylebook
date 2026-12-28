@@ -2,13 +2,25 @@
 
 ## Unreleased
 
-- **Changed: one style, by default.** Two greens, `#00bc7d` and `#d0fae5`, white cards on a gray page, the title in a band, and Noto Sans Condensed, which the app has to load. **An app changes its look when it updates.**
+- **Changed: one style, by default.** Two greens, `#00bc7d` and `#d0fae5`, white cards on a gray page, the title in a band, and Noto Sans Condensed, which comes with the library. **An app changes its look when it updates.**
 - **Removed:** `data-ui-theme` with its looks `ams` and `portal`. The attribute does nothing now; citizens' pages keep `data-ui-density="comfortable"`.
 - **Changed:** the default density is the new `dense`. The one of before is `data-ui-density="compact"`, with slightly larger sizes.
 - New variables: `--ui-on-primary`, the text on the primary color, and `--ui-text-up`, added to every text.
-- For the keyboard: `shortcut` in the actions of `UiToolbar`. `module` and `icon` in `UiPageTitle`.
+- For the keyboard: `shortcut` in the actions of `UiToolbar`, told in the tooltip of the button.
 - Whole screens of AMS (office, admin, portal) and Financiero in the site, and a whole page of Financiero in `examples/`.
-- New: `UiModuleNav`, `UiPageTitle`, `UiRecordCard`, `UiSummary`; lines under a row in `UiTable` (`details`); groups in `UiSidebar`; `row` in `UiModuleCard`; `tall` in `UiAppLayout`; icons and submenus in `UiPublicNavbar`; `format` and `decimals` in stats, details and document headers.
+- New: `UiModuleNav`, `UiPageTitle`, `UiRecordCard`, `UiSummary`; lines under a row in `UiTable` (`details`); groups in `UiSidebar`; `row` in `UiModuleCard`; `tall` in `UiAppLayout`; icons and submenus in `UiPublicNavbar`; `format` and `decimals` in stats and details.
+- **New: four text sizes,** `data-ui-text` on `<html>`: `small`, `normal`, `large` and `larger`.
+- **New:** `UiDocumentCard`, the card of the open document with its arrows; it replaces **`UiDocumentHeader`, which is removed**. `UiStepForm`, a form in steps with its total and buttons at the foot.
+- **Changed:** `UiPageTitle` has only `title`, `text` and `dirty`. `UiFormStatus` only says that there are unsaved changes, and does not blink. `UiFormPage` takes the data of the document (`label`, `number`, `status`, `data`…) and `dirty`; its `section`, `icon`, `action` and `mode` are gone.
+- **Changed:** `UiFilters` always folds, without `foldable`. Rows of `UiTable` open with a double click or Enter: `openable` and the event `open`, **instead of `row-dblclick`**.
+- **Changed:** `UiSearchPage` emits `open` with a double click, not one. Its `section`, `icon`, `foldable` and `clickable` are gone; `openable` turns the opening off.
+- **Changed:** in `UiSteps` the card of each step is now `.ui-steps__box`, inside `.ui-steps__item`: HTML written by hand needs it.
+- New: steps that can be clicked (`UiSteps`), Ayer and Hoy in `UiDateInput` (`quick`), `previous` and `next` in `UiStepper`, `removable` in `UiTable`, `rowDisabled` in `UiTable` and `UiLookup`, `rowKey` and `rowTone` in `UiLookup`, tones in `UiDetails`.
+- **Changed:** links are underlined. The cards of `UiStepForm` also take halves of 768px, and `--ui-step-unit` is gone.
+- Opening or folding the menu of `UiAppLayout` slides the page to its new size.
+- New: `perPageOptions` in `UiSearchPage`; the size 0 is all the rows, here and in `UiPagination`.
+- The site has ten proposals for the screens of AMS, and `npm run build:example` makes the page of `examples/` again.
+- **Fixed:** a list, a radio, a switch or a checkbox goes back to its value when the page does not take the change.
 - Amounts: `configure({ thousands })` sets the comma or the dot, also while typing. `numberLocale` is deprecated.
 - **Changed:** amounts carry a space after the sign, `$ 1,234.50`.
 - **Fixed:** white text on a hovered main button was hard to read in dark mode.

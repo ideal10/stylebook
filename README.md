@@ -2,7 +2,7 @@
 
 The styles and screen parts of Ideal 10: one set of components for Financiero, AMS and the citizen portals.
 
-- **73 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
+- **74 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
 - **Two ways to use them, one build:** `.vue` files with `<script setup>` (AMS), and pages with Vue from a script, the Options API and the template in the page (Financiero).
 - **A Tailwind CSS 4 theme** with the same colors and sizes, for apps that use Tailwind.
 - **One style** for AMS, Financiero and the portals, shown on whole screens of the apps.
@@ -15,7 +15,7 @@ The styles and screen parts of Ideal 10: one set of components for Financiero, A
 
 Open `dist/site/index.html` in a browser. It is a single file and needs no server.
 
-It is also published on GitHub Pages after each push to `main` (`.github/workflows/pages.yml`), once Pages is on in the repository's settings. That address is public even though the repository is private, so the examples use only made-up people, entities and numbers. Keep it that way.
+It is also published on GitHub Pages after each push to `main` (`.github/workflows/pages.yml`), once Pages is on in the repository's settings. The repository and that address are public, so the examples use only made-up people, entities and numbers. Keep it that way.
 
 To work on it, with changes showing as you save: `npm install`, then `npm run dev`.
 
@@ -23,11 +23,12 @@ To work on it, with changes showing as you save: `npm install`, then `npm run de
 
 It is the default: there is no attribute to set. It has two greens and no other shade: `#00bc7d`, the primary, and `#d0fae5`, the secondary. Text is white on the first, by choice although its contrast is low (2.5:1; the minimum is 4.5:1), and dark on the second.
 
-- **Font.** Noto Sans Condensed. The app has to load it for now; `site/font.css` shows how.
+- **Font.** Noto Sans Condensed, in `dist/fonts` (OFL license). Both style sheets load it, so the app does nothing.
 - **Density.** `dense` by default: rows of about 22 px, striped, and the keyboard shortcuts written on the buttons of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`). `data-ui-density="compact"` gives a little more room, and `"comfortable"` is for citizens and touch screens. It goes on `<html>` or on any block, so each user can have their own.
+- **Text size.** `data-ui-text` on `<html>`, one for each user: `small`, `normal` (the default), `large` or `larger`. Fields and rows grow with it.
 - **Dark.** The class `dark`, or `data-ui-mode="dark"`, on `<html>` or on any block.
 
-The values are in `src/css/tokens.css` and the shapes in `src/css/components/look.css`. The styles it was chosen from are in the history of [docs/HANDOFF.md](docs/HANDOFF.md). `examples/obligaciones-crear.html` is a whole page of Financiero with made-up data, in one file.
+The values are in `src/css/tokens.css` and the shapes in `src/css/components/look.css`. What every screen follows, and why, is in [docs/DECISIONS.md](docs/DECISIONS.md). The styles it was chosen from are in the history of [docs/HANDOFF.md](docs/HANDOFF.md). `examples/obligaciones-crear.html` is a whole page of Financiero with made-up data, in one file.
 
 ## Use it
 
@@ -35,7 +36,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 npm install github:ideal10/stylebook
 ```
 
-This repository is private: whoever installs it, build servers included, needs access to it.
+This repository is public: installing it needs no permission, on build servers either.
 
 ### AMS: `.vue` files
 
