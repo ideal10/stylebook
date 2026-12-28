@@ -29,7 +29,7 @@
     </div>
 
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
-    <p>{{ L('Densa por defecto, con los atajos escritos en los botones; compacta, con un poco más de espacio; cómoda para ciudadanos y pantallas táctiles. La barra de arriba y el menú siempre son cómodos.', 'Dense by default, with the shortcuts written on the buttons; compact, with a little more room; comfortable for citizens and touch screens. The top bar and the menu are always comfortable.') }}</p>
+    <p>{{ L('Densa por defecto; compacta, con un poco más de espacio; cómoda para ciudadanos y pantallas táctiles. La barra de arriba y el menú siempre son cómodos.', 'Dense by default; compact, with a little more room; comfortable for citizens and touch screens. The top bar and the menu are always comfortable.') }}</p>
     <div class="looks">
       <section v-for="density in ['dense', 'compact', 'comfortable']" :key="density" class="looks__item ui-root" :data-ui-density="density">
         <code class="inline-code">data-ui-density="{{ density }}"</code>

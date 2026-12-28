@@ -52,7 +52,8 @@ function sfc(example, lang, template) {
   const computed = Object.entries(example.computed || {});
   const code = [...methods, ...computed].map(([, fn]) => localizeCode(fn.toString(), lang)).join('\n');
   const isChanged = (key) => new RegExp(`\\bthis\\.${key} = `).test(code) || new RegExp(`(v-model="${key}"|(["; ]|^)${key} = )`).test(template) || new RegExp(`v-model="${key}\\b`).test(template);
-  const refs = Object.keys(data).filter(isChanged);
+  /* `live` names what changes from the inside, such as a row of a list. */
+  const refs = Object.keys(data).filter((key) => isChanged(key) || example.live?.includes(key));
   const services = new Set();
   const loose = new Set();
   const names = new Set([...methods, ...computed].map(([name]) => name));
