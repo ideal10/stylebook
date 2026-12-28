@@ -186,8 +186,12 @@ export declare const UiCalendar: UiComponent<{
   min?: string;
   /** The latest date allowed, `YYYY-MM-DD`. */
   max?: string;
+  /** Shows the cross that closes it, when it is in a panel that opens. */
+  closable?: boolean;
   /** A day was picked. Gives `YYYY-MM-DD`. */
   onChoose?: (date: string) => any;
+  /** The cross was pressed. */
+  onClose?: () => any;
 }, {
 
 }>;
@@ -209,6 +213,12 @@ export declare const UiCheckbox: UiComponent<{
 }, {
   /** The text, when it holds more than text. */
   default?: (props: any) => any;
+}>;
+export declare const UiChecklist: UiComponent<{
+  /** `{label, detail, done}`. */
+  items: readonly { label: string; detail?: string; done?: boolean }[];
+}, {
+
 }>;
 export declare const UiCombobox: UiComponent<{
   /** The `id` of the control. One is made up if it is missing. */
@@ -1152,6 +1162,8 @@ export declare const UiStepForm: UiComponent<{
   steps: readonly UiStep[];
   /** The step on screen, from 0. */
   current?: number;
+  /** Each part of the step goes in its own `ui-panel`, and the totals and buttons in a card apart. */
+  cards?: boolean;
   /** Whether the last step has the Save button. */
   savable?: boolean;
   /** It is being saved: the buttons wait. */
@@ -1350,6 +1362,22 @@ export declare const UiTextarea: UiComponent<{
 }>;
 export declare const UiToaster: UiComponent<{
 
+}, {
+
+}>;
+export declare const UiTotal: UiComponent<{
+  /** The text that names it. */
+  label: string;
+  /** The value. */
+  value?: string | number;
+  /** How the value is written. */
+  format?: string;
+  /** How many decimals it is written with. */
+  decimals?: number;
+  /** A line under the value, such as the amount in words. */
+  note?: string;
+  /** Where it comes from: `{label, detail, value, href}`. `href` opens in another tab. */
+  items?: readonly { label: string; detail?: string; value: string | number; href?: string }[];
 }, {
 
 }>;
@@ -1616,6 +1644,7 @@ declare module 'vue' {
     UiButtonGroup: typeof UiButtonGroup;
     UiCalendar: typeof UiCalendar;
     UiCheckbox: typeof UiCheckbox;
+    UiChecklist: typeof UiChecklist;
     UiCombobox: typeof UiCombobox;
     UiConfirm: typeof UiConfirm;
     UiConfirmButton: typeof UiConfirmButton;
@@ -1673,6 +1702,7 @@ declare module 'vue' {
     UiTabs: typeof UiTabs;
     UiTextarea: typeof UiTextarea;
     UiToaster: typeof UiToaster;
+    UiTotal: typeof UiTotal;
     UiToolbar: typeof UiToolbar;
     UiTooltip: typeof UiTooltip;
     UiTree: typeof UiTree;
