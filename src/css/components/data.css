@@ -231,3 +231,23 @@ button.ui-steps__box:focus-visible { outline: 2px solid var(--ui-primary); outli
 .ui-summary__value { @apply text-title font-semibold text-ink tabular-nums; margin: 0; }
 .ui-summary__item--strong { @apply bg-primary-tint; }
 .ui-summary__item--strong > .ui-summary__value { @apply font-bold text-primary-strong; }
+
+/* ---- What a document is worth, and where it comes from ----------------------------------------------------- */
+.ui-total { @apply flex flex-wrap items-center gap-x-6 gap-y-2 rounded-panel border border-primary-solid bg-primary-tint px-4 py-3; border-left-width: 5px; --ui-subtle: var(--ui-muted); }
+.ui-total__main { @apply flex min-w-0 flex-col; flex: 3 1 18rem; }
+.ui-total__label { @apply text-body font-semibold text-muted; }
+.ui-total__value { @apply font-bold text-primary-strong tabular-nums; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; }
+.ui-total__note { @apply text-body font-medium text-copy; }
+.ui-total__parts { @apply text-body text-copy; flex: 2 1 16rem; margin: 0; }
+.ui-total__part { @apply flex items-baseline justify-between gap-4 py-1; }
+.ui-total__part + .ui-total__part { border-top: 1px dashed var(--ui-control-line); }
+.ui-total__name { @apply min-w-0; margin: 0; }
+.ui-total__amount { @apply font-semibold whitespace-nowrap text-ink tabular-nums; margin: 0; }
+
+/* ---- What something needs, and what of it is there --------------------------------------------------------- */
+.ui-checklist { @apply flex flex-col gap-2 text-body text-muted; margin: 0; padding: 0; list-style: none; }
+.ui-checklist__item { @apply flex items-center gap-2; margin: 0; }
+.ui-checklist__mark { @apply inline-flex shrink-0 items-center justify-center rounded-full border border-control-line bg-surface; width: 1.25rem; height: 1.25rem; }
+.ui-checklist__text { @apply min-w-0; }
+.ui-checklist__item--done { @apply text-ink; }
+.ui-checklist__item--done > .ui-checklist__mark { @apply border-primary-solid bg-primary-solid text-(--ui-on-primary); }

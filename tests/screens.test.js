@@ -88,6 +88,26 @@ describe('a form in steps', () => {
   });
 });
 
+describe('the parts of a step and its review', () => {
+  it('puts each part in its card, with the text under the steps and the buttons apart', () => {
+    mount('<ui-step-form cards :steps="steps"><ui-panel title="Uno" /><ui-panel title="Dos" /><template #footer>Total</template></ui-step-form>', { data: { steps: [{ label: 'Soporte', text: 'Diga con qué' }, { label: 'Revisar' }] } });
+    expect(texts('.ui-panel__title')).toEqual(['Uno', 'Dos']);
+    expect($('.ui-step-form__steps').textContent).toContain('Diga con qué');
+    expect($('.ui-step-form__content--cards > .ui-panel__footer').textContent).toContain('Total');
+    expect($('.ui-step-form__content').getAttribute('aria-label')).toBe('Soporte');
+  });
+  it('writes the value and where it comes from', () => {
+    mount('<ui-total label="Valor" :value="1200" :items="items" />', { data: { items: [{ label: 'Certificado 1', detail: 'Del 01/12/2026', value: 1200, href: '/c/1' }, { label: 'Otro', value: 5 }] } });
+    expect($('.ui-total__value').textContent).toBe('$\u00a01,200.00');
+    expect(texts('.ui-total__amount')).toEqual(['$\u00a01,200.00', '$\u00a05.00']);
+    expect($$('.ui-total a').map((link) => link.getAttribute('href'))).toEqual(['/c/1']);
+  });
+  it('says also in words what is there and what is not', () => {
+    mount('<ui-checklist :items="items" />', { data: { items: [{ label: 'Plan', done: true }, { label: 'CDP', detail: 'Falta expedirlo' }] } });
+    expect($$('.ui-checklist__item').map((item) => [item.querySelector('.ui-sr-only').textContent, item.querySelector('svg') !== null])).toEqual([['Listo: ', true], ['Falta: ', false]]);
+  });
+});
+
 describe('the filters', () => {
   it('always fold, with or without v-model', async () => {
     const { vm } = mount('<ui-filters><input id="own"></ui-filters><ui-filters v-model="folded" />', { data: { folded: true } });

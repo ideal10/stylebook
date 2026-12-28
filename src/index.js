@@ -10,6 +10,7 @@ import UiButton from './components/UiButton.vue';
 import UiButtonGroup from './components/UiButtonGroup.vue';
 import UiCalendar from './components/UiCalendar.vue';
 import UiCheckbox from './components/UiCheckbox.vue';
+import UiChecklist from './components/UiChecklist.vue';
 import UiCombobox from './components/UiCombobox.vue';
 import UiConfirm from './components/UiConfirm.vue';
 import UiConfirmButton from './components/UiConfirmButton.vue';
@@ -67,6 +68,7 @@ import UiTable from './components/UiTable.vue';
 import UiTabs from './components/UiTabs.vue';
 import UiTextarea from './components/UiTextarea.vue';
 import UiToaster from './components/UiToaster.vue';
+import UiTotal from './components/UiTotal.vue';
 import UiToolbar from './components/UiToolbar.vue';
 import UiTooltip from './components/UiTooltip.vue';
 import UiTree from './components/UiTree.vue';
@@ -91,6 +93,7 @@ export {
   UiButtonGroup,
   UiCalendar,
   UiCheckbox,
+  UiChecklist,
   UiCombobox,
   UiConfirm,
   UiConfirmButton,
@@ -148,6 +151,7 @@ export {
   UiTabs,
   UiTextarea,
   UiToaster,
+  UiTotal,
   UiToolbar,
   UiTooltip,
   UiTree,
@@ -174,6 +178,7 @@ export const components = {
   UiButtonGroup,
   UiCalendar,
   UiCheckbox,
+  UiChecklist,
   UiCombobox,
   UiConfirm,
   UiConfirmButton,
@@ -231,6 +236,7 @@ export const components = {
   UiTabs,
   UiTextarea,
   UiToaster,
+  UiTotal,
   UiToolbar,
   UiTooltip,
   UiTree,

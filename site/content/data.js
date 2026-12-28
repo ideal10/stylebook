@@ -46,6 +46,28 @@ export default [
     ],
   },
   {
+    component: 'UiTotal',
+    title: x('Valor del documento', 'Value of the document'),
+    summary: x('Lo que vale un documento, en grande, y al lado de dónde sale. Va una vez, donde se lee completo.', 'What a document is worth, in large, and beside it where it comes from. It goes once, where it is read whole.'),
+    examples: [
+      {
+        id: 'request', title: x('Una solicitud con dos certificados', 'A request with two certificates'),
+        template: `<ui-total label="«Valor de la solicitud|Value of the request»" :value="12500000" :items="[{ label: '«Certificado 12|Certificate 12»', detail: '«Del 01/12/2026|Of 01/12/2026»', value: 8000000, href: '#' }, { label: '«Certificado 15|Certificate 15»', detail: '«Del 04/12/2026|Of 04/12/2026»', value: 4500000, href: '#' }]"></ui-total>`,
+      },
+    ],
+  },
+  {
+    component: 'UiChecklist',
+    title: x('Lista de requisitos', 'Checklist'),
+    summary: x('Lo que algo necesita y qué de eso ya está. Es para leer: para marcar, casillas.', 'What something needs and what of it is there. It is to read: to mark, use checkboxes.'),
+    examples: [
+      {
+        id: 'contract', title: x('Requisitos para contratar', 'What a contract needs'),
+        template: `<ui-checklist :items="[{ label: '«Está en el plan de adquisiciones|It is in the procurement plan»', detail: '«Certificado 12|Certificate 12»', done: true }, { label: '«Tiene disponibilidad presupuestal|It has budget»', detail: '«Falta que se expida el CDP|Its certificate is not issued yet»' }]"></ui-checklist>`,
+      },
+    ],
+  },
+  {
     component: 'UiTable',
     title: x('Tabla', 'Table'),
     summary: x('Filas con encabezado fijo, valores alineados, orden, selección, colores por estado y totales.', 'Rows with a fixed heading, aligned amounts, sorting, selection, a color per status and totals.'),

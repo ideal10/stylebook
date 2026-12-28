@@ -188,6 +188,16 @@ export default [
         data: (L) => ({ current: 0, saving: false, date: '2026-12-22', purpose: L('Suministro de papelería', 'Office supplies'), value: 12500000, steps: [{ label: L('Datos', 'Data') }, { label: L('Rubros', 'Budget lines') }, { label: L('Revisar y guardar', 'Review and save') }] }),
         methods: { save() { this.saving = true; setTimeout(() => { this.saving = false; }, 800); } },
       },
+      {
+        id: 'cards', title: x('Con cada parte en su tarjeta', 'With each part in its card'),
+        note: x('Para pasos con más de una pregunta. La línea del paso (`text`) sale bajo los pasos.', 'For steps with more than one question. The line of the step (`text`) shows under the steps.'),
+        template: `<ui-step-form cards :steps="steps" :current="current" @go="current = $event">
+  <ui-panel title="«¿Con qué se soporta?|What supports it?»"><ui-input v-model="act" label="«Número del acto|Number of the act»" required></ui-input></ui-panel>
+  <ui-panel title="«¿De qué presupuesto sale?|Which budget does it come from?»"><ui-date-input v-model="date" label="«Fecha|Date»" required></ui-date-input></ui-panel>
+  <template #footer><ui-details :items="[{ label: '«Valor|Amount»', value: 12500000, format: 'money', accent: true }]"></ui-details></template>
+</ui-step-form>`,
+        data: (L) => ({ current: 0, act: '145', date: '2026-12-22', steps: [{ label: L('Soporte', 'Support'), text: L('Diga con qué se soporta y de qué presupuesto sale.', 'Say what supports it and which budget it comes from.') }, { label: L('Revisar y guardar', 'Review and save') }] }),
+      },
     ],
   },
   {

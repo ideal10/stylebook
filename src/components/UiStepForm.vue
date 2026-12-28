@@ -1,7 +1,7 @@
 <template>
   <div ref="root" class="ui-steps-room"><div class="ui-step-form">
-    <div class="ui-step-form__steps ui-panel"><ui-steps :steps="steps" :current="current" clickable @go="goTo" /></div>
-    <ui-panel ref="content" class="ui-step-form__content" tabindex="-1" :title="steps[current].label" :description="steps[current].text || ''">
+    <div class="ui-step-form__steps ui-panel"><ui-steps :steps="steps" :current="current" clickable @go="goTo" /><p v-if="cards && steps[current].text" class="ui-step-form__text">{{ steps[current].text }}</p></div>
+    <ui-panel ref="content" class="ui-step-form__content" tabindex="-1" :class="cards ? 'ui-step-form__content--cards' : null" :plain="cards" :title="cards ? '' : steps[current].label" :aria-label="steps[current].label" :description="cards ? '' : steps[current].text || ''">
       <template v-if="slots.actions" #actions><slot name="actions" /></template>
       <slot :step="steps[current]" :index="current" />
       <template #footer>
@@ -27,7 +27,9 @@ import UiSteps from './UiSteps.vue';
 /**
  * A form in steps: the card of the steps and, under it, the card of the
  * current one with its totals and buttons at the bottom. Both are as wide as
- * the most halves of 768px that fit, from 768px on, so they line up. The page
+ * the most halves of 768px that fit, from 768px on, so they line up. With
+ * `cards`, the step is not a card but the <ui-panel>s the page puts in it, one
+ * for each question, and the totals and buttons have their own. The page
  * holds `current` and decides on `go` whether the step can be left.
  */
 export default {
@@ -37,6 +39,8 @@ export default {
     /** The ones of <ui-steps>, with `text`: a line under the title of the step. */
     steps: { type: Array, required: true },
     current: { type: Number, default: 0 },
+    /** Each part of a step goes in its own <ui-panel>. */
+    cards: { type: Boolean, default: false },
     /** Whether the last step has the button that saves. */
     savable: { type: Boolean, default: true },
     saving: { type: Boolean, default: false },
