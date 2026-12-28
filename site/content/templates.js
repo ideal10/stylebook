@@ -56,7 +56,7 @@ export default [
         template: `<div class="ui-app"><div class="ui-app__main"><div class="ui-app__content">
   <ui-search-page title="«Buscar CDP|Find Certificate»" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="shown.length" :loading="loading" :current="seen" :row-tone="rowTone" :legend="[{ label: '«Anulado|Voided»', tone: 'danger' }]" @status="status = $event" @search="search" @clear="number = ''" @open="seen = $event.id">
     <template #filters><ui-input v-model="number" label="«Número|Number»"></ui-input><ui-date-range v-model="range" class="ui-span-2" label="«Fechas|Dates»"></ui-date-range></template>
-    <template #cell-status-name="{ row }"><ui-badge :tone="row.status === 'N' ? 'danger' : 'success'" :label="row.statusName"></ui-badge></template>
+    <template #cell-status-name="{ row }"><ui-status :tone="row.status === 'N' ? 'danger' : 'success'" :label="row.statusName"></ui-status></template>
   </ui-search-page>
 </div></div></div>`,
         data: (L) => ({

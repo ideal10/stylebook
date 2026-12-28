@@ -43,7 +43,8 @@
 :root .ui-sidebar .ui-sidebar__link { @apply py-1.5; }
 /* The gray page shows around and between the cards. */
 :root .ui-app .ui-app__main { @apply gap-3 p-4; }
-:root .ui-app .ui-app__main > .ui-toolbar { @apply -mx-4 -mt-4 px-4 py-1.5; }
+:root .ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) { @apply -mx-4 -mt-4 px-4; }
+:root .ui-app .ui-app__main > .ui-toolbar { @apply py-1.5; }
 :root .ui-app :is(.ui-app__content, .ui-page, .ui-page__body) { @apply gap-3; }
 /* The pages have a card of their own, away from the edges of the window. */
 :root .ui-pagination { @apply rounded-panel bg-surface px-4 py-2; }
@@ -54,9 +55,11 @@
 :root .ui-message:not(.ui-message--inline) > :is(.ui-message__code, .ui-message__title, .ui-message__text) { --ui-subtle: var(--ui-muted); }
 @media (max-width: 640px) {
   :root .ui-app .ui-app__main { @apply p-2.5; }
-  :root .ui-app .ui-app__main > .ui-toolbar { @apply -mx-2.5 -mt-2.5 px-2.5; }
+  :root .ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) { @apply -mx-2.5 -mt-2.5 px-2.5; }
   :root .ui-app .ui-pagination { @apply mx-0 mb-1; }
 }
+/* The menu of an app inside another one: the buttons go right under it, without the gap. */
+:root .ui-app .ui-app__main > .ui-module-nav + .ui-toolbar { @apply -mt-3; }
 /* The action buttons, and the search beside them: 4px taller than the dense controls. */
 :root .ui-toolbar { --ui-control-h: calc(1.875rem + 1.4 * var(--ui-text-step)); }
 /* The button that folds the menu: the same as in the top bar of Financiero, white icon included. */

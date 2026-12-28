@@ -5,7 +5,7 @@
         <span v-if="code" class="ui-record__code"><ui-icon v-if="icon" :name="icon" />{{ code }}</span>
         <strong class="ui-record__title">{{ title }}</strong>
       </span>
-      <ui-badge v-if="status" pill dot :tone="status.tone || 'neutral'" :label="status.label" />
+      <ui-status v-if="status" :tone="status.tone || 'neutral'" :label="status.label" />
     </span>
     <span v-for="(line, index) in lines" :key="index" class="ui-record__line"><ui-icon v-if="line.icon" :name="line.icon" />{{ line.text }}</span>
     <span v-if="foot" class="ui-record__foot"><ui-icon v-if="foot.icon" :name="foot.icon" />{{ foot.text }}</span>
@@ -14,13 +14,13 @@
 
 <script>
 import { linkTag } from '../lib/locale.js';
-import UiBadge from './UiBadge.vue';
 import UiIcon from './UiIcon.vue';
+import UiStatus from './UiStatus.vue';
 
 /** One result of a search, when a row falls short: a property, a taxpayer. Put them in <div class="ui-records">. */
 export default {
   name: 'UiRecordCard',
-  components: { UiBadge, UiIcon },
+  components: { UiIcon, UiStatus },
   props: {
     title: { type: String, required: true },
     code: { type: String, default: '' },

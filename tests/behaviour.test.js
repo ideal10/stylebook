@@ -207,6 +207,57 @@ describe('table', () => {
   });
 });
 
+describe('status toggle', () => {
+  const draw = (attrs) => mount(`<ui-table :columns="[{ key: 'on', label: 'Estado' }]" :rows="[{ id: 1 }]" openable @open="opened++"><template #cell-on><ui-status-toggle ${attrs}></ui-status-toggle></template></ui-table>`, { data: { on: true, isStuck: true, opened: 0 } });
+
+  it('changes with a click, says what the click does and does not open its row', async () => {
+    const { root, vm } = draw('v-model="on"');
+    const toggle = root.querySelector('.ui-status--toggle');
+    expect(toggle.className).toContain('ui-tone-success');
+    expect(toggle.title).toBe('Cambiar a Inactivo');
+    toggle.click();
+    toggle.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    await settle();
+    expect(vm.on).toBe(false);
+    expect(vm.opened).toBe(0);
+    expect(toggle.className).toContain('ui-tone-neutral');
+    expect(toggle.title).toBe('Cambiar a Activo');
+  });
+
+  it('stays as it was when the page does not take the change', async () => {
+    const { root } = draw(':model-value="isStuck" on-label="Se acepta" off-label="Se devuelve"');
+    root.querySelector('.ui-status--toggle').click();
+    await settle();
+    expect(root.querySelector('.ui-status__texts > :not(.ui-status__other)').textContent).toBe('Se acepta');
+  });
+
+  it('asks before turning off, and not to turn on', async () => {
+    const { root, vm } = draw('v-model="on" ask-off="Deja de cobrarse."');
+    const toggle = root.querySelector('.ui-status--toggle');
+    const answer = async (index) => { $$('.ui-confirm__actions button')[index].click(); await settle(400); };
+    toggle.click();
+    await settle();
+    expect(document.body.textContent).toContain('¿Cambiar a Inactivo?');
+    expect(document.body.textContent).toContain('Deja de cobrarse.');
+    await answer(0);
+    expect(vm.on).toBe(true);
+    toggle.click();
+    await settle();
+    await answer(1);
+    expect(vm.on).toBe(false);
+    toggle.click();
+    await settle();
+    expect(vm.on).toBe(true);
+  });
+
+  it('locked, it is a status to read', () => {
+    const toggle = draw('v-model="on" disabled').root.querySelector('.ui-status--toggle');
+    expect(toggle.disabled).toBe(true);
+    expect(toggle.querySelector('.ui-icon')).toBe(null);
+    expect(toggle.hasAttribute('title')).toBe(false);
+  });
+});
+
 describe('windows', () => {
   it('takes the focus, keeps Tab inside, closes on Escape and gives the focus back', async () => {
     const { vm } = mount('<button id="opener" @click="isOpen = true">Abrir</button><ui-modal v-model="isOpen" title="Tercero"><input id="one"><template #footer><button id="last">Guardar</button></template></ui-modal>', { data: { isOpen: false } });

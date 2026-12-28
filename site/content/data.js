@@ -59,7 +59,7 @@ export default [
       {
         id: 'basic', title: x('Con orden, totales y una celda propia', 'With sorting, totals and a cell of your own'),
         template: `<ui-table caption="«Recibos de caja|Cash receipts»" :columns="columns" :rows="rows" :sort="sort" client-sort :totals="{ concept: '«Total|Total»', value: total }" @sort="sort = $event">
-  <template #cell-status-name="{ row }"><ui-badge :tone="tones[row.status]" :label="row.statusName"></ui-badge></template>
+  <template #cell-status-name="{ row }"><ui-status :tone="tones[row.status]" :label="row.statusName"></ui-status></template>
 </ui-table>`,
         data: (L) => ({ sort: { key: 'id', direction: 'desc' }, tones: { S: 'success', P: 'warning', N: 'danger' }, total: 10332800, columns: columns(L), rows: receipts(L) }),
       },
@@ -201,7 +201,7 @@ export default [
   {
     component: 'UiStatus',
     title: x('Estado', 'Status'),
-    summary: x('Un punto y el nombre del estado, para donde una etiqueta pesa mucho.', 'A dot and the name of the status, where a badge is too heavy.'),
+    summary: x('El nombre del estado, centrado sobre su color. En una tabla colorea toda la celda.', 'The name of the status, centered on its color. In a table it colors the whole cell.'),
     examples: [
       {
         id: 'status', title: x('Estados de un documento', 'The statuses of a document'),
@@ -211,6 +211,24 @@ export default [
   <ui-status tone="danger" label="«Anulado|Voided»"></ui-status>
   <ui-status label="«Borrador|Draft»"></ui-status>
 </div>`,
+      },
+    ],
+  },
+  {
+    component: 'UiStatusToggle',
+    title: x('Estado que se cambia', 'Status toggle'),
+    summary: x('Un estado de dos valores que cambia con un clic. Se distingue del que solo se lee por el borde y las flechas.', 'A status with two values that changes with a click. Its border and arrows tell it from the one that is only read.'),
+    use: [x('Con `ask-off` pregunta antes de apagarlo. Úselo solo cuando afecta el trabajo de otros.', 'With `ask-off` it asks before turning it off. Use it only when others feel it in their work.'), x('Centre el encabezado de la columna con `align: \'center\'`.', 'Center the heading of the column with `align: \'center\'`.')],
+    avoid: [x('Un sí o no que no es un estado: use un interruptor o una casilla.', 'A yes or no that is not a status: use a switch or a checkbox.')],
+    examples: [
+      {
+        id: 'status-toggle', title: x('Uno que se lee y uno que se cambia', 'One to read and one to change'), live: ['rows'],
+        note: x('El de «Cobro» está bloqueado y se ve como un estado de solo lectura.', 'The one of “Billing” is locked and looks like a status that is only read.'),
+        template: `<ui-table caption="«Conceptos|Concepts»" :columns="columns" :rows="rows">
+  <template #cell-review="{ row }"><ui-status :tone="row.isReviewed ? 'success' : 'warning'" :label="row.isReviewed ? '«Revisado|Reviewed»' : '«Pendiente|Pending»'"></ui-status></template>
+  <template #cell-active="{ row }"><ui-status-toggle v-model="row.active" ask-off="«Deja de cobrarse en las facturas nuevas.|It is no longer charged in new invoices.»" :disabled="row.isLocked"></ui-status-toggle></template>
+</ui-table>`,
+        data: (L) => ({ columns: [{ key: 'name', label: L('Concepto', 'Concept') }, { key: 'review', label: L('Revisión', 'Review'), align: 'center', fit: true }, { key: 'active', label: L('Estado', 'Status'), align: 'center', fit: true }], rows: [{ id: 1, name: L('Predial', 'Property tax'), isReviewed: true, active: true, isLocked: false }, { id: 2, name: L('Alumbrado', 'Street lighting'), isReviewed: false, active: false, isLocked: false }, { id: 3, name: L('Cobro', 'Billing'), isReviewed: true, active: true, isLocked: true }] }),
       },
     ],
   },

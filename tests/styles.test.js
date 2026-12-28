@@ -27,7 +27,7 @@ const pairs = [
   ['#0f172a', 'primary-hover'],
   ['ink', 'surface'], ['text', 'surface'], ['muted', 'surface'], ['subtle', 'surface'], ['subtle', 'sunken'], ['muted', 'page'], ['muted', 'neutral-soft'],
   ['head-text', 'head-bg'], ['primary-strong', 'primary-soft'], ['primary-strong', 'primary-tint'], ['primary-text', 'surface'], ['primary-text', 'primary-tint'],
-  ['success-text', 'success-soft'], ['warning-text', 'warning-soft'], ['danger-text', 'danger-soft'], ['info-text', 'info-soft'],
+  ['success-text', 'success-soft'], ['success-cell-text', 'success-cell'], ['warning-text', 'warning-soft'], ['danger-text', 'danger-soft'], ['info-text', 'info-soft'],
 ];
 const modes = [['light', []], ['dark', ['[data-ui-mode="dark"]']]];
 

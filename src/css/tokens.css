@@ -50,6 +50,10 @@
   --ui-success-text: #0f172a;
   --ui-success-soft: #d0fae5;
   --ui-success-line: #00bc7d;
+  /* The cell of a status, which has only its color: in the dark the soft green is a gray. */
+  --ui-success-cell: #d0fae5;
+  --ui-success-cell-text: #0f172a;
+  --ui-success-cell-line: #00bc7d;
 
   /* Neutrals: the slate scale, on a gray page. */
   --ui-ink: #0f172a;
@@ -190,6 +194,8 @@
   --ui-info-line: #1e40af;
   --ui-success-text: #d0fae5;
   --ui-success-soft: #1e293b;
+  --ui-success-cell: #00bc7d;
+  --ui-success-cell-line: #d0fae5;
   --ui-ink: #f8fafc;
   --ui-text: #e2e8f0;
   --ui-muted: #cbd5e1;

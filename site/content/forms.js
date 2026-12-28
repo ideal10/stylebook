@@ -204,12 +204,12 @@ export default [
     component: 'UiSwitch',
     title: x('Interruptor', 'Switch'),
     summary: x('Prende o apaga algo de inmediato, sin guardar.', 'Turns something on or off right away, with no save.'),
-    avoid: [x('Un dato de un formulario que se guarda después: use una casilla.', 'A value of a form that is saved later: use a checkbox.')],
+    avoid: [x('Un dato de un formulario que se guarda después: use una casilla.', 'A value of a form that is saved later: use a checkbox.'), x('Activo e Inactivo: use `UiStatusToggle`.', 'Active and Inactive: use `UiStatusToggle`.')],
     examples: [
       {
         id: 'switch', title: x('Prendido, apagado y bloqueado', 'On, off and locked'),
         template: `<div style="display: flex; gap: 1.5rem; flex-wrap: wrap">
-  <ui-switch v-model="on">{{ on ? '«Activo|Active»' : '«Inactivo|Inactive»' }}</ui-switch>
+  <ui-switch v-model="on" label="«Avisar por correo|Notify by email»"></ui-switch>
   <ui-switch v-model="off" label="«Recibe pagos en línea|Takes online payments»"></ui-switch>
   <ui-switch :model-value="true" disabled label="«Obligatorio|Required»"></ui-switch>
 </div>`,

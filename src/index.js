@@ -56,6 +56,7 @@ import UiSkeleton from './components/UiSkeleton.vue';
 import UiSpinner from './components/UiSpinner.vue';
 import UiStat from './components/UiStat.vue';
 import UiStatus from './components/UiStatus.vue';
+import UiStatusToggle from './components/UiStatusToggle.vue';
 import UiStepForm from './components/UiStepForm.vue';
 import UiStepTitle from './components/UiStepTitle.vue';
 import UiStepper from './components/UiStepper.vue';
@@ -136,6 +137,7 @@ export {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStatusToggle,
   UiStepForm,
   UiStepTitle,
   UiStepper,
@@ -218,6 +220,7 @@ export const components = {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStatusToggle,
   UiStepForm,
   UiStepTitle,
   UiStepper,
