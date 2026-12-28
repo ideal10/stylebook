@@ -119,7 +119,7 @@ select.ui-control--placeholder { color: var(--ui-subtle); }
 .ui-segmented__option:last-child { @apply rounded-r-control; }
 .ui-segmented__option:hover:not(:disabled) { @apply bg-primary-tint text-primary-text; }
 .ui-segmented__option--active,
-.ui-segmented__option--active:hover:not(:disabled) { @apply z-1 border-primary-solid bg-primary-solid font-semibold text-(--ui-on-primary); }
+.ui-segmented__option--active:hover:not(:disabled) { @apply z-1 border-primary-solid bg-primary-solid font-bold text-(--ui-on-primary); }
 .ui-segmented__option:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .ui-segmented__option:disabled { cursor: not-allowed; opacity: 0.6; }
 .ui-segmented__count { @apply tabular-nums; font-size: inherit; opacity: 0.85; }

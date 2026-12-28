@@ -14,7 +14,7 @@
       <slot name="summary"><ui-legend v-if="legend.length" :items="legend" /></slot>
     </div>
     <slot name="results">
-      <ui-table fill :columns="columns" :rows="rows" :row-key="rowKey" :loading="loading" :sort="sort" :totals="totals" :row-tone="rowTone" :current="current" :empty="empty" :caption="title" :openable="openable" @sort="$emit('sort', $event)" @open="$emit('open', $event)">
+      <ui-table fill :dense="dense" :columns="columns" :rows="rows" :row-key="rowKey" :loading="loading" :sort="sort" :totals="totals" :row-tone="rowTone" :current="current" :empty="empty" :caption="title" :openable="openable" @sort="$emit('sort', $event)" @open="$emit('open', $event)" @end="$emit('end')">
         <template v-for="name in cells" #[name]="cell"><slot :name="name" v-bind="cell" /></template>
       </ui-table>
     </slot>
@@ -55,6 +55,7 @@ export default {
     rowTone: { type: Function, default: null },
     current: { type: [String, Number], default: null },
     openable: { type: Boolean, default: true },
+    dense: { type: Boolean, default: false },
     sort: { type: Object, default: null },
     totals: { type: Object, default: null },
     empty: { type: String, default: '' },
@@ -64,7 +65,7 @@ export default {
     /** The sizes to choose from; 0 is all the rows. */
     perPageOptions: { type: Array, default: () => [25, 50, 100, 250] },
   },
-  emits: ['search', 'clear', 'status', 'sort', 'open', 'page', 'per-page'],
+  emits: ['search', 'clear', 'status', 'sort', 'open', 'end', 'page', 'per-page'],
   setup(_props, { slots }) {
     return { t, slots, isFolded: ref(false), cells: Object.keys(slots).filter((name) => /^(cell|head)-/.test(name)) };
   },

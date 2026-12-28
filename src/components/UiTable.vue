@@ -1,5 +1,5 @@
 <template>
-  <div class="ui-table-wrap" :class="[fill ? 'ui-table-wrap--fill' : null, bare ? 'ui-table-wrap--bare' : null]" :style="maxHeight ? { maxHeight: maxHeight } : null" :tabindex="focusable ? 0 : null" :role="focusable ? 'region' : null" :aria-label="focusable ? caption || null : null">
+  <div class="ui-table-wrap" :class="[fill ? 'ui-table-wrap--fill' : null, fill || maxHeight ? 'ui-table-wrap--scroll' : null, bare ? 'ui-table-wrap--bare' : null]" :style="maxHeight ? { maxHeight: maxHeight } : null" :tabindex="focusable ? 0 : null" :role="focusable ? 'region' : null" :aria-label="focusable ? caption || null : null" @scroll.passive="onScroll">
     <table class="ui-table" :class="{ 'ui-table--striped': striped && !details, 'ui-table--loading': loading && rows.length > 0, 'ui-table--sm': dense }" :aria-busy="loading ? 'true' : null">
       <caption v-if="caption" class="ui-sr-only">{{ caption }}</caption>
       <thead class="ui-table__head">
@@ -13,13 +13,13 @@
       </thead>
       <tbody class="ui-table__body">
         <template v-for="(row, index) in sorted" :key="keyOf(row, index)">
-        <tr class="ui-table__row" :class="rowClasses(row)" :tabindex="canUse(row) ? 0 : null" :title="openable && canUse(row) ? openText || t('openRow') : null" :aria-disabled="isOff(row) ? 'true' : null" @click="onRow('row-click', clickable, row, $event)" @dblclick="onRow('open', openable, row, $event)" @keydown.enter="onEnter(row, $event)">
+        <tr class="ui-table__row" :class="[rowClasses(row), stripeOf(index)]" :tabindex="canUse(row) ? 0 : null" :title="openable && canUse(row) ? openText || t('openRow') : null" :aria-disabled="isOff(row) ? 'true' : null" @click="onRow('row-click', clickable, row, $event)" @dblclick="onRow('open', openable, row, $event)" @keydown.enter="onEnter(row, $event)">
           <td v-if="selectable" class="ui-table__td ui-table__cell--fit" @click.stop @dblclick.stop><ui-checkbox :model-value="isSelected(row, index)" :aria-label="t('selectRow')" :disabled="isOff(row)" @update:modelValue="selectRow(row, index, $event)" /></td>
           <td v-for="column in list" :key="column.key" class="ui-table__td" :class="column.classes">
             <slot :name="slotName(slots, 'cell-', column.key)" :row="row" :value="row[column.key]" :index="index"><ui-button v-if="column.key === REMOVE" variant="ghost" size="sm" icon="trash" icon-only :label="removeText || t('remove')" @click="$emit('remove', row)" /><template v-else>{{ write(column, row) }}</template><span v-if="column.secondary && row[column.secondary]" class="ui-secondary">{{ row[column.secondary] }}</span></slot>
           </td>
         </tr>
-        <tr v-for="(line, position) in details ? details(row) || [] : []" :key="'detail' + position" class="ui-table__row ui-table__row--detail">
+        <tr v-for="(line, position) in details ? details(row) || [] : []" :key="'detail' + position" class="ui-table__row ui-table__row--detail" :class="stripeOf(index)">
           <td v-if="selectable" class="ui-table__td ui-table__cell--fit"></td>
           <td v-for="column in list" :key="column.key" class="ui-table__td" :class="column.classes"><slot :name="slotName(slots, 'detail-', column.key)" :row="line" :value="line[column.key]">{{ writeDetail(column, line) }}<span v-if="column.secondary && line[column.secondary]" class="ui-secondary">{{ line[column.secondary] }}</span></slot></td>
         </tr>
@@ -62,6 +62,8 @@ const REMOVE = 'ui-remove';
  * `head-<key>` a heading. In a template
  * written in the page, write the key in kebab-case: `cell-status-name`.
  *
+ * @end says that the last rows are near, for a page that adds more as one scrolls.
+ *
  * With `sort` and @sort the page sorts (on the server, or `clientSort` here).
  */
 export default {
@@ -100,6 +102,7 @@ export default {
     rowTone: { type: Function, default: null },
     /** (row) => the lines it is made of, with the same columns, small under it. */
     details: { type: Function, default: null },
+    /** Every other row is gray; with `details`, every other row with its lines. */
     striped: { type: Boolean, default: true },
     dense: { type: Boolean, default: false },
     /** Takes the height left in a column (ui-page, ui-app__content). */
@@ -107,7 +110,7 @@ export default {
     bare: { type: Boolean, default: false },
     maxHeight: { type: String, default: '' },
   },
-  emits: ['row-click', 'open', 'remove', 'sort', 'select'],
+  emits: ['row-click', 'open', 'remove', 'sort', 'select', 'end'],
   setup(props, { emit, slots }) {
     const write = (column, row) => {
       const value = row[column.key];
@@ -156,7 +159,16 @@ export default {
       }
     }
 
+    /** How far from the last row, in pixels, more rows are asked for. */
+    const NEAR_END = 300;
+
     return {
+      onScroll({ target }) {
+        if (target.scrollTop + target.clientHeight >= target.scrollHeight - NEAR_END) {
+          emit('end');
+        }
+      },
+      stripeOf: (index) => (props.striped && props.details && index % 2 === 0 ? 'ui-table__row--stripe' : null),
       t, REMOVE, slots, slotName, list, sorted, keyOf, keys, isAllSelected, isOff, canUse, onRow,
       focusable: computed(() => !props.clickable && !props.openable && !props.bare),
       write,

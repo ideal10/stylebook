@@ -55,6 +55,11 @@ describe('UiModuleNav', () => {
 });
 
 describe('UiTable with details', () => {
+  it('stripes a record with its lines, every other record', () => {
+    const { root } = mount('<ui-table :columns="columns" :rows="rows" :details="(row) => row.lines" />', { data: { columns: [{ key: 'a', label: 'A' }], rows: [{ id: 1, a: 1, lines: [{ a: 2 }] }, { id: 2, a: 3, lines: [{ a: 4 }] }] } });
+    expect([...root.querySelectorAll('.ui-table__body tr')].map((row) => row.classList.contains('ui-table__row--stripe'))).toEqual([true, true, false, false]);
+  });
+
   const data = { columns: [{ key: 'year', label: 'Vigencia' }, { key: 'total', label: 'Total', format: 'money', decimals: 0 }], rows: [{ id: 1, year: 2026, total: 300, lines: [{ year: 'Predial', total: 200 }, { total: null }] }] };
 
   it('draws the lines under their row, and only the row can be selected', () => {

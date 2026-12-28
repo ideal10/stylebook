@@ -120,6 +120,19 @@ describe('the filters', () => {
 });
 
 describe('the rows of a table', () => {
+  it('says when the last ones are near, so the page adds more', async () => {
+    const { vm } = mount('<ui-search-page dense :columns="[{ key: \'a\', label: \'A\' }]" :rows="[{ a: 1 }]" @end="ends++" />', { data: { ends: 0 } });
+    const wrap = $('.ui-table-wrap--scroll');
+    Object.defineProperties(wrap, { scrollHeight: { value: 2000 }, clientHeight: { value: 500 } });
+    wrap.scrollTop = 100;
+    wrap.dispatchEvent(new Event('scroll'));
+    expect(vm.ends).toBe(0);
+    wrap.scrollTop = 1300;
+    wrap.dispatchEvent(new Event('scroll'));
+    expect(vm.ends).toBe(1);
+    expect($('.ui-table--sm')).not.toBe(null);
+  });
+
   const data = () => ({ columns: [{ key: 'name', label: 'Nombre' }], rows: [{ id: 1, name: 'A' }, { id: 2, name: 'B', off: true }], picked: [] });
   it('open with a double click or Enter, and not with one click', () => {
     const open = vi.fn();

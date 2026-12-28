@@ -269,6 +269,7 @@ export const events = {
   page: x('Pidió otra página. Da su número.', 'Another page was asked for. Gives its number.'),
   'per-page': x('Cambió cuántas filas por página. Da el número.', 'The rows per page changed. Gives the number.'),
   remove: x('Pulsó la X.', 'The X was pressed.'),
+  end: x('Al bajar se acerca a las últimas filas: la página puede agregar más.', 'Scrolling comes near the last rows: the page can add more.'),
   'UiTable.remove': x('Pulsó el botón que quita la fila. Da la fila; la página la quita.', 'The button that takes the row out was pressed. Gives the row; the page takes it out.'),
   'row-click': x('Clic o Enter en una fila. Da la fila.', 'A click or Enter on a row. Gives the row.'),
   search: x('Pidió buscar.', 'A search was asked for.'),

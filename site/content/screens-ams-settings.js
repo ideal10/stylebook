@@ -167,7 +167,7 @@ const interest = {
     <ui-page-title title="«Editar Tasas de Interés|Edit Interest Rates»" :dirty="changed > 0"></ui-page-title>
     <ui-alert v-if="missing.length" tone="warning">«Falta la tasa de|Missing rate for»: {{ missing.join(', ') }}. «Sin ella no se pueden liquidar los intereses de ese mes.|Without it, interest for that month cannot be worked out.»</ui-alert>
     <div class="ui-btn-group"><ui-segmented v-model="show" aria-label="«Años|Years»" :options="ranges"></ui-segmented><ui-button icon="add" @click="addYear">«Agregar año|Add year»</ui-button></div>
-    <ui-table fill dense :striped="false" :columns="columns" :rows="shown" :row-tone="toneOf">
+    <ui-table fill dense :columns="columns" :rows="shown" :row-tone="toneOf">
       <template #cell-year="{ row }"><strong v-if="row.kind === 'late'">{{ row.year }}</strong><span v-else class="ui-sr-only">{{ row.year }}</span></template>
       <template #cell-kind="{ row }">{{ names[row.kind] }}</template>
       <template v-for="key in keys" :key="key" #[\`cell-\${key}\`]="{ row }"><ui-checkbox v-if="row.kind === 'on'" v-model="row[key]" :disabled="!hasRate(row.year, key)" :aria-label="names.on + ' ' + key + ' ' + row.year" @update:model-value="changed++"></ui-checkbox><ui-input v-else v-model="row[key]" size="sm" inputmode="decimal" :aria-label="names[row.kind] + ' ' + key + ' ' + row.year" @update:model-value="changed++"></ui-input></template>
