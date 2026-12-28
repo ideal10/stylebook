@@ -6,7 +6,7 @@ Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de
 
 ## Color
 
-- **Two greens and no other:** `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
+- **Two greens and no other,** but for the text of the side menu (below): `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
 - An app does not put its own green on top. The pilot had kept `#009966` for the buttons, and that is what made it look different.
 
 ## Size of the text
@@ -31,23 +31,37 @@ Fields, buttons and rows grow with the text. In the pilot of Financiero the choi
 ## The document that is open
 
 - **Its data goes in a card of its own, under the title** (`UiDocumentCard`): the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
-- What the card or the foot of the steps already shows is not repeated in the page.
+- What the card or the foot of the steps already shows is not repeated in the page, **except where the document is read whole,** such as the step Revisar: there its value goes first and in large, with where it comes from (`UiTotal`).
 
 ## Screens in steps
 
-- **The total and the buttons go at the foot of the card of the step** (`UiStepForm`), always in sight, and not in a card apart at the bottom.
+- **The total and the buttons go at the foot of the step** (`UiStepForm`), always in sight.
+- **A step with more than one question has a card for each** (`cards`), titled with the question, as the screens of Financiero before the stylebook. All in one card, the parts ran together and were hard to tell apart. The total and the buttons then have their own card, which stays at the bottom.
+- **What is needed and what of it is there goes as a list with marks** (`UiChecklist`), not as data under a name.
 - **Both cards have the same width, a multiple of 768 px, halves included:** 768, 1,152, 1,536… the largest that fits. On a 1,440 px screen with the menu open that is 1,152; on a 1,920 px one, 1,536.
 - **Opening or folding the menu slides the page** to its new size, without a jump, also when the cards go from one width to another.
 - A step that is not complete does not let one go on, and says what is missing.
+
+## Side menu
+
+- **It is the one of Financiero** (`UiSidebar`): a solid arrow that turns when its menu opens, a line between the menus, and the count of what is pending beside the name.
+- **Its text is green, `#009966`,** for what is open, current or hovered. Besides the two greens there are only this one and the one of the calendar. It has less contrast than the other texts (3.7:1 on white and 3.2:1 on the light green, under the 4.5:1 minimum), kept because it is the one people know.
+- **Each entry inside a menu has its number,** in the order of the process: 1, 2, 2.1… It counts what the user can see, so there are no gaps.
+- **Opening a menu closes the ones beside it.**
+
+## Calendar
+
+- **It is the one of Financiero and AMS** (`UiCalendar`): the title, the IDEAL 10 wordmark and a cross at the top, the arrows on light green, the month and the year with their arrow, and the same measures. There is no Hoy button at the foot; today has a green border, and `quick` puts Ayer and Hoy beside the field.
+- **It has two colors of its own,** `--ui-calendar-text` (`#006045`) and `--ui-calendar-weekend` (`#e0727c`, 3.1:1 on white, under the 4.5:1 minimum), kept because they are the ones people know.
 
 ## Lists
 
 - **The filters can always be folded.**
 - **A row opens with a double click** or with Enter. There are no pencil buttons. The row says so in its tooltip, and a row that needs attention has a notice above the table that says it too.
 - The button that takes a row out is the one of `UiTable` (`removable`), the same everywhere. **It asks first only when the row has a value to lose**; an empty one goes at once.
-- **A status colors its whole cell,** with its name centered (`UiStatus`). There are no pills with a dot.
-- **A status that can be changed in its place,** such as Activo and Inactivo, is a colored cell too (`UiStatusToggle`). A border and two arrows tell it from one that is only read. A switch is for what is not a status. **It asks before turning off only what others feel in their work,** such as a concept of a statute (`ask-off`).
-- **How critical something is colors its cell too.** The other labels in tables stay small, so the colored cells stand out.
+- **A status is a colored box inside its cell,** with its name centered (`UiStatus`). The box grows with the text and with the cell, and the gap to the edges is always the same. There are no pills with a dot.
+- **A status that can be changed in its place,** such as Activo and Inactivo, is a colored box too (`UiStatusToggle`). A border and two arrows tell it from one that is only read. A switch is for what is not a status. **It asks before turning off only what others feel in their work,** such as a concept of a statute (`ask-off`).
+- **How critical something is goes in a box like that too.** The other labels in tables stay small, so the colored boxes stand out.
 - **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
 
 ## Links and keys

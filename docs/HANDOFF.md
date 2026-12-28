@@ -16,7 +16,7 @@ Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it
 - **Page:** `#eeeeee`, with white cards 16 px from its edges and 12 px apart. Pages, tabs and legends that would be straight on it have a white bar.
 - **Title:** a green band with a bar on its left. It says what the screen does, and beside it only the notice of unsaved changes.
 - **Font:** Noto Sans Condensed, every text 1.5 px larger than its density says (`--ui-text-up`), and four sizes for the user (`data-ui-text`). It comes with the library.
-- **Density:** `dense` by default; `compact` and `comfortable` with `data-ui-density`. The top bar and the side menu are always comfortable. The action buttons are 4 px taller than the rest.
+- **Density:** `dense` by default; `compact` with `data-ui-density`. The top bar and the side menu always have the same room. The action buttons are 4 px taller than the rest.
 - **Menu button and logo:** as in the top bar of Financiero.
 - **Dark:** the same greens on slate, with `.dark` or `data-ui-mode="dark"`.
 

@@ -22,7 +22,7 @@ Para trabajar en él y ver los cambios al guardar: `npm install` y luego `npm ru
 Viene por defecto: no hay que poner ningún atributo. Tiene dos verdes y ningún otro: `#00bc7d`, el primario, y `#d0fae5`, el secundario. El texto es blanco sobre el primero, por decisión aunque el contraste es bajo (2.5:1; el mínimo es 4.5:1), y oscuro sobre el segundo.
 
 - **Letra.** Noto Sans Condensed, en `dist/fonts` (licencia OFL). Las dos hojas de estilos la cargan: la aplicación no hace nada.
-- **Densidad.** `dense` por defecto: filas de unos 22 px y alternas. Los atajos de teclado de `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) salen solo en la ayuda emergente del botón. `data-ui-density="compact"` da un poco más de espacio, y `"comfortable"` es para ciudadanos y pantallas táctiles. Va en `<html>` o en cualquier bloque: cada usuario puede tener la suya.
+- **Densidad.** `dense` por defecto: filas de unos 22 px y alternas. Los atajos de teclado de `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) salen solo en la ayuda emergente del botón. `data-ui-density="compact"` da un poco más de espacio, para ciudadanos y pantallas táctiles. Va en `<html>` o en cualquier bloque: cada usuario puede tener la suya.
 - **Tamaño de la letra.** `data-ui-text` en `<html>`, uno por usuario: `small`, `normal` (por defecto), `large` o `larger`. Los campos y las filas crecen con ella.
 - **Oscuro.** La clase `dark`, o `data-ui-mode="dark"`, en `<html>` o en cualquier bloque.
 

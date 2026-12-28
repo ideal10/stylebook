@@ -24,7 +24,7 @@ To work on it, with changes showing as you save: `npm install`, then `npm run de
 It is the default: there is no attribute to set. It has two greens and no other shade: `#00bc7d`, the primary, and `#d0fae5`, the secondary. Text is white on the first, by choice although its contrast is low (2.5:1; the minimum is 4.5:1), and dark on the second.
 
 - **Font.** Noto Sans Condensed, in `dist/fonts` (OFL license). Both style sheets load it, so the app does nothing.
-- **Density.** `dense` by default: rows of about 22 px, striped. The keyboard shortcuts of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) are told only in the tooltip of the button. `data-ui-density="compact"` gives a little more room, and `"comfortable"` is for citizens and touch screens. It goes on `<html>` or on any block, so each user can have their own.
+- **Density.** `dense` by default: rows of about 22 px, striped. The keyboard shortcuts of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) are told only in the tooltip of the button. `data-ui-density="compact"` gives a little more room, for citizens and touch screens. It goes on `<html>` or on any block, so each user can have their own.
 - **Text size.** `data-ui-text` on `<html>`, one for each user: `small`, `normal` (the default), `large` or `larger`. Fields and rows grow with it.
 - **Dark.** The class `dark`, or `data-ui-mode="dark"`, on `<html>` or on any block.
 
@@ -65,7 +65,7 @@ const value = ref<number | null>(null);
 </template>
 ```
 
-Once per app: `configure({ locale: 'es', linkComponent: Link })`, so links move with Inertia. Pages for citizens add `data-ui-density="comfortable"` to `<html>`.
+Once per app: `configure({ locale: 'es', linkComponent: Link })`, so links move with Inertia. Pages for citizens add `data-ui-density="compact"` to `<html>`.
 
 ### Financiero: PHP and JS pages
 
