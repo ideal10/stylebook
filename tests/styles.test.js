@@ -53,12 +53,12 @@ describe('the style', () => {
 
 describe('the densities', () => {
   const rem = (value) => parseFloat(value.replace('calc(', ''));
-  it('are two, from less to more room, and the dense one, the default, keeps its text readable', () => {
-    const [dense, compact] = [values(':root'), values('[data-ui-density="compact"]')];
+  it('are two, the default with more room, and the dense one keeps its text readable', () => {
+    const [dense, normal] = [values('[data-ui-density="dense"]'), values(':root')];
     ['control-h', 'cell-y', 'pad', 'gap', 'text-base'].forEach((name) => {
-      expect([name, rem(dense[name]) < rem(compact[name])]).toEqual([name, true]);
+      expect([name, rem(dense[name]) < rem(normal[name])]).toEqual([name, true]);
     });
-    expect([...new Set(read('tokens.css').match(/data-ui-density="\w+"/g))]).toEqual(['data-ui-density="dense"', 'data-ui-density="compact"']);
+    expect([...new Set(read('tokens.css').match(/data-ui-density="\w+"/g))]).toEqual(['data-ui-density="normal"', 'data-ui-density="dense"']);
     expect(rem(dense['text-base'])).toBeGreaterThanOrEqual(0.8125);
     expect(rem(dense['control-h-sm'])).toBeGreaterThanOrEqual(1.5);
   });
@@ -70,7 +70,7 @@ describe('the sizes of the text', () => {
     expect([step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-1px', '0px', '1px', '2px']);
     expect(values(':root')['text-up']).toBe('calc(1.5px + var(--ui-text-step))');
   });
-  it.each([':root', '[data-ui-density="compact"]'])('make the controls of %s grow too', (density) => {
+  it.each([':root', '[data-ui-density="dense"]'])('make the controls of %s grow too', (density) => {
     const found = values(density);
     ['control-h', 'control-h-sm', 'control-h-lg'].forEach((name) => expect(found[name]).toContain('var(--ui-text-step)'));
   });
@@ -79,9 +79,9 @@ describe('the sizes of the text', () => {
 describe('the scope of a density', () => {
   afterEach(unmountAll);
   it('goes with what is drawn at the end of the page', async () => {
-    mount('<div data-ui-density="compact" data-ui-text="large"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
+    mount('<div data-ui-density="dense" data-ui-text="large"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
     await settle();
-    expect(document.querySelector('.ui-portal').getAttribute('data-ui-density')).toBe('compact');
+    expect(document.querySelector('.ui-portal').getAttribute('data-ui-density')).toBe('dense');
     expect(document.querySelector('.ui-portal').getAttribute('data-ui-text')).toBe('large');
   });
 });

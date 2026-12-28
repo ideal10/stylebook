@@ -50,11 +50,11 @@ const styles = computed(() => `/* ${L('Site, Admin o Counter: en su archivo .css
 
 /* ${L('Office: en su archivo .js o .ts, después de Bootstrap', 'Office: in its .js or .ts file, after Bootstrap')} */
 import '@ideal10/stylebook/stylebook.css';`);
-const html = computed(() => `<!-- ${L('Office y Admin: nada, es lo normal', 'Office and Admin: nothing, it is the default')} -->
+const html = computed(() => `<!-- ${L('Nada: es la normal', 'Nothing: it is the normal one')} -->
 <html lang="es">
 
-<!-- Counter, Site ${L('e ingreso', 'and sign-in')} -->
-<html lang="es" data-ui-density="compact">`);
+<!-- ${L('Con más filas a la vista', 'With more rows in sight')} -->
+<html lang="es" data-ui-density="dense">`);
 const setup = computed(() => `import { Link } from '@inertiajs/vue3';
 import { configure } from '@ideal10/stylebook';
 

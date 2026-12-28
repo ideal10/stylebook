@@ -122,11 +122,25 @@
 [data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
 
 /*
- * Density. Dense is the default: who works here all day knows the screen and uses the
- * keyboard. `compact` leaves a little more room, for public pages and touch screens.
- * Each goes on <html> or on any block.
+ * Density. `normal` is the default. `dense` fits more rows, for who works in long
+ * tables all day. Each goes on <html> or on any block.
  */
 :root,
+[data-ui-density="normal"] {
+  --ui-control-h: calc(1.9375rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-sm: calc(1.5625rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-lg: calc(2.3125rem + 1.4 * var(--ui-text-step));
+  --ui-control-px: 0.625rem;
+  --ui-text-xs: calc(0.71875rem + var(--ui-text-up));
+  --ui-text-sm: calc(0.78125rem + var(--ui-text-up));
+  --ui-text-base: calc(0.84375rem + var(--ui-text-up));
+  --ui-text-lg: calc(0.9375rem + var(--ui-text-up));
+  --ui-text-xl: calc(1.1875rem + var(--ui-text-up));
+  --ui-gap: 0.5625rem;
+  --ui-pad: 0.8125rem;
+  --ui-cell-y: 0.21875rem;
+  --ui-cell-x: 0.5625rem;
+}
 [data-ui-density="dense"] {
   --ui-control-h: calc(1.625rem + 1.4 * var(--ui-text-step));
   --ui-control-h-sm: calc(1.5rem + 1.4 * var(--ui-text-step));
@@ -141,21 +155,6 @@
   --ui-pad: 0.5rem;
   --ui-cell-y: 0.0625rem;
   --ui-cell-x: 0.4375rem;
-}
-[data-ui-density="compact"] {
-  --ui-control-h: calc(1.9375rem + 1.4 * var(--ui-text-step));
-  --ui-control-h-sm: calc(1.5625rem + 1.4 * var(--ui-text-step));
-  --ui-control-h-lg: calc(2.3125rem + 1.4 * var(--ui-text-step));
-  --ui-control-px: 0.625rem;
-  --ui-text-xs: calc(0.71875rem + var(--ui-text-up));
-  --ui-text-sm: calc(0.78125rem + var(--ui-text-up));
-  --ui-text-base: calc(0.84375rem + var(--ui-text-up));
-  --ui-text-lg: calc(0.9375rem + var(--ui-text-up));
-  --ui-text-xl: calc(1.1875rem + var(--ui-text-up));
-  --ui-gap: 0.5625rem;
-  --ui-pad: 0.8125rem;
-  --ui-cell-y: 0.21875rem;
-  --ui-cell-x: 0.5625rem;
 }
 /* The bars and the menu always have this room, whatever the density of the page. */
 :root :is(.ui-navbar, .ui-module-nav, .ui-sidebar) {

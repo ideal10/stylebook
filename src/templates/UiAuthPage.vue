@@ -1,5 +1,5 @@
 <template>
-  <div class="ui-auth" data-ui-density="compact">
+  <div class="ui-auth" data-ui-density="normal">
     <main class="ui-auth__card">
       <header class="ui-auth__head"><p v-if="kicker" class="ui-auth__kicker">{{ kicker }}</p><h1 class="ui-auth__title">{{ title }}</h1></header>
       <div class="ui-auth__body">

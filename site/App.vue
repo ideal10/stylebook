@@ -8,7 +8,7 @@
         <div class="top__search"><ui-menu-search :items="everything" :placeholder="L('Buscar un componente', 'Find a component')" /></div>
         <div class="top__controls">
           <ui-segmented v-model="settings.thousands" :aria-label="L('Separador de miles', 'Thousands separator')" :options="[{ value: 'comma', label: '1,234.5' }, { value: 'dot', label: '1.234,5' }]" />
-          <ui-segmented v-model="settings.density" :aria-label="L('Densidad', 'Density')" :options="[{ value: 'dense', label: L('Densa', 'Dense') }, { value: 'compact', label: L('Compacta', 'Compact') }]" />
+          <ui-segmented v-model="settings.density" :aria-label="L('Densidad', 'Density')" :options="[{ value: 'normal', label: L('Normal', 'Normal') }, { value: 'dense', label: L('Densa', 'Dense') }]" />
           <ui-select v-model="settings.text" class="top__text" :aria-label="L('Tamaño de letra', 'Text size')" :options="textSizes" />
           <ui-segmented v-model="settings.mode" :aria-label="L('Modo', 'Mode')" :options="[{ value: 'light', label: L('Claro', 'Light') }, { value: 'dark', label: L('Oscuro', 'Dark') }]" />
           <ui-segmented v-model="settings.lang" :aria-label="L('Idioma', 'Language')" :options="[{ value: 'es', label: 'ES' }, { value: 'en', label: 'EN' }]" />

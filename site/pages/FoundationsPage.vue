@@ -29,9 +29,9 @@
     </div>
 
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
-    <p>{{ L('Densa por defecto; compacta, con un poco más de espacio, para ciudadanos y pantallas táctiles. La barra de arriba y el menú tienen siempre el mismo espacio.', 'Dense by default; compact, with a little more room, for citizens and touch screens. The top bar and the menu always have the same room.') }}</p>
+    <p>{{ L('Normal por defecto; densa, con más filas a la vista, para quien trabaja todo el día en tablas largas. La barra de arriba y el menú tienen siempre el mismo espacio.', 'Normal by default; dense, with more rows in sight, for who works in long tables all day. The top bar and the menu always have the same room.') }}</p>
     <div class="looks">
-      <section v-for="density in ['dense', 'compact']" :key="density" class="looks__item ui-root" :data-ui-density="density">
+      <section v-for="density in ['normal', 'dense']" :key="density" class="looks__item ui-root" :data-ui-density="density">
         <code class="inline-code">data-ui-density="{{ density }}"</code>
         <ui-select :label="L('Banco', 'Bank')" :options="[L('Banco Agrario', 'Banco Agrario')]" :model-value="L('Banco Agrario', 'Banco Agrario')" />
         <ui-button variant="primary">{{ L('Continuar', 'Continue') }}</ui-button>
