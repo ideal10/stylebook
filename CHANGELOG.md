@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-28)
+
+The first version with a tag, `v0.1.0`. What changed since the one of 2026-12-23, which had none:
 
 - **Changed: one style, by default.** Two greens, `#00bc7d` and `#d0fae5`, white cards on a gray page, the title in a band, and Noto Sans Condensed, which comes with the library. **An app changes its look when it updates.**
 - **Removed:** `data-ui-theme` with its looks `ams` and `portal`. The attribute does nothing now; citizens' pages keep `data-ui-density="comfortable"`.
@@ -28,7 +30,7 @@
 - **Changed:** amounts carry a space after the sign, `$ 1,234.50`.
 - **Fixed:** white text on a hovered main button was hard to read in dark mode.
 
-## 0.1.0 (2026-12-23)
+## Before the tag (2026-12-23)
 
 First version: the design tokens, 69 Vue 3 components and page templates, the
 Tailwind CSS 4 theme, the classes for pages without Vue, the types, and the
