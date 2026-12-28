@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-28)
+
+- **Changed:** with a mouse, the scroll bar of a table is hidden until the mouse reaches the edge where it goes; then its strip opens beside the table.
+
 ## 0.3.0 (2026-12-28)
 
 - New: the event `end` in `UiTable` and `UiSearchPage`, for a list that grows as one scrolls, and `dense` in `UiSearchPage`.
