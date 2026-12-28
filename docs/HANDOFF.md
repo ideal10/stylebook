@@ -1,6 +1,6 @@
 # Handoff: one style for AMS and Financiero
 
-Date: 2026-12-27. Branch: `main`; the work was done in `feature/single-style`, merged and deleted.
+Date: 2026-12-28. Branch: `main`, at `v0.3.2`. Changes go straight to `main`, each release with its version, its lines in `CHANGELOG.md` and an annotated tag.
 
 ## Where it stands
 
@@ -8,7 +8,7 @@ What was decided, and why, is in [DECISIONS.md](DECISIONS.md).
 
 There is one style, and it is the default: an app sets nothing to get it. The other candidates, the three looks of before (`data-ui-theme`), the baselines and the pages that compared them are gone from the code. What they were, and where to find them, is in [History](#history).
 
-Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository, and run with made-up data. The version it needs is `v0.3.2`.
+Four features of Financiero are rewritten on it, in the branch `feature/stylebook-pilot` of that repository: Solicitud de CDP, Catálogo de cuentas, Códigos de notas bancarias and POAI. That branch uses `v0.3.1`; `docs/handoff-stylebook.md`, there, says how to go on with it.
 
 ## The style
 
@@ -45,7 +45,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 1. Fold `look.css` into the file of each component. It is apart, with `:root` before each rule, to keep the exact weight the rules had while there were several styles.
 2. Remove `numberLocale`, which `thousands` replaced.
-3. Update AMS to `v0.3.2`; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
+3. Update AMS to `v0.3.2`; Financiero has `v0.3.1` in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
 4. Later, in each app: store each user's text size, density and thousands separator.
 5. Decide which proposals for AMS are built.
 
@@ -75,8 +75,10 @@ Everything below is in commit `fa52e0d`. To see it: `git worktree add ../stylebo
 - **A push to `main` publishes the site**, if Pages is on, at a public address. Use only made-up people, entities and numbers in the examples.
 - `dist/` is committed. Run `npm run build` before each commit that changes `src/` or `site/`.
 - `local/` is ignored by git: it is for copies of real screens, which carry real data.
-- The AMS and Financiero repositories were only read, never changed.
+- A push of a tag and of `main` together: `git push --atomic origin HEAD:main vX.Y.Z`.
 
 ## Checks
 
-On 2026-12-26: `npm run build`, `npm test` (413 tests) and `npm run test:types` pass. Removing the other styles did not change the chosen one: its variables are the same in the three densities, light and dark, and 31 captures of the 13 screens match those of before, except for the few pixels in which two captures of the same build also differ. Phone was only looked at in part.
+On 2026-12-28, at `v0.3.2`: `npm run build`, `npm test` (869 tests) and `npm run test:types` pass.
+
+On 2026-12-26, removing the other styles did not change the chosen one: its variables are the same in the three densities, light and dark, and 31 captures of the 13 screens match those of before, except for the few pixels in which two captures of the same build also differ. Phone was only looked at in part.
