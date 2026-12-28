@@ -357,6 +357,20 @@ describe('navigation', () => {
     expect($('[aria-current=page]').textContent.trim()).toBe('B');
   });
 
+  it('opens the menu of the page one goes to, also after opening another closed it', async () => {
+    const items = [{ label: 'A', children: [{ label: 'A1', href: '#a' }] }, { label: 'C', children: [{ label: 'C1', href: '#c' }] }];
+    const { vm } = mount('<ui-sidebar :active="active" :items="items"></ui-sidebar>', { data: { items, active: '#c' } });
+    const open = () => $$('.ui-sidebar [aria-expanded=true]').map((button) => button.textContent.trim());
+    $$('.ui-sidebar button').find((button) => button.textContent.trim() === 'A').click();
+    await settle();
+    expect(open()).toEqual(['A']);
+    vm.active = '';
+    await settle();
+    vm.active = '#c';
+    await settle();
+    expect(open()).toEqual(['C']);
+  });
+
   it('closes the menus beside the one that opens, and not the one it is in', async () => {
     const items = [{ label: 'A', children: [{ label: 'A1', children: [{ label: 'B', href: '#b' }] }, { label: 'A2', children: [{ label: 'E', href: '#e' }] }] }, { label: 'C', children: [{ label: 'D', href: '#d' }] }];
     mount('<ui-sidebar active="#b" :items="items"></ui-sidebar>', { data: { items } });

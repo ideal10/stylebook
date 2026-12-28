@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { linkTag } from '../lib/locale.js';
 import UiIcon from './UiIcon.vue';
 
@@ -27,6 +27,8 @@ export default {
   setup(props, { emit }) {
     /** What the user opened or closed; until then, the branch of the current page is open. */
     const state = ref({});
+    /* On another page, its branch opens again, also when opening another one had closed it. */
+    watch(() => props.active, () => { state.value = {}; });
     const hasChildren = (item) => Boolean(item.children && item.children.length > 0);
     const isActive = (item) => Boolean(item.active || (props.active && item.href === props.active));
     const holdsActive = (item) => isActive(item) || (hasChildren(item) && item.children.some(holdsActive));
