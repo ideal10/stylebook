@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-28)
+
+- New: the event `end` in `UiTable` and `UiSearchPage`, for a list that grows as one scrolls, and `dense` in `UiSearchPage`.
+- **Changed:** every table has stripes, also one with `details`, where a row and its lines share the color.
+- **Changed:** the scroll bar of a table goes beside it, never over its content; its headings and the chosen button of `UiSegmented` are bold.
+- **Changed:** in a `dense` table, a status leaves less room around it, so the rows are lower.
+
 ## 0.2.0 (2026-12-28)
 
 - **Changed:** in a table, `UiStatus` and `UiStatusToggle` are a colored box inside the cell, with a constant gap to its edges, and no longer color the whole cell.

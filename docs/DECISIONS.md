@@ -77,6 +77,9 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 - **How critical something is goes in a box like that too.** The other labels in tables stay small, so the colored boxes stand out.
 - **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
 
+- **Every table has stripes.** Its scroll bar goes beside the rows, never over them.
+- **A catalog that comes whole grows as one scrolls,** without pages, and uses the lower rows (`dense`), as Catálogo de cuentas.
+
 ## Links and keys
 
 - **Links are underlined.** With only two greens, a bold text did not say it could be pressed.
