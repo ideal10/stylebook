@@ -1307,6 +1307,8 @@ export declare const UiTable: UiComponent<{
   onSort?: (sort: UiSort) => any;
   /** The selection changed. Gives the list of keys. */
   onSelect?: (keys: (string | number)[]) => any;
+  /** Scrolling comes near the last rows: the page can add more. */
+  onEnd?: () => any;
 }, {
   /** A cell of that column. Gives `row`, `value` and `index`. */
   [key: `cell-${string}`]: ((props: any) => any) | undefined;
@@ -1589,6 +1591,8 @@ export declare const UiSearchPage: UiComponent<{
   current?: string | number | null;
   /** A double click, or Enter, opens or edits the row. Rows carry no pencil button. */
   openable?: boolean;
+  /** Shorter rows. */
+  dense?: boolean;
   /** `{key, direction}` of the column it is sorted by. */
   sort?: UiSort | null;
   /** `{column: value}` for a row of totals that stays at the foot. */
@@ -1613,6 +1617,8 @@ export declare const UiSearchPage: UiComponent<{
   onSort?: (sort: UiSort) => any;
   /** A double click or Enter on a row. Gives the row. */
   onOpen?: (row: any) => any;
+  /** Scrolling comes near the last rows: the page can add more. */
+  onEnd?: () => any;
   /** Another page was asked for. Gives its number. */
   onPage?: (page: number) => any;
   /** The rows per page changed. Gives the number. */

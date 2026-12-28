@@ -3781,6 +3781,7 @@ const _sfc_main$H = {
     rowTone: { type: Function, default: null },
     /** (row) => the lines it is made of, with the same columns, small under it. */
     details: { type: Function, default: null },
+    /** Every other row is gray; with `details`, every other row with its lines. */
     striped: { type: Boolean, default: true },
     dense: { type: Boolean, default: false },
     /** Takes the height left in a column (ui-page, ui-app__content). */
@@ -3788,7 +3789,7 @@ const _sfc_main$H = {
     bare: { type: Boolean, default: false },
     maxHeight: { type: String, default: "" }
   },
-  emits: ["row-click", "open", "remove", "sort", "select"],
+  emits: ["row-click", "open", "remove", "sort", "select", "end"],
   setup(props, { emit, slots }) {
     const write = (column, row) => {
       const value = row[column.key];
@@ -3833,7 +3834,14 @@ const _sfc_main$H = {
         emit(name, row);
       }
     }
+    const NEAR_END = 300;
     return {
+      onScroll({ target }) {
+        if (target.scrollTop + target.clientHeight >= target.scrollHeight - NEAR_END) {
+          emit("end");
+        }
+      },
+      stripeOf: (index) => props.striped && props.details && index % 2 === 0 ? "ui-table__row--stripe" : null,
       t,
       REMOVE,
       slots,
@@ -3934,11 +3942,12 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_spinner = resolveComponent("ui-spinner");
   return openBlock(), createElementBlock("div", {
-    class: normalizeClass(["ui-table-wrap", [$props.fill ? "ui-table-wrap--fill" : null, $props.bare ? "ui-table-wrap--bare" : null]]),
+    class: normalizeClass(["ui-table-wrap", [$props.fill ? "ui-table-wrap--fill" : null, $props.fill || $props.maxHeight ? "ui-table-wrap--scroll" : null, $props.bare ? "ui-table-wrap--bare" : null]]),
     style: normalizeStyle($props.maxHeight ? { maxHeight: $props.maxHeight } : null),
     tabindex: $setup.focusable ? 0 : null,
     role: $setup.focusable ? "region" : null,
-    "aria-label": $setup.focusable ? $props.caption || null : null
+    "aria-label": $setup.focusable ? $props.caption || null : null,
+    onScrollPassive: _cache[2] || (_cache[2] = (...args) => $setup.onScroll && $setup.onScroll(...args))
   }, [
     createElementVNode("table", {
       class: normalizeClass(["ui-table", { "ui-table--striped": $props.striped && !$props.details, "ui-table--loading": $props.loading && $props.rows.length > 0, "ui-table--sm": $props.dense }]),
@@ -4015,7 +4024,7 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
               },
               [
                 createElementVNode("tr", {
-                  class: normalizeClass(["ui-table__row", $setup.rowClasses(row)]),
+                  class: normalizeClass(["ui-table__row", [$setup.rowClasses(row), $setup.stripeOf(index)]]),
                   tabindex: $setup.canUse(row) ? 0 : null,
                   title: $props.openable && $setup.canUse(row) ? $props.openText || $setup.t("openRow") : null,
                   "aria-disabled": $setup.isOff(row) ? "true" : null,
@@ -4102,48 +4111,54 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
                   Fragment,
                   null,
                   renderList($props.details ? $props.details(row) || [] : [], (line, position) => {
-                    return openBlock(), createElementBlock("tr", {
-                      key: "detail" + position,
-                      class: "ui-table__row ui-table__row--detail"
-                    }, [
-                      $props.selectable ? (openBlock(), createElementBlock("td", _hoisted_11$3)) : createCommentVNode("v-if", true),
-                      (openBlock(true), createElementBlock(
-                        Fragment,
-                        null,
-                        renderList($setup.list, (column) => {
-                          return openBlock(), createElementBlock(
-                            "td",
-                            {
-                              key: column.key,
-                              class: normalizeClass(["ui-table__td", column.classes])
-                            },
-                            [
-                              renderSlot(_ctx.$slots, $setup.slotName($setup.slots, "detail-", column.key), {
-                                row: line,
-                                value: line[column.key]
-                              }, () => [
-                                createTextVNode(
-                                  toDisplayString($setup.writeDetail(column, line)),
-                                  1
-                                  /* TEXT */
-                                ),
-                                column.secondary && line[column.secondary] ? (openBlock(), createElementBlock(
-                                  "span",
-                                  _hoisted_12$3,
-                                  toDisplayString(line[column.secondary]),
-                                  1
-                                  /* TEXT */
-                                )) : createCommentVNode("v-if", true)
-                              ])
-                            ],
-                            2
-                            /* CLASS */
-                          );
-                        }),
-                        128
-                        /* KEYED_FRAGMENT */
-                      ))
-                    ]);
+                    return openBlock(), createElementBlock(
+                      "tr",
+                      {
+                        key: "detail" + position,
+                        class: normalizeClass(["ui-table__row ui-table__row--detail", $setup.stripeOf(index)])
+                      },
+                      [
+                        $props.selectable ? (openBlock(), createElementBlock("td", _hoisted_11$3)) : createCommentVNode("v-if", true),
+                        (openBlock(true), createElementBlock(
+                          Fragment,
+                          null,
+                          renderList($setup.list, (column) => {
+                            return openBlock(), createElementBlock(
+                              "td",
+                              {
+                                key: column.key,
+                                class: normalizeClass(["ui-table__td", column.classes])
+                              },
+                              [
+                                renderSlot(_ctx.$slots, $setup.slotName($setup.slots, "detail-", column.key), {
+                                  row: line,
+                                  value: line[column.key]
+                                }, () => [
+                                  createTextVNode(
+                                    toDisplayString($setup.writeDetail(column, line)),
+                                    1
+                                    /* TEXT */
+                                  ),
+                                  column.secondary && line[column.secondary] ? (openBlock(), createElementBlock(
+                                    "span",
+                                    _hoisted_12$3,
+                                    toDisplayString(line[column.secondary]),
+                                    1
+                                    /* TEXT */
+                                  )) : createCommentVNode("v-if", true)
+                                ])
+                              ],
+                              2
+                              /* CLASS */
+                            );
+                          }),
+                          128
+                          /* KEYED_FRAGMENT */
+                        ))
+                      ],
+                      2
+                      /* CLASS */
+                    );
                   }),
                   128
                   /* KEYED_FRAGMENT */
@@ -4162,7 +4177,7 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
             colspan: $setup.list.length + ($props.selectable ? 1 : 0)
           }, [
             $props.loading ? (openBlock(), createBlock(_component_ui_spinner, { key: 0 })) : createCommentVNode("v-if", true),
-            _cache[2] || (_cache[2] = createTextVNode()),
+            _cache[3] || (_cache[3] = createTextVNode()),
             !$props.loading ? renderSlot(_ctx.$slots, "empty", {}, () => [
               createTextVNode(
                 toDisplayString($props.empty || $setup.t("noResults")),
@@ -4205,7 +4220,7 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
         ])
       ])) : createCommentVNode("v-if", true)
     ], 10, _hoisted_2$A)
-  ], 14, _hoisted_1$C);
+  ], 46, _hoisted_1$C);
 }
 const UiTable = /* @__PURE__ */ _export_sfc(_sfc_main$H, [["render", _sfc_render$H]]);
 const _sfc_main$G = {
@@ -8563,6 +8578,7 @@ const _sfc_main = {
     rowTone: { type: Function, default: null },
     current: { type: [String, Number], default: null },
     openable: { type: Boolean, default: true },
+    dense: { type: Boolean, default: false },
     sort: { type: Object, default: null },
     totals: { type: Object, default: null },
     empty: { type: String, default: "" },
@@ -8572,7 +8588,7 @@ const _sfc_main = {
     /** The sizes to choose from; 0 is all the rows. */
     perPageOptions: { type: Array, default: () => [25, 50, 100, 250] }
   },
-  emits: ["search", "clear", "status", "sort", "open", "page", "per-page"],
+  emits: ["search", "clear", "status", "sort", "open", "end", "page", "per-page"],
   setup(_props, { slots }) {
     return { t, slots, isFolded: ref(false), cells: Object.keys(slots).filter((name) => /^(cell|head)-/.test(name)) };
   }
@@ -8645,6 +8661,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     renderSlot(_ctx.$slots, "results", {}, () => [
       createVNode(_component_ui_table, {
         fill: "",
+        dense: $props.dense,
         columns: $props.columns,
         rows: $props.rows,
         "row-key": $props.rowKey,
@@ -8657,7 +8674,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         caption: $props.title,
         openable: $props.openable,
         onSort: _cache[4] || (_cache[4] = ($event) => _ctx.$emit("sort", $event)),
-        onOpen: _cache[5] || (_cache[5] = ($event) => _ctx.$emit("open", $event))
+        onOpen: _cache[5] || (_cache[5] = ($event) => _ctx.$emit("open", $event)),
+        onEnd: _cache[6] || (_cache[6] = ($event) => _ctx.$emit("end"))
       }, createSlots({
         _: 2
         /* DYNAMIC */
@@ -8670,7 +8688,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
             ])
           };
         })
-      ]), 1032, ["columns", "rows", "row-key", "loading", "sort", "totals", "row-tone", "current", "empty", "caption", "openable"])
+      ]), 1032, ["dense", "columns", "rows", "row-key", "loading", "sort", "totals", "row-tone", "current", "empty", "caption", "openable"])
     ]),
     $props.pages > 0 ? (openBlock(), createBlock(_component_ui_pagination, {
       key: 1,
@@ -8678,8 +8696,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       pages: $props.pages,
       "per-page": $props.perPage,
       "per-page-options": $props.perPageOptions,
-      onChange: _cache[6] || (_cache[6] = ($event) => _ctx.$emit("page", $event)),
-      onPerPage: _cache[7] || (_cache[7] = ($event) => _ctx.$emit("per-page", $event))
+      onChange: _cache[7] || (_cache[7] = ($event) => _ctx.$emit("page", $event)),
+      onPerPage: _cache[8] || (_cache[8] = ($event) => _ctx.$emit("per-page", $event))
     }, null, 8, ["page", "pages", "per-page", "per-page-options"])) : createCommentVNode("v-if", true)
   ]);
 }
