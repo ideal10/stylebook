@@ -54,7 +54,8 @@ export default {
         isOpen.value = term.value.trim() !== '' || props.favorites.length > 0;
       },
       onFocusout(event) {
-        if (!root.value.contains(event.relatedTarget)) {
+        /* Taken away with its input focused, the browser still says that the focus went, and `root` is gone. */
+        if (!root.value?.contains(event.relatedTarget)) {
           isOpen.value = false;
         }
       },

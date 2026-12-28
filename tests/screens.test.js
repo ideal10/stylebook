@@ -119,6 +119,37 @@ describe('the filters', () => {
   });
 });
 
+describe('the search of the menu', () => {
+  it('goes away with its input focused, as in a dialog closed with Escape', async () => {
+    const errors = [];
+    const { vm } = mount('<ui-menu-search v-if="isShown" :items="[]" />', { data: { isShown: true } });
+    const search = $('.ui-menu-search');
+    const onError = (event) => { event.preventDefault(); errors.push(event.message); };
+    window.addEventListener('error', onError);
+    $('.ui-menu-search input').focus();
+    vm.isShown = false;
+    await nextTick();
+    /* The browser says that the focus went when the input is already out of the page. */
+    try { search.dispatchEvent(new Event('focusout', { bubbles: true })); } catch (error) { errors.push(error.message); }
+    window.removeEventListener('error', onError);
+    expect(errors).toEqual([]);
+  });
+});
+
+describe('fields of a form with nothing yet', () => {
+  it.each(['ui-input', 'ui-textarea', 'ui-date-input', 'ui-select', 'ui-combobox', 'ui-checkbox', 'ui-switch', 'ui-money-input'])('%s takes null and shows nothing', (name) => {
+    const { root } = mount(`<${name} :model-value="null"${/select|combobox/.test(name) ? ' :options="[]"' : ''} label="Campo" />`);
+    const control = root.querySelector('input, textarea, select');
+    if (control) {
+      expect(control.type === 'checkbox' ? control.checked : control.value).toBe(control.type === 'checkbox' ? false : '');
+    }
+  });
+  it('a range of dates takes null in each side', () => {
+    mount('<ui-date-range :model-value="{ from: null, to: null }" />');
+    expect([...document.querySelectorAll('input')].map((input) => input.value)).toEqual(['', '']);
+  });
+});
+
 describe('the scroll bar of a table', () => {
   const move = (target, clientX, more = {}) => target.dispatchEvent(Object.assign(new Event('pointermove', { bubbles: true }), { clientX, clientY: 50, buttons: 0, pointerType: 'mouse', ...more }));
   const table = (scrollHeight) => {

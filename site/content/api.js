@@ -359,12 +359,16 @@ export const values = {
 /** Types more exact than the ones the component declares. The names are in src/types.d.ts. */
 export const types = {
   'UiAppLayout.modelValue': 'boolean | null',
+  /* A form starts with nothing in its fields, and its server gives null. */
+  'UiInput.modelValue': 'string | number | null', 'UiTextarea.modelValue': 'string | null', 'UiSelect.modelValue': 'string | number | boolean | null',
+  'UiDateInput.modelValue': 'string | null', 'UiDateInput.min': 'string | null', 'UiDateInput.max': 'string | null',
+  'UiCheckbox.modelValue': 'boolean | readonly any[] | null', 'UiSwitch.modelValue': 'boolean | null',
   'UiTable.columns': 'UiColumn[]', 'UiLookup.columns': 'UiColumn[]', 'UiSearchPage.columns': 'UiColumn[]',
   'UiTable.sort': 'UiSort | null', 'UiSearchPage.sort': 'UiSort | null', rowTone: '((row: any) => UiTone | "" | undefined) | null', rowKey: 'string | ((row: any) => string | number)',
   rows: 'readonly any[]', 'UiTextarea.rows': 'string | number', selected: 'readonly (string | number)[]', 'UiTree.selected': 'string | number | null',
   options: 'readonly (string | number | boolean | UiOption)[]', statuses: 'readonly UiOption[]',
   'UiLookup.search': '((term: string) => Promise<{ rows: any[]; total?: number }>) | null',
-  'UiDateRange.modelValue': '{ from: string; to: string }', 'UiFileInput.modelValue': 'File | { name: string; size: number } | null | readonly (File | { name: string; size: number })[]',
+  'UiDateRange.modelValue': '{ from: string | null; to: string | null }', 'UiFileInput.modelValue': 'File | { name: string; size: number } | null | readonly (File | { name: string; size: number })[]',
   'UiTabs.tabs': 'readonly UiTab[]', 'UiSteps.steps': 'readonly UiStep[]', 'UiStepForm.steps': 'readonly UiStep[]', 'UiDropdown.items': 'readonly UiMenuItem[]', userMenu: 'readonly UiMenuItem[]',
   'UiModuleNav.items': 'readonly UiSidebarItem[]', 'UiModuleNav.modules': 'readonly { key: string; label: string; icon: string; href: string }[]', details: '((row: any) => readonly any[] | undefined) | null',
   'UiRecordCard.lines': 'readonly { icon?: string; text: string }[]', 'UiRecordCard.foot': '{ icon?: string; text: string } | null', 'UiRecordCard.status': '{ label: string; tone?: UiTone } | null', 'UiSummary.items': 'readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number; strong?: boolean }[]',
