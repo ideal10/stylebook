@@ -6,7 +6,7 @@ Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de
 
 ## Color
 
-- **Two greens and no other,** but for the text of the side menu (below): `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
+- **Two greens and no other,** but for the text of the side menu, the calendar (below) and the value in large of a document: `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
 - An app does not put its own green on top. The pilot had kept `#009966` for the buttons, and that is what made it look different.
 
 ## Size of the text
@@ -21,6 +21,19 @@ Each user chooses one of four sizes, in the settings of the app: `data-ui-text` 
 | `larger` | Two pixels more |
 
 Fields, buttons and rows grow with the text. In the pilot of Financiero the choice stays in the browser; that is **only for the pilot**, and later it goes with the settings of the user.
+
+## Density
+
+`normal` is the default, with room between the parts. `dense` fits more rows, for long tables (`data-ui-density`). Both have stripes and lines between the columns.
+
+## What keeps the parts apart
+
+Decided on 2026-12-28, with the screens of Financiero from before the stylebook beside the new ones:
+
+- **The name of a fact goes in small capitals over its value,** which is larger and darker.
+- **The title of a card is larger than its text, bold and gray,** so it is told apart from what is in the card.
+- **Lines:** a visible border around each card, one between the facts of the document that is open, and a white gap between the columns of a table, whose odd rows are gray.
+- **A step that is done has its edge and its mark in green;** the current one, a green border.
 
 ## Title of the page
 
