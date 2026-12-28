@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-28)
+
+- **Fixed:** `UiMenuSearch` no longer fails when it is taken away with its input focused, as in a dialog closed with Escape.
+- **Fixed:** the types of the fields of a form take `null`, as the fields already did: `UiInput`, `UiTextarea`, `UiSelect`, `UiDateInput` (also its `min` and `max`), `UiDateRange`, `UiCheckbox` and `UiSwitch`.
+
 ## 0.3.1 (2026-12-28)
 
 - **Changed:** with a mouse, the scroll bar of a table is hidden until the mouse reaches the edge where it goes; then its strip opens beside the table.

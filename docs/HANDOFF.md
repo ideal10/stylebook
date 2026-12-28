@@ -8,7 +8,7 @@ What was decided, and why, is in [DECISIONS.md](DECISIONS.md).
 
 There is one style, and it is the default: an app sets nothing to get it. The other candidates, the three looks of before (`data-ui-theme`), the baselines and the pages that compared them are gone from the code. What they were, and where to find them, is in [History](#history).
 
-Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository, and run with made-up data. The version it needs is `v0.3.1`.
+Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository, and run with made-up data. The version it needs is `v0.3.2`.
 
 ## The style
 
@@ -45,7 +45,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 1. Fold `look.css` into the file of each component. It is apart, with `:root` before each rule, to keep the exact weight the rules had while there were several styles.
 2. Remove `numberLocale`, which `thousands` replaced.
-3. Update AMS to `v0.3.1`; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
+3. Update AMS to `v0.3.2`; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
 4. Later, in each app: store each user's text size, density and thousands separator.
 5. Decide which proposals for AMS are built.
 
