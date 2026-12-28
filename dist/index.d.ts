@@ -1121,11 +1121,31 @@ export declare const UiStatus: UiComponent<{
   tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
   /** The text that names it. */
   label?: string;
-  /** The dot pulses: something is still going on. */
+  /** The color pulses: something is still going on. */
   pulse?: boolean;
 }, {
   /** The text, when it holds more than text. */
   default?: (props: any) => any;
+}>;
+export declare const UiStatusToggle: UiComponent<{
+  /** The value, with `v-model`. */
+  modelValue?: boolean;
+  /** The text when it is on. “Active” without it. */
+  onLabel?: string;
+  /** The text when it is off. “Inactive” without it. */
+  offLabel?: string;
+  /** The color when it is on. */
+  onTone?: string;
+  /** The color when it is off. */
+  offTone?: string;
+  /** What turning it off means. With it, it asks first. */
+  askOff?: string;
+  /** It cannot be used. */
+  disabled?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+
 }>;
 export declare const UiStepForm: UiComponent<{
   /** The ones of `ui-steps`, with `text`: a line under the title of the step. */
@@ -1642,6 +1662,7 @@ declare module 'vue' {
     UiSpinner: typeof UiSpinner;
     UiStat: typeof UiStat;
     UiStatus: typeof UiStatus;
+    UiStatusToggle: typeof UiStatusToggle;
     UiStepForm: typeof UiStepForm;
     UiStepTitle: typeof UiStepTitle;
     UiStepper: typeof UiStepper;

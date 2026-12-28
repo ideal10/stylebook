@@ -70,6 +70,9 @@
   --ui-success-text: #0f172a;
   --ui-success-soft: #d0fae5;
   --ui-success-line: #00bc7d;
+  --ui-success-cell: #d0fae5;
+  --ui-success-cell-text: #0f172a;
+  --ui-success-cell-line: #00bc7d;
   --ui-ink: #0f172a;
   --ui-text: #334155;
   --ui-muted: #475569;
@@ -195,6 +198,8 @@
   --ui-info-line: #1e40af;
   --ui-success-text: #d0fae5;
   --ui-success-soft: #1e293b;
+  --ui-success-cell: #00bc7d;
+  --ui-success-cell-line: #d0fae5;
   --ui-ink: #f8fafc;
   --ui-text: #e2e8f0;
   --ui-muted: #cbd5e1;
@@ -1902,32 +1907,101 @@ select.ui-control--placeholder.ui-control--placeholder {
 }
 
 .ui-status.ui-status {
+  justify-content: center;
   align-items: center;
   gap: calc(var(--spacing, .25rem) * 1.5);
-  border-style: var(--tw-border-style);
   padding-inline: calc(var(--spacing, .25rem) * 2.5);
+  text-align: center;
   font-size: var(--ui-text-sm);
   --tw-font-weight: var(--font-weight-semibold, 600);
   font-weight: var(--font-weight-semibold, 600);
   white-space: nowrap;
+  isolation: isolate;
   color: var(--tone-fg);
-  background-color: var(--tone-bg);
-  border-width: 1px;
-  border-color: var(--tone-line);
-  border-radius: 2147483647px;
   line-height: 1.7;
   display: inline-flex;
+  position: relative;
 }
 
-.ui-status__dot.ui-status__dot {
-  background-color: currentColor;
-  border-radius: 50%;
-  width: .5rem;
-  height: .5rem;
+.ui-status.ui-status.ui-tone-success {
+  --tone-fg: var(--ui-success-cell-text);
+  --tone-bg: var(--ui-success-cell);
+  --tone-accent: var(--ui-success-cell-line);
 }
 
-.ui-status--pulse.ui-status--pulse .ui-status__dot {
-  animation: 1.2s ease-in-out infinite ui-pulse;
+.ui-status.ui-status:before {
+  border-radius: var(--ui-radius-sm);
+  content: "";
+  z-index: -1;
+  background-color: var(--tone-bg);
+  position: absolute;
+  inset: 0;
+}
+
+.ui-status--pulse.ui-status--pulse:before {
+  animation: 1.6s ease-in-out infinite ui-pulse;
+}
+
+.ui-status--toggle.ui-status--toggle {
+  border-style: var(--tw-border-style);
+  font-family: var(--ui-font);
+  background-color: #0000;
+  border-width: 0;
+  margin: 0;
+}
+
+.ui-status--toggle.ui-status--toggle:not(:disabled) {
+  cursor: pointer;
+}
+
+.ui-status--toggle.ui-status--toggle:not(:disabled):before {
+  border: 1px solid var(--tone-accent);
+}
+
+.ui-status--toggle.ui-status--toggle:not(:disabled):hover:before {
+  box-shadow: inset 0 0 0 1px var(--tone-accent);
+}
+
+.ui-status--toggle.ui-status--toggle:focus-visible {
+  outline: none;
+}
+
+.ui-status--toggle.ui-status--toggle:focus-visible:before {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 1px;
+}
+
+.ui-status__texts.ui-status__texts {
+  display: inline-grid;
+}
+
+.ui-status__texts.ui-status__texts > * {
+  grid-area: 1 / 1;
+}
+
+.ui-status__other.ui-status__other {
+  visibility: hidden;
+}
+
+.ui-table.ui-table .ui-table__td:has( > .ui-status) {
+  isolation: isolate;
+  text-align: center;
+  position: relative;
+}
+
+.ui-table__td.ui-table__td > .ui-status {
+  isolation: auto;
+  padding-inline: 0;
+  position: static;
+}
+
+.ui-table__td.ui-table__td > .ui-status:before {
+  border-radius: 0;
+}
+
+.ui-table__td.ui-table__td > .ui-status--toggle:not(:disabled):before {
+  inset: calc(var(--spacing, .25rem) * .5);
+  border-radius: var(--ui-radius-sm);
 }
 
 @keyframes ui-pulse {
@@ -5251,10 +5325,13 @@ a.ui-list__link.ui-list__link:hover {
   padding: calc(var(--spacing, .25rem) * 4);
 }
 
-:root .ui-app.ui-app .ui-app__main > .ui-toolbar {
+:root .ui-app.ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) {
   margin-inline: calc(var(--spacing, .25rem) * -4);
   margin-top: calc(var(--spacing, .25rem) * -4);
   padding-inline: calc(var(--spacing, .25rem) * 4);
+}
+
+:root .ui-app.ui-app .ui-app__main > .ui-toolbar {
   padding-block: calc(var(--spacing, .25rem) * 1.5);
 }
 
@@ -5291,7 +5368,7 @@ a.ui-list__link.ui-list__link:hover {
     padding: calc(var(--spacing, .25rem) * 2.5);
   }
 
-  :root .ui-app.ui-app .ui-app__main > .ui-toolbar {
+  :root .ui-app.ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) {
     margin-inline: calc(var(--spacing, .25rem) * -2.5);
     margin-top: calc(var(--spacing, .25rem) * -2.5);
     padding-inline: calc(var(--spacing, .25rem) * 2.5);
@@ -5301,6 +5378,10 @@ a.ui-list__link.ui-list__link:hover {
     margin-inline: 0;
     margin-bottom: var(--spacing, .25rem);
   }
+}
+
+:root .ui-app.ui-app .ui-app__main > .ui-module-nav + .ui-toolbar {
+  margin-top: calc(var(--spacing, .25rem) * -3);
 }
 
 :root .ui-toolbar.ui-toolbar {

@@ -11,6 +11,10 @@ const es = {
   search: "Buscar",
   clear: "Limpiar",
   remove: "Quitar",
+  active: "Activo",
+  inactive: "Inactivo",
+  changeTo: (state) => `Cambiar a ${state}`,
+  askChange: (state) => `¿Cambiar a ${state}?`,
   select: "Seleccione",
   all: "Todos",
   selected: (count2) => `${count2} seleccionados`,
@@ -112,6 +116,10 @@ const en = {
   search: "Search",
   clear: "Clear",
   remove: "Remove",
+  active: "Active",
+  inactive: "Inactive",
+  changeTo: (state) => `Change to ${state}`,
+  askChange: (state) => `Change to ${state}?`,
   select: "Select",
   all: "All",
   selected: (count2) => `${count2} selected`,
@@ -329,7 +337,7 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_main$1b = {
+const _sfc_main$1c = {
   name: "UiIcon",
   props: {
     name: { type: String, default: "" },
@@ -342,9 +350,9 @@ const _sfc_main$1b = {
     return { d: computed(() => props.path || icons$1[props.name] || "") };
   }
 };
-const _hoisted_1$15 = ["role", "aria-label", "aria-hidden"];
-const _hoisted_2$W = ["d"];
-function _sfc_render$1b(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$16 = ["role", "aria-label", "aria-hidden"];
+const _hoisted_2$X = ["d"];
+function _sfc_render$1c(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("svg", {
     class: normalizeClass(["ui-icon", $props.size ? "ui-icon--" + $props.size : null]),
     xmlns: "http://www.w3.org/2000/svg",
@@ -354,11 +362,11 @@ function _sfc_render$1b(_ctx, _cache, $props, $setup, $data, $options) {
     "aria-hidden": $props.title ? null : "true",
     focusable: "false"
   }, [
-    createElementVNode("path", { d: $setup.d }, null, 8, _hoisted_2$W)
-  ], 10, _hoisted_1$15);
+    createElementVNode("path", { d: $setup.d }, null, 8, _hoisted_2$X)
+  ], 10, _hoisted_1$16);
 }
-const UiIcon = /* @__PURE__ */ _export_sfc(_sfc_main$1b, [["render", _sfc_render$1b]]);
-const _sfc_main$1a = {
+const UiIcon = /* @__PURE__ */ _export_sfc(_sfc_main$1c, [["render", _sfc_render$1c]]);
+const _sfc_main$1b = {
   name: "UiAlert",
   components: { UiIcon },
   props: {
@@ -383,8 +391,8 @@ const _sfc_main$1a = {
     };
   }
 };
-const _hoisted_1$14 = ["role"];
-const _hoisted_2$V = { class: "ui-alert__content" };
+const _hoisted_1$15 = ["role"];
+const _hoisted_2$W = { class: "ui-alert__content" };
 const _hoisted_3$O = {
   key: 0,
   class: "ui-alert__title"
@@ -394,7 +402,7 @@ const _hoisted_4$B = {
   class: "ui-alert__actions"
 };
 const _hoisted_5$t = ["aria-label"];
-function _sfc_render$1a(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$1b(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return !$setup.isClosed ? (openBlock(), createElementBlock("div", {
     key: 0,
@@ -406,7 +414,7 @@ function _sfc_render$1a(_ctx, _cache, $props, $setup, $data, $options) {
       class: "ui-alert__icon",
       name: $props.icon || $setup.toneIcons[$props.tone]
     }, null, 8, ["name"])) : createCommentVNode("v-if", true),
-    createElementVNode("div", _hoisted_2$V, [
+    createElementVNode("div", _hoisted_2$W, [
       $props.title ? (openBlock(), createElementBlock(
         "strong",
         _hoisted_3$O,
@@ -437,10 +445,10 @@ function _sfc_render$1a(_ctx, _cache, $props, $setup, $data, $options) {
         size: "sm"
       })
     ], 8, _hoisted_5$t)) : createCommentVNode("v-if", true)
-  ], 10, _hoisted_1$14)) : createCommentVNode("v-if", true);
+  ], 10, _hoisted_1$15)) : createCommentVNode("v-if", true);
 }
-const UiAlert = /* @__PURE__ */ _export_sfc(_sfc_main$1a, [["render", _sfc_render$1a]]);
-const _sfc_main$19 = {
+const UiAlert = /* @__PURE__ */ _export_sfc(_sfc_main$1b, [["render", _sfc_render$1b]]);
+const _sfc_main$1a = {
   name: "UiAvatar",
   props: { name: { type: String, default: "" }, src: { type: String, default: "" }, size: { type: String, default: "" } },
   setup(props) {
@@ -451,10 +459,10 @@ const _sfc_main$19 = {
     return { isBroken, initials: computed(() => props.name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join("") || "?") };
   }
 };
-const _hoisted_1$13 = ["title"];
-const _hoisted_2$U = ["src", "alt"];
+const _hoisted_1$14 = ["title"];
+const _hoisted_2$V = ["src", "alt"];
 const _hoisted_3$N = { key: 1 };
-function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$1a(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("span", {
     class: normalizeClass(["ui-avatar", $props.size ? "ui-avatar--" + $props.size : null]),
     title: $props.name || null
@@ -465,17 +473,17 @@ function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
       src: $props.src,
       alt: $props.name,
       onError: _cache[0] || (_cache[0] = ($event) => $setup.isBroken = true)
-    }, null, 40, _hoisted_2$U)) : (openBlock(), createElementBlock(
+    }, null, 40, _hoisted_2$V)) : (openBlock(), createElementBlock(
       "span",
       _hoisted_3$N,
       toDisplayString($setup.initials),
       1
       /* TEXT */
     ))
-  ], 10, _hoisted_1$13);
+  ], 10, _hoisted_1$14);
 }
-const UiAvatar = /* @__PURE__ */ _export_sfc(_sfc_main$19, [["render", _sfc_render$19]]);
-const _sfc_main$18 = {
+const UiAvatar = /* @__PURE__ */ _export_sfc(_sfc_main$1a, [["render", _sfc_render$1a]]);
+const _sfc_main$19 = {
   name: "UiBadge",
   components: { UiIcon },
   props: {
@@ -490,13 +498,13 @@ const _sfc_main$18 = {
   emits: ["remove"],
   setup: () => ({ t })
 };
-const _hoisted_1$12 = {
+const _hoisted_1$13 = {
   key: 0,
   class: "ui-badge__dot",
   "aria-hidden": "true"
 };
-const _hoisted_2$T = ["aria-label"];
-function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_2$U = ["aria-label"];
+function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createElementBlock(
     "span",
@@ -504,7 +512,7 @@ function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
       class: normalizeClass(["ui-badge", ["ui-tone-" + $props.tone, $props.solid ? "ui-badge--solid" : null, $props.pill ? "ui-badge--pill" : null]])
     },
     [
-      $props.dot ? (openBlock(), createElementBlock("span", _hoisted_1$12)) : createCommentVNode("v-if", true),
+      $props.dot ? (openBlock(), createElementBlock("span", _hoisted_1$13)) : createCommentVNode("v-if", true),
       $props.icon ? (openBlock(), createBlock(_component_ui_icon, {
         key: 1,
         name: $props.icon,
@@ -528,20 +536,20 @@ function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
           name: "close",
           size: "sm"
         })
-      ], 8, _hoisted_2$T)) : createCommentVNode("v-if", true)
+      ], 8, _hoisted_2$U)) : createCommentVNode("v-if", true)
     ],
     2
     /* CLASS */
   );
 }
-const UiBadge = /* @__PURE__ */ _export_sfc(_sfc_main$18, [["render", _sfc_render$18]]);
-const _sfc_main$17 = {
+const UiBadge = /* @__PURE__ */ _export_sfc(_sfc_main$19, [["render", _sfc_render$19]]);
+const _sfc_main$18 = {
   name: "UiBreadcrumb",
   props: { items: { type: Array, default: () => [] }, leading: { type: Boolean, default: false } },
   setup: (props) => ({ linkTag, list: computed(() => props.items.map((item) => typeof item === "string" ? { label: item } : item)) })
 };
-const _hoisted_1$11 = ["aria-current"];
-function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$12 = ["aria-current"];
+function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "ol",
     {
@@ -574,7 +582,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
               key: 1,
               class: normalizeClass(index === _ctx.list.length - 1 ? "ui-breadcrumb__current" : "ui-breadcrumb__link"),
               "aria-current": index === _ctx.list.length - 1 ? "page" : null
-            }, toDisplayString(item.label), 11, _hoisted_1$11))
+            }, toDisplayString(item.label), 11, _hoisted_1$12))
           ]);
         }),
         128
@@ -585,23 +593,23 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiBreadcrumb = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["render", _sfc_render$17]]);
-const _sfc_main$16 = {
+const UiBreadcrumb = /* @__PURE__ */ _export_sfc(_sfc_main$18, [["render", _sfc_render$18]]);
+const _sfc_main$17 = {
   name: "UiSpinner",
   props: { size: { type: String, default: "" }, label: { type: String, default: "" } },
   setup: () => ({ t })
 };
-const _hoisted_1$10 = ["aria-label"];
-function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$11 = ["aria-label"];
+function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("span", {
     class: normalizeClass(["ui-spinner", $props.size === "lg" ? "ui-spinner--lg" : null]),
     role: "status",
     "aria-label": $props.label || _ctx.t("loading")
-  }, null, 10, _hoisted_1$10);
+  }, null, 10, _hoisted_1$11);
 }
-const UiSpinner = /* @__PURE__ */ _export_sfc(_sfc_main$16, [["render", _sfc_render$16]]);
+const UiSpinner = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["render", _sfc_render$17]]);
 const buttonVariants = ["outline", "primary", "soft", "secondary", "danger", "danger-outline", "warning", "info", "ghost", "link"];
-const _sfc_main$15 = {
+const _sfc_main$16 = {
   name: "UiButton",
   components: { UiIcon, UiSpinner },
   props: {
@@ -638,11 +646,11 @@ const _sfc_main$15 = {
     };
   }
 };
-const _hoisted_1$$ = {
+const _hoisted_1$10 = {
   key: 2,
   class: "ui-btn__label"
 };
-function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_spinner = resolveComponent("ui-spinner");
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createBlock(resolveDynamicComponent($setup.tag), {
@@ -662,7 +670,7 @@ function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
         key: 1,
         name: $props.icon
       }, null, 8, ["name"])) : createCommentVNode("v-if", true),
-      !$setup.isIconOnly ? (openBlock(), createElementBlock("span", _hoisted_1$$, [
+      !$setup.isIconOnly ? (openBlock(), createElementBlock("span", _hoisted_1$10, [
         renderSlot(_ctx.$slots, "default", {}, () => [
           createTextVNode(
             toDisplayString($props.label),
@@ -680,22 +688,22 @@ function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   }, 8, ["class", "type", "href", "target", "rel", "disabled", "aria-disabled", "aria-busy", "aria-label", "title"]);
 }
-const UiButton = /* @__PURE__ */ _export_sfc(_sfc_main$15, [["render", _sfc_render$15]]);
-const _sfc_main$14 = {
+const UiButton = /* @__PURE__ */ _export_sfc(_sfc_main$16, [["render", _sfc_render$16]]);
+const _sfc_main$15 = {
   name: "UiButtonGroup",
   props: { attached: { type: Boolean, default: false }, label: { type: String, default: "" } }
 };
-const _hoisted_1$_ = ["aria-label"];
-function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$$ = ["aria-label"];
+function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", {
     class: normalizeClass(["ui-btn-group", $props.attached ? "ui-btn-group--attached" : null]),
     role: "group",
     "aria-label": $props.label || null
   }, [
     renderSlot(_ctx.$slots, "default")
-  ], 10, _hoisted_1$_);
+  ], 10, _hoisted_1$$);
 }
-const UiButtonGroup = /* @__PURE__ */ _export_sfc(_sfc_main$14, [["render", _sfc_render$14]]);
+const UiButtonGroup = /* @__PURE__ */ _export_sfc(_sfc_main$15, [["render", _sfc_render$15]]);
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
 const toIso = ({ year, month, day }) => `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -764,7 +772,7 @@ function caretAfterDigits(text, count2) {
   }
   return count2 > 0 ? text.length : 0;
 }
-const _sfc_main$13 = {
+const _sfc_main$14 = {
   name: "UiCalendar",
   props: {
     value: { type: String, default: "" },
@@ -846,8 +854,8 @@ const _sfc_main$13 = {
     };
   }
 };
-const _hoisted_1$Z = ["aria-label"];
-const _hoisted_2$S = { class: "ui-calendar__nav" };
+const _hoisted_1$_ = ["aria-label"];
+const _hoisted_2$T = { class: "ui-calendar__nav" };
 const _hoisted_3$M = ["aria-label", "title", "disabled"];
 const _hoisted_4$A = ["aria-label", "title", "disabled"];
 const _hoisted_5$s = ["aria-label", "aria-expanded"];
@@ -867,7 +875,7 @@ const _hoisted_12$5 = {
 const _hoisted_13$5 = ["disabled", "onClick"];
 const _hoisted_14$5 = { class: "ui-calendar__foot" };
 const _hoisted_15$4 = ["disabled"];
-function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", {
     ref: "root",
     class: "ui-calendar",
@@ -875,7 +883,7 @@ function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
     "aria-label": $setup.t("calendar"),
     onKeydown: _cache[7] || (_cache[7] = (...args) => $setup.onKeydown && $setup.onKeydown(...args))
   }, [
-    createElementVNode("div", _hoisted_2$S, [
+    createElementVNode("div", _hoisted_2$T, [
       createElementVNode("button", {
         type: "button",
         class: "ui-calendar__move",
@@ -1009,9 +1017,9 @@ function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
         onClick: _cache[6] || (_cache[6] = ($event) => _ctx.$emit("choose", $setup.today))
       }, toDisplayString($setup.t("today")), 9, _hoisted_15$4)
     ])
-  ], 40, _hoisted_1$Z);
+  ], 40, _hoisted_1$_);
 }
-const UiCalendar = /* @__PURE__ */ _export_sfc(_sfc_main$13, [["render", _sfc_render$13]]);
+const UiCalendar = /* @__PURE__ */ _export_sfc(_sfc_main$14, [["render", _sfc_render$14]]);
 const nextId = (prefix = "ui") => `${prefix}-${useId()}`;
 let apps = 0;
 function separateIds(app) {
@@ -1087,7 +1095,7 @@ const optionProps = {
   labelKey: { type: String, default: "label" }
 };
 const showModel = (paint) => Promise.resolve().then(paint);
-const _sfc_main$12 = {
+const _sfc_main$13 = {
   name: "UiCheckbox",
   inheritAttrs: false,
   props: {
@@ -1129,13 +1137,13 @@ const _sfc_main$12 = {
     };
   }
 };
-const _hoisted_1$Y = ["checked", "disabled"];
-const _hoisted_2$R = { class: "ui-check__text" };
+const _hoisted_1$Z = ["checked", "disabled"];
+const _hoisted_2$S = { class: "ui-check__text" };
 const _hoisted_3$L = {
   key: 0,
   class: "ui-check__description"
 };
-function _sfc_render$12(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "label",
     {
@@ -1149,8 +1157,8 @@ function _sfc_render$12(_ctx, _cache, $props, $setup, $data, $options) {
         checked: $setup.isChecked,
         disabled: $props.disabled,
         onChange: _cache[0] || (_cache[0] = (...args) => $setup.onChange && $setup.onChange(...args))
-      }), null, 16, _hoisted_1$Y),
-      createElementVNode("span", _hoisted_2$R, [
+      }), null, 16, _hoisted_1$Z),
+      createElementVNode("span", _hoisted_2$S, [
         renderSlot(_ctx.$slots, "default", {}, () => [
           createTextVNode(
             toDisplayString($props.label),
@@ -1171,7 +1179,7 @@ function _sfc_render$12(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const UiCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$12, [["render", _sfc_render$12]]);
+const UiCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$13, [["render", _sfc_render$13]]);
 const group = (digits, thousands) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
 function formatNumber(value, decimals = 2) {
   const { thousands, decimal } = separators();
@@ -1377,7 +1385,7 @@ function usePopover(options = {}) {
   onBeforeUnmount(() => listen(false));
   return { isOpen, anchor, panel, open, close, toggle, place };
 }
-const _sfc_main$11 = {
+const _sfc_main$12 = {
   name: "UiField",
   props: {
     for: { type: String, default: "" },
@@ -1392,8 +1400,8 @@ const _sfc_main$11 = {
     return { slots, errors: computed(() => errorList(props.error)) };
   }
 };
-const _hoisted_1$X = { class: "ui-field" };
-const _hoisted_2$Q = {
+const _hoisted_1$Y = { class: "ui-field" };
+const _hoisted_2$R = {
   key: 0,
   class: "ui-field__required",
   "aria-hidden": "true"
@@ -1404,8 +1412,8 @@ const _hoisted_3$K = {
 };
 const _hoisted_4$z = ["id"];
 const _hoisted_5$r = ["id"];
-function _sfc_render$11(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$X, [
+function _sfc_render$12(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", _hoisted_1$Y, [
     $props.label ? (openBlock(), createBlock(resolveDynamicComponent($props.group ? "span" : "label"), {
       key: 0,
       id: $props.group ? _ctx.$props.for + "-label" : null,
@@ -1419,7 +1427,7 @@ function _sfc_render$11(_ctx, _cache, $props, $setup, $data, $options) {
           1
           /* TEXT */
         ),
-        $props.required ? (openBlock(), createElementBlock("span", _hoisted_2$Q, "*")) : createCommentVNode("v-if", true)
+        $props.required ? (openBlock(), createElementBlock("span", _hoisted_2$R, "*")) : createCommentVNode("v-if", true)
       ]),
       _: 1
       /* STABLE */
@@ -1459,9 +1467,9 @@ function _sfc_render$11(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("v-if", true)
   ]);
 }
-const UiField = /* @__PURE__ */ _export_sfc(_sfc_main$11, [["render", _sfc_render$11]]);
+const UiField = /* @__PURE__ */ _export_sfc(_sfc_main$12, [["render", _sfc_render$12]]);
 const SCOPES = ["data-ui-density", "data-ui-text", "data-ui-mode"];
-const _sfc_main$10 = {
+const _sfc_main$11 = {
   name: "UiPortal",
   inheritAttrs: false,
   setup() {
@@ -1480,18 +1488,18 @@ const _sfc_main$10 = {
     return { mark, scope, isReady };
   }
 };
-const _hoisted_1$W = {
+const _hoisted_1$X = {
   ref: "mark",
   hidden: ""
 };
-function _sfc_render$10(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$11(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     Fragment,
     null,
     [
       createElementVNode(
         "span",
-        _hoisted_1$W,
+        _hoisted_1$X,
         null,
         512
         /* NEED_PATCH */
@@ -1515,8 +1523,8 @@ function _sfc_render$10(_ctx, _cache, $props, $setup, $data, $options) {
     /* STABLE_FRAGMENT */
   );
 }
-const UiPortal = /* @__PURE__ */ _export_sfc(_sfc_main$10, [["render", _sfc_render$10]]);
-const _sfc_main$$ = {
+const UiPortal = /* @__PURE__ */ _export_sfc(_sfc_main$11, [["render", _sfc_render$11]]);
+const _sfc_main$10 = {
   name: "UiCombobox",
   components: { UiField, UiIcon, UiPortal },
   inheritAttrs: false,
@@ -1651,8 +1659,8 @@ const _sfc_main$$ = {
     };
   }
 };
-const _hoisted_1$V = { class: "ui-combobox" };
-const _hoisted_2$P = ["id", "aria-expanded", "aria-controls", "disabled"];
+const _hoisted_1$W = { class: "ui-combobox" };
+const _hoisted_2$Q = ["id", "aria-expanded", "aria-controls", "disabled"];
 const _hoisted_3$J = {
   key: 0,
   class: "ui-combobox__tags"
@@ -1683,7 +1691,7 @@ const _hoisted_14$4 = {
   key: 1,
   class: "ui-combobox__empty"
 };
-function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$10(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_portal = resolveComponent("ui-portal");
   const _component_ui_field = resolveComponent("ui-field");
@@ -1692,7 +1700,7 @@ function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
     style: _ctx.$attrs.style
   }), {
     default: withCtx(() => [
-      createElementVNode("div", _hoisted_1$V, [
+      createElementVNode("div", _hoisted_1$W, [
         createElementVNode("button", mergeProps({ ref: "anchor" }, { ..._ctx.controlAttrs(), ..._ctx.aria }, {
           id: _ctx.inputId,
           type: "button",
@@ -1754,7 +1762,7 @@ function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
             })
           ], 8, _hoisted_6$l)) : createCommentVNode("v-if", true),
           createVNode(_component_ui_icon, { name: "chevron-down" })
-        ], 16, _hoisted_2$P),
+        ], 16, _hoisted_2$Q),
         createVNode(_component_ui_portal, null, {
           default: withCtx(() => [
             createVNode(Transition, { name: "ui-fade" }, {
@@ -1859,7 +1867,7 @@ function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   }, 16, ["class", "style"]);
 }
-const UiCombobox = /* @__PURE__ */ _export_sfc(_sfc_main$$, [["render", _sfc_render$$]]);
+const UiCombobox = /* @__PURE__ */ _export_sfc(_sfc_main$10, [["render", _sfc_render$10]]);
 function useOverlay(isOpen, close, canClose) {
   const id = nextId("ui-overlay");
   const box = ref(null);
@@ -1909,7 +1917,7 @@ function useOverlay(isOpen, close, canClose) {
   });
   return { id, box };
 }
-const _sfc_main$_ = {
+const _sfc_main$$ = {
   name: "UiConfirm",
   inheritAttrs: false,
   components: { UiButton, UiIcon, UiPortal },
@@ -1934,16 +1942,16 @@ const _sfc_main$_ = {
     return { ...useOverlay(() => props.modelValue, () => answer(false), () => !props.loading), t, toneIcons, answer };
   }
 };
-const _hoisted_1$U = {
+const _hoisted_1$V = {
   key: 0,
   class: "ui-overlay"
 };
-const _hoisted_2$O = ["aria-labelledby", "aria-describedby"];
+const _hoisted_2$P = ["aria-labelledby", "aria-describedby"];
 const _hoisted_3$I = { class: "ui-confirm" };
 const _hoisted_4$x = ["id"];
 const _hoisted_5$p = ["id"];
 const _hoisted_6$k = { class: "ui-confirm__actions" };
-function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_portal = resolveComponent("ui-portal");
@@ -1951,7 +1959,7 @@ function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
     default: withCtx(() => [
       createVNode(Transition, { name: "ui-fade" }, {
         default: withCtx(() => [
-          $props.modelValue ? (openBlock(), createElementBlock("div", _hoisted_1$U, [
+          $props.modelValue ? (openBlock(), createElementBlock("div", _hoisted_1$V, [
             createElementVNode("div", mergeProps(_ctx.$attrs, {
               ref: "box",
               class: "ui-modal ui-modal--sm",
@@ -1999,7 +2007,7 @@ function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
                   }, null, 8, ["variant", "label", "loading"])
                 ])
               ])
-            ], 16, _hoisted_2$O)
+            ], 16, _hoisted_2$P)
           ])) : createCommentVNode("v-if", true)
         ]),
         _: 3
@@ -2010,8 +2018,8 @@ function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   });
 }
-const UiConfirm = /* @__PURE__ */ _export_sfc(_sfc_main$_, [["render", _sfc_render$_]]);
-const _sfc_main$Z = {
+const UiConfirm = /* @__PURE__ */ _export_sfc(_sfc_main$$, [["render", _sfc_render$$]]);
+const _sfc_main$_ = {
   name: "UiConfirmButton",
   components: { UiButton, UiConfirm },
   props: {
@@ -2030,11 +2038,11 @@ const _sfc_main$Z = {
   emits: ["confirm"],
   setup: () => ({ isAsking: ref(false) })
 };
-const _hoisted_1$T = { class: "ui-btn-group" };
-function _sfc_render$Z(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$U = { class: "ui-btn-group" };
+function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_confirm = resolveComponent("ui-confirm");
-  return openBlock(), createElementBlock("span", _hoisted_1$T, [
+  return openBlock(), createElementBlock("span", _hoisted_1$U, [
     createVNode(_component_ui_button, {
       variant: $props.variant,
       size: $props.size,
@@ -2056,9 +2064,9 @@ function _sfc_render$Z(_ctx, _cache, $props, $setup, $data, $options) {
     }, null, 8, ["modelValue", "title", "message", "tone", "confirm-text"])
   ]);
 }
-const UiConfirmButton = /* @__PURE__ */ _export_sfc(_sfc_main$Z, [["render", _sfc_render$Z]]);
+const UiConfirmButton = /* @__PURE__ */ _export_sfc(_sfc_main$_, [["render", _sfc_render$_]]);
 const QUICK_DAYS = [{ name: "yesterday", ago: 1 }, { name: "today", ago: 0 }];
-const _sfc_main$Y = {
+const _sfc_main$Z = {
   name: "UiDateInput",
   components: { UiButton, UiCalendar, UiField, UiPortal },
   inheritAttrs: false,
@@ -2159,13 +2167,13 @@ const _sfc_main$Y = {
     };
   }
 };
-const _hoisted_1$S = {
+const _hoisted_1$T = {
   ref: "anchor",
   class: "ui-input-group"
 };
-const _hoisted_2$N = ["id", "placeholder", "value", "disabled", "readonly"];
+const _hoisted_2$O = ["id", "placeholder", "value", "disabled", "readonly"];
 const _hoisted_3$H = ["aria-label"];
-function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$Z(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_calendar = resolveComponent("ui-calendar");
   const _component_ui_portal = resolveComponent("ui-portal");
@@ -2177,7 +2185,7 @@ function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
     default: withCtx(() => [
       createElementVNode(
         "div",
-        _hoisted_1$S,
+        _hoisted_1$T,
         [
           createElementVNode("input", mergeProps({ ref: "input" }, { ..._ctx.controlAttrs(), ..._ctx.aria }, {
             id: _ctx.inputId,
@@ -2193,7 +2201,7 @@ function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
             onInput: _cache[0] || (_cache[0] = (...args) => $setup.onInput && $setup.onInput(...args)),
             onBlur: _cache[1] || (_cache[1] = ($event) => $setup.wasLeft = true),
             onKeydown: _cache[2] || (_cache[2] = withKeys(withModifiers((...args) => $setup.openCalendar && $setup.openCalendar(...args), ["alt", "prevent"]), ["down"]))
-          }), null, 16, _hoisted_2$N),
+          }), null, 16, _hoisted_2$O),
           createVNode(_component_ui_button, {
             icon: "calendar",
             "icon-only": "",
@@ -2256,8 +2264,8 @@ function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
     /* STABLE */
   }, 16, ["class", "style"]);
 }
-const UiDateInput = /* @__PURE__ */ _export_sfc(_sfc_main$Y, [["render", _sfc_render$Y]]);
-const _sfc_main$X = {
+const UiDateInput = /* @__PURE__ */ _export_sfc(_sfc_main$Z, [["render", _sfc_render$Z]]);
+const _sfc_main$Y = {
   name: "UiDateRange",
   components: { UiDateInput, UiField },
   props: {
@@ -2273,8 +2281,8 @@ const _sfc_main$X = {
     };
   }
 };
-const _hoisted_1$R = ["aria-labelledby"];
-function _sfc_render$X(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$S = ["aria-labelledby"];
+function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_date_input = resolveComponent("ui-date-input");
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, {
@@ -2317,13 +2325,13 @@ function _sfc_render$X(_ctx, _cache, $props, $setup, $data, $options) {
           "aria-label": $setup.t("to"),
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.set("to", $event))
         }, null, 8, ["model-value", "min", "disabled", "size", "aria-label"])
-      ], 8, _hoisted_1$R)
+      ], 8, _hoisted_1$S)
     ]),
     _: 1
     /* STABLE */
   }, 8, ["for", "label", "hint", "error", "required"]);
 }
-const UiDateRange = /* @__PURE__ */ _export_sfc(_sfc_main$X, [["render", _sfc_render$X]]);
+const UiDateRange = /* @__PURE__ */ _export_sfc(_sfc_main$Y, [["render", _sfc_render$Y]]);
 function slotName(slots, prefix, key) {
   const exact = prefix + key;
   if (slots[exact]) {
@@ -2333,15 +2341,15 @@ function slotName(slots, prefix, key) {
   const lower = exact.toLowerCase();
   return slots[kebab] ? kebab : slots[lower] ? lower : exact;
 }
-const _sfc_main$W = {
+const _sfc_main$X = {
   name: "UiDetails",
   props: { items: { type: Array, default: () => [] } },
   setup: (_props, { slots }) => ({ slots, slotName, writeValue })
 };
-const _hoisted_1$Q = { class: "ui-details" };
-const _hoisted_2$M = { class: "ui-details__term" };
-function _sfc_render$W(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("dl", _hoisted_1$Q, [
+const _hoisted_1$R = { class: "ui-details" };
+const _hoisted_2$N = { class: "ui-details__term" };
+function _sfc_render$X(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("dl", _hoisted_1$R, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -2355,7 +2363,7 @@ function _sfc_render$W(_ctx, _cache, $props, $setup, $data, $options) {
           [
             createElementVNode(
               "dt",
-              _hoisted_2$M,
+              _hoisted_2$N,
               toDisplayString(item.label),
               1
               /* TEXT */
@@ -2388,8 +2396,8 @@ function _sfc_render$W(_ctx, _cache, $props, $setup, $data, $options) {
     renderSlot(_ctx.$slots, "default")
   ]);
 }
-const UiDetails = /* @__PURE__ */ _export_sfc(_sfc_main$W, [["render", _sfc_render$W]]);
-const _sfc_main$V = {
+const UiDetails = /* @__PURE__ */ _export_sfc(_sfc_main$X, [["render", _sfc_render$X]]);
+const _sfc_main$W = {
   name: "UiStepper",
   components: { UiButton },
   props: {
@@ -2427,9 +2435,9 @@ const _sfc_main$V = {
     };
   }
 };
-const _hoisted_1$P = ["aria-label"];
-const _hoisted_2$L = ["value", "readonly", "disabled", "aria-label", "title"];
-function _sfc_render$V(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$Q = ["aria-label"];
+const _hoisted_2$M = ["value", "readonly", "disabled", "aria-label", "title"];
+function _sfc_render$W(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   return openBlock(), createElementBlock("div", {
     class: "ui-stepper",
@@ -2453,7 +2461,7 @@ function _sfc_render$V(_ctx, _cache, $props, $setup, $data, $options) {
       "aria-label": $props.label || $setup.t("number"),
       title: $props.readonly ? null : $setup.t("goToNumber"),
       onChange: _cache[1] || (_cache[1] = (...args) => $setup.onChange && $setup.onChange(...args))
-    }, null, 40, _hoisted_2$L),
+    }, null, 40, _hoisted_2$M),
     createVNode(_component_ui_button, {
       icon: "chevron-right",
       "icon-only": "",
@@ -2461,10 +2469,10 @@ function _sfc_render$V(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: $props.disabled || !$setup.after,
       onClick: _cache[2] || (_cache[2] = ($event) => $setup.go($setup.after.value))
     }, null, 8, ["label", "disabled"])
-  ], 8, _hoisted_1$P);
+  ], 8, _hoisted_1$Q);
 }
-const UiStepper = /* @__PURE__ */ _export_sfc(_sfc_main$V, [["render", _sfc_render$V]]);
-const _sfc_main$U = {
+const UiStepper = /* @__PURE__ */ _export_sfc(_sfc_main$W, [["render", _sfc_render$W]]);
+const _sfc_main$V = {
   name: "UiDocumentCard",
   components: { UiDetails, UiStepper },
   props: {
@@ -2488,8 +2496,8 @@ const _sfc_main$U = {
     };
   }
 };
-const _hoisted_1$O = ["aria-label"];
-const _hoisted_2$K = {
+const _hoisted_1$P = ["aria-label"];
+const _hoisted_2$L = {
   key: 0,
   class: "ui-doc__number"
 };
@@ -2497,14 +2505,14 @@ const _hoisted_3$G = {
   key: 0,
   class: "ui-details__term"
 };
-function _sfc_render$U(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$V(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_stepper = resolveComponent("ui-stepper");
   const _component_ui_details = resolveComponent("ui-details");
   return openBlock(), createElementBlock("section", {
     class: normalizeClass(["ui-doc", $props.status ? "ui-tone-" + ($props.status.tone || "neutral") : null]),
     "aria-label": $props.label || $setup.t("document")
   }, [
-    $props.number !== null ? (openBlock(), createElementBlock("div", _hoisted_2$K, [
+    $props.number !== null ? (openBlock(), createElementBlock("div", _hoisted_2$L, [
       $props.label ? (openBlock(), createElementBlock(
         "span",
         _hoisted_3$G,
@@ -2537,10 +2545,10 @@ function _sfc_render$U(_ctx, _cache, $props, $setup, $data, $options) {
         };
       })
     ]), 1032, ["items"])
-  ], 10, _hoisted_1$O);
+  ], 10, _hoisted_1$P);
 }
-const UiDocumentCard = /* @__PURE__ */ _export_sfc(_sfc_main$U, [["render", _sfc_render$U]]);
-const _sfc_main$T = {
+const UiDocumentCard = /* @__PURE__ */ _export_sfc(_sfc_main$V, [["render", _sfc_render$V]]);
+const _sfc_main$U = {
   name: "UiDrawer",
   inheritAttrs: false,
   components: { UiIcon, UiPortal },
@@ -2559,8 +2567,8 @@ const _sfc_main$T = {
     return { ...useOverlay(() => props.modelValue, close, () => true), t, slots, close };
   }
 };
-const _hoisted_1$N = ["aria-labelledby"];
-const _hoisted_2$J = { class: "ui-modal__header" };
+const _hoisted_1$O = ["aria-labelledby"];
+const _hoisted_2$K = { class: "ui-modal__header" };
 const _hoisted_3$F = ["id"];
 const _hoisted_4$w = ["aria-label", "title"];
 const _hoisted_5$o = { class: "ui-modal__body" };
@@ -2568,7 +2576,7 @@ const _hoisted_6$j = {
   key: 0,
   class: "ui-modal__footer"
 };
-function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$U(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_portal = resolveComponent("ui-portal");
   return openBlock(), createBlock(_component_ui_portal, null, {
@@ -2591,7 +2599,7 @@ function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
                 "aria-labelledby": _ctx.id + "-title",
                 tabindex: "-1"
               }), [
-                createElementVNode("header", _hoisted_2$J, [
+                createElementVNode("header", _hoisted_2$K, [
                   createElementVNode("h2", {
                     id: _ctx.id + "-title",
                     class: "ui-modal__title"
@@ -2620,7 +2628,7 @@ function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
                 $setup.slots.footer ? (openBlock(), createElementBlock("footer", _hoisted_6$j, [
                   renderSlot(_ctx.$slots, "footer", { close: $setup.close })
                 ])) : createCommentVNode("v-if", true)
-              ], 16, _hoisted_1$N)
+              ], 16, _hoisted_1$O)
             ],
             34
             /* CLASS, NEED_HYDRATION */
@@ -2634,8 +2642,8 @@ function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   });
 }
-const UiDrawer = /* @__PURE__ */ _export_sfc(_sfc_main$T, [["render", _sfc_render$T]]);
-const _sfc_main$S = {
+const UiDrawer = /* @__PURE__ */ _export_sfc(_sfc_main$U, [["render", _sfc_render$U]]);
+const _sfc_main$T = {
   name: "UiDropdown",
   components: { UiButton, UiIcon, UiPortal },
   props: {
@@ -2693,8 +2701,8 @@ const _sfc_main$S = {
     return { ...popover, linkTag, openAndFocus, onKeydown, choose };
   }
 };
-const _hoisted_1$M = { class: "ui-dropdown" };
-const _hoisted_2$I = {
+const _hoisted_1$N = { class: "ui-dropdown" };
+const _hoisted_2$J = {
   key: 0,
   class: "ui-menu__divider"
 };
@@ -2703,11 +2711,11 @@ const _hoisted_3$E = {
   class: "ui-menu__group"
 };
 const _hoisted_4$v = { class: "ui-menu__label" };
-function _sfc_render$S(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_portal = resolveComponent("ui-portal");
-  return openBlock(), createElementBlock("div", _hoisted_1$M, [
+  return openBlock(), createElementBlock("div", _hoisted_1$N, [
     createElementVNode(
       "span",
       {
@@ -2756,7 +2764,7 @@ function _sfc_render$S(_ctx, _cache, $props, $setup, $data, $options) {
                       key: index,
                       role: "none"
                     }, [
-                      item.divider ? (openBlock(), createElementBlock("hr", _hoisted_2$I)) : item.heading ? (openBlock(), createElementBlock(
+                      item.divider ? (openBlock(), createElementBlock("hr", _hoisted_2$J)) : item.heading ? (openBlock(), createElementBlock(
                         "span",
                         _hoisted_3$E,
                         toDisplayString(item.heading),
@@ -2810,15 +2818,15 @@ function _sfc_render$S(_ctx, _cache, $props, $setup, $data, $options) {
     })
   ]);
 }
-const UiDropdown = /* @__PURE__ */ _export_sfc(_sfc_main$S, [["render", _sfc_render$S]]);
-const _sfc_main$R = {
+const UiDropdown = /* @__PURE__ */ _export_sfc(_sfc_main$T, [["render", _sfc_render$T]]);
+const _sfc_main$S = {
   name: "UiEmpty",
   components: { UiIcon },
   props: { title: { type: String, default: "" }, text: { type: String, default: "" }, icon: { type: String, default: "inbox" } },
   setup: (_props, { slots }) => ({ t, slots })
 };
-const _hoisted_1$L = { class: "ui-empty" };
-const _hoisted_2$H = { class: "ui-empty__title" };
+const _hoisted_1$M = { class: "ui-empty" };
+const _hoisted_2$I = { class: "ui-empty__title" };
 const _hoisted_3$D = {
   key: 1,
   class: "ui-empty__text"
@@ -2827,9 +2835,9 @@ const _hoisted_4$u = {
   key: 2,
   class: "ui-empty__actions"
 };
-function _sfc_render$R(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$S(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
-  return openBlock(), createElementBlock("div", _hoisted_1$L, [
+  return openBlock(), createElementBlock("div", _hoisted_1$M, [
     $props.icon !== "none" ? (openBlock(), createBlock(_component_ui_icon, {
       key: 0,
       class: "ui-empty__icon",
@@ -2837,7 +2845,7 @@ function _sfc_render$R(_ctx, _cache, $props, $setup, $data, $options) {
     }, null, 8, ["name"])) : createCommentVNode("v-if", true),
     createElementVNode(
       "strong",
-      _hoisted_2$H,
+      _hoisted_2$I,
       toDisplayString($props.title || _ctx.t("noResults")),
       1
       /* TEXT */
@@ -2856,8 +2864,8 @@ function _sfc_render$R(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("v-if", true)
   ]);
 }
-const UiEmpty = /* @__PURE__ */ _export_sfc(_sfc_main$R, [["render", _sfc_render$R]]);
-const _sfc_main$Q = {
+const UiEmpty = /* @__PURE__ */ _export_sfc(_sfc_main$S, [["render", _sfc_render$S]]);
+const _sfc_main$R = {
   name: "UiFileInput",
   components: { UiField, UiIcon },
   inheritAttrs: false,
@@ -2929,8 +2937,8 @@ const _sfc_main$Q = {
     };
   }
 };
-const _hoisted_1$K = { class: "ui-file__text" };
-const _hoisted_2$G = { class: "ui-file__title" };
+const _hoisted_1$L = { class: "ui-file__text" };
+const _hoisted_2$H = { class: "ui-file__title" };
 const _hoisted_3$C = {
   key: 0,
   class: "ui-file__hint"
@@ -2943,7 +2951,7 @@ const _hoisted_5$n = {
 const _hoisted_6$i = ["title"];
 const _hoisted_7$c = { class: "ui-file-list__size" };
 const _hoisted_8$8 = ["aria-label", "title", "disabled", "onClick"];
-function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$R(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, mergeProps({ ..._ctx.fieldBind, error: $setup.messages }, {
@@ -2964,10 +2972,10 @@ function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
             class: "ui-file__icon",
             name: "cloud"
           }),
-          createElementVNode("span", _hoisted_1$K, [
+          createElementVNode("span", _hoisted_1$L, [
             createElementVNode(
               "span",
-              _hoisted_2$G,
+              _hoisted_2$H,
               toDisplayString($props.placeholder || ($props.multiple ? $setup.t("files") : $setup.t("file"))),
               1
               /* TEXT */
@@ -3039,16 +3047,16 @@ function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
     /* STABLE */
   }, 16, ["class", "style"]);
 }
-const UiFileInput = /* @__PURE__ */ _export_sfc(_sfc_main$Q, [["render", _sfc_render$Q]]);
-const _sfc_main$P = { name: "UiFormRow" };
-const _hoisted_1$J = { class: "ui-form-row" };
-function _sfc_render$P(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$J, [
+const UiFileInput = /* @__PURE__ */ _export_sfc(_sfc_main$R, [["render", _sfc_render$R]]);
+const _sfc_main$Q = { name: "UiFormRow" };
+const _hoisted_1$K = { class: "ui-form-row" };
+function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", _hoisted_1$K, [
     renderSlot(_ctx.$slots, "default")
   ]);
 }
-const UiFormRow = /* @__PURE__ */ _export_sfc(_sfc_main$P, [["render", _sfc_render$P]]);
-const _sfc_main$O = {
+const UiFormRow = /* @__PURE__ */ _export_sfc(_sfc_main$Q, [["render", _sfc_render$Q]]);
+const _sfc_main$P = {
   name: "UiFilters",
   components: { UiButton, UiBtnGroup: UiButtonGroup, UiFormRow, UiIcon },
   props: {
@@ -3070,10 +3078,10 @@ const _sfc_main$O = {
     };
   }
 };
-const _hoisted_1$I = { class: "ui-filters__body" };
-const _hoisted_2$F = { class: "ui-filters__edge" };
+const _hoisted_1$J = { class: "ui-filters__body" };
+const _hoisted_2$G = { class: "ui-filters__edge" };
 const _hoisted_3$B = ["aria-label", "title", "aria-expanded"];
-function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$P(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_btn_group = resolveComponent("ui-btn-group");
   const _component_ui_form_row = resolveComponent("ui-form-row");
@@ -3088,7 +3096,7 @@ function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
     [
       withDirectives(createElementVNode(
         "div",
-        _hoisted_1$I,
+        _hoisted_1$J,
         [
           createVNode(_component_ui_form_row, null, {
             default: withCtx(() => [
@@ -3124,7 +3132,7 @@ function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
       ), [
         [vShow, !$setup.isFolded]
       ]),
-      createElementVNode("div", _hoisted_2$F, [
+      createElementVNode("div", _hoisted_2$G, [
         createElementVNode("button", {
           type: "button",
           class: "ui-filters__handle",
@@ -3144,19 +3152,19 @@ function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, NEED_HYDRATION */
   );
 }
-const UiFilters = /* @__PURE__ */ _export_sfc(_sfc_main$O, [["render", _sfc_render$O]]);
-const _sfc_main$N = { name: "UiFooter", props: { text: { type: String, default: "" }, links: { type: Array, default: () => [] } } };
-const _hoisted_1$H = { class: "ui-footer" };
-const _hoisted_2$E = { class: "ui-footer__inner" };
+const UiFilters = /* @__PURE__ */ _export_sfc(_sfc_main$P, [["render", _sfc_render$P]]);
+const _sfc_main$O = { name: "UiFooter", props: { text: { type: String, default: "" }, links: { type: Array, default: () => [] } } };
+const _hoisted_1$I = { class: "ui-footer" };
+const _hoisted_2$F = { class: "ui-footer__inner" };
 const _hoisted_3$A = { class: "ui-footer__text" };
 const _hoisted_4$s = {
   key: 0,
   class: "ui-footer__links"
 };
 const _hoisted_5$m = ["href"];
-function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("footer", _hoisted_1$H, [
-    createElementVNode("div", _hoisted_2$E, [
+function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("footer", _hoisted_1$I, [
+    createElementVNode("div", _hoisted_2$F, [
       createElementVNode("p", _hoisted_3$A, [
         renderSlot(_ctx.$slots, "default", {}, () => [
           createTextVNode(
@@ -3184,12 +3192,12 @@ function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiFooter = /* @__PURE__ */ _export_sfc(_sfc_main$N, [["render", _sfc_render$N]]);
-const _sfc_main$M = {
+const UiFooter = /* @__PURE__ */ _export_sfc(_sfc_main$O, [["render", _sfc_render$O]]);
+const _sfc_main$N = {
   name: "UiFormGrid",
   props: { columns: { type: [Number, String], default: 3 } }
 };
-function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "div",
     {
@@ -3203,25 +3211,25 @@ function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
     /* STYLE */
   );
 }
-const UiFormGrid = /* @__PURE__ */ _export_sfc(_sfc_main$M, [["render", _sfc_render$M]]);
-const _sfc_main$L = {
+const UiFormGrid = /* @__PURE__ */ _export_sfc(_sfc_main$N, [["render", _sfc_render$N]]);
+const _sfc_main$M = {
   name: "UiFormStatus",
   components: { UiIcon },
   props: { dirty: { type: Boolean, default: false } },
   setup: () => ({ t })
 };
-const _hoisted_1$G = {
+const _hoisted_1$H = {
   class: "ui-form-status",
   role: "status"
 };
-const _hoisted_2$D = {
+const _hoisted_2$E = {
   key: 0,
   class: "ui-form-status__text"
 };
-function _sfc_render$L(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
-  return openBlock(), createElementBlock("div", _hoisted_1$G, [
-    $props.dirty ? (openBlock(), createElementBlock("span", _hoisted_2$D, [
+  return openBlock(), createElementBlock("div", _hoisted_1$H, [
+    $props.dirty ? (openBlock(), createElementBlock("span", _hoisted_2$E, [
       createVNode(_component_ui_icon, { name: "warning" }),
       createTextVNode(
         toDisplayString(_ctx.t("unsaved")),
@@ -3231,8 +3239,8 @@ function _sfc_render$L(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("v-if", true)
   ]);
 }
-const UiFormStatus = /* @__PURE__ */ _export_sfc(_sfc_main$L, [["render", _sfc_render$L]]);
-const _sfc_main$K = {
+const UiFormStatus = /* @__PURE__ */ _export_sfc(_sfc_main$M, [["render", _sfc_render$M]]);
+const _sfc_main$L = {
   name: "UiInput",
   components: { UiButton, UiField, UiIcon },
   inheritAttrs: false,
@@ -3272,11 +3280,11 @@ const _sfc_main$K = {
     };
   }
 };
-const _hoisted_1$F = {
+const _hoisted_1$G = {
   key: 0,
   class: "ui-input-group"
 };
-const _hoisted_2$C = {
+const _hoisted_2$D = {
   key: 0,
   class: "ui-input-group__addon"
 };
@@ -3287,7 +3295,7 @@ const _hoisted_4$r = {
 };
 const _hoisted_5$l = ["value"];
 const _hoisted_6$h = { class: "ui-field__counter" };
-function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$L(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_field = resolveComponent("ui-field");
@@ -3296,9 +3304,9 @@ function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
     style: _ctx.$attrs.style
   }), createSlots({
     default: withCtx(() => [
-      $setup.hasSides ? (openBlock(), createElementBlock("div", _hoisted_1$F, [
+      $setup.hasSides ? (openBlock(), createElementBlock("div", _hoisted_1$G, [
         renderSlot(_ctx.$slots, "before", {}, () => [
-          $props.prefix || $props.icon ? (openBlock(), createElementBlock("span", _hoisted_2$C, [
+          $props.prefix || $props.icon ? (openBlock(), createElementBlock("span", _hoisted_2$D, [
             $props.icon ? (openBlock(), createBlock(_component_ui_icon, {
               key: 0,
               name: $props.icon
@@ -3354,11 +3362,11 @@ function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
     } : void 0
   ]), 1040, ["class", "style"]);
 }
-const UiInput = /* @__PURE__ */ _export_sfc(_sfc_main$K, [["render", _sfc_render$K]]);
-const _sfc_main$J = { name: "UiLegend", props: { items: { type: Array, required: true } } };
-const _hoisted_1$E = { class: "ui-legend" };
-function _sfc_render$J(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("ul", _hoisted_1$E, [
+const UiInput = /* @__PURE__ */ _export_sfc(_sfc_main$L, [["render", _sfc_render$L]]);
+const _sfc_main$K = { name: "UiLegend", props: { items: { type: Array, required: true } } };
+const _hoisted_1$F = { class: "ui-legend" };
+function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("ul", _hoisted_1$F, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -3379,18 +3387,18 @@ function _sfc_render$J(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ]);
 }
-const UiLegend = /* @__PURE__ */ _export_sfc(_sfc_main$J, [["render", _sfc_render$J]]);
-const _sfc_main$I = { name: "UiList", components: { UiBadge, UiIcon }, props: { items: { type: Array, default: () => [] } }, setup: () => ({ linkTag }) };
-const _hoisted_1$D = { class: "ui-list" };
-const _hoisted_2$B = ["title"];
+const UiLegend = /* @__PURE__ */ _export_sfc(_sfc_main$K, [["render", _sfc_render$K]]);
+const _sfc_main$J = { name: "UiList", components: { UiBadge, UiIcon }, props: { items: { type: Array, default: () => [] } }, setup: () => ({ linkTag }) };
+const _hoisted_1$E = { class: "ui-list" };
+const _hoisted_2$C = ["title"];
 const _hoisted_3$y = {
   key: 2,
   class: "ui-list__meta"
 };
-function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$J(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_badge = resolveComponent("ui-badge");
-  return openBlock(), createElementBlock("ul", _hoisted_1$D, [
+  return openBlock(), createElementBlock("ul", _hoisted_1$E, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -3412,7 +3420,7 @@ function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
               createElementVNode("span", {
                 class: "ui-list__text",
                 title: item.label
-              }, toDisplayString(item.label), 9, _hoisted_2$B),
+              }, toDisplayString(item.label), 9, _hoisted_2$C),
               item.badge ? (openBlock(), createBlock(_component_ui_badge, {
                 key: 1,
                 tone: item.tone || "neutral",
@@ -3436,15 +3444,15 @@ function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ]);
 }
-const UiList = /* @__PURE__ */ _export_sfc(_sfc_main$I, [["render", _sfc_render$I]]);
-const _sfc_main$H = {
+const UiList = /* @__PURE__ */ _export_sfc(_sfc_main$J, [["render", _sfc_render$J]]);
+const _sfc_main$I = {
   name: "UiLoading",
   props: { active: { type: Boolean, default: true }, inline: { type: Boolean, default: false }, text: { type: String, default: "" } },
   setup: () => ({ t })
 };
-const _hoisted_1$C = ["aria-label"];
-const _hoisted_2$A = ["data-text"];
-function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$D = ["aria-label"];
+const _hoisted_2$B = ["data-text"];
+function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
   return $props.active ? (openBlock(), createElementBlock("div", {
     key: 0,
     class: normalizeClass(["ui-loading", $props.inline ? "ui-loading--inline" : null]),
@@ -3455,11 +3463,11 @@ function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
       class: "ui-loading__text",
       "data-text": $props.text || _ctx.t("brand"),
       "aria-hidden": "true"
-    }, toDisplayString($props.text || _ctx.t("brand")), 9, _hoisted_2$A)
-  ], 10, _hoisted_1$C)) : createCommentVNode("v-if", true);
+    }, toDisplayString($props.text || _ctx.t("brand")), 9, _hoisted_2$B)
+  ], 10, _hoisted_1$D)) : createCommentVNode("v-if", true);
 }
-const UiLoading = /* @__PURE__ */ _export_sfc(_sfc_main$H, [["render", _sfc_render$H]]);
-const _sfc_main$G = {
+const UiLoading = /* @__PURE__ */ _export_sfc(_sfc_main$I, [["render", _sfc_render$I]]);
+const _sfc_main$H = {
   name: "UiModal",
   inheritAttrs: false,
   components: { UiIcon, UiPortal },
@@ -3490,8 +3498,8 @@ const _sfc_main$G = {
     };
   }
 };
-const _hoisted_1$B = ["aria-labelledby", "aria-label"];
-const _hoisted_2$z = {
+const _hoisted_1$C = ["aria-labelledby", "aria-label"];
+const _hoisted_2$A = {
   key: 0,
   class: "ui-modal__header"
 };
@@ -3506,7 +3514,7 @@ const _hoisted_7$b = {
   key: 1,
   class: "ui-modal__footer"
 };
-function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_portal = resolveComponent("ui-portal");
   return openBlock(), createBlock(_component_ui_portal, null, {
@@ -3530,7 +3538,7 @@ function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
                 "aria-label": $props.title || $setup.slots.title ? null : $props.ariaLabel || null,
                 tabindex: "-1"
               }), [
-                $props.title || $setup.slots.title || !$props.persistent ? (openBlock(), createElementBlock("header", _hoisted_2$z, [
+                $props.title || $setup.slots.title || !$props.persistent ? (openBlock(), createElementBlock("header", _hoisted_2$A, [
                   createElementVNode("div", null, [
                     createElementVNode("h2", {
                       id: _ctx.id + "-title",
@@ -3569,7 +3577,7 @@ function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
                 $setup.slots.footer ? (openBlock(), createElementBlock("footer", _hoisted_7$b, [
                   renderSlot(_ctx.$slots, "footer", { close: $setup.close })
                 ])) : createCommentVNode("v-if", true)
-              ], 16, _hoisted_1$B)
+              ], 16, _hoisted_1$C)
             ],
             32
             /* NEED_HYDRATION */
@@ -3583,9 +3591,9 @@ function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   });
 }
-const UiModal = /* @__PURE__ */ _export_sfc(_sfc_main$G, [["render", _sfc_render$G]]);
+const UiModal = /* @__PURE__ */ _export_sfc(_sfc_main$H, [["render", _sfc_render$H]]);
 const REMOVE = "ui-remove";
-const _sfc_main$F = {
+const _sfc_main$G = {
   name: "UiTable",
   components: { UiButton, UiCheckbox, UiIcon, UiSpinner },
   props: {
@@ -3726,8 +3734,8 @@ const _sfc_main$F = {
     };
   }
 };
-const _hoisted_1$A = ["tabindex", "role", "aria-label"];
-const _hoisted_2$y = ["aria-busy"];
+const _hoisted_1$B = ["tabindex", "role", "aria-label"];
+const _hoisted_2$z = ["aria-busy"];
 const _hoisted_3$w = {
   key: 0,
   class: "ui-sr-only"
@@ -3768,7 +3776,7 @@ const _hoisted_17$1 = {
   key: 0,
   class: "ui-table__td"
 };
-function _sfc_render$F(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_checkbox = resolveComponent("ui-checkbox");
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_button = resolveComponent("ui-button");
@@ -4044,11 +4052,11 @@ function _sfc_render$F(_ctx, _cache, $props, $setup, $data, $options) {
           ])
         ])
       ])) : createCommentVNode("v-if", true)
-    ], 10, _hoisted_2$y)
-  ], 14, _hoisted_1$A);
+    ], 10, _hoisted_2$z)
+  ], 14, _hoisted_1$B);
 }
-const UiTable = /* @__PURE__ */ _export_sfc(_sfc_main$F, [["render", _sfc_render$F]]);
-const _sfc_main$E = {
+const UiTable = /* @__PURE__ */ _export_sfc(_sfc_main$G, [["render", _sfc_render$G]]);
+const _sfc_main$F = {
   name: "UiLookup",
   components: { UiButton, UiFormRow, UiInput, UiModal, UiTable },
   inheritAttrs: false,
@@ -4152,8 +4160,8 @@ const _sfc_main$E = {
     };
   }
 };
-const _hoisted_1$z = ["id", "disabled"];
-const _hoisted_2$x = { class: "ui-lookup__label" };
+const _hoisted_1$A = ["id", "disabled"];
+const _hoisted_2$y = { class: "ui-lookup__label" };
 const _hoisted_3$v = {
   key: 0,
   class: "ui-field__required",
@@ -4169,7 +4177,7 @@ const _hoisted_7$9 = ["id"];
 const _hoisted_8$6 = ["id"];
 const _hoisted_9$6 = { class: "ui-page__results" };
 const _hoisted_10$3 = { class: "ui-field__hint" };
-function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$F(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_input = resolveComponent("ui-input");
   const _component_ui_form_row = resolveComponent("ui-form-row");
   const _component_ui_button = resolveComponent("ui-button");
@@ -4190,7 +4198,7 @@ function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
         disabled: _ctx.disabled,
         onClick: _cache[0] || (_cache[0] = (...args) => $setup.open && $setup.open(...args))
       }), [
-        createElementVNode("span", _hoisted_2$x, [
+        createElementVNode("span", _hoisted_2$y, [
           createTextVNode(
             toDisplayString(_ctx.label),
             1
@@ -4222,7 +4230,7 @@ function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
           1
           /* TEXT */
         ))
-      ], 16, _hoisted_1$z),
+      ], 16, _hoisted_1$A),
       $setup.errors.length ? (openBlock(), createElementBlock("ul", {
         key: 0,
         id: _ctx.inputId + "-error",
@@ -4312,8 +4320,8 @@ function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const UiLookup = /* @__PURE__ */ _export_sfc(_sfc_main$E, [["render", _sfc_render$E]]);
-const _sfc_main$D = {
+const UiLookup = /* @__PURE__ */ _export_sfc(_sfc_main$F, [["render", _sfc_render$F]]);
+const _sfc_main$E = {
   name: "UiMenuSearch",
   components: { UiIcon },
   props: {
@@ -4391,8 +4399,8 @@ const _sfc_main$D = {
     };
   }
 };
-const _hoisted_1$y = ["aria-expanded", "aria-controls", "aria-activedescendant", "placeholder", "aria-label"];
-const _hoisted_2$w = ["id"];
+const _hoisted_1$z = ["aria-expanded", "aria-controls", "aria-activedescendant", "placeholder", "aria-label"];
+const _hoisted_2$x = ["id"];
 const _hoisted_3$u = ["id", "aria-selected"];
 const _hoisted_4$n = { class: "ui-menu-search__name" };
 const _hoisted_5$h = {
@@ -4404,7 +4412,7 @@ const _hoisted_7$8 = {
   key: 0,
   class: "ui-menu-search__empty"
 };
-function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createElementBlock(
     "div",
@@ -4430,7 +4438,7 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
         onFocus: _cache[1] || (_cache[1] = ($event) => $setup.isOpen = $setup.term !== "" || $props.favorites.length > 0),
         onInput: _cache[2] || (_cache[2] = (...args) => $setup.onInput && $setup.onInput(...args)),
         onKeydown: _cache[3] || (_cache[3] = (...args) => $setup.onKeydown && $setup.onKeydown(...args))
-      }, null, 40, _hoisted_1$y), [
+      }, null, 40, _hoisted_1$z), [
         [vModelText, $setup.term]
       ]),
       $setup.isOpen ? (openBlock(), createElementBlock("ul", {
@@ -4515,14 +4523,14 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
           1
           /* TEXT */
         )) : createCommentVNode("v-if", true)
-      ], 8, _hoisted_2$w)) : createCommentVNode("v-if", true)
+      ], 8, _hoisted_2$x)) : createCommentVNode("v-if", true)
     ],
     544
     /* NEED_HYDRATION, NEED_PATCH */
   );
 }
-const UiMenuSearch = /* @__PURE__ */ _export_sfc(_sfc_main$D, [["render", _sfc_render$D]]);
-const _sfc_main$C = {
+const UiMenuSearch = /* @__PURE__ */ _export_sfc(_sfc_main$E, [["render", _sfc_render$E]]);
+const _sfc_main$D = {
   name: "UiModuleCard",
   components: { UiBadge, UiIcon },
   props: {
@@ -4538,15 +4546,15 @@ const _sfc_main$C = {
   },
   setup: () => ({ linkTag })
 };
-const _hoisted_1$x = { class: "ui-module__cover" };
-const _hoisted_2$v = ["src"];
+const _hoisted_1$y = { class: "ui-module__cover" };
+const _hoisted_2$w = ["src"];
 const _hoisted_3$t = { class: "ui-module__body" };
 const _hoisted_4$m = { class: "ui-module__name" };
 const _hoisted_5$g = {
   key: 0,
   class: "ui-module__text"
 };
-function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_badge = resolveComponent("ui-badge");
   return openBlock(), createBlock(resolveDynamicComponent($props.disabled ? "div" : _ctx.linkTag()), {
@@ -4555,14 +4563,14 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
     "aria-disabled": $props.disabled ? "true" : null
   }, {
     default: withCtx(() => [
-      createElementVNode("span", _hoisted_1$x, [
+      createElementVNode("span", _hoisted_1$y, [
         $props.image ? (openBlock(), createElementBlock("img", {
           key: 0,
           class: "ui-module__image",
           src: $props.image,
           alt: "",
           loading: "lazy"
-        }, null, 8, _hoisted_2$v)) : (openBlock(), createBlock(_component_ui_icon, {
+        }, null, 8, _hoisted_2$w)) : (openBlock(), createBlock(_component_ui_icon, {
           key: 1,
           name: $props.icon
         }, null, 8, ["name"]))
@@ -4596,8 +4604,8 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
     /* STABLE */
   }, 8, ["class", "href", "aria-disabled"]);
 }
-const UiModuleCard = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$C]]);
-const _sfc_main$B = {
+const UiModuleCard = /* @__PURE__ */ _export_sfc(_sfc_main$D, [["render", _sfc_render$D]]);
+const _sfc_main$C = {
   name: "UiModuleNav",
   components: { UiButton, UiDropdown, UiIcon },
   props: {
@@ -4682,8 +4690,8 @@ const _sfc_main$B = {
     };
   }
 };
-const _hoisted_1$w = ["aria-label"];
-const _hoisted_2$u = {
+const _hoisted_1$x = ["aria-label"];
+const _hoisted_2$v = {
   class: "ui-module-nav__mark",
   "aria-hidden": "true"
 };
@@ -4711,7 +4719,7 @@ const _hoisted_13$2 = { class: "ui-module-nav__end" };
 const _hoisted_14$2 = ["title"];
 const _hoisted_15$2 = { class: "ui-module-nav__hint" };
 const _hoisted_16$2 = { class: "ui-module-nav__user" };
-function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_dropdown = resolveComponent("ui-dropdown");
   const _component_ui_button = resolveComponent("ui-button");
@@ -4732,7 +4740,7 @@ function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
           default: withCtx(() => [
             createElementVNode(
               "span",
-              _hoisted_2$u,
+              _hoisted_2$v,
               toDisplayString($props.mark || $props.product.slice(0, 1)),
               1
               /* TEXT */
@@ -4978,10 +4986,10 @@ function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
         /* STABLE_FRAGMENT */
       )) : createCommentVNode("v-if", true)
     ])
-  ], 10, _hoisted_1$w);
+  ], 10, _hoisted_1$x);
 }
-const UiModuleNav = /* @__PURE__ */ _export_sfc(_sfc_main$B, [["render", _sfc_render$B]]);
-const _sfc_main$A = {
+const UiModuleNav = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$C]]);
+const _sfc_main$B = {
   name: "UiMoneyInput",
   components: { UiField },
   inheritAttrs: false,
@@ -5056,23 +5064,23 @@ const _sfc_main$A = {
     };
   }
 };
-const _hoisted_1$v = { class: "ui-input-group" };
-const _hoisted_2$t = {
+const _hoisted_1$w = { class: "ui-input-group" };
+const _hoisted_2$u = {
   key: 0,
   class: "ui-input-group__addon"
 };
 const _hoisted_3$r = ["id", "disabled", "placeholder", "value"];
-function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, mergeProps(_ctx.fieldBind, {
     class: _ctx.$attrs.class,
     style: _ctx.$attrs.style
   }), {
     default: withCtx(() => [
-      createElementVNode("div", _hoisted_1$v, [
+      createElementVNode("div", _hoisted_1$w, [
         $props.symbol ? (openBlock(), createElementBlock(
           "span",
-          _hoisted_2$t,
+          _hoisted_2$u,
           toDisplayString($props.symbol),
           1
           /* TEXT */
@@ -5098,8 +5106,8 @@ function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   }, 16, ["class", "style"]);
 }
-const UiMoneyInput = /* @__PURE__ */ _export_sfc(_sfc_main$A, [["render", _sfc_render$A]]);
-const _sfc_main$z = {
+const UiMoneyInput = /* @__PURE__ */ _export_sfc(_sfc_main$B, [["render", _sfc_render$B]]);
+const _sfc_main$A = {
   name: "UiNavbar",
   components: { UiAvatar, UiBreadcrumb, UiButton, UiDropdown },
   props: {
@@ -5121,8 +5129,8 @@ const _sfc_main$z = {
   emits: ["toggle-menu", "help", "user-menu"],
   setup: () => ({ t, linkTag })
 };
-const _hoisted_1$u = { class: "ui-navbar" };
-const _hoisted_2$s = { class: "ui-navbar__start" };
+const _hoisted_1$v = { class: "ui-navbar" };
+const _hoisted_2$t = { class: "ui-navbar__start" };
 const _hoisted_3$q = ["title", "aria-label"];
 const _hoisted_4$k = ["src", "alt"];
 const _hoisted_5$e = { class: "ui-navbar__title" };
@@ -5144,13 +5152,13 @@ const _hoisted_17 = { class: "ui-navbar__name" };
 const _hoisted_18 = { class: "ui-navbar__detail" };
 const _hoisted_19 = ["aria-expanded", "aria-label", "title"];
 const _hoisted_20 = { class: "ui-menu__heading" };
-function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_breadcrumb = resolveComponent("ui-breadcrumb");
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_avatar = resolveComponent("ui-avatar");
   const _component_ui_dropdown = resolveComponent("ui-dropdown");
-  return openBlock(), createElementBlock("header", _hoisted_1$u, [
-    createElementVNode("div", _hoisted_2$s, [
+  return openBlock(), createElementBlock("header", _hoisted_1$v, [
+    createElementVNode("div", _hoisted_2$t, [
       $props.menuToggle ? (openBlock(), createElementBlock("button", {
         key: 0,
         type: "button",
@@ -5349,7 +5357,7 @@ function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiNavbar = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render$z]]);
+const UiNavbar = /* @__PURE__ */ _export_sfc(_sfc_main$A, [["render", _sfc_render$A]]);
 function moveChoice(event, choose) {
   const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: "first", End: "last" };
   const step = steps[event.key];
@@ -5367,7 +5375,7 @@ function moveChoice(event, choose) {
   target.focus();
   choose(all.indexOf(target));
 }
-const _sfc_main$y = {
+const _sfc_main$z = {
   name: "UiOptionCards",
   components: { UiField, UiIcon },
   props: {
@@ -5387,14 +5395,14 @@ const _sfc_main$y = {
     };
   }
 };
-const _hoisted_1$t = ["aria-label", "aria-labelledby"];
-const _hoisted_2$r = ["aria-checked", "tabindex", "disabled", "onClick"];
+const _hoisted_1$u = ["aria-label", "aria-labelledby"];
+const _hoisted_2$s = ["aria-checked", "tabindex", "disabled", "onClick"];
 const _hoisted_3$p = { class: "ui-option-card__title" };
 const _hoisted_4$j = {
   key: 0,
   class: "ui-option-card__text"
 };
-function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, {
@@ -5445,35 +5453,35 @@ function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
                 1
                 /* TEXT */
               )) : createCommentVNode("v-if", true)
-            ], 10, _hoisted_2$r);
+            ], 10, _hoisted_2$s);
           }),
           128
           /* KEYED_FRAGMENT */
         ))
-      ], 40, _hoisted_1$t)
+      ], 40, _hoisted_1$u)
     ]),
     _: 1
     /* STABLE */
   }, 8, ["for", "label", "hint", "error", "required"]);
 }
-const UiOptionCards = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$y]]);
-const _sfc_main$x = {
+const UiOptionCards = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render$z]]);
+const _sfc_main$y = {
   name: "UiPageTitle",
   components: { UiFormStatus },
   props: { title: { type: String, required: true }, text: { type: String, default: "" }, dirty: { type: Boolean, default: false } }
 };
-const _hoisted_1$s = { class: "ui-title" };
-const _hoisted_2$q = { class: "ui-title__text" };
+const _hoisted_1$t = { class: "ui-title" };
+const _hoisted_2$r = { class: "ui-title__text" };
 const _hoisted_3$o = { class: "ui-title__heading" };
 const _hoisted_4$i = {
   key: 0,
   class: "ui-title__lead"
 };
 const _hoisted_5$d = { class: "ui-title__actions" };
-function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_form_status = resolveComponent("ui-form-status");
-  return openBlock(), createElementBlock("header", _hoisted_1$s, [
-    createElementVNode("div", _hoisted_2$q, [
+  return openBlock(), createElementBlock("header", _hoisted_1$t, [
+    createElementVNode("div", _hoisted_2$r, [
       createElementVNode(
         "h1",
         _hoisted_3$o,
@@ -5495,8 +5503,8 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiPageTitle = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["render", _sfc_render$x]]);
-const _sfc_main$w = {
+const UiPageTitle = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$y]]);
+const _sfc_main$x = {
   name: "UiPagination",
   components: { UiIcon },
   props: {
@@ -5522,8 +5530,8 @@ const _sfc_main$w = {
     };
   }
 };
-const _hoisted_1$r = ["aria-label"];
-const _hoisted_2$p = { class: "ui-pagination__summary" };
+const _hoisted_1$s = ["aria-label"];
+const _hoisted_2$q = { class: "ui-pagination__summary" };
 const _hoisted_3$n = {
   key: 0,
   class: "ui-pagination__pages"
@@ -5544,13 +5552,13 @@ const _hoisted_13 = {
 const _hoisted_14 = { class: "ui-pagination__size-label" };
 const _hoisted_15 = ["value"];
 const _hoisted_16 = ["value", "selected"];
-function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createElementBlock("nav", {
     class: "ui-pagination",
     "aria-label": $setup.t("pagination")
   }, [
-    createElementVNode("span", _hoisted_2$p, [
+    createElementVNode("span", _hoisted_2$q, [
       $props.total !== null ? (openBlock(), createElementBlock(
         Fragment,
         { key: 0 },
@@ -5680,10 +5688,10 @@ function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
         ))
       ], 40, _hoisted_15)
     ])) : createCommentVNode("v-if", true)
-  ], 8, _hoisted_1$r);
+  ], 8, _hoisted_1$s);
 }
-const UiPagination = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["render", _sfc_render$w]]);
-const _sfc_main$v = {
+const UiPagination = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["render", _sfc_render$x]]);
+const _sfc_main$w = {
   name: "UiPanel",
   components: { UiIcon },
   props: {
@@ -5696,11 +5704,11 @@ const _sfc_main$v = {
   },
   setup: (_props, { slots }) => ({ slots })
 };
-const _hoisted_1$q = {
+const _hoisted_1$r = {
   key: 0,
   class: "ui-panel__header"
 };
-const _hoisted_2$o = { class: "ui-panel__title" };
+const _hoisted_2$p = { class: "ui-panel__title" };
 const _hoisted_3$m = {
   key: 1,
   class: "ui-count"
@@ -5717,7 +5725,7 @@ const _hoisted_6$9 = {
   key: 1,
   class: "ui-panel__footer"
 };
-function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createElementBlock(
     "section",
@@ -5725,9 +5733,9 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
       class: normalizeClass(["ui-panel", [$props.flush ? "ui-panel--flush" : null, $props.plain ? "ui-panel--plain" : null]])
     },
     [
-      $props.title || _ctx.slots.title || _ctx.slots.actions ? (openBlock(), createElementBlock("header", _hoisted_1$q, [
+      $props.title || _ctx.slots.title || _ctx.slots.actions ? (openBlock(), createElementBlock("header", _hoisted_1$r, [
         createElementVNode("div", null, [
-          createElementVNode("h2", _hoisted_2$o, [
+          createElementVNode("h2", _hoisted_2$p, [
             $props.icon ? (openBlock(), createBlock(_component_ui_icon, {
               key: 0,
               name: $props.icon
@@ -5768,9 +5776,9 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiPanel = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$v]]);
-const _sfc_main$u = { name: "UiPanels", props: { single: { type: Boolean, default: false } } };
-function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
+const UiPanel = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["render", _sfc_render$w]]);
+const _sfc_main$v = { name: "UiPanels", props: { single: { type: Boolean, default: false } } };
+function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "div",
     {
@@ -5783,8 +5791,8 @@ function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiPanels = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$u]]);
-const _sfc_main$t = {
+const UiPanels = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$v]]);
+const _sfc_main$u = {
   name: "UiProgress",
   props: {
     value: { type: Number, default: 0 },
@@ -5795,27 +5803,27 @@ const _sfc_main$t = {
   },
   setup: (props) => ({ percent: computed(() => props.max > 0 ? Math.round(Math.min(100, Math.max(0, props.value / props.max * 100))) : 0) })
 };
-const _hoisted_1$p = {
+const _hoisted_1$q = {
   key: 0,
   class: "ui-progress__top"
 };
-const _hoisted_2$n = { class: "ui-progress__label" };
+const _hoisted_2$o = { class: "ui-progress__label" };
 const _hoisted_3$l = {
   key: 0,
   class: "ui-progress__value"
 };
 const _hoisted_4$f = ["aria-label", "aria-valuenow"];
-function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "div",
     {
       class: normalizeClass(["ui-progress", "ui-tone-" + $props.tone])
     },
     [
-      $props.label || $props.showValue ? (openBlock(), createElementBlock("div", _hoisted_1$p, [
+      $props.label || $props.showValue ? (openBlock(), createElementBlock("div", _hoisted_1$q, [
         createElementVNode(
           "span",
-          _hoisted_2$n,
+          _hoisted_2$o,
           toDisplayString($props.label),
           1
           /* TEXT */
@@ -5852,8 +5860,8 @@ function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiProgress = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$t]]);
-const _sfc_main$s = {
+const UiProgress = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$u]]);
+const _sfc_main$t = {
   name: "UiPublicNavbar",
   components: { UiButton, UiDropdown, UiIcon },
   props: {
@@ -5865,8 +5873,8 @@ const _sfc_main$s = {
   },
   setup: () => ({ t, linkTag, isOpen: ref(false), uid: nextId("ui-public-nav") })
 };
-const _hoisted_1$o = { class: "ui-public-nav" };
-const _hoisted_2$m = { class: "ui-public-nav__inner" };
+const _hoisted_1$p = { class: "ui-public-nav" };
+const _hoisted_2$n = { class: "ui-public-nav__inner" };
 const _hoisted_3$k = ["src"];
 const _hoisted_4$e = {
   key: 1,
@@ -5880,12 +5888,12 @@ const _hoisted_7$4 = {
 };
 const _hoisted_8$2 = ["id", "aria-label"];
 const _hoisted_9$2 = ["aria-expanded"];
-function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_dropdown = resolveComponent("ui-dropdown");
-  return openBlock(), createElementBlock("header", _hoisted_1$o, [
-    createElementVNode("div", _hoisted_2$m, [
+  return openBlock(), createElementBlock("header", _hoisted_1$p, [
+    createElementVNode("div", _hoisted_2$n, [
       (openBlock(), createBlock(resolveDynamicComponent(_ctx.linkTag()), {
         class: "ui-public-nav__brand",
         href: $props.homeHref
@@ -6004,8 +6012,8 @@ function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiPublicNavbar = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$s]]);
-const _sfc_main$r = {
+const UiPublicNavbar = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$t]]);
+const _sfc_main$s = {
   name: "UiRadioGroup",
   components: { UiField },
   props: {
@@ -6032,14 +6040,14 @@ const _sfc_main$r = {
     };
   }
 };
-const _hoisted_1$n = ["aria-labelledby"];
-const _hoisted_2$l = ["name", "checked", "disabled", "onChange"];
+const _hoisted_1$o = ["aria-labelledby"];
+const _hoisted_2$m = ["name", "checked", "disabled", "onChange"];
 const _hoisted_3$j = { class: "ui-check__text" };
 const _hoisted_4$d = {
   key: 0,
   class: "ui-check__description"
 };
-function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, {
     group: "",
@@ -6074,7 +6082,7 @@ function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
                   checked: option.value === $props.modelValue,
                   disabled: _ctx.disabled || option.disabled,
                   onChange: ($event) => $setup.choose(option)
-                }, null, 40, _hoisted_2$l),
+                }, null, 40, _hoisted_2$m),
                 createElementVNode("span", _hoisted_3$j, [
                   createTextVNode(
                     toDisplayString(option.label),
@@ -6097,16 +6105,40 @@ function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
           128
           /* KEYED_FRAGMENT */
         ))
-      ], 10, _hoisted_1$n)
+      ], 10, _hoisted_1$o)
     ]),
     _: 1
     /* STABLE */
   }, 8, ["for", "label", "hint", "error", "required"]);
 }
-const UiRadioGroup = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$r]]);
+const UiRadioGroup = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$s]]);
+const _sfc_main$r = {
+  name: "UiStatus",
+  props: { tone: toneProp, label: { type: String, default: "" }, pulse: { type: Boolean, default: false } }
+};
+function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock(
+    "span",
+    {
+      class: normalizeClass(["ui-status", ["ui-tone-" + $props.tone, $props.pulse ? "ui-status--pulse" : null]])
+    },
+    [
+      renderSlot(_ctx.$slots, "default", {}, () => [
+        createTextVNode(
+          toDisplayString($props.label),
+          1
+          /* TEXT */
+        )
+      ])
+    ],
+    2
+    /* CLASS */
+  );
+}
+const UiStatus = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$r]]);
 const _sfc_main$q = {
   name: "UiRecordCard",
-  components: { UiBadge, UiIcon },
+  components: { UiIcon, UiStatus },
   props: {
     title: { type: String, required: true },
     code: { type: String, default: "" },
@@ -6122,8 +6154,8 @@ const _sfc_main$q = {
   emits: ["open"],
   setup: () => ({ linkTag })
 };
-const _hoisted_1$m = { class: "ui-record__top" };
-const _hoisted_2$k = { class: "ui-record__head" };
+const _hoisted_1$n = { class: "ui-record__top" };
+const _hoisted_2$l = { class: "ui-record__head" };
 const _hoisted_3$i = {
   key: 0,
   class: "ui-record__code"
@@ -6135,7 +6167,7 @@ const _hoisted_5$9 = {
 };
 function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
-  const _component_ui_badge = resolveComponent("ui-badge");
+  const _component_ui_status = resolveComponent("ui-status");
   return openBlock(), createBlock(resolveDynamicComponent($props.href ? _ctx.linkTag() : "button"), {
     class: "ui-record",
     type: $props.href ? null : "button",
@@ -6143,8 +6175,8 @@ function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
     onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("open", $event))
   }, {
     default: withCtx(() => [
-      createElementVNode("span", _hoisted_1$m, [
-        createElementVNode("span", _hoisted_2$k, [
+      createElementVNode("span", _hoisted_1$n, [
+        createElementVNode("span", _hoisted_2$l, [
           $props.code ? (openBlock(), createElementBlock("span", _hoisted_3$i, [
             $props.icon ? (openBlock(), createBlock(_component_ui_icon, {
               key: 0,
@@ -6164,10 +6196,8 @@ function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
             /* TEXT */
           )
         ]),
-        $props.status ? (openBlock(), createBlock(_component_ui_badge, {
+        $props.status ? (openBlock(), createBlock(_component_ui_status, {
           key: 0,
-          pill: "",
-          dot: "",
           tone: $props.status.tone || "neutral",
           label: $props.status.label
         }, null, 8, ["tone", "label"])) : createCommentVNode("v-if", true)
@@ -6231,8 +6261,8 @@ const _sfc_main$p = {
     };
   }
 };
-const _hoisted_1$l = ["aria-label", "aria-labelledby"];
-const _hoisted_2$j = ["aria-checked", "tabindex", "disabled", "onClick"];
+const _hoisted_1$m = ["aria-label", "aria-labelledby"];
+const _hoisted_2$k = ["aria-checked", "tabindex", "disabled", "onClick"];
 const _hoisted_3$h = {
   key: 1,
   class: "ui-segmented__count"
@@ -6286,12 +6316,12 @@ function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
                 1
                 /* TEXT */
               )) : createCommentVNode("v-if", true)
-            ], 10, _hoisted_2$j);
+            ], 10, _hoisted_2$k);
           }),
           128
           /* KEYED_FRAGMENT */
         ))
-      ], 40, _hoisted_1$l)
+      ], 40, _hoisted_1$m)
     ]),
     _: 1
     /* STABLE */
@@ -6332,8 +6362,8 @@ const _sfc_main$o = {
     };
   }
 };
-const _hoisted_1$k = ["id", "disabled"];
-const _hoisted_2$i = ["disabled"];
+const _hoisted_1$l = ["id", "disabled"];
+const _hoisted_2$j = ["disabled"];
 const _hoisted_3$g = ["value", "disabled"];
 function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_field = resolveComponent("ui-field");
@@ -6354,7 +6384,7 @@ function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
           key: 0,
           value: "",
           disabled: _ctx.required
-        }, toDisplayString($props.placeholder), 9, _hoisted_2$i)) : createCommentVNode("v-if", true),
+        }, toDisplayString($props.placeholder), 9, _hoisted_2$j)) : createCommentVNode("v-if", true),
         (openBlock(true), createElementBlock(
           Fragment,
           null,
@@ -6369,7 +6399,7 @@ function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
           /* KEYED_FRAGMENT */
         )),
         renderSlot(_ctx.$slots, "default")
-      ], 16, _hoisted_1$k), [
+      ], 16, _hoisted_1$l), [
         [vModelSelect, $setup.inner]
       ])
     ]),
@@ -6402,8 +6432,8 @@ const _sfc_main$n = {
     };
   }
 };
-const _hoisted_1$j = { class: "ui-sidebar__list" };
-const _hoisted_2$h = {
+const _hoisted_1$k = { class: "ui-sidebar__list" };
+const _hoisted_2$i = {
   key: 0,
   class: "ui-sidebar__group"
 };
@@ -6421,7 +6451,7 @@ const _hoisted_7$3 = {
 function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_sidebar_list = resolveComponent("ui-sidebar-list", true);
-  return openBlock(), createElementBlock("ul", _hoisted_1$j, [
+  return openBlock(), createElementBlock("ul", _hoisted_1$k, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -6432,7 +6462,7 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
         }, [
           item.group ? (openBlock(), createElementBlock(
             "span",
-            _hoisted_2$h,
+            _hoisted_2$i,
             toDisplayString(item.label),
             1
             /* TEXT */
@@ -6517,7 +6547,7 @@ const _sfc_main$m = {
   emits: ["navigate"],
   setup: (_props, { emit }) => ({ t, forward: (item, event) => emit("navigate", item, event) })
 };
-const _hoisted_1$i = ["aria-label"];
+const _hoisted_1$j = ["aria-label"];
 function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_sidebar_list = resolveComponent("ui-sidebar-list");
   return openBlock(), createElementBlock("nav", {
@@ -6531,7 +6561,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
       onNavigate: _ctx.forward
     }, null, 8, ["items", "active", "onNavigate"]),
     renderSlot(_ctx.$slots, "footer")
-  ], 8, _hoisted_1$i);
+  ], 8, _hoisted_1$j);
 }
 const UiSidebar = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$m]]);
 const _sfc_main$l = { name: "UiSkeleton", props: { width: { type: String, default: "100%" }, height: { type: String, default: "" } } };
@@ -6562,8 +6592,8 @@ const _sfc_main$k = {
   },
   setup: (props) => ({ text: computed(() => writeValue(props)) })
 };
-const _hoisted_1$h = { class: "ui-stat__label" };
-const _hoisted_2$g = ["title"];
+const _hoisted_1$i = { class: "ui-stat__label" };
+const _hoisted_2$h = ["title"];
 const _hoisted_3$e = {
   key: 0,
   class: "ui-stat__note"
@@ -6577,7 +6607,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     [
       createElementVNode(
         "span",
-        _hoisted_1$h,
+        _hoisted_1$i,
         toDisplayString($props.label),
         1
         /* TEXT */
@@ -6593,7 +6623,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
             /* TEXT */
           )
         ])
-      ], 8, _hoisted_2$g),
+      ], 8, _hoisted_2$h),
       $props.note ? (openBlock(), createElementBlock(
         "span",
         _hoisted_3$e,
@@ -6608,37 +6638,232 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
 }
 const UiStat = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$k]]);
 const _sfc_main$j = {
-  name: "UiStatus",
-  props: { tone: toneProp, label: { type: String, default: "" }, pulse: { type: Boolean, default: false } }
+  name: "UiConfirmHost",
+  components: { UiConfirm },
+  props: { options: { type: Object, required: true } },
+  emits: ["settle", "gone"],
+  setup(_props, { emit }) {
+    const isOpen = ref(false);
+    nextTick(() => {
+      isOpen.value = true;
+    });
+    return {
+      isOpen,
+      finish(answer) {
+        isOpen.value = false;
+        emit("settle", answer);
+        setTimeout(() => emit("gone"), 250);
+      }
+    };
+  }
 };
 function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock(
-    "span",
-    {
-      class: normalizeClass(["ui-status", ["ui-tone-" + $props.tone, $props.pulse ? "ui-status--pulse" : null]])
-    },
-    [
-      _cache[0] || (_cache[0] = createElementVNode(
-        "span",
-        { class: "ui-status__dot" },
-        null,
-        -1
-        /* CACHED */
-      )),
-      renderSlot(_ctx.$slots, "default", {}, () => [
-        createTextVNode(
-          toDisplayString($props.label),
-          1
-          /* TEXT */
-        )
-      ])
-    ],
-    2
-    /* CLASS */
-  );
+  const _component_ui_confirm = resolveComponent("ui-confirm");
+  return openBlock(), createBlock(_component_ui_confirm, mergeProps($props.options, {
+    "model-value": $setup.isOpen,
+    onConfirm: _cache[0] || (_cache[0] = ($event) => $setup.finish(true)),
+    onCancel: _cache[1] || (_cache[1] = ($event) => $setup.finish(false))
+  }), null, 16, ["model-value"]);
 }
-const UiStatus = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$j]]);
+const UiConfirmHost = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$j]]);
+const toasts = reactive([]);
+const timers = /* @__PURE__ */ new Map();
+let count = 0;
+function dismiss(id) {
+  clearTimeout(timers.get(id));
+  timers.delete(id);
+  const index = toasts.findIndex((item) => item.id === id);
+  if (index >= 0) {
+    toasts.splice(index, 1);
+  }
+}
+const hold = (item) => clearTimeout(timers.get(item.id));
+function release(item) {
+  if (item.duration > 0) {
+    timers.set(item.id, setTimeout(() => dismiss(item.id), item.duration));
+  }
+}
+function addToast(options) {
+  const tone = options.tone || "success";
+  const item = { title: "", message: "", action: null, duration: tone === "danger" ? 0 : 5e3, ...options, tone, id: ++count };
+  toasts.push(item);
+  release(item);
+  return item.id;
+}
 const _sfc_main$i = {
+  name: "UiToaster",
+  components: { UiIcon },
+  setup: () => ({ t, toneIcons, toasts, dismiss, hold, release })
+};
+const _hoisted_1$h = {
+  class: "ui-toaster",
+  "aria-live": "polite"
+};
+const _hoisted_2$g = ["role", "onMouseenter", "onMouseleave"];
+const _hoisted_3$d = { class: "ui-toast__content" };
+const _hoisted_4$a = {
+  key: 0,
+  class: "ui-toast__title"
+};
+const _hoisted_5$7 = ["href"];
+const _hoisted_6$6 = ["aria-label", "onClick"];
+function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_ui_icon = resolveComponent("ui-icon");
+  return openBlock(), createElementBlock("div", _hoisted_1$h, [
+    createVNode(TransitionGroup, {
+      name: "ui-slide",
+      tag: "div",
+      class: "ui-toaster__list"
+    }, {
+      default: withCtx(() => [
+        (openBlock(true), createElementBlock(
+          Fragment,
+          null,
+          renderList(_ctx.toasts, (item) => {
+            return openBlock(), createElementBlock("div", {
+              key: item.id,
+              class: normalizeClass(["ui-toast", "ui-tone-" + item.tone]),
+              role: item.tone === "danger" ? "alert" : "status",
+              onMouseenter: ($event) => _ctx.hold(item),
+              onMouseleave: ($event) => _ctx.release(item)
+            }, [
+              createVNode(_component_ui_icon, {
+                class: "ui-toast__icon",
+                name: _ctx.toneIcons[item.tone]
+              }, null, 8, ["name"]),
+              createElementVNode("div", _hoisted_3$d, [
+                item.title ? (openBlock(), createElementBlock(
+                  "strong",
+                  _hoisted_4$a,
+                  toDisplayString(item.title),
+                  1
+                  /* TEXT */
+                )) : createCommentVNode("v-if", true),
+                createTextVNode(
+                  toDisplayString(item.message) + " ",
+                  1
+                  /* TEXT */
+                ),
+                item.action ? (openBlock(), createElementBlock("a", {
+                  key: 1,
+                  class: "ui-link",
+                  href: item.action.href
+                }, toDisplayString(item.action.label), 9, _hoisted_5$7)) : createCommentVNode("v-if", true)
+              ]),
+              createElementVNode("button", {
+                type: "button",
+                class: "ui-close",
+                "aria-label": _ctx.t("close"),
+                onClick: ($event) => _ctx.dismiss(item.id)
+              }, [
+                createVNode(_component_ui_icon, {
+                  name: "close",
+                  size: "sm"
+                })
+              ], 8, _hoisted_6$6)
+            ], 42, _hoisted_2$g);
+          }),
+          128
+          /* KEYED_FRAGMENT */
+        ))
+      ]),
+      _: 1
+      /* STABLE */
+    })
+  ]);
+}
+const UiToaster = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$i]]);
+function toast(options, more = {}) {
+  if (document.querySelector(".ui-toaster") === null) {
+    mountDetached(UiToaster);
+  }
+  return addToast({ ...typeof options === "string" ? { message: options } : options, ...more });
+}
+toast.success = (message, more) => toast(message, { ...more, tone: "success" });
+toast.error = (message, more) => toast(message, { ...more, tone: "danger" });
+toast.warning = (message, more) => toast(message, { ...more, tone: "warning" });
+toast.info = (message, more) => toast(message, { ...more, tone: "info" });
+toast.dismiss = dismiss;
+function confirm(options) {
+  return new Promise((resolve) => {
+    const remove = mountDetached(UiConfirmHost, {
+      options: typeof options === "string" ? { title: options } : options,
+      onSettle: resolve,
+      onGone: () => remove()
+    });
+  });
+}
+function alert(options) {
+  return confirm({ tone: "info", ...typeof options === "string" ? { title: options } : options, alert: true });
+}
+const _sfc_main$h = {
+  name: "UiStatusToggle",
+  components: { UiIcon },
+  props: {
+    modelValue: { type: Boolean, default: false },
+    /** 'Activo' by default. */
+    onLabel: { type: String, default: "" },
+    /** 'Inactivo' by default. */
+    offLabel: { type: String, default: "" },
+    onTone: { ...toneProp, default: "success" },
+    offTone: toneProp,
+    /** What it means to turn it off. With it, the toggle asks before doing so. */
+    askOff: { type: String, default: "" },
+    disabled: { type: Boolean, default: false }
+  },
+  emits: ["update:modelValue"],
+  setup(props, { emit }) {
+    const texts = computed(() => ({ on: props.onLabel || t("active"), off: props.offLabel || t("inactive") }));
+    async function change() {
+      const next = !props.modelValue;
+      const mustAsk = !next && props.askOff;
+      if (!mustAsk || await confirm({ title: t("askChange", texts.value.off), message: props.askOff, tone: "warning", confirmText: t("changeTo", texts.value.off) })) {
+        emit("update:modelValue", next);
+      }
+    }
+    return { t, texts, change };
+  }
+};
+const _hoisted_1$g = ["disabled", "title"];
+const _hoisted_2$f = { class: "ui-status__texts" };
+function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_ui_icon = resolveComponent("ui-icon");
+  return openBlock(), createElementBlock("button", {
+    type: "button",
+    class: normalizeClass(["ui-status ui-status--toggle", "ui-tone-" + ($props.modelValue ? $props.onTone : $props.offTone)]),
+    disabled: $props.disabled,
+    title: $props.disabled ? null : $setup.t("changeTo", $props.modelValue ? $setup.texts.off : $setup.texts.on),
+    onClick: _cache[0] || (_cache[0] = (...args) => $setup.change && $setup.change(...args))
+  }, [
+    createElementVNode("span", _hoisted_2$f, [
+      createElementVNode(
+        "span",
+        {
+          class: normalizeClass({ "ui-status__other": !$props.modelValue })
+        },
+        toDisplayString($setup.texts.on),
+        3
+        /* TEXT, CLASS */
+      ),
+      createElementVNode(
+        "span",
+        {
+          class: normalizeClass({ "ui-status__other": $props.modelValue })
+        },
+        toDisplayString($setup.texts.off),
+        3
+        /* TEXT, CLASS */
+      )
+    ]),
+    !$props.disabled ? (openBlock(), createBlock(_component_ui_icon, {
+      key: 0,
+      name: "mirror",
+      size: "sm"
+    })) : createCommentVNode("v-if", true)
+  ], 10, _hoisted_1$g);
+}
+const UiStatusToggle = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h]]);
+const _sfc_main$g = {
   name: "UiSteps",
   components: { UiIcon },
   props: { steps: { type: Array, required: true }, current: { type: Number, default: 0 }, clickable: { type: Boolean, default: false } },
@@ -6647,18 +6872,18 @@ const _sfc_main$i = {
     state: (step, index) => step.state || (index < props.current ? "done" : index === props.current ? "current" : "pending")
   })
 };
-const _hoisted_1$g = { class: "ui-steps" };
-const _hoisted_2$f = { class: "ui-steps__mark" };
-const _hoisted_3$d = { key: 2 };
-const _hoisted_4$a = { class: "ui-steps__text" };
-const _hoisted_5$7 = { class: "ui-steps__title" };
-const _hoisted_6$6 = {
+const _hoisted_1$f = { class: "ui-steps" };
+const _hoisted_2$e = { class: "ui-steps__mark" };
+const _hoisted_3$c = { key: 2 };
+const _hoisted_4$9 = { class: "ui-steps__text" };
+const _hoisted_5$6 = { class: "ui-steps__title" };
+const _hoisted_6$5 = {
   key: 0,
   class: "ui-steps__note"
 };
-function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
-  return openBlock(), createElementBlock("ol", _hoisted_1$g, [
+  return openBlock(), createElementBlock("ol", _hoisted_1$f, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -6677,7 +6902,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
               onClick: ($event) => $props.clickable && _ctx.$emit("go", index)
             }, {
               default: withCtx(() => [
-                createElementVNode("span", _hoisted_2$f, [
+                createElementVNode("span", _hoisted_2$e, [
                   _ctx.state(step, index) === "done" ? (openBlock(), createBlock(_component_ui_icon, {
                     key: 0,
                     name: "check",
@@ -6688,23 +6913,23 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
                     size: "sm"
                   })) : (openBlock(), createElementBlock(
                     "span",
-                    _hoisted_3$d,
+                    _hoisted_3$c,
                     toDisplayString(index + 1),
                     1
                     /* TEXT */
                   ))
                 ]),
-                createElementVNode("span", _hoisted_4$a, [
+                createElementVNode("span", _hoisted_4$9, [
                   createElementVNode(
                     "span",
-                    _hoisted_5$7,
+                    _hoisted_5$6,
                     toDisplayString(step.label),
                     1
                     /* TEXT */
                   ),
                   step.note ? (openBlock(), createElementBlock(
                     "span",
-                    _hoisted_6$6,
+                    _hoisted_6$5,
                     toDisplayString(step.note),
                     1
                     /* TEXT */
@@ -6724,8 +6949,8 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ]);
 }
-const UiSteps = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$i]]);
-const _sfc_main$h = {
+const UiSteps = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g]]);
+const _sfc_main$f = {
   name: "UiStepForm",
   components: { UiBtnGroup: UiButtonGroup, UiButton, UiPanel, UiSteps },
   props: {
@@ -6765,28 +6990,28 @@ const _sfc_main$h = {
     };
   }
 };
-const _hoisted_1$f = {
+const _hoisted_1$e = {
   ref: "root",
   class: "ui-steps-room"
 };
-const _hoisted_2$e = { class: "ui-step-form" };
-const _hoisted_3$c = { class: "ui-step-form__steps ui-panel" };
-const _hoisted_4$9 = { class: "ui-step-form__note" };
-const _hoisted_5$6 = {
+const _hoisted_2$d = { class: "ui-step-form" };
+const _hoisted_3$b = { class: "ui-step-form__steps ui-panel" };
+const _hoisted_4$8 = { class: "ui-step-form__note" };
+const _hoisted_5$5 = {
   class: "ui-step-form__missing",
   role: "alert"
 };
-function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_steps = resolveComponent("ui-steps");
   const _component_ui_button = resolveComponent("ui-button");
   const _component_ui_btn_group = resolveComponent("ui-btn-group");
   const _component_ui_panel = resolveComponent("ui-panel");
   return openBlock(), createElementBlock(
     "div",
-    _hoisted_1$f,
+    _hoisted_1$e,
     [
-      createElementVNode("div", _hoisted_2$e, [
-        createElementVNode("div", _hoisted_3$c, [
+      createElementVNode("div", _hoisted_2$d, [
+        createElementVNode("div", _hoisted_3$b, [
           createVNode(_component_ui_steps, {
             steps: $props.steps,
             current: $props.current,
@@ -6802,11 +7027,11 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
           description: $props.steps[$props.current].text || ""
         }, createSlots({
           footer: withCtx(() => [
-            createElementVNode("div", _hoisted_4$9, [
+            createElementVNode("div", _hoisted_4$8, [
               renderSlot(_ctx.$slots, "footer"),
               createElementVNode(
                 "strong",
-                _hoisted_5$6,
+                _hoisted_5$5,
                 toDisplayString($props.missing),
                 1
                 /* TEXT */
@@ -6864,21 +7089,21 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     /* NEED_PATCH */
   );
 }
-const UiStepForm = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h]]);
-const _sfc_main$g = {
+const UiStepForm = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
+const _sfc_main$e = {
   name: "UiStepTitle",
   props: { number: { type: [Number, String], default: "" }, title: { type: String, default: "" } }
 };
-const _hoisted_1$e = { class: "ui-step" };
-const _hoisted_2$d = {
+const _hoisted_1$d = { class: "ui-step" };
+const _hoisted_2$c = {
   key: 0,
   class: "ui-step__number"
 };
-function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("h3", _hoisted_1$e, [
+function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("h3", _hoisted_1$d, [
     $props.number ? (openBlock(), createElementBlock(
       "span",
-      _hoisted_2$d,
+      _hoisted_2$c,
       toDisplayString($props.number),
       1
       /* TEXT */
@@ -6892,17 +7117,17 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiStepTitle = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g]]);
-const _sfc_main$f = {
+const UiStepTitle = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
+const _sfc_main$d = {
   name: "UiSummary",
   props: { items: { type: Array, default: () => [] } },
   setup: () => ({ writeValue })
 };
-const _hoisted_1$d = { class: "ui-summary" };
-const _hoisted_2$c = { class: "ui-summary__label" };
-const _hoisted_3$b = { class: "ui-summary__value" };
-function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("dl", _hoisted_1$d, [
+const _hoisted_1$c = { class: "ui-summary" };
+const _hoisted_2$b = { class: "ui-summary__label" };
+const _hoisted_3$a = { class: "ui-summary__value" };
+function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("dl", _hoisted_1$c, [
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -6916,14 +7141,14 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
           [
             createElementVNode(
               "dt",
-              _hoisted_2$c,
+              _hoisted_2$b,
               toDisplayString(item.label),
               1
               /* TEXT */
             ),
             createElementVNode(
               "dd",
-              _hoisted_3$b,
+              _hoisted_3$a,
               toDisplayString(_ctx.writeValue(item)),
               1
               /* TEXT */
@@ -6938,8 +7163,8 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ]);
 }
-const UiSummary = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
-const _sfc_main$e = {
+const UiSummary = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
+const _sfc_main$c = {
   name: "UiSwitch",
   inheritAttrs: false,
   props: {
@@ -6958,9 +7183,9 @@ const _sfc_main$e = {
     }
   })
 };
-const _hoisted_1$c = ["checked", "disabled"];
-const _hoisted_2$b = { class: "ui-switch__text" };
-function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$b = ["checked", "disabled"];
+const _hoisted_2$a = { class: "ui-switch__text" };
+function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "label",
     {
@@ -6975,7 +7200,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
         checked: $props.modelValue,
         disabled: $props.disabled,
         onChange: _cache[0] || (_cache[0] = (...args) => _ctx.onChange && _ctx.onChange(...args))
-      }), null, 16, _hoisted_1$c),
+      }), null, 16, _hoisted_1$b),
       _cache[1] || (_cache[1] = createElementVNode(
         "span",
         { class: "ui-switch__track" },
@@ -6983,7 +7208,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
         -1
         /* CACHED */
       )),
-      createElementVNode("span", _hoisted_2$b, [
+      createElementVNode("span", _hoisted_2$a, [
         renderSlot(_ctx.$slots, "default", {}, () => [
           createTextVNode(
             toDisplayString($props.label),
@@ -6997,8 +7222,8 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const UiSwitch = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
-const _sfc_main$d = {
+const UiSwitch = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
+const _sfc_main$b = {
   name: "UiTabs",
   components: { UiIcon },
   props: {
@@ -7018,18 +7243,18 @@ const _sfc_main$d = {
     };
   }
 };
-const _hoisted_1$b = { class: "ui-tabs" };
-const _hoisted_2$a = ["aria-label"];
-const _hoisted_3$a = ["id", "aria-selected", "aria-controls", "tabindex", "disabled", "onClick"];
-const _hoisted_4$8 = { class: "ui-tabs__text" };
-const _hoisted_5$5 = {
+const _hoisted_1$a = { class: "ui-tabs" };
+const _hoisted_2$9 = ["aria-label"];
+const _hoisted_3$9 = ["id", "aria-selected", "aria-controls", "tabindex", "disabled", "onClick"];
+const _hoisted_4$7 = { class: "ui-tabs__text" };
+const _hoisted_5$4 = {
   key: 1,
   class: "ui-count"
 };
-const _hoisted_6$5 = ["id", "aria-labelledby"];
-function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_6$4 = ["id", "aria-labelledby"];
+function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
-  return openBlock(), createElementBlock("div", _hoisted_1$b, [
+  return openBlock(), createElementBlock("div", _hoisted_1$a, [
     createElementVNode("div", {
       class: "ui-tabs__list",
       role: "tablist",
@@ -7058,24 +7283,24 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
             }, null, 8, ["name"])) : createCommentVNode("v-if", true),
             createElementVNode(
               "span",
-              _hoisted_4$8,
+              _hoisted_4$7,
               toDisplayString(tab.label),
               1
               /* TEXT */
             ),
             tab.count !== void 0 ? (openBlock(), createElementBlock(
               "span",
-              _hoisted_5$5,
+              _hoisted_5$4,
               toDisplayString(tab.count),
               1
               /* TEXT */
             )) : createCommentVNode("v-if", true)
-          ], 10, _hoisted_3$a);
+          ], 10, _hoisted_3$9);
         }),
         128
         /* KEYED_FRAGMENT */
       ))
-    ], 40, _hoisted_2$a),
+    ], 40, _hoisted_2$9),
     (openBlock(true), createElementBlock(
       Fragment,
       null,
@@ -7088,7 +7313,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
           "aria-labelledby": $setup.uid + "-tab-" + tab.key
         }, [
           !$props.lazy || tab.key === $setup.current ? renderSlot(_ctx.$slots, $setup.slotName($setup.slots, "panel-", tab.key), { tab }, void 0, void 0, 0) : createCommentVNode("v-if", true)
-        ], 8, _hoisted_6$5)), [
+        ], 8, _hoisted_6$4)), [
           [vShow, tab.key === $setup.current]
         ]);
       }),
@@ -7097,8 +7322,8 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ]);
 }
-const UiTabs = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
-const _sfc_main$c = {
+const UiTabs = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
+const _sfc_main$a = {
   name: "UiTextarea",
   components: { UiField },
   inheritAttrs: false,
@@ -7114,8 +7339,8 @@ const _sfc_main$c = {
     return { ...useField(props), length: computed(() => String(props.modelValue || "").length) };
   }
 };
-const _hoisted_1$a = ["id", "rows", "disabled", "value"];
-function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$9 = ["id", "rows", "disabled", "value"];
+function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_field = resolveComponent("ui-field");
   return openBlock(), createBlock(_component_ui_field, mergeProps(_ctx.fieldBind, {
     class: _ctx.$attrs.class,
@@ -7129,7 +7354,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
         disabled: _ctx.disabled,
         value: $props.modelValue,
         onInput: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("update:modelValue", $event.target.value))
-      }), null, 16, _hoisted_1$a)
+      }), null, 16, _hoisted_1$9)
     ]),
     _: 2
     /* DYNAMIC */
@@ -7151,114 +7376,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     } : void 0
   ]), 1040, ["class", "style"]);
 }
-const UiTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
-const toasts = reactive([]);
-const timers = /* @__PURE__ */ new Map();
-let count = 0;
-function dismiss(id) {
-  clearTimeout(timers.get(id));
-  timers.delete(id);
-  const index = toasts.findIndex((item) => item.id === id);
-  if (index >= 0) {
-    toasts.splice(index, 1);
-  }
-}
-const hold = (item) => clearTimeout(timers.get(item.id));
-function release(item) {
-  if (item.duration > 0) {
-    timers.set(item.id, setTimeout(() => dismiss(item.id), item.duration));
-  }
-}
-function addToast(options) {
-  const tone = options.tone || "success";
-  const item = { title: "", message: "", action: null, duration: tone === "danger" ? 0 : 5e3, ...options, tone, id: ++count };
-  toasts.push(item);
-  release(item);
-  return item.id;
-}
-const _sfc_main$b = {
-  name: "UiToaster",
-  components: { UiIcon },
-  setup: () => ({ t, toneIcons, toasts, dismiss, hold, release })
-};
-const _hoisted_1$9 = {
-  class: "ui-toaster",
-  "aria-live": "polite"
-};
-const _hoisted_2$9 = ["role", "onMouseenter", "onMouseleave"];
-const _hoisted_3$9 = { class: "ui-toast__content" };
-const _hoisted_4$7 = {
-  key: 0,
-  class: "ui-toast__title"
-};
-const _hoisted_5$4 = ["href"];
-const _hoisted_6$4 = ["aria-label", "onClick"];
-function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_ui_icon = resolveComponent("ui-icon");
-  return openBlock(), createElementBlock("div", _hoisted_1$9, [
-    createVNode(TransitionGroup, {
-      name: "ui-slide",
-      tag: "div",
-      class: "ui-toaster__list"
-    }, {
-      default: withCtx(() => [
-        (openBlock(true), createElementBlock(
-          Fragment,
-          null,
-          renderList(_ctx.toasts, (item) => {
-            return openBlock(), createElementBlock("div", {
-              key: item.id,
-              class: normalizeClass(["ui-toast", "ui-tone-" + item.tone]),
-              role: item.tone === "danger" ? "alert" : "status",
-              onMouseenter: ($event) => _ctx.hold(item),
-              onMouseleave: ($event) => _ctx.release(item)
-            }, [
-              createVNode(_component_ui_icon, {
-                class: "ui-toast__icon",
-                name: _ctx.toneIcons[item.tone]
-              }, null, 8, ["name"]),
-              createElementVNode("div", _hoisted_3$9, [
-                item.title ? (openBlock(), createElementBlock(
-                  "strong",
-                  _hoisted_4$7,
-                  toDisplayString(item.title),
-                  1
-                  /* TEXT */
-                )) : createCommentVNode("v-if", true),
-                createTextVNode(
-                  toDisplayString(item.message) + " ",
-                  1
-                  /* TEXT */
-                ),
-                item.action ? (openBlock(), createElementBlock("a", {
-                  key: 1,
-                  class: "ui-link",
-                  href: item.action.href
-                }, toDisplayString(item.action.label), 9, _hoisted_5$4)) : createCommentVNode("v-if", true)
-              ]),
-              createElementVNode("button", {
-                type: "button",
-                class: "ui-close",
-                "aria-label": _ctx.t("close"),
-                onClick: ($event) => _ctx.dismiss(item.id)
-              }, [
-                createVNode(_component_ui_icon, {
-                  name: "close",
-                  size: "sm"
-                })
-              ], 8, _hoisted_6$4)
-            ], 42, _hoisted_2$9);
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        ))
-      ]),
-      _: 1
-      /* STABLE */
-    })
-  ]);
-}
-const UiToaster = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
+const UiTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
 function isShortcut(event, shortcut) {
   const parts = shortcut.toLowerCase().split("+").map((part) => part.trim());
   const key = parts.pop();
@@ -7288,7 +7406,7 @@ const icons = {
   back: "undo"
 };
 const variants = { pdf: "danger-outline", delete: "danger-outline", void: "danger-outline" };
-const _sfc_main$a = {
+const _sfc_main$9 = {
   name: "UiToolbar",
   components: { UiButton },
   props: { actions: { type: Array, default: () => [] }, label: { type: String, default: "" } },
@@ -7318,7 +7436,7 @@ const _hoisted_3$8 = {
   key: 0,
   class: "ui-toolbar__end"
 };
-function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   return openBlock(), createElementBlock("div", {
     ref: "bar",
@@ -7365,8 +7483,8 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("v-if", true)
   ], 8, _hoisted_1$8);
 }
-const UiToolbar = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
-const _sfc_main$9 = {
+const UiToolbar = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
+const _sfc_main$8 = {
   name: "UiTooltip",
   components: { UiPortal },
   props: { text: { type: String, default: "" }, side: { type: String, default: "top", validator: (value) => ["top", "bottom"].includes(value) } },
@@ -7375,7 +7493,7 @@ const _sfc_main$9 = {
     return { ...popover, show: popover.open };
   }
 };
-function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_portal = resolveComponent("ui-portal");
   return openBlock(), createElementBlock(
     "span",
@@ -7413,8 +7531,8 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     /* NEED_HYDRATION, NEED_PATCH */
   );
 }
-const UiTooltip = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
-const _sfc_main$8 = {
+const UiTooltip = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
+const _sfc_main$7 = {
   name: "UiTree",
   components: { UiIcon },
   props: {
@@ -7451,7 +7569,7 @@ const _hoisted_8$1 = {
   class: "ui-tree__code"
 };
 const _hoisted_9$1 = { class: "ui-tree__name" };
-function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_tree = resolveComponent("ui-tree", true);
   return openBlock(), createElementBlock("ul", {
@@ -7548,8 +7666,8 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
     ))
   ], 8, _hoisted_1$7);
 }
-const UiTree = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
-const _sfc_main$7 = {
+const UiTree = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
+const _sfc_main$6 = {
   name: "UiAppLayout",
   components: { UiIcon },
   props: {
@@ -7602,7 +7720,7 @@ const _hoisted_3$6 = {
 const _hoisted_4$5 = ["aria-label", "title", "aria-expanded"];
 const _hoisted_5$2 = { class: "ui-app__column" };
 const _hoisted_6$2 = { class: "ui-app__main" };
-function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return openBlock(), createElementBlock(
     "div",
@@ -7658,8 +7776,8 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiAppLayout = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
-const _sfc_main$6 = {
+const UiAppLayout = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
+const _sfc_main$5 = {
   name: "UiAuthPage",
   components: { UiAlert, UiButton, UiInput },
   props: {
@@ -7697,7 +7815,7 @@ const _hoisted_9 = {
   key: 3,
   class: "ui-auth__foot"
 };
-function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_alert = resolveComponent("ui-alert");
   const _component_ui_input = resolveComponent("ui-input");
   const _component_ui_button = resolveComponent("ui-button");
@@ -7790,8 +7908,8 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const UiAuthPage = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
-const _sfc_main$5 = {
+const UiAuthPage = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
+const _sfc_main$4 = {
   name: "UiFormPage",
   components: { UiAlert, UiDocumentCard, UiPageTitle, UiPanels },
   props: {
@@ -7822,7 +7940,7 @@ const _hoisted_4$3 = {
   key: 2,
   class: "ui-page__footer"
 };
-function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_page_title = resolveComponent("ui-page-title");
   const _component_ui_document_card = resolveComponent("ui-document-card");
   const _component_ui_alert = resolveComponent("ui-alert");
@@ -7916,8 +8034,8 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
     /* NEED_HYDRATION */
   );
 }
-const UiFormPage = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
-const _sfc_main$4 = {
+const UiFormPage = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
+const _sfc_main$3 = {
   name: "UiHomePage",
   components: { UiList, UiModuleCard, UiPanel },
   props: { modules: { type: Array, default: () => [] }, panels: { type: Array, default: () => [] } },
@@ -7933,7 +8051,7 @@ const _hoisted_4$2 = {
   key: 1,
   class: "ui-field__hint"
 };
-function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_module_card = resolveComponent("ui-module-card");
   const _component_ui_list = resolveComponent("ui-list");
   const _component_ui_panel = resolveComponent("ui-panel");
@@ -8013,8 +8131,8 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("v-if", true)
   ]);
 }
-const UiHomePage = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
-const _sfc_main$3 = {
+const UiHomePage = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
+const _sfc_main$2 = {
   name: "UiMessagePage",
   components: { UiButton },
   props: {
@@ -8039,7 +8157,7 @@ const _hoisted_4$1 = {
   key: 2,
   class: "ui-message__actions"
 };
-function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_button = resolveComponent("ui-button");
   return openBlock(), createElementBlock(
     "main",
@@ -8085,8 +8203,8 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const UiMessagePage = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
-const _sfc_main$2 = {
+const UiMessagePage = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
+const _sfc_main$1 = {
   name: "UiPortalPage",
   props: { kicker: { type: String, default: "" }, title: { type: String, default: "" }, lead: { type: String, default: "" } }
 };
@@ -8109,7 +8227,7 @@ const _hoisted_6 = {
   class: "ui-portal-page__lead"
 };
 const _hoisted_7 = { class: "ui-portal-page__inner ui-portal-page__main" };
-function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", _hoisted_1$1, [
     renderSlot(_ctx.$slots, "navbar"),
     $props.title ? (openBlock(), createElementBlock("section", _hoisted_2$1, [
@@ -8144,8 +8262,8 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     renderSlot(_ctx.$slots, "footer")
   ]);
 }
-const UiPortalPage = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
-const _sfc_main$1 = {
+const UiPortalPage = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
+const _sfc_main = {
   name: "UiSearchPage",
   components: { UiFilters, UiLegend, UiPageTitle, UiPagination, UiSegmented, UiTable },
   props: {
@@ -8180,7 +8298,7 @@ const _sfc_main$1 = {
 const _hoisted_1 = { class: "ui-page" };
 const _hoisted_2 = { class: "ui-page__results" };
 const _hoisted_3 = { class: "ui-page__title" };
-function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_page_title = resolveComponent("ui-page-title");
   const _component_ui_segmented = resolveComponent("ui-segmented");
   const _component_ui_filters = resolveComponent("ui-filters");
@@ -8283,59 +8401,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     }, null, 8, ["page", "pages", "per-page", "per-page-options"])) : createCommentVNode("v-if", true)
   ]);
 }
-const UiSearchPage = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
-const _sfc_main = {
-  name: "UiConfirmHost",
-  components: { UiConfirm },
-  props: { options: { type: Object, required: true } },
-  emits: ["settle", "gone"],
-  setup(_props, { emit }) {
-    const isOpen = ref(false);
-    nextTick(() => {
-      isOpen.value = true;
-    });
-    return {
-      isOpen,
-      finish(answer) {
-        isOpen.value = false;
-        emit("settle", answer);
-        setTimeout(() => emit("gone"), 250);
-      }
-    };
-  }
-};
-function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_ui_confirm = resolveComponent("ui-confirm");
-  return openBlock(), createBlock(_component_ui_confirm, mergeProps($props.options, {
-    "model-value": $setup.isOpen,
-    onConfirm: _cache[0] || (_cache[0] = ($event) => $setup.finish(true)),
-    onCancel: _cache[1] || (_cache[1] = ($event) => $setup.finish(false))
-  }), null, 16, ["model-value"]);
-}
-const UiConfirmHost = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
-function toast(options, more = {}) {
-  if (document.querySelector(".ui-toaster") === null) {
-    mountDetached(UiToaster);
-  }
-  return addToast({ ...typeof options === "string" ? { message: options } : options, ...more });
-}
-toast.success = (message, more) => toast(message, { ...more, tone: "success" });
-toast.error = (message, more) => toast(message, { ...more, tone: "danger" });
-toast.warning = (message, more) => toast(message, { ...more, tone: "warning" });
-toast.info = (message, more) => toast(message, { ...more, tone: "info" });
-toast.dismiss = dismiss;
-function confirm(options) {
-  return new Promise((resolve) => {
-    const remove = mountDetached(UiConfirmHost, {
-      options: typeof options === "string" ? { title: options } : options,
-      onSettle: resolve,
-      onGone: () => remove()
-    });
-  });
-}
-function alert(options) {
-  return confirm({ tone: "info", ...typeof options === "string" ? { title: options } : options, alert: true });
-}
+const UiSearchPage = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
 const components = {
   UiAlert,
   UiAvatar,
@@ -8391,6 +8457,7 @@ const components = {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStatusToggle,
   UiStepForm,
   UiStepTitle,
   UiStepper,
@@ -8484,6 +8551,7 @@ export {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStatusToggle,
   UiStepForm,
   UiStepTitle,
   UiStepper,
