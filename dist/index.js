@@ -1517,13 +1517,13 @@ function usePopover(options = {}) {
     window[method]("scroll", onScroll, true);
     window[method]("resize", place);
   }
-  const open = () => {
+  const open2 = () => {
     isOpen.value = true;
   };
   const close = () => {
     isOpen.value = false;
   };
-  const toggle = () => {
+  const toggle2 = () => {
     isOpen.value = !isOpen.value;
   };
   watch(isOpen, (value) => {
@@ -1533,7 +1533,7 @@ function usePopover(options = {}) {
     }
   });
   onBeforeUnmount(() => listen(false));
-  return { isOpen, anchor, panel, open, close, toggle, place };
+  return { isOpen, anchor, panel, open: open2, close, toggle: toggle2, place };
 }
 const _sfc_main$13 = {
   name: "UiField",
@@ -3744,6 +3744,52 @@ function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
   });
 }
 const UiModal = /* @__PURE__ */ _export_sfc(_sfc_main$I, [["render", _sfc_render$I]]);
+const TABLES = ".ui-table-wrap--scroll, .ui-table-wrap--fill";
+const OPENS = 12;
+const CLOSES = 28;
+const MOTION = { duration: 160, easing: "ease-out" };
+let open = null;
+let isWatching = false;
+function toggle(wrap, isOpen) {
+  const table = wrap.querySelector(".ui-table");
+  const before = table ? table.offsetWidth : 0;
+  wrap.toggleAttribute("data-ui-bar", isOpen);
+  open = isOpen ? wrap : null;
+  const after = table ? table.offsetWidth : 0;
+  if (after > 0 && before !== after && table.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    table.animate([{ transform: `scaleX(${before / after})`, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], MOTION);
+  }
+}
+function isBy(wrap, { clientX, clientY }, margin) {
+  const { left, right, top, bottom } = wrap.getBoundingClientRect();
+  if (clientX < left || clientX > right || clientY < top || clientY > bottom) {
+    return false;
+  }
+  return wrap.scrollHeight > wrap.clientHeight && clientX >= right - margin || wrap.scrollWidth > wrap.clientWidth && clientY >= bottom - margin;
+}
+function onMove(event) {
+  if (event.pointerType === "touch" || event.buttons !== 0) {
+    return;
+  }
+  if (open && (!open.isConnected || !isBy(open, event, CLOSES))) {
+    toggle(open, false);
+  }
+  const wrap = open ? null : event.target instanceof Element && event.target.closest(TABLES);
+  if (wrap && isBy(wrap, event, OPENS)) {
+    toggle(wrap, true);
+  }
+}
+function watchScrollbars() {
+  if (!isWatching && typeof document !== "undefined") {
+    isWatching = true;
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", (event) => {
+      if (open && event.buttons === 0) {
+        toggle(open, false);
+      }
+    });
+  }
+}
 const REMOVE = "ui-remove";
 const _sfc_main$H = {
   name: "UiTable",
@@ -3791,6 +3837,7 @@ const _sfc_main$H = {
   },
   emits: ["row-click", "open", "remove", "sort", "select", "end"],
   setup(props, { emit, slots }) {
+    onMounted(watchScrollbars);
     const write = (column, row) => {
       const value = row[column.key];
       if (typeof column.format === "function") {
@@ -4928,12 +4975,12 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
           items: $setup.moduleItems,
           onSelect: $setup.follow
         }, {
-          trigger: withCtx(({ open }) => [
+          trigger: withCtx(({ open: open2 }) => [
             createElementVNode("button", {
               type: "button",
               class: "ui-module-nav__link ui-module-nav__link--module",
               "aria-haspopup": "menu",
-              "aria-expanded": open ? "true" : "false"
+              "aria-expanded": open2 ? "true" : "false"
             }, [
               createVNode(_component_ui_icon, {
                 name: $setup.current ? $setup.current.icon : "grid"
@@ -4976,12 +5023,12 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
                   items: $setup.flat(item.children),
                   onSelect: $setup.follow
                 }, {
-                  trigger: withCtx(({ open }) => [
+                  trigger: withCtx(({ open: open2 }) => [
                     createElementVNode("button", {
                       type: "button",
                       class: normalizeClass(["ui-module-nav__link", $setup.holds(item) ? "ui-module-nav__link--active" : null]),
                       "aria-haspopup": "menu",
-                      "aria-expanded": open ? "true" : "false"
+                      "aria-expanded": open2 ? "true" : "false"
                     }, [
                       createTextVNode(
                         toDisplayString(item.label),
@@ -5025,12 +5072,12 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
               align: "end",
               onSelect: $setup.follow
             }, {
-              trigger: withCtx(({ open }) => [
+              trigger: withCtx(({ open: open2 }) => [
                 createElementVNode("button", {
                   type: "button",
                   class: normalizeClass(["ui-module-nav__link ui-module-nav__link--more", $setup.rest.some($setup.holds) ? "ui-module-nav__link--active" : null]),
                   "aria-haspopup": "menu",
-                  "aria-expanded": open ? "true" : "false",
+                  "aria-expanded": open2 ? "true" : "false",
                   "aria-label": $setup.shown.length ? null : $setup.t("menu")
                 }, [
                   !$setup.shown.length ? (openBlock(), createBlock(_component_ui_icon, {
@@ -5483,12 +5530,12 @@ function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
               align: "end",
               onSelect: _cache[2] || (_cache[2] = ($event) => _ctx.$emit("user-menu", $event))
             }, createSlots({
-              trigger: withCtx(({ open }) => [
+              trigger: withCtx(({ open: open2 }) => [
                 createElementVNode("button", {
                   type: "button",
                   class: "ui-navbar__user",
                   "aria-haspopup": "menu",
-                  "aria-expanded": open ? "true" : "false",
+                  "aria-expanded": open2 ? "true" : "false",
                   "aria-label": _ctx.t("myAccount"),
                   title: _ctx.t("myAccount")
                 }, [
@@ -6120,12 +6167,12 @@ function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
                   key: 0,
                   items: link2.children
                 }, {
-                  trigger: withCtx(({ open }) => [
+                  trigger: withCtx(({ open: open2 }) => [
                     createElementVNode("button", {
                       type: "button",
                       class: normalizeClass(["ui-public-nav__link", link2.active ? "ui-public-nav__link--active" : null]),
                       "aria-haspopup": "menu",
-                      "aria-expanded": open ? "true" : "false"
+                      "aria-expanded": open2 ? "true" : "false"
                     }, [
                       link2.icon ? (openBlock(), createBlock(_component_ui_icon, {
                         key: 0,
@@ -8784,6 +8831,7 @@ const components = {
 const Stylebook = {
   install(app, options = {}) {
     configure(options);
+    watchScrollbars();
     separateIds(app);
     Object.entries(components).forEach(([name, component]) => app.component(name, component));
     app.config.globalProperties.$ui = { toast, confirm, alert, formatMoney, formatNumber, formatDate };

@@ -2174,25 +2174,38 @@ select.ui-control--placeholder {
   overflow: auto;
 }
 
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar {
-  width: .75rem;
-  height: .75rem;
-}
+@media (hover: hover) and (pointer: fine) {
+  :is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
 
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar-thumb {
-  background: var(--ui-control-line) content-box;
-  border: 3px solid #0000;
-  border-radius: 999px;
-  min-height: 2.5rem;
-}
+  .ui-table-wrap[data-ui-bar]::-webkit-scrollbar {
+    width: .75rem;
+    height: .75rem;
+  }
 
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar-thumb:hover {
-  background-color: var(--ui-muted);
-}
+  .ui-table-wrap::-webkit-scrollbar-thumb {
+    background: var(--ui-control-line) content-box;
+    border: 3px solid #0000;
+    border-radius: 999px;
+    min-height: 2.5rem;
+  }
 
-@supports not selector(::-webkit-scrollbar) {
-  :is(.ui-table-wrap--scroll, .ui-table-wrap--fill) {
-    padding-right: .875rem;
+  .ui-table-wrap::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ui-muted);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    :is(.ui-table-wrap--scroll, .ui-table-wrap--fill) {
+      scrollbar-width: none;
+    }
+
+    .ui-table-wrap[data-ui-bar] {
+      scrollbar-width: auto;
+      scrollbar-color: var(--ui-control-line) transparent;
+      padding-right: .875rem;
+    }
   }
 }
 
