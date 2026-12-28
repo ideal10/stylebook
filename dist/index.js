@@ -6567,6 +6567,9 @@ const _sfc_main$o = {
   emits: ["navigate"],
   setup(props, { emit }) {
     const state = ref({});
+    watch(() => props.active, () => {
+      state.value = {};
+    });
     const hasChildren = (item) => Boolean(item.children && item.children.length > 0);
     const isActive = (item) => Boolean(item.active || props.active && item.href === props.active);
     const holdsActive = (item) => isActive(item) || hasChildren(item) && item.children.some(holdsActive);
@@ -8075,7 +8078,7 @@ const _sfc_main$5 = {
 };
 const _hoisted_1$5 = {
   class: "ui-auth",
-  "data-ui-density": "compact"
+  "data-ui-density": "normal"
 };
 const _hoisted_2$5 = { class: "ui-auth__card" };
 const _hoisted_3$5 = { class: "ui-auth__head" };
@@ -8489,7 +8492,7 @@ const _sfc_main$1 = {
 };
 const _hoisted_1$1 = {
   class: "ui-portal-page",
-  "data-ui-density": "compact"
+  "data-ui-density": "normal"
 };
 const _hoisted_2$1 = {
   key: 0,
