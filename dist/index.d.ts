@@ -7,9 +7,9 @@ export interface UiMenuItem { label?: string; icon?: string; href?: string; targ
 export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
-export interface UiStep { label: string; note?: string; state?: 'done' | 'current' | 'pending' | 'error' }
+export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
 export interface UiSort { key: string; direction: 'asc' | 'desc' }
-export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; loading?: boolean; disabled?: boolean }
+export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean }
 export interface UiColumn {
   key: string;
   label?: string;
@@ -337,6 +337,8 @@ export declare const UiDateInput: UiComponent<{
   max?: string;
   /** It can be read and copied, not changed. */
   readonly?: boolean;
+  /** Adds the buttons Yesterday and Today. */
+  quick?: boolean;
   /** The value changed. `v-model` uses it. */
   'onUpdate:modelValue'?: (value: any) => any;
 }, {
@@ -365,36 +367,34 @@ export declare const UiDateRange: UiComponent<{
 
 }>;
 export declare const UiDetails: UiComponent<{
-  /** `{label, value, format, decimals, wide, accent, key}`. `format: "money"` writes it as an amount. */
-  items?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; accent?: boolean; key?: string }[];
+  /** `{label, value, format, decimals, wide, accent, tone, key}`. `format: "money"` writes it as an amount. */
+  items?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; accent?: boolean; tone?: UiTone; key?: string }[];
 }, {
   /** More data. */
   default?: (props: any) => any;
   /** The value of the item with that `key`. Gives `item`. */
   [key: string]: ((props: any) => any) | undefined;
 }>;
-export declare const UiDocumentHeader: UiComponent<{
-  /** The title. */
-  title: string;
-  /** Where it is, above the title. */
-  section?: string;
-  /** The name of an icon. */
-  icon?: string;
-  /** What is done on this screen: New, Search, View. */
-  action?: string;
+export declare const UiDocumentCard: UiComponent<{
+  /** Which document it is: Request, Certificate. */
+  label?: string;
   /** The number of the document. Without it there are no arrows. */
   number?: number | null;
   /** The last number that exists. */
   lastNumber?: number;
+  /** The number the left arrow goes to; null turns it off. Without it, one less. */
+  previous?: number | null;
+  /** The number the right arrow goes to; null turns it off. Without it, one more. */
+  next?: number | null;
   /** The status: `{label, tone}`. It colors the line on top. */
   status?: { label: string; tone?: UiTone } | null;
   /** The data that identifies it: `[{label, value}]`. */
-  data?: readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number }[];
+  data?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; tone?: UiTone; key?: string }[];
   /** Another document was asked for. Gives its number. */
   onGo?: (number: number) => any;
 }, {
-  /** Buttons. */
-  actions?: (props: any) => any;
+  /** Draws the item with that `key`. */
+  [key: string]: ((props: any) => any) | undefined;
 }>;
 export declare const UiDrawer: UiComponent<{
   /** It is open, with `v-model`. */
@@ -506,9 +506,7 @@ export declare const UiFileInput: UiComponent<{
 }>;
 export declare const UiFilters: UiComponent<{
   /** The filters are folded. */
-  modelValue?: boolean;
-  /** The filters can be folded. */
-  foldable?: boolean;
+  modelValue?: boolean | null;
   /** Whether it has the Search and Clear buttons. */
   buttons?: boolean;
   /** It waits for an answer and shows as busy. */
@@ -548,8 +546,6 @@ export declare const UiFormRow: UiComponent<{
   default?: (props: any) => any;
 }>;
 export declare const UiFormStatus: UiComponent<{
-  /** Whether it creates or edits, or the document is open or closed. */
-  mode?: 'creating' | 'editing' | 'open' | 'closed';
   /** There are unsaved changes. */
   dirty?: boolean;
 }, {
@@ -659,8 +655,14 @@ export declare const UiLookup: UiComponent<{
   codeKey?: string;
   /** The key of the row shown as the name. */
   nameKey?: string;
+  /** The key that tells rows apart, or a function that gives it. */
+  rowKey?: string | ((row: any) => string | number);
   /** With a button to empty it. */
   clearable?: boolean;
+  /** `(row) => boolean`: whether it can be neither chosen nor opened. */
+  rowDisabled?: ((row: any) => boolean) | null;
+  /** `(row) => tone`, or nothing. */
+  rowTone?: ((row: any) => UiTone | "" | undefined) | null;
   /** Milliseconds without typing before it searches. */
   delay?: number;
   /** The value changed. `v-model` uses it. */
@@ -862,14 +864,10 @@ export declare const UiOptionCards: UiComponent<{
 export declare const UiPageTitle: UiComponent<{
   /** The title. */
   title: string;
-  /** The module of the screen. The style of today does not show it: the bar above already says it. */
-  module?: string;
-  /** The icon of the module. The style of today does not show it. */
-  icon?: string;
-  /** A short line above the title. */
-  kicker?: string;
   /** The text. */
   text?: string;
+  /** There are unsaved changes. */
+  dirty?: boolean;
 }, {
   /** Buttons. */
   actions?: (props: any) => any;
@@ -883,7 +881,7 @@ export declare const UiPagination: UiComponent<{
   total?: number | null;
   /** How many rows per page. Without it the list does not show. */
   perPage?: number | null;
-  /** The sizes to choose from. */
+  /** The sizes to choose from. 0 is “all”. */
   perPageOptions?: readonly any[];
   /** Another page was asked for. Gives its number. */
   onChange?: (page: number) => any;
@@ -1129,6 +1127,31 @@ export declare const UiStatus: UiComponent<{
   /** The text, when it holds more than text. */
   default?: (props: any) => any;
 }>;
+export declare const UiStepForm: UiComponent<{
+  /** The ones of `ui-steps`, with `text`: a line under the title of the step. */
+  steps: readonly UiStep[];
+  /** The step on screen, from 0. */
+  current?: number;
+  /** Whether the last step has the Save button. */
+  savable?: boolean;
+  /** It is being saved: the buttons wait. */
+  saving?: boolean;
+  /** Another text for the Save button. */
+  saveText?: string;
+  /** What the step lacks to be left, in red at the foot. */
+  missing?: string;
+  /** Another step was asked for. Gives its position, from 0; the page decides whether the current one can be left. */
+  onGo?: (index: number) => any;
+  /** Save was pressed on the last step. */
+  onSave?: () => any;
+}, {
+  /** The fields of the step. Gives `step` and `index`. */
+  default?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+  /** The totals and notices, to the left of the buttons. */
+  footer?: (props: any) => any;
+}>;
 export declare const UiStepTitle: UiComponent<{
   /** The number of the step. */
   number?: number | string;
@@ -1145,6 +1168,10 @@ export declare const UiStepper: UiComponent<{
   min?: number;
   /** The highest number. */
   max?: number;
+  /** The number the left arrow goes to; null turns it off. Without it, one less. */
+  previous?: number | null;
+  /** The number the right arrow goes to; null turns it off. Without it, one more. */
+  next?: number | null;
   /** The text that names it. */
   label?: string;
   /** It can be read and copied, not changed. */
@@ -1161,6 +1188,10 @@ export declare const UiSteps: UiComponent<{
   steps: readonly UiStep[];
   /** The current step, from 0. */
   current?: number;
+  /** Each step is a button: it says so with `go` and the page decides whether it opens. */
+  clickable?: boolean;
+  /** Another step was asked for. Gives its position, from 0. */
+  onGo?: (index: number) => any;
 }, {
 
 }>;
@@ -1206,8 +1237,18 @@ export declare const UiTable: UiComponent<{
   selectable?: boolean;
   /** The keys of the selected rows. */
   selected?: readonly (string | number)[];
-  /** Rows open with a click or Enter. */
+  /** A click, or Enter, chooses the row. */
   clickable?: boolean;
+  /** A double click, or Enter, opens or edits the row. Rows carry no pencil button. */
+  openable?: boolean;
+  /** What the double click does, on resting the mouse on the row. Without it, “Double click to open”. */
+  openText?: string;
+  /** `(row) => boolean`: whether it can be neither chosen nor opened. */
+  rowDisabled?: ((row: any) => boolean) | null;
+  /** Each row ends with a button that takes it out. */
+  removable?: boolean;
+  /** What that button says to who uses a screen reader or rests the mouse on it. Without it, “Remove”. */
+  removeText?: string;
   /** The key of the row that is open or was just seen. */
   current?: string | number | null;
   /** `(row) => tone`, or nothing. */
@@ -1226,8 +1267,10 @@ export declare const UiTable: UiComponent<{
   maxHeight?: string;
   /** A click or Enter on a row. Gives the row. */
   onRowClick?: (row: any) => any;
-  /** A double click on a row. Gives the row. */
-  onRowDblclick?: (row: any) => any;
+  /** A double click or Enter on a row. Gives the row. */
+  onOpen?: (row: any) => any;
+  /** The button that takes the row out was pressed. Gives the row; the page takes it out. */
+  onRemove?: (row: any) => any;
   /** A heading was pressed. Gives `{key, direction}`. */
   onSort?: (sort: UiSort) => any;
   /** The selection changed. Gives the list of keys. */
@@ -1382,33 +1425,37 @@ export declare const UiAuthPage: UiComponent<{
 export declare const UiFormPage: UiComponent<{
   /** The title. */
   title: string;
-  /** Where it is, above the title. */
-  section?: string;
-  /** The name of an icon. */
-  icon?: string;
-  /** What is done on this screen: New, Search, View. */
-  action?: string;
+  /** The text. */
+  text?: string;
+  /** There are unsaved changes. */
+  dirty?: boolean;
+  /** Which document it is: Request, Certificate. */
+  label?: string;
   /** The number of the document. Without it there are no arrows. */
   number?: number | null;
   /** The last number that exists. */
   lastNumber?: number;
+  /** The number the left arrow goes to; null turns it off. Without it, one less. */
+  previous?: number | null;
+  /** The number the right arrow goes to; null turns it off. Without it, one more. */
+  next?: number | null;
   /** The status: `{label, tone}`. It colors the line on top. */
   status?: { label: string; tone?: UiTone } | null;
   /** The data that identifies it: `[{label, value}]`. */
-  data?: readonly { label: string; value: string | number; format?: "money" | "number" | "date"; decimals?: number }[];
+  data?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; tone?: UiTone; key?: string }[];
   /** A line that explains what can be done. */
   note?: string;
   /** The tone of that note. */
   noteTone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
-  /** Whether it creates or edits, or the document is open or closed. */
-  mode?: '' | 'creating' | 'editing' | 'open' | 'closed';
-  /** There are unsaved changes. */
-  dirty?: boolean;
   /** The form was sent. */
   onSubmit?: () => any;
   /** Another document was asked for. Gives its number. */
   onGo?: (number: number) => any;
 }, {
+  /** Buttons. */
+  actions?: (props: any) => any;
+  /** One item of the document card, by its `key`. */
+  [key: `data-${string}`]: ((props: any) => any) | undefined;
   /** The panels of the form. */
   default?: (props: any) => any;
   /** The note, when it holds more than text. */
@@ -1470,12 +1517,6 @@ export declare const UiPortalPage: UiComponent<{
 export declare const UiSearchPage: UiComponent<{
   /** The title. */
   title?: string;
-  /** Where it is, above the title. */
-  section?: string;
-  /** The name of an icon. */
-  icon?: string;
-  /** The filters can be folded. */
-  foldable?: boolean;
   /** It waits for an answer and shows as busy. */
   loading?: boolean;
   /** The statuses and how many there are: `{value, label, count}`. */
@@ -1498,8 +1539,8 @@ export declare const UiSearchPage: UiComponent<{
   rowTone?: ((row: any) => UiTone | "" | undefined) | null;
   /** The key of the row that is open or was just seen. */
   current?: string | number | null;
-  /** Rows open with a click or Enter. */
-  clickable?: boolean;
+  /** A double click, or Enter, opens or edits the row. Rows carry no pencil button. */
+  openable?: boolean;
   /** `{key, direction}` of the column it is sorted by. */
   sort?: UiSort | null;
   /** `{column: value}` for a row of totals that stays at the foot. */
@@ -1512,6 +1553,8 @@ export declare const UiSearchPage: UiComponent<{
   pages?: number;
   /** How many rows per page. Without it the list does not show. */
   perPage?: number | null;
+  /** The sizes to choose from. 0 is “all”. */
+  perPageOptions?: readonly any[];
   /** A search was asked for. */
   onSearch?: () => any;
   /** Clear was pressed. */
@@ -1520,13 +1563,15 @@ export declare const UiSearchPage: UiComponent<{
   onStatus?: (value: any) => any;
   /** A heading was pressed. Gives `{key, direction}`. */
   onSort?: (sort: UiSort) => any;
-  /** A row was opened. Gives the row. */
+  /** A double click or Enter on a row. Gives the row. */
   onOpen?: (row: any) => any;
   /** Another page was asked for. Gives its number. */
   onPage?: (page: number) => any;
   /** The rows per page changed. Gives the number. */
   onPerPage?: (size: number) => any;
 }, {
+  /** Buttons. */
+  actions?: (props: any) => any;
   /** The fields of the filters. */
   filters?: (props: any) => any;
   /** A second line of filters. */
@@ -1557,7 +1602,7 @@ declare module 'vue' {
     UiDateInput: typeof UiDateInput;
     UiDateRange: typeof UiDateRange;
     UiDetails: typeof UiDetails;
-    UiDocumentHeader: typeof UiDocumentHeader;
+    UiDocumentCard: typeof UiDocumentCard;
     UiDrawer: typeof UiDrawer;
     UiDropdown: typeof UiDropdown;
     UiEmpty: typeof UiEmpty;
@@ -1597,6 +1642,7 @@ declare module 'vue' {
     UiSpinner: typeof UiSpinner;
     UiStat: typeof UiStat;
     UiStatus: typeof UiStatus;
+    UiStepForm: typeof UiStepForm;
     UiStepTitle: typeof UiStepTitle;
     UiStepper: typeof UiStepper;
     UiSteps: typeof UiSteps;
