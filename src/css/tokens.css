@@ -117,8 +117,8 @@
 
 /*
  * Density. Dense is the default: who works here all day knows the screen and uses the
- * keyboard. `compact` leaves a little more room. data-ui-density="comfortable" is for
- * public pages and touch screens. Each goes on <html> or on any block.
+ * keyboard. `compact` leaves a little more room, for public pages and touch screens.
+ * Each goes on <html> or on any block.
  */
 :root,
 [data-ui-density="dense"] {
@@ -152,7 +152,6 @@
   --ui-cell-x: 0.5625rem;
 }
 /* The bars and the menu always have this room, whatever the density of the page. */
-[data-ui-density="comfortable"],
 :root :is(.ui-navbar, .ui-module-nav, .ui-sidebar) {
   --ui-control-h: calc(2.5rem + 1.4 * var(--ui-text-step));
   --ui-control-h-sm: calc(2rem + 1.4 * var(--ui-text-step));

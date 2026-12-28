@@ -89,7 +89,7 @@ export default [
     examples: [
       {
         id: 'public', title: x('Portal de trámites', 'Citizen portal'),
-        template: `<div data-ui-density="comfortable">
+        template: `<div data-ui-density="compact">
   <ui-public-navbar name="«Alcaldía de Ejemplo|Example Town Hall»" detail="«Trámites en línea|Online services»" :links="links">
     <ui-button variant="primary" icon="login">«Ingresar|Sign in»</ui-button>
   </ui-public-navbar>

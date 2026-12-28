@@ -34,7 +34,7 @@
 :root .ui-message__code { @apply text-ink; }
 /* The gray of the small texts is too light on the secondary green. */
 :root :is(.ui-table__row--selected, .ui-table__row--clickable:hover, .ui-summary__item--strong, .ui-title, .ui-steps__item--current, .ui-option-card--active) { --ui-subtle: var(--ui-muted); }
-/* The bars and the menu: the room they have when comfortable, over the dense shapes. */
+/* The bars and the menu: their own room, over the dense shapes. */
 :root .ui-app .ui-navbar { height: var(--ui-navbar-h, 3.375rem); }
 :root .ui-navbar .ui-navbar__logo { height: 42px; }
 :root .ui-navbar .ui-navbar__shield { height: 2.25rem; }
@@ -65,7 +65,7 @@
 /* The button that folds the menu: the same as in the top bar of Financiero, white icon included. */
 :root .ui-navbar .ui-navbar__toggle { width: auto; height: auto; padding: 0.18rem 0.2rem; border-radius: 5px; --btn-fg: #fff; --btn-fg-hover: #45556c; --btn-bg-hover: #d0fae5; }
 :root .ui-navbar .ui-navbar__toggle > .ui-icon { width: 1.2rem; height: 1.4rem; margin-inline: 0.3rem; }
-/* Where the page is, for which entity and who: one size larger than comfortable. */
+/* Where the page is, for which entity and who: one size larger than the rest of the bar. */
 :root .ui-navbar :is(.ui-breadcrumb, .ui-navbar__name) { font-size: var(--ui-text-base); }
 :root .ui-navbar .ui-navbar__detail { font-size: var(--ui-text-sm); }
 :root .ui-navbar .ui-navbar__product { font-size: var(--ui-text-xs); }

@@ -54,7 +54,7 @@ const html = computed(() => `<!-- ${L('Office y Admin: nada, es lo normal', 'Off
 <html lang="es">
 
 <!-- Counter, Site ${L('e ingreso', 'and sign-in')} -->
-<html lang="es" data-ui-density="comfortable">`);
+<html lang="es" data-ui-density="compact">`);
 const setup = computed(() => `import { Link } from '@inertiajs/vue3';
 import { configure } from '@ideal10/stylebook';
 

@@ -4,7 +4,7 @@ import { configure } from '@ideal10/stylebook';
 
 /* Another name than when there were several styles, so what was kept then does not change the density. */
 const KEY = 'ideal10-stylebook-2';
-const choices = { lang: ['es', 'en'], density: ['dense', 'compact', 'comfortable'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
+const choices = { lang: ['es', 'en'], density: ['dense', 'compact'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
   const kept = Object.fromEntries(Object.entries(choices).map(([key, [first]]) => [key, first]));
