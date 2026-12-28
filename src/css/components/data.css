@@ -117,7 +117,7 @@
 }
 .ui-table__td { @apply px-cell-x py-cell-y; border: 0; border-bottom: 1px solid var(--ui-line-soft); background-color: inherit; font-size: inherit; vertical-align: top; }
 .ui-table__row { background-color: var(--ui-surface); }
-.ui-table--striped .ui-table__body > .ui-table__row:where(:nth-child(even)) { background-color: var(--ui-sunken); }
+.ui-table--striped .ui-table__body > .ui-table__row:where(:nth-child(odd)) { background-color: var(--ui-stripe); }
 .ui-table__body > .ui-table__row:last-child > .ui-table__td { border-bottom-color: transparent; }
 .ui-table .ui-table__row--clickable { cursor: pointer; }
 .ui-table .ui-table__row--off > .ui-table__td { @apply text-subtle; opacity: 0.6; }
@@ -239,7 +239,7 @@ button.ui-steps__box:focus-visible { outline: 2px solid var(--ui-primary); outli
 .ui-total { @apply flex flex-wrap items-center gap-x-6 gap-y-2 rounded-panel border border-primary-solid bg-primary-tint px-4 py-3; border-left-width: 5px; --ui-subtle: var(--ui-muted); }
 .ui-total__main { @apply flex min-w-0 flex-col; flex: 3 1 18rem; }
 .ui-total__label { @apply text-body font-semibold text-muted; }
-.ui-total__value { @apply font-bold text-primary-strong tabular-nums; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; }
+.ui-total__value { @apply font-bold tabular-nums; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; color: var(--ui-nav); }
 .ui-total__note { @apply text-body font-medium text-copy; }
 .ui-total__parts { @apply text-body text-copy; flex: 2 1 16rem; margin: 0; }
 .ui-total__part { @apply flex items-baseline justify-between gap-4 py-1; }

@@ -18,9 +18,25 @@
 :root .ui-tabs__tab { border-bottom-width: 2px; }
 :root .ui-tabs__tab--active { background-color: transparent; }
 :root .ui-panel__title > .ui-icon { @apply text-primary-solid; }
-:root .ui-details__term { @apply text-note font-medium normal-case; letter-spacing: 0; }
+/* The name of each fact in small capitals over its value, as in the documents of Financiero. */
+:root :is(.ui-details__term, .ui-total__label) { @apply font-semibold text-muted uppercase; font-size: calc(var(--ui-text-xs) - 1px); line-height: 1.35; letter-spacing: 0.02em; }
+:root .ui-details__value { line-height: 1.35; }
 :root .ui-app__main > .ui-toolbar { @apply rounded-none border-b border-line; box-shadow: none; }
-:root .ui-panel__title { @apply text-primary-strong; }
+:root .ui-panel__title { @apply font-bold text-muted; font-size: calc(var(--ui-text-lg) + 1px); }
+/* The lines that keep things apart: around a card, between its facts and between the columns. */
+:root .ui-panel:not(.ui-panel--plain) { @apply border-control-line; }
+:root .ui-doc { @apply items-stretch border-control-line gap-0 overflow-hidden p-0; border-top-width: 5px; border-top-color: var(--tone-accent, var(--ui-primary-solid)); }
+:root .ui-doc__number { @apply px-pad py-1.5; }
+:root .ui-doc__data { @apply gap-0 bg-sunken; }
+:root .ui-doc__data > .ui-details__item { @apply px-pad py-1.5; box-shadow: -1px 0 0 var(--ui-line); }
+:root .ui-doc__data .ui-details__value { @apply font-bold; font-size: calc(var(--ui-text-base) + 1px); }
+:root .ui-table__th + .ui-table__th, :root .ui-table__td + .ui-table__td { border-left: 2px solid var(--ui-surface); }
+:root .ui-table .ui-secondary { line-height: 1.3; }
+/* A step that is done has its edge in green. */
+:root :is(.ui-steps__item--done, .ui-steps__item--current) .ui-steps__box { border-left: 4px solid var(--ui-primary-solid); }
+:root .ui-steps__item--done .ui-steps__mark { @apply bg-primary-solid text-(--ui-on-primary); }
+:root .ui-steps__item--current .ui-steps__box { @apply bg-surface; border-width: 2px 2px 2px 4px; }
+:root .ui-steps__title { @apply font-bold text-ink; }
 
 /* The title: a green band with a bar. Where the page is in the menu is already in the bar above. */
 :root .ui-title { @apply rounded-panel bg-primary-soft py-1 pr-3 pl-4; box-shadow: inset 5px 0 0 var(--ui-primary-solid); }

@@ -71,6 +71,8 @@
   --ui-line-soft: #e8ecf2;
   --ui-surface: #ffffff;
   --ui-sunken: #f8fafc;
+  /* Every other row of a table. */
+  --ui-stripe: #eef1f4;
   --ui-neutral-soft: #f1f5f9;
   --ui-page: #eeeeee;
   --ui-inverse: #0f172a;
@@ -212,6 +214,7 @@
   --ui-line-soft: #1e293b;
   --ui-surface: #0f172a;
   --ui-sunken: #131e33;
+  --ui-stripe: #162033;
   --ui-neutral-soft: #1e293b;
   --ui-page: #020617;
   --ui-inverse: #1e293b;

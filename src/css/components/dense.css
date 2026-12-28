@@ -10,8 +10,6 @@
   & .ui-page__body, & .ui-panels, & .ui-page__column { @apply gap-1.5; }
   & .ui-title { @apply gap-y-0; padding-block: 0.125rem; }
   & .ui-table__th { @apply py-0.5; }
-  & .ui-table__td + .ui-table__td { border-left: 1px solid var(--ui-line-soft); }
-  & .ui-table__body > .ui-table__row:where(:nth-child(even):not(.ui-table__row--selected, .ui-table__row--toned, .ui-table__row--detail, :hover)) { background-color: var(--ui-sunken); }
   & .ui-table .ui-btn--sm { @apply w-auto; height: calc(1.125rem + 1.4 * var(--ui-text-step)); min-width: 1.5rem; vertical-align: middle; }
   & .ui-table :is(.ui-badge, .ui-status) { line-height: 1.4; vertical-align: middle; }
   & .ui-tabs__tab { @apply py-1; }
