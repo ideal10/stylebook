@@ -136,6 +136,9 @@
 .ui-table .ui-table__cell--center { text-align: center; }
 .ui-table .ui-table__cell--nowrap { @apply whitespace-nowrap; }
 .ui-table .ui-table__cell--money { @apply whitespace-nowrap tabular-nums; }
+/* A field for an amount takes the width of its column, not the one the browser gives an input, which pushed the others out. */
+.ui-table .ui-table__cell--money > .ui-field { min-width: 10rem; white-space: normal; }
+.ui-table .ui-table__cell--money > .ui-field .ui-control { width: 0; flex: 1 1 0; }
 .ui-table .ui-table__cell--fit { width: 1%; }
 .ui-table .ui-table__cell--empty { @apply px-4 py-8 text-center text-muted; }
 .ui-table--loading .ui-table__body { opacity: 0.5; }
