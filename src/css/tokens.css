@@ -55,6 +55,9 @@
   --ui-success-cell-text: #0f172a;
   --ui-success-cell-line: #00bc7d;
 
+  /* The text of the side menu: its open, current and hovered entries, and its numbers. The green of Financiero's. */
+  --ui-nav: #009966;
+
   /* Neutrals: the slate scale, on a gray page. */
   --ui-ink: #0f172a;
   --ui-text: #334155;
@@ -195,6 +198,7 @@
   --ui-success-soft: #1e293b;
   --ui-success-cell: #00bc7d;
   --ui-success-cell-line: #d0fae5;
+  --ui-nav: #d0fae5;
   --ui-ink: #f8fafc;
   --ui-text: #e2e8f0;
   --ui-muted: #cbd5e1;

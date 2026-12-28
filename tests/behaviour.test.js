@@ -335,6 +335,20 @@ describe('navigation', () => {
     expect($('[aria-current=page]').textContent.trim()).toBe('B');
   });
 
+  it('closes the menus beside the one that opens, and not the one it is in', async () => {
+    const items = [{ label: 'A', children: [{ label: 'A1', children: [{ label: 'B', href: '#b' }] }, { label: 'A2', children: [{ label: 'E', href: '#e' }] }] }, { label: 'C', children: [{ label: 'D', href: '#d' }] }];
+    mount('<ui-sidebar active="#b" :items="items"></ui-sidebar>', { data: { items } });
+    const open = () => $$('.ui-sidebar [aria-expanded=true]').map((button) => button.textContent.trim());
+    const press = async (name) => { $$('.ui-sidebar button').find((button) => button.textContent.trim() === name).click(); await settle(); };
+    expect(open()).toEqual(['A', 'A1']);
+    await press('A2');
+    expect(open()).toEqual(['A', 'A2']);
+    await press('C');
+    expect(open()).toEqual(['C']);
+    await press('C');
+    expect(open()).toEqual([]);
+  });
+
   it('opens a dropdown with the arrow and chooses', async () => {
     const { vm } = mount('<ui-dropdown label="Exportar" :items="items" @select="last = $event.label"></ui-dropdown>', { data: { last: '', items: [{ label: 'PDF' }, { divider: true }, { label: 'Excel' }] } });
     $('.ui-btn').click();

@@ -11,7 +11,7 @@ const names = {
   pdf: 'picture_as_pdf', excel: 'table_view', csv: 'csv', refresh: 'refresh', undo: 'undo', download: 'download',
   // interface
   close: 'close', check: 'check', menu: 'menu', more: 'more_vert', filter: 'filter_alt', settings: 'settings',
-  'chevron-down': 'keyboard_arrow_down', 'chevron-up': 'keyboard_arrow_up', 'chevron-left': 'chevron_left', 'chevron-right': 'chevron_right',
+  'chevron-down': 'keyboard_arrow_down', 'chevron-up': 'keyboard_arrow_up', 'chevron-left': 'chevron_left', 'chevron-right': 'chevron_right', 'caret-down': 'arrow_drop_down',
   first: 'first_page', last: 'last_page', sort: 'unfold_more', external: 'open_in_new', link: 'link', drag: 'drag_indicator',
   minus: 'remove', eye: 'visibility', 'eye-off': 'visibility_off', lock: 'lock', logout: 'logout', login: 'login',
   star: 'star', 'star-filled': 'star-fill', attach: 'attach_file', cloud: 'cloud_upload', send: 'send',

@@ -45,8 +45,9 @@ describe('the style', () => {
 
   const greens = ['#00bc7d', '#d0fae5'];
   const isGreen = (hex) => { const [r, g, b] = hex.match(/[\da-f]{2}/gi).map((part) => parseInt(part, 16)); return g > r + 8 && g > b + 8; };
+  /* The side menu and the calendar write in the greens of Financiero's, the only exceptions. */
   it.each(modes)('has two greens and no other in %s', (_mode, more) => {
-    expect(Object.entries(values(':root', ...more)).filter(([, value]) => /^#[\da-f]{6}$/i.test(value) && isGreen(value) && !greens.includes(value))).toEqual([]);
+    expect(Object.entries(values(':root', ...more)).filter(([name, value]) => !['nav', 'calendar-text'].includes(name) && /^#[\da-f]{6}$/i.test(value) && isGreen(value) && !greens.includes(value))).toEqual([]);
   });
 });
 

@@ -24,8 +24,8 @@
 
 /* The title: a green band with a bar. Where the page is in the menu is already in the bar above. */
 :root .ui-title { @apply rounded-panel bg-primary-soft py-1 pr-3 pl-4; box-shadow: inset 5px 0 0 var(--ui-primary-solid); }
-/* Only its two greens: a hover that is not the active one is gray, and nothing fades from one green to another. */
-:root :is(.ui-sidebar__link:not(.ui-sidebar__link--active), .ui-module-nav__link:not(.ui-module-nav__link--active)):hover { @apply bg-neutral-soft; }
+/* Only its two greens: a hover that is not the active one is gray, and nothing fades from one green to another. The side menu and the calendar are the exceptions. */
+:root .ui-module-nav__link:not(.ui-module-nav__link--active):hover { @apply bg-neutral-soft; }
 :root .ui-btn--primary { --btn-fg-hover: #0f172a; --btn-line-hover: var(--ui-primary); }
 :root .ui-btn--soft { --btn-line-hover: var(--ui-primary); }
 :root .ui-calendar__move:hover:not(:disabled) { @apply bg-primary-solid; }
