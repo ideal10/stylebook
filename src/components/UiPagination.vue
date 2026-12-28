@@ -9,7 +9,7 @@
       <li class="ui-pagination__item"><button type="button" class="ui-pagination__page" :disabled="page >= pages" :aria-label="t('last')" :title="t('last')" @click="go(pages)"><ui-icon name="last" size="sm" /></button></li>
     </ul>
     <label v-if="perPage !== null" class="ui-pagination__size"><span class="ui-pagination__size-label">{{ t('perPage') }}</span>
-      <select class="ui-control ui-control--sm" :value="perPage" @change="$emit('per-page', Number($event.target.value))"><option v-for="size in perPageOptions" :key="size" :value="size" :selected="size === perPage">{{ size }}</option></select>
+      <select class="ui-control ui-control--sm" :value="perPage" @change="$emit('per-page', Number($event.target.value))"><option v-for="size in perPageOptions" :key="size" :value="size" :selected="size === perPage">{{ size || t('all') }}</option></select>
     </label>
   </nav>
 </template>
@@ -19,7 +19,7 @@ import { computed } from 'vue';
 import { t } from '../lib/locale.js';
 import UiIcon from './UiIcon.vue';
 
-/** Emits `change` with the page and `per-page` with the size. Draws up to five pages around the current one. */
+/** Emits `change` with the page and `per-page` with the size. Draws up to five pages around the current one. The size 0 is all the rows. */
 export default {
   name: 'UiPagination',
   components: { UiIcon },

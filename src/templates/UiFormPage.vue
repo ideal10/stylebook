@@ -1,10 +1,10 @@
 <template>
   <form class="ui-page" novalidate @submit.prevent="$emit('submit')">
-    <ui-document-header :title="title" :section="section" :icon="icon" :action="action" :number="number" :last-number="lastNumber" :status="status" :data="data" @go="$emit('go', $event)" />
-    <div v-if="note || slots.note || mode" class="ui-page__bar">
-      <ui-alert v-if="note || slots.note" :tone="noteTone"><slot name="note">{{ note }}</slot></ui-alert>
-      <ui-form-status v-if="mode" :mode="mode" :dirty="dirty" />
-    </div>
+    <ui-page-title :title="title" :text="text" :dirty="dirty"><template v-if="slots.actions" #actions><slot name="actions" /></template></ui-page-title>
+    <ui-document-card v-if="number !== null || status || data.length" :label="label" :number="number" :last-number="lastNumber" :previous="previous" :next="next" :status="status" :data="data" @go="$emit('go', $event)">
+      <template v-for="name in dataSlots" #[name.slice(5)]="cell"><slot :name="name" v-bind="cell" /></template>
+    </ui-document-card>
+    <ui-alert v-if="note || slots.note" :tone="noteTone"><slot name="note">{{ note }}</slot></ui-alert>
     <div class="ui-page__body">
       <slot name="top" />
       <ui-panels :single="!slots.aside"><div class="ui-page__column"><slot /></div><div v-if="slots.aside" class="ui-page__column"><slot name="aside" /></div></ui-panels>
@@ -16,34 +16,35 @@
 
 <script>
 import UiAlert from '../components/UiAlert.vue';
-import UiDocumentHeader from '../components/UiDocumentHeader.vue';
-import UiFormStatus from '../components/UiFormStatus.vue';
+import UiDocumentCard from '../components/UiDocumentCard.vue';
+import UiPageTitle from '../components/UiPageTitle.vue';
 import UiPanels from '../components/UiPanels.vue';
 
 /**
- * A Crear, Editar or Ver screen: the header, a note that says what can be
- * done, whether there are changes to save, and the panels. The form goes in
+ * A Crear, Editar or Ver screen: its title, the card of the document that is
+ * open, a note that says what can be done, and the panels. The form goes in
  * the default slot and its summary in `aside`; long tables go in `bottom`.
+ * `data-<key>` slots go on to the card.
  */
 export default {
   name: 'UiFormPage',
-  components: { UiAlert, UiDocumentHeader, UiFormStatus, UiPanels },
+  components: { UiAlert, UiDocumentCard, UiPageTitle, UiPanels },
   props: {
     title: { type: String, required: true },
-    section: { type: String, default: '' },
-    icon: { type: String, default: 'receipt' },
-    action: { type: String, default: '' },
+    text: { type: String, default: '' },
+    dirty: { type: Boolean, default: false },
+    /* The ones of <ui-document-card>. */
+    label: { type: String, default: '' },
     number: { type: Number, default: null },
     lastNumber: { type: Number, default: 0 },
+    previous: { type: Number, default: undefined },
+    next: { type: Number, default: undefined },
     status: { type: Object, default: null },
     data: { type: Array, default: () => [] },
     note: { type: String, default: '' },
     noteTone: { type: String, default: 'warning' },
-    /** 'creating', 'editing', 'open', 'closed', or '' to leave the state out. */
-    mode: { type: String, default: '' },
-    dirty: { type: Boolean, default: false },
   },
   emits: ['submit', 'go'],
-  setup: (_props, { slots }) => ({ slots }),
+  setup: (_props, { slots }) => ({ slots, dataSlots: Object.keys(slots).filter((name) => name.startsWith('data-')) }),
 };
 </script>

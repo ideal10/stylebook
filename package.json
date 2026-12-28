@@ -39,11 +39,12 @@
   ],
   "scripts": {
     "dev": "npm run build:css && vite",
-    "build": "npm run build:css && npm run build:lib && npm run build:types && npm run build:site",
+    "build": "npm run build:css && npm run build:lib && npm run build:types && npm run build:example && npm run build:site",
     "build:css": "node scripts/build-css.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:lib": "node scripts/build.mjs",
     "build:types": "node scripts/build-types.mjs",
+    "build:example": "node scripts/build-example.mjs",
     "build:site": "vite build",
     "test": "vitest run",
     "test:types": "vue-tsc --noEmit -p tests/types/tsconfig.json"

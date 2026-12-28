@@ -16,7 +16,7 @@ import UiConfirmButton from './components/UiConfirmButton.vue';
 import UiDateInput from './components/UiDateInput.vue';
 import UiDateRange from './components/UiDateRange.vue';
 import UiDetails from './components/UiDetails.vue';
-import UiDocumentHeader from './components/UiDocumentHeader.vue';
+import UiDocumentCard from './components/UiDocumentCard.vue';
 import UiDrawer from './components/UiDrawer.vue';
 import UiDropdown from './components/UiDropdown.vue';
 import UiEmpty from './components/UiEmpty.vue';
@@ -56,6 +56,7 @@ import UiSkeleton from './components/UiSkeleton.vue';
 import UiSpinner from './components/UiSpinner.vue';
 import UiStat from './components/UiStat.vue';
 import UiStatus from './components/UiStatus.vue';
+import UiStepForm from './components/UiStepForm.vue';
 import UiStepTitle from './components/UiStepTitle.vue';
 import UiStepper from './components/UiStepper.vue';
 import UiSteps from './components/UiSteps.vue';
@@ -95,7 +96,7 @@ export {
   UiDateInput,
   UiDateRange,
   UiDetails,
-  UiDocumentHeader,
+  UiDocumentCard,
   UiDrawer,
   UiDropdown,
   UiEmpty,
@@ -135,6 +136,7 @@ export {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStepForm,
   UiStepTitle,
   UiStepper,
   UiSteps,
@@ -176,7 +178,7 @@ export const components = {
   UiDateInput,
   UiDateRange,
   UiDetails,
-  UiDocumentHeader,
+  UiDocumentCard,
   UiDrawer,
   UiDropdown,
   UiEmpty,
@@ -216,6 +218,7 @@ export const components = {
   UiSpinner,
   UiStat,
   UiStatus,
+  UiStepForm,
   UiStepTitle,
   UiStepper,
   UiSteps,

@@ -8,11 +8,11 @@
 <script>
 import { onMounted, reactive, ref } from 'vue';
 
-const SCOPES = ['data-ui-density', 'data-ui-mode'];
+const SCOPES = ['data-ui-density', 'data-ui-text', 'data-ui-mode'];
 
 /**
  * Shows its content at the end of <body>, over the page and outside any box
- * that would clip it, with the density and mode of where it was put.
+ * that would clip it, with the density, text size and mode of where it was put.
  */
 export default {
   name: 'UiPortal',

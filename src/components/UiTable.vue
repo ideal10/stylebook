@@ -4,7 +4,7 @@
       <caption v-if="caption" class="ui-sr-only">{{ caption }}</caption>
       <thead class="ui-table__head">
         <tr>
-          <th v-if="selectable" class="ui-table__th ui-table__cell--fit" scope="col"><ui-checkbox :model-value="isAllSelected" :indeterminate="selected.length > 0 && !isAllSelected" :aria-label="t('selectAll')" :disabled="!rows.length" @update:modelValue="selectAll" /></th>
+          <th v-if="selectable" class="ui-table__th ui-table__cell--fit" scope="col"><ui-checkbox :model-value="isAllSelected" :indeterminate="selected.length > 0 && !isAllSelected" :aria-label="t('selectAll')" :disabled="!keys.length" @update:modelValue="selectAll" /></th>
           <th v-for="column in list" :key="column.key" scope="col" class="ui-table__th" :class="column.classes" :style="column.width ? { width: column.width } : null" :title="column.title || null" :aria-sort="ariaSort(column)">
             <button v-if="column.sortable" type="button" class="ui-table__sort" @click="sortBy(column)">{{ column.label }}<ui-icon :name="sort && sort.key === column.key ? (sort.direction === 'asc' ? 'chevron-up' : 'chevron-down') : 'sort'" size="sm" /></button>
             <slot v-else :name="slotName(slots, 'head-', column.key)" :column="column">{{ column.label }}</slot>
@@ -13,10 +13,10 @@
       </thead>
       <tbody class="ui-table__body">
         <template v-for="(row, index) in sorted" :key="keyOf(row, index)">
-        <tr class="ui-table__row" :class="rowClasses(row)" :tabindex="clickable ? 0 : null" @click="onRow('row-click', row, $event)" @dblclick="onRow('row-dblclick', row, $event)" @keydown.enter="onRow('row-click', row, $event)">
-          <td v-if="selectable" class="ui-table__td ui-table__cell--fit" @click.stop><ui-checkbox :model-value="isSelected(row, index)" :aria-label="t('selectRow')" @update:modelValue="selectRow(row, index, $event)" /></td>
+        <tr class="ui-table__row" :class="rowClasses(row)" :tabindex="canUse(row) ? 0 : null" :title="openable && canUse(row) ? openText || t('openRow') : null" :aria-disabled="isOff(row) ? 'true' : null" @click="onRow('row-click', clickable, row, $event)" @dblclick="onRow('open', openable, row, $event)" @keydown.enter="onEnter(row, $event)">
+          <td v-if="selectable" class="ui-table__td ui-table__cell--fit" @click.stop @dblclick.stop><ui-checkbox :model-value="isSelected(row, index)" :aria-label="t('selectRow')" :disabled="isOff(row)" @update:modelValue="selectRow(row, index, $event)" /></td>
           <td v-for="column in list" :key="column.key" class="ui-table__td" :class="column.classes">
-            <slot :name="slotName(slots, 'cell-', column.key)" :row="row" :value="row[column.key]" :index="index">{{ write(column, row) }}<span v-if="column.secondary && row[column.secondary]" class="ui-secondary">{{ row[column.secondary] }}</span></slot>
+            <slot :name="slotName(slots, 'cell-', column.key)" :row="row" :value="row[column.key]" :index="index"><ui-button v-if="column.key === REMOVE" variant="ghost" size="sm" icon="trash" icon-only :label="removeText || t('remove')" @click="$emit('remove', row)" /><template v-else>{{ write(column, row) }}</template><span v-if="column.secondary && row[column.secondary]" class="ui-secondary">{{ row[column.secondary] }}</span></slot>
           </td>
         </tr>
         <tr v-for="(line, position) in details ? details(row) || [] : []" :key="'detail' + position" class="ui-table__row ui-table__row--detail">
@@ -45,10 +45,13 @@ import { computed } from 'vue';
 import { writeValue } from '../lib/format.js';
 import { t } from '../lib/locale.js';
 import { slotName } from '../lib/slots.js';
+import UiButton from './UiButton.vue';
 import UiCheckbox from './UiCheckbox.vue';
 import UiIcon from './UiIcon.vue';
 import UiSpinner from './UiSpinner.vue';
 
+/** The key of the column that `removable` adds. */
+const REMOVE = 'ui-remove';
 
 /**
  * columns: {key, label, format: 'money' | 'number' | 'date' | (value, row) => text,
@@ -63,7 +66,7 @@ import UiSpinner from './UiSpinner.vue';
  */
 export default {
   name: 'UiTable',
-  components: { UiCheckbox, UiIcon, UiSpinner },
+  components: { UiButton, UiCheckbox, UiIcon, UiSpinner },
   props: {
     columns: { type: Array, required: true },
     rows: { type: Array, default: () => [] },
@@ -80,7 +83,17 @@ export default {
     selectable: { type: Boolean, default: false },
     /** Keys of the selected rows. */
     selected: { type: Array, default: () => [] },
+    /** A click chooses the row. */
     clickable: { type: Boolean, default: false },
+    /** A double click opens or edits the row; Enter does too. */
+    openable: { type: Boolean, default: false },
+    /** What the double click does, for who rests the mouse on a row. */
+    openText: { type: String, default: '' },
+    /** (row) => whether it cannot be chosen, opened or selected. */
+    rowDisabled: { type: Function, default: null },
+    /** Each row ends with a button that takes it out; what it says, 'Quitar' by default. */
+    removable: { type: Boolean, default: false },
+    removeText: { type: String, default: '' },
     /** The key of the row that is open or was just seen. */
     current: { type: [String, Number], default: null },
     /** (row) => a tone ('danger', 'warning'…), or nothing. */
@@ -94,7 +107,7 @@ export default {
     bare: { type: Boolean, default: false },
     maxHeight: { type: String, default: '' },
   },
-  emits: ['row-click', 'row-dblclick', 'sort', 'select'],
+  emits: ['row-click', 'open', 'remove', 'sort', 'select'],
   setup(props, { emit, slots }) {
     const write = (column, row) => {
       const value = row[column.key];
@@ -103,7 +116,7 @@ export default {
       }
       return column.format ? writeValue({ value, format: column.format, decimals: column.decimals }) : value;
     };
-    const list = computed(() => props.columns.map((column) => {
+    const list = computed(() => [...props.columns, ...(props.removable ? [{ key: REMOVE, label: '', fit: true }] : [])].map((column) => {
       const isNumber = column.format === 'money' || column.format === 'number';
       const align = column.align || (isNumber ? 'right' : '');
       return {
@@ -120,7 +133,10 @@ export default {
       const key = typeof props.rowKey === 'function' ? props.rowKey(row) : row[props.rowKey];
       return key === undefined || key === null ? index : key;
     };
-    const keys = computed(() => props.rows.map(keyOf));
+    const isOff = (row) => Boolean(props.rowDisabled && props.rowDisabled(row));
+    const canUse = (row) => (props.clickable || props.openable) && !isOff(row);
+    /** The ones that can be selected. */
+    const keys = computed(() => props.rows.map((row, index) => (isOff(row) ? undefined : keyOf(row, index))).filter((key) => key !== undefined));
     const sorted = computed(() => {
       if (!props.clientSort || !props.sort) {
         return props.rows;
@@ -132,9 +148,17 @@ export default {
     });
     const isAllSelected = computed(() => keys.value.length > 0 && keys.value.every((key) => props.selected.includes(key)));
 
+    /** A click on a link, a button or a field of the row is theirs, not the row's. */
+    function onRow(name, isOn, row, event) {
+      const control = event.target.closest('a, button, input, select, textarea, label');
+      if (isOn && canUse(row) && !(control && event.currentTarget.contains(control))) {
+        emit(name, row);
+      }
+    }
+
     return {
-      t, slots, slotName, list, sorted, keyOf, isAllSelected,
-      focusable: computed(() => !props.clickable && !props.bare),
+      t, REMOVE, slots, slotName, list, sorted, keyOf, keys, isAllSelected, isOff, canUse, onRow,
+      focusable: computed(() => !props.clickable && !props.openable && !props.bare),
       write,
       /** A line has only some of the columns; '—' says that one does not apply. */
       writeDetail(column, line) {
@@ -151,7 +175,8 @@ export default {
         const tone = props.rowTone ? props.rowTone(row) : '';
         const key = keyOf(row, props.rows.indexOf(row));
         return [
-          props.clickable ? 'ui-table__row--clickable' : '',
+          canUse(row) ? 'ui-table__row--clickable' : '',
+          isOff(row) ? 'ui-table__row--off' : '',
           tone ? `ui-table__row--toned ui-tone-${tone}` : '',
           props.selected.includes(key) || (props.current !== null && props.current === key) ? 'ui-table__row--selected' : '',
         ];
@@ -161,13 +186,7 @@ export default {
         const isSame = props.sort && props.sort.key === column.key;
         emit('sort', { key: column.key, direction: isSame && props.sort.direction === 'asc' ? 'desc' : 'asc' });
       },
-      /** A click on a link, a button or a field of the row is theirs, not the row's. */
-      onRow(name, row, event) {
-        const control = event.target.closest('a, button, input, select, textarea, label');
-        if (props.clickable && !(control && event.currentTarget.contains(control))) {
-          emit(name, row);
-        }
-      },
+      onEnter: (row, event) => onRow(props.openable ? 'open' : 'row-click', true, row, event),
       selectRow(row, index, isOn) {
         const key = keyOf(row, index);
         emit('select', isOn ? [...props.selected, key] : props.selected.filter((item) => item !== key));

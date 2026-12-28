@@ -10,12 +10,12 @@
       </ui-form-row>
       <slot name="more" />
     </div>
-    <div v-if="foldable" class="ui-filters__edge"><button type="button" class="ui-filters__handle" :aria-label="t('toggleFilters')" :title="t('toggleFilters')" :aria-expanded="isFolded ? 'false' : 'true'" @click="$emit('update:modelValue', !modelValue)"><ui-icon name="chevron-up" size="sm" /></button></div>
+    <div class="ui-filters__edge"><button type="button" class="ui-filters__handle" :aria-label="t('toggleFilters')" :title="t('toggleFilters')" :aria-expanded="isFolded ? 'false' : 'true'" @click="toggle"><ui-icon name="chevron-up" size="sm" /></button></div>
   </form>
 </template>
 
 <script>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { t } from '../lib/locale.js';
 import UiButton from './UiButton.vue';
 import UiButtonGroup from './UiButtonGroup.vue';
@@ -24,19 +24,29 @@ import UiIcon from './UiIcon.vue';
 
 /**
  * The filters of a search or a report, with Buscar and Limpiar. Enter in any
- * field searches. With `foldable`, a tab folds them (v-model: true while
- * folded) so the table gets the height.
+ * field searches. A tab folds them so the table gets the height; v-model is
+ * true while they are folded, and without it they keep the state themselves.
  */
 export default {
   name: 'UiFilters',
   components: { UiButton, UiBtnGroup: UiButtonGroup, UiFormRow, UiIcon },
   props: {
-    modelValue: { type: Boolean, default: false },
-    foldable: { type: Boolean, default: false },
+    modelValue: { type: Boolean, default: null },
     buttons: { type: Boolean, default: true },
     loading: { type: Boolean, default: false },
   },
   emits: ['update:modelValue', 'search', 'clear'],
-  setup: (props) => ({ t, isFolded: computed(() => props.foldable && props.modelValue) }),
+  setup(props, { emit }) {
+    const own = ref(false);
+    const isFolded = computed(() => (props.modelValue === null ? own.value : props.modelValue));
+    return {
+      t,
+      isFolded,
+      toggle() {
+        own.value = !isFolded.value;
+        emit('update:modelValue', own.value);
+      },
+    };
+  },
 };
 </script>

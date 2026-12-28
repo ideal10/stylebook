@@ -62,11 +62,24 @@ describe('the densities', () => {
   });
 });
 
+describe('the sizes of the text', () => {
+  it('are four: one less, the default, one more and two more', () => {
+    const step = (...size) => values(':root', '[data-ui-text]', ...size)['text-step'];
+    expect([step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-1px', '0px', '1px', '2px']);
+    expect(values(':root')['text-up']).toBe('calc(1.5px + var(--ui-text-step))');
+  });
+  it.each([':root', '[data-ui-density="compact"]', '[data-ui-density="comfortable"]'])('make the controls of %s grow too', (density) => {
+    const found = values(density);
+    ['control-h', 'control-h-sm', 'control-h-lg'].forEach((name) => expect(found[name]).toContain('var(--ui-text-step)'));
+  });
+});
+
 describe('the scope of a density', () => {
   afterEach(unmountAll);
   it('goes with what is drawn at the end of the page', async () => {
-    mount('<div data-ui-density="comfortable"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
+    mount('<div data-ui-density="comfortable" data-ui-text="large"><ui-modal :model-value="true" title="Uno">Dos</ui-modal></div>');
     await settle();
     expect(document.querySelector('.ui-portal').getAttribute('data-ui-density')).toBe('comfortable');
+    expect(document.querySelector('.ui-portal').getAttribute('data-ui-text')).toBe('large');
   });
 });

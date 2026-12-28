@@ -26,9 +26,9 @@
 .ui-icon--lg { width: 1.75em; height: 1.75em; }
 .ui-link {
   @apply font-medium text-primary-text underline-offset-2;
-  text-decoration: none;
+  text-decoration: underline;
 }
-.ui-link:hover { text-decoration: underline; }
+.ui-link:hover { text-decoration-thickness: 2px; }
 .ui-link:focus-visible { @apply rounded-tag outline-2 outline-offset-2 outline-primary; }
 .ui-sr-only { @apply sr-only; }
 .ui-money { @apply text-right whitespace-nowrap tabular-nums; }

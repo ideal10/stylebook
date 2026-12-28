@@ -1,3 +1,0 @@
-/* The font of the style. The app loads it: it is not in the library yet. */
-/* One file has every width of Noto Sans; a range of one value keeps it at 75 %, its condensed width. */
-@font-face { font-family: "Noto Sans Condensed"; font-style: normal; font-weight: 100 900; font-stretch: 75%; font-display: swap; src: url("../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wdth-normal.woff2") format("woff2-variations"); }

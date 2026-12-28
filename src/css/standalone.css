@@ -7,5 +7,6 @@
  */
 @import "tailwindcss/theme" theme(reference);
 @import "./theme.css" theme(reference);
+@import "./font.css";
 @import "./tokens.css";
 @import "./components.css";

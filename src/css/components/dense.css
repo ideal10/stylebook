@@ -1,11 +1,9 @@
 /*
  * The shapes of the dense mode, the default. The values are in ../tokens.css.
  */
-.ui-btn__keys { @apply ml-1.5; display: none; }
 :is(:root:where(:not([data-ui-density="compact"], [data-ui-density="comfortable"])), [data-ui-density="dense"]) {
-  & .ui-btn__keys { display: inline-block; }
   & .ui-toolbar { @apply p-1; }
-  & .ui-navbar { height: 2.5rem; }
+  & .ui-navbar { height: calc(2.5rem + 2 * var(--ui-text-step)); }
   & .ui-navbar__logo, & .ui-navbar__shield, & .ui-navbar__divider { height: 1.625rem; }
   & .ui-module-nav { min-height: 2.25rem; }
   & .ui-sidebar__link { @apply py-0.5; }
@@ -14,7 +12,7 @@
   & .ui-table__th { @apply py-0.5; }
   & .ui-table__td + .ui-table__td { border-left: 1px solid var(--ui-line-soft); }
   & .ui-table__body > .ui-table__row:where(:nth-child(even):not(.ui-table__row--selected, .ui-table__row--toned, .ui-table__row--detail, :hover)) { background-color: var(--ui-sunken); }
-  & .ui-table .ui-btn--sm { @apply w-auto; height: 1.125rem; min-width: 1.5rem; vertical-align: middle; }
+  & .ui-table .ui-btn--sm { @apply w-auto; height: calc(1.125rem + 1.4 * var(--ui-text-step)); min-width: 1.5rem; vertical-align: middle; }
   & .ui-table :is(.ui-badge, .ui-status) { line-height: 1.4; vertical-align: middle; }
   & .ui-tabs__tab { @apply py-1; }
 }

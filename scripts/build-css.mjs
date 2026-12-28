@@ -1,8 +1,9 @@
 /*
  * dist/stylebook.css: every token and component class, ready for a page that
  * has no Tailwind. dist/components.css: the classes alone, for tailwind.css.
+ * dist/fonts: the font both use, with its license.
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { copyFile, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
@@ -31,13 +32,17 @@ export async function compileCss(from, { minify = false, firm = false } = {}) {
   return result.css;
 }
 
-await mkdir(root + 'dist', { recursive: true });
+await mkdir(root + 'dist/fonts', { recursive: true });
+const noto = root + 'node_modules/@fontsource-variable/noto-sans/';
+await copyFile(noto + 'files/noto-sans-latin-wdth-normal.woff2', root + 'dist/fonts/noto-sans-condensed.woff2');
+await copyFile(noto + 'LICENSE', root + 'dist/fonts/LICENSE');
 for (const [entry, file, minify] of [
   ['standalone.css', 'stylebook.css', false],
   ['standalone.css', 'stylebook.min.css', true],
   ['components-only.css', 'components.css', false],
 ]) {
-  const css = await compileCss(root + 'src/css/' + entry, { minify, firm: entry === 'standalone.css' });
+  /* The address of the font is written from src/css; these sheets are in dist. */
+  const css = (await compileCss(root + 'src/css/' + entry, { minify, firm: entry === 'standalone.css' })).replaceAll('../../dist/', './');
   await writeFile(root + 'dist/' + file, css);
   console.log(`dist/${file} ${(css.length / 1024).toFixed(1)} kB`);
 }

@@ -72,9 +72,9 @@
 .ui-btn--link {
   --btn-bg: transparent; --btn-line: transparent; --btn-fg: var(--ui-primary-text);
   --btn-bg-hover: transparent; --btn-line-hover: transparent;
-  padding-inline: 0.125rem;
+  padding-inline: 0.125rem; text-decoration: underline; text-underline-offset: 2px;
 }
-.ui-btn--link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.ui-btn--link:hover { text-decoration-thickness: 2px; }
 
 .ui-btn--sm { @apply h-control-sm gap-1 px-2 text-note; }
 .ui-btn--lg { @apply h-control-lg gap-2 px-4 text-title; }

@@ -1,0 +1,246 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mount, nextTick, press, settle, type, unmountAll } from './helpers.js';
+
+/* What was decided on 2026-12-27 for every screen: docs/DECISIONS.md. */
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const texts = (selector) => $$(selector).map((element) => element.textContent.trim());
+
+afterEach(unmountAll);
+
+describe('the title of a page', () => {
+  it('warns of unsaved changes only while there are some', async () => {
+    const { vm } = mount('<ui-page-title title="Editar Solicitud de CDP" :dirty="dirty" />', { data: { dirty: false } });
+    expect($('.ui-title').textContent.trim()).toBe('Editar Solicitud de CDP');
+    /* It is there from the start, so a screen reader hears what comes into it. */
+    expect($('[role="status"]').textContent).toBe('');
+    vm.dirty = true;
+    await nextTick();
+    expect($('[role="status"]').textContent).toBe('Cambios sin guardar');
+  });
+});
+
+describe('the card of the document', () => {
+  const template = '<ui-document-card label="Solicitud" :number="5" :last-number="9" :previous="previous" :next="next" :status="{ label: \'Anulado\', tone: \'danger\' }" :data="[{ label: \'Valor\', value: 10, format: \'money\' }]" @go="go" />';
+  it('shows its status and its data, and goes where the arrows say', () => {
+    const go = vi.fn();
+    mount(template, { data: { previous: 2, next: null }, methods: { go } });
+    expect(texts('.ui-details__value')).toEqual(['Anulado', '$\u00a010.00']);
+    const [previous, next] = $$('.ui-stepper button');
+    expect(next.disabled).toBe(true);
+    previous.click();
+    expect(go.mock.calls).toEqual([[2]]);
+  });
+  it('moves by one when no numbers are given, up to the last', async () => {
+    const go = vi.fn();
+    const { vm } = mount('<ui-document-card :number="number" :last-number="6" @go="go" />', { data: { number: 5 }, methods: { go } });
+    $$('.ui-stepper button')[1].click();
+    expect(go).toHaveBeenCalledWith(6);
+    vm.number = 6;
+    await nextTick();
+    expect($$('.ui-stepper button')[1].disabled).toBe(true);
+  });
+});
+
+describe('the number of a document', () => {
+  it('goes back when the page does not go to the one typed', async () => {
+    const heard = vi.fn();
+    mount('<ui-stepper :model-value="5" @update:model-value="heard" />', { methods: { heard } });
+    $('input').value = '7';
+    $('input').dispatchEvent(new Event('change'));
+    await settle();
+    expect(heard).toHaveBeenCalledWith(7);
+    expect($('input').value).toBe('5');
+  });
+});
+
+describe('a form page', () => {
+  it('passes the data-<key> slots on to the card of the document', () => {
+    mount('<ui-form-page title="Ver" :data="data"><template #data-cdp="{ item }"><a href="#cdp">N.º {{ item.value }}</a></template></ui-form-page>', { data: { data: [{ key: 'cdp', label: 'CDP', value: 4 }] } });
+    expect($('.ui-doc a[href="#cdp"]').textContent).toBe('N.º 4');
+  });
+});
+
+describe('a form in steps', () => {
+  const steps = [{ label: 'Datos' }, { label: 'Rubros' }];
+  it('asks the page to move, and saves from the last step', async () => {
+    const go = vi.fn();
+    const save = vi.fn();
+    const { vm } = mount('<ui-step-form :steps="steps" :current="current" :saving="saving" @go="go" @save="save">Campos<template #footer>Total</template></ui-step-form>', { data: { steps, current: 0, saving: false }, methods: { go, save } });
+    expect(texts('.ui-panel__footer button')).toEqual(['Siguiente']);
+    expect($('.ui-step-form__content .ui-panel__footer').textContent).toContain('Total');
+    $('.ui-panel__footer button').focus();
+    $('.ui-panel__footer button').click();
+    $$('.ui-steps__box')[1].click();
+    expect(go.mock.calls).toEqual([[1], [1]]);
+    vm.current = 1;
+    await nextTick();
+    await settle();
+    expect(texts('.ui-panel__footer button')).toEqual(['Anterior', 'Guardar']);
+    expect(document.activeElement).toBe($('.ui-step-form__content'));
+    expect($('[aria-current="step"]').textContent).toContain('Rubros');
+    $$('.ui-panel__footer button')[1].click();
+    expect(save).toHaveBeenCalledTimes(1);
+    vm.saving = true;
+    await nextTick();
+    $$('.ui-steps__box')[0].click();
+    expect(go).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('the filters', () => {
+  it('always fold, with or without v-model', async () => {
+    const { vm } = mount('<ui-filters><input id="own"></ui-filters><ui-filters v-model="folded" />', { data: { folded: true } });
+    const [own, held] = $$('.ui-filters');
+    own.querySelector('.ui-filters__handle').click();
+    held.querySelector('.ui-filters__handle').click();
+    await nextTick();
+    expect([own.classList.contains('ui-filters--folded'), vm.folded]).toEqual([true, false]);
+  });
+});
+
+describe('the rows of a table', () => {
+  const data = () => ({ columns: [{ key: 'name', label: 'Nombre' }], rows: [{ id: 1, name: 'A' }, { id: 2, name: 'B', off: true }], picked: [] });
+  it('open with a double click or Enter, and not with one click', () => {
+    const open = vi.fn();
+    mount('<ui-table openable :columns="columns" :rows="rows" @open="open" />', { data: data(), methods: { open } });
+    const row = $('tbody tr');
+    row.click();
+    expect(open).not.toHaveBeenCalled();
+    row.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    press(row, 'Enter');
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(row.title).toBe('Doble clic para abrir');
+  });
+  it('end with a button that takes them out, which does not open them', () => {
+    const removed = vi.fn();
+    const open = vi.fn();
+    mount('<ui-table openable removable remove-text="Quitar el rubro" :columns="columns" :rows="rows" :totals="{ name: 2 }" @remove="removed" @open="open" />', { data: data(), methods: { removed, open } });
+    const button = $('tbody tr button');
+    expect(button.getAttribute('aria-label')).toBe('Quitar el rubro');
+    button.click();
+    button.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    expect(removed.mock.calls[0][0].id).toBe(1);
+    expect(open).not.toHaveBeenCalled();
+  });
+  it('that are off cannot be chosen, opened or selected', async () => {
+    const heard = vi.fn();
+    const { vm } = mount('<ui-table clickable openable selectable :selected="picked" :row-disabled="(row) => Boolean(row.off)" :columns="columns" :rows="rows" @row-click="heard" @open="heard" @select="picked = $event" />', { data: data(), methods: { heard } });
+    const row = $$('tbody tr')[1];
+    row.click();
+    row.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    press(row, 'Enter');
+    expect(heard).not.toHaveBeenCalled();
+    expect([row.getAttribute('aria-disabled'), row.querySelector('input').disabled]).toEqual(['true', true]);
+    $('thead input').click();
+    await nextTick();
+    expect(vm.picked).toEqual([1]);
+    expect($('thead input').checked).toBe(true);
+  });
+});
+
+describe('a lookup with rows that cannot be chosen', () => {
+  it('leaves them in sight, but neither a click nor Enter picks them', async () => {
+    const items = [{ id: 1, code: '7', name: 'Agotado', left: 0 }, { id: 2, code: '7', name: 'Disponible', left: 5 }];
+    const columns = [{ key: 'code' }, { key: 'name' }];
+    const { vm } = mount('<ui-lookup v-model="row" label="Certificado" row-key="id" :columns="columns" :items="items" :row-disabled="(item) => item.left === 0" />', { data: { row: null, items, columns } });
+    $('.ui-lookup').click();
+    await settle();
+    const [used, free] = $$('.ui-modal tbody tr');
+    expect(used.getAttribute('aria-disabled')).toBe('true');
+    used.click();
+    await type($('.ui-modal input'), 'agotado');
+    press($('.ui-modal input'), 'Enter');
+    await settle();
+    expect(vm.row).toBe(null);
+    await type($('.ui-modal input'), '7');
+    press($('.ui-modal input'), 'Enter');
+    await settle();
+    expect(vm.row.id).toBe(2);
+    expect(free.getAttribute('aria-disabled')).toBe(null);
+  });
+  it('waits when several free rows have the code', async () => {
+    const items = [{ id: 1, code: '7', name: 'Uno' }, { id: 2, code: '7', name: 'Dos' }];
+    const { vm } = mount('<ui-lookup v-model="row" label="Certificado" row-key="id" :columns="columns" :items="items" />', { data: { row: null, items, columns: [{ key: 'code' }, { key: 'name' }] } });
+    $('.ui-lookup').click();
+    await settle();
+    await type($('.ui-modal input'), '7');
+    press($('.ui-modal input'), 'Enter');
+    await settle();
+    expect(vm.row).toBe(null);
+    expect($('.ui-modal')).not.toBe(null);
+  });
+});
+
+describe('a change the page refuses', () => {
+  const options = [{ value: 1, label: 'Uno' }, { value: 2, label: 'Dos' }];
+  const refuse = (tag) => mount(`<${tag} :model-value="value" :options="options" @update:model-value="heard" />`, { data: { value: 1, options }, methods: { heard: () => {} } });
+  it('goes back in a select', async () => {
+    refuse('ui-select');
+    $('select').selectedIndex = 1;
+    $('select').dispatchEvent(new Event('change'));
+    await settle();
+    expect($('select').selectedIndex).toBe(0);
+  });
+  it('goes back in a radio group', async () => {
+    refuse('ui-radio-group');
+    $$('input')[1].click();
+    await settle();
+    expect($$('input').map((input) => input.checked)).toEqual([true, false]);
+  });
+  it('goes back in a switch', async () => {
+    mount('<ui-switch :model-value="true" label="Activo" />');
+    $('input').click();
+    await settle();
+    expect($('input').checked).toBe(true);
+  });
+  it('stays when the page takes it', async () => {
+    const { vm } = mount('<ui-select v-model="value" :options="options" /><ui-radio-group v-model="other" :options="options" /><ui-switch v-model="on" />', { data: { value: 1, other: 1, on: false, options } });
+    $('select').selectedIndex = 1;
+    $('select').dispatchEvent(new Event('change'));
+    $$('input[type="radio"]')[1].click();
+    $('input[type="checkbox"]').click();
+    await settle();
+    expect([vm.value, vm.other, vm.on]).toEqual([2, 2, true]);
+    expect([$('select').selectedIndex, $$('input[type="radio"]')[1].checked, $('input[type="checkbox"]').checked]).toEqual([1, true, true]);
+  });
+});
+
+describe('Ayer and Hoy in a date', () => {
+  beforeEach(() => { vi.useFakeTimers({ now: new Date(2026, 0, 1, 23, 30), toFake: ['Date'] }); });
+  afterEach(() => { vi.useRealTimers(); });
+  it('put the day of here, also across a year, and respect the limits', async () => {
+    const { vm } = mount('<ui-date-input v-model="date" quick :min="min" />', { data: { date: '', min: '' } });
+    const [yesterday, today] = $$('.ui-input-group button').slice(1);
+    yesterday.click();
+    await nextTick();
+    expect([vm.date, $('input').value]).toEqual(['2025-12-31', '31/12/2025']);
+    vm.min = '2026-01-01';
+    await nextTick();
+    expect([yesterday.disabled, today.disabled]).toEqual([true, false]);
+    await type($('input'), '');
+    today.click();
+    expect(vm.date).toBe('2026-01-01');
+    vi.setSystemTime(new Date(2026, 0, 2, 0, 5));
+    today.click();
+    expect(vm.date).toBe('2026-01-02');
+  });
+});
+
+describe('the page sizes', () => {
+  it('go from the search to its pages, and 0 reads as all', () => {
+    mount('<ui-search-page title="Buscar" :pages="1" :per-page="0" :per-page-options="[25, 500, 0]" />');
+    expect(texts('.ui-pagination__size option')).toEqual(['25', '500', 'Todos']);
+    expect($('.ui-pagination__size select').value).toBe('0');
+  });
+});
+
+describe('the menu on the side', () => {
+  it('moves only once it is pressed', async () => {
+    mount('<ui-app-layout><template #sidebar>Menú</template>Página</ui-app-layout>');
+    expect($('.ui-app').classList.contains('ui-app--moving')).toBe(false);
+    $('.ui-app__handle').click();
+    await nextTick();
+    expect([...$('.ui-app').classList]).toEqual(['ui-app', 'ui-app--folded', 'ui-app--moving']);
+  });
+});

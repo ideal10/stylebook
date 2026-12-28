@@ -44,18 +44,11 @@ describe('the shortcuts of UiToolbar', () => {
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it('are told to who sees the button and to who hears it', () => {
+  it('are told in the tooltip and to who hears the button, not on it', () => {
     bar([{ key: 'save', shortcut: 'Ctrl+G' }]);
     const button = document.querySelector('[data-key="save"]');
     expect(button.title).toBe('Guardar (Ctrl+G)');
     expect(button.getAttribute('aria-keyshortcuts')).toBe('Control+G');
-    expect(button.querySelector('kbd').getAttribute('aria-hidden')).toBe('true');
-  });
-});
-
-describe('UiPageTitle', () => {
-  it('reads its module and its title as one line', () => {
-    const { root } = mount('<ui-page-title module="Contabilidad" icon="book" title="Crear comprobante" />');
-    expect(root.querySelector('h1').textContent.replace(/\u00a0/g, ' ')).toBe('Contabilidad - Crear comprobante');
+    expect(button.textContent).toBe('Guardar');
   });
 });

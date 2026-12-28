@@ -17,7 +17,7 @@
         <span class="ui-field__hint">{{ message || t('results', count) + (count > rows.length ? ' · ' + t('narrowSearch', rows.length, count) : '') + ' · ' + t('lookupHint') }}</span>
         <ui-button v-if="clearable && modelValue !== null" size="sm" icon="close" :label="t('remove')" @click="choose(null)" />
       </div>
-      <ui-table :columns="columns" :rows="rows" :row-key="codeKey" :loading="isLoading" :current="modelValue ? modelValue[codeKey] : null" clickable max-height="50vh" @row-click="choose" />
+      <ui-table :columns="columns" :rows="rows" :row-key="rowKey || codeKey" :loading="isLoading" :current="modelValue ? modelValue[rowKey || codeKey] : null" clickable :row-disabled="rowDisabled" :row-tone="rowTone" max-height="50vh" @row-click="choose" />
     </ui-modal>
   </div>
 </template>
@@ -39,7 +39,7 @@ import UiTable from './UiTable.vue';
  *
  * Give it `items` to search in, or `search`: a function that takes the text
  * and returns (a promise of) a list or {rows, total}. Enter picks the exact
- * code, or the only row left.
+ * code, if only one free row has it, or the only row left.
  */
 export default {
   name: 'UiLookup',
@@ -56,7 +56,12 @@ export default {
     search: { type: Function, default: null },
     codeKey: { type: String, default: 'code' },
     nameKey: { type: String, default: 'name' },
+    /** The field that tells rows apart, when the code repeats. */
+    rowKey: { type: String, default: '' },
     clearable: { type: Boolean, default: false },
+    /** (row) => whether it cannot be chosen, and its tone, as in <ui-table>. */
+    rowDisabled: { type: Function, default: null },
+    rowTone: { type: Function, default: null },
     /** Milliseconds without typing before it searches. */
     delay: { type: Number, default: 300 },
   },
@@ -129,9 +134,10 @@ export default {
         if (typed === '' || !(await run())) {
           return;
         }
-        const exact = rows.value.find((row) => String(row[props.codeKey]) === typed);
-        if (exact || rows.value.length === 1) {
-          choose(exact || rows.value[0]);
+        const exact = rows.value.filter((row) => String(row[props.codeKey]) === typed);
+        const free = (exact.length ? exact : rows.value).filter((row) => !props.rowDisabled || !props.rowDisabled(row));
+        if (free.length === 1 && (exact.length || rows.value.length === 1)) {
+          choose(free[0]);
         }
       },
     };

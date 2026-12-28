@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { confirm, formatMoney, toast, UiButton, UiCombobox, UiDateInput, UiInput, UiMoneyInput, UiTable, UiTabs } from '@ideal10/stylebook';
+import { confirm, formatMoney, toast, UiButton, UiCombobox, UiDateInput, UiInput, UiMoneyInput, UiStepper, UiTable, UiTabs, UiToolbar } from '@ideal10/stylebook';
 import type { UiColumn, UiSort } from '@ideal10/stylebook';
 
 /* A page as AMS writes them. `npm run test:types` checks it. */
@@ -30,6 +30,8 @@ async function remove(row: { id: number }) {
         </UiTable>
         <UiTabs :tabs="[{ key: 'one', label: 'Uno' }]"><template #panel-one>{{ total }}</template></UiTabs>
         <UiButton type="submit" variant="primary" icon="save">Guardar</UiButton>
+        <UiStepper :model-value="3" :previous="2" :next="null" />
+        <UiToolbar :actions="[{ key: 'save', shortcut: 'Alt+G' }]" />
         <!-- @vue-expect-error there is no such variant -->
         <UiButton variant="huge">Guardar</UiButton>
         <!-- @vue-expect-error the columns are required -->

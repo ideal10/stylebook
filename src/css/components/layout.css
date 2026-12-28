@@ -1,13 +1,15 @@
 /* ---- App shell: the page stays still and its content scrolls --------------------------- */
-.ui-app { @apply flex flex-col overflow-hidden bg-page font-ui text-body text-copy; height: 100vh; height: 100dvh; line-height: 1.45; }
+.ui-app { --ui-fold-time: 0.25s; @apply flex flex-col overflow-hidden bg-page font-ui text-body text-copy; height: 100vh; height: 100dvh; line-height: 1.45; }
 .ui-app__row { @apply relative flex min-h-0 flex-1; }
-.ui-app__sidebar { @apply relative shrink-0 border-r border-line-soft bg-surface; width: var(--ui-sidebar-w, 16rem); transition: margin-left 0.25s ease; }
+.ui-app__sidebar { @apply relative shrink-0 border-r border-line-soft bg-surface; width: var(--ui-sidebar-w, 16rem); }
 .ui-app--folded .ui-app__sidebar { margin-left: calc(-1 * var(--ui-sidebar-w, 16rem)); visibility: hidden; }
+/* Only after the first press: a page that opens with the menu folded does not move. */
+.ui-app--moving .ui-app__sidebar { transition: margin-left var(--ui-fold-time) ease, visibility var(--ui-fold-time); }
 .ui-app__edge { @apply relative; width: 0; z-index: 20; }
 .ui-app__handle { @apply absolute flex items-center justify-center border border-line bg-surface p-0 text-muted shadow-card; top: 50%; left: 0; transform: translateY(-50%); width: 1rem; height: 2.75rem; margin: 0; border-left: 0; border-radius: 0 0.375rem 0.375rem 0; cursor: pointer; }
 .ui-app__handle:hover { @apply bg-primary-soft text-primary-strong; }
 .ui-app__handle:focus-visible { outline: 2px solid var(--ui-primary); }
-.ui-app__handle .ui-icon { transition: transform 0.25s; }
+.ui-app__handle .ui-icon { transition: transform var(--ui-fold-time); }
 .ui-app--folded .ui-app__handle .ui-icon { transform: rotate(180deg); }
 .ui-app__column { @apply flex min-w-0 flex-1 flex-col; }
 .ui-app__main { @apply flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-2; }
@@ -21,11 +23,31 @@
 }
 /* Inside the content: what stays in view, and the block that scrolls. */
 .ui-page { @apply flex min-h-0 min-w-0 flex-1 flex-col gap-gap; }
+/*
+ * As wide as the most halves of 768px that fit, from 768px on; under it, the whole width. The widths are
+ * written one by one, and not with round(), because only so the change from one to the next is animated.
+ */
+.ui-steps-room { container: ui-steps / inline-size; }
+.ui-step-form { @apply flex flex-col gap-3; width: 768px; max-width: 100%; margin-inline: auto; transition: width 0.25s ease; }
+@container ui-steps (min-width: 1152px) { .ui-step-form { width: 1152px; } }
+@container ui-steps (min-width: 1536px) { .ui-step-form { width: 1536px; } }
+@container ui-steps (min-width: 1920px) { .ui-step-form { width: 1920px; } }
+@container ui-steps (min-width: 2304px) { .ui-step-form { width: 2304px; } }
+.ui-step-form__missing { @apply w-full text-note font-medium text-danger-text; }
+.ui-step-form__missing:empty { display: none; }
+.ui-step-form__content:focus { outline: none; }
+.ui-step-form__content > .ui-panel__footer { @apply bg-surface pb-2; position: sticky; bottom: 0; z-index: 2; margin-bottom: calc(-1 * var(--ui-pad)); }
+.ui-step-form__note { @apply flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1; }
+.ui-step-form__note > .ui-details { @apply flex flex-wrap gap-x-6; }
 .ui-page__bar { @apply flex shrink-0 items-center gap-2; }
 .ui-page__bar > .ui-alert { flex: 1 1 auto; }
 .ui-page__body { @apply flex flex-col gap-3; flex: 1 1 0; min-height: min(18rem, 30vh); overflow: auto; }
 .ui-page__footer { @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-2; }
 .ui-page__results { @apply flex shrink-0 flex-wrap items-center justify-between gap-2; }
+.ui-page__results > .ui-summary { flex: 0 1 auto; }
+.ui-page__results > .ui-summary > .ui-summary__item { flex-basis: auto; }
+.ui-page__results > .ui-summary .ui-summary__label { white-space: nowrap; }
+.ui-panel__footer > .ui-summary { flex: 1 1 36rem; }
 .ui-page__title { @apply text-title font-semibold text-ink; margin: 0; }
 
 /* ---- Home: module cards and panels --------------------------------------------------------- */
@@ -78,12 +100,11 @@ a.ui-list__link:hover { @apply bg-primary-tint; }
 .ui-portal-page__lead { @apply text-muted; margin: 0.75rem 0 0; max-width: 42rem; font-size: calc(1.0625rem + var(--ui-text-up)); }
 
 /* ---- Title of a page. The style changes its form (styles.css) ------------------------------------------ */
-.ui-title { @apply flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2; }
+/* The changes that are not saved: in the title, with its room kept so nothing moves when it shows. */
+.ui-form-status__text { @apply inline-flex items-center gap-2 rounded-control border border-(--ui-warning) bg-warning-soft px-3 text-title font-bold text-warning-text; min-height: var(--ui-control-h-lg); }
+.ui-title { @apply flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2; min-height: calc(var(--ui-control-h-lg) + 0.5rem); }
 .ui-title__text { @apply min-w-0; }
-.ui-title__kicker { @apply text-note font-semibold text-primary-text; margin: 0; }
-.ui-title__heading { @apply relative text-heading font-bold text-ink; margin: 0; padding-left: 0.75rem; line-height: 1.3; }
-.ui-title__heading::before { content: ""; position: absolute; top: 0.15em; bottom: 0.15em; left: 0; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--ui-primary), var(--ui-primary-solid)); }
-.ui-title__icon { display: none; }
+.ui-title__heading { @apply text-heading font-bold text-primary-strong; margin: 0; line-height: 1.3; }
 .ui-title__lead { @apply text-body text-muted; margin: 0.125rem 0 0; }
 .ui-title__actions { @apply flex flex-wrap items-center gap-2; }
 

@@ -1,7 +1,7 @@
 <template>
   <div ref="bar" class="ui-toolbar" role="toolbar" :aria-label="label || null">
     <div class="ui-toolbar__actions">
-      <ui-button v-for="action in list" :key="action.key" :variant="action.variant || 'outline'" :icon-end="action.icon" :title="titleOf(action)" :data-key="action.key" :aria-keyshortcuts="action.shortcut ? action.shortcut.replace('Ctrl', 'Control') : null" :href="action.href || ''" :target="action.target || ''" :loading="action.loading || false" :disabled="action.disabled || false" @click="$emit('action', action.key, $event)">{{ action.label }}<kbd v-if="action.shortcut" class="ui-kbd ui-btn__keys" aria-hidden="true">{{ action.shortcut }}</kbd></ui-button>
+      <ui-button v-for="action in list" :key="action.key" :variant="action.variant || 'outline'" :icon-end="action.icon" :title="titleOf(action)" :data-key="action.key" :aria-keyshortcuts="action.shortcut ? action.shortcut.replace('Ctrl', 'Control') : null" :href="action.href || ''" :target="action.target || ''" :loading="action.loading || false" :disabled="action.disabled || false" @click="$emit('action', action.key, $event)">{{ action.label }}</ui-button>
       <slot />
     </div>
     <div v-if="slots.end" class="ui-toolbar__end"><slot name="end" /></div>
@@ -26,8 +26,8 @@ const variants = { pdf: 'danger-outline', delete: 'danger-outline', void: 'dange
  * 'save', 'search', 'edit', 'void', 'delete', 'pdf', 'excel', 'back'…), which
  * brings its text and icon, or {key, label, icon, variant, href, loading,
  * disabled, shortcut}, which adds to them or makes a new one. A shortcut
- * ("Alt+G") presses its button; the dense mode shows it on the button. Emits
- * `action` with the key.
+ * ("Alt+G") presses its button and is told in its tooltip. Emits `action` with
+ * the key.
  */
 export default {
   name: 'UiToolbar',

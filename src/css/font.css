@@ -1,0 +1,14 @@
+/*
+ * The font of the style. scripts/build-css.mjs puts its file in dist/fonts. It is a file and
+ * not data inside the sheet because some pages only allow fonts of their own server
+ * (Content-Security-Policy). It has the Latin letters; others are drawn in the next font.
+ * The file has every width of Noto Sans: a range of one value keeps it at 75 %, the condensed one.
+ */
+@font-face {
+  font-family: "Noto Sans Condensed";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 75%;
+  font-display: swap;
+  src: url("../../dist/fonts/noto-sans-condensed.woff2") format("woff2");
+}

@@ -1,5 +1,5 @@
 <template>
-  <div class="ui-app" :class="isFolded || !hasSidebar ? 'ui-app--folded' : null">
+  <div class="ui-app" :class="{ 'ui-app--folded': isFolded || !hasSidebar, 'ui-app--moving': hasMoved }">
     <slot v-if="!tall" name="navbar" :toggle="toggle" />
     <div class="ui-app__row">
       <aside v-if="hasSidebar" class="ui-app__sidebar"><slot name="sidebar" /></aside>
@@ -41,6 +41,7 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit, slots }) {
     const own = ref(false);
+    const hasMoved = ref(false);
     const isFolded = computed(() => (props.modelValue === null ? own.value : props.modelValue));
     const isNarrow = () => window.innerWidth <= 900;
 
@@ -59,8 +60,10 @@ export default {
     return {
       t,
       isFolded,
+      hasMoved,
       hasSidebar: Boolean(slots.sidebar),
       toggle() {
+        hasMoved.value = true;
         own.value = !isFolded.value;
         emit('update:modelValue', own.value);
       },

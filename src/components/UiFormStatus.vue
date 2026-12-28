@@ -1,25 +1,16 @@
 <template>
-  <ui-status :tone="dirty ? 'warning' : tone" :pulse="dirty" :label="text" />
+  <div class="ui-form-status" role="status"><span v-if="dirty" class="ui-form-status__text"><ui-icon name="warning" />{{ t('unsaved') }}</span></div>
 </template>
 
 <script>
-import { computed } from 'vue';
 import { t } from '../lib/locale.js';
-import UiStatus from './UiStatus.vue';
+import UiIcon from './UiIcon.vue';
 
-/** Whether a form creates or edits, and whether it has changes that are not saved. */
+/** Says that a form has changes that are not saved, and nothing while it has none. <ui-page-title> brings it. */
 export default {
   name: 'UiFormStatus',
-  components: { UiStatus },
-  props: {
-    mode: { type: String, default: 'creating', validator: (value) => ['creating', 'editing', 'open', 'closed'].includes(value) },
-    dirty: { type: Boolean, default: false },
-  },
-  setup(props) {
-    return {
-      tone: computed(() => ({ creating: 'success', editing: 'info', open: 'success', closed: 'danger' })[props.mode]),
-      text: computed(() => (props.dirty ? `${t(props.mode)} · ${t('unsaved')}` : t(props.mode))),
-    };
-  },
+  components: { UiIcon },
+  props: { dirty: { type: Boolean, default: false } },
+  setup: () => ({ t }),
 };
 </script>

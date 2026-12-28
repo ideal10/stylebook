@@ -7,6 +7,7 @@
 
 <script>
 import { computed, onMounted, ref, watch } from 'vue';
+import { showModel } from '../lib/field.js';
 import { useForward } from '../lib/instance.js';
 
 /** v-model is a boolean, or a list that `value` is added to and taken from. */
@@ -41,8 +42,7 @@ export default {
           const rest = props.modelValue.filter((item) => item !== props.value);
           emit('update:modelValue', checked ? [...rest, props.value] : rest);
         }
-        // The parent may refuse the change: the box shows the model, not the click.
-        Promise.resolve().then(() => {
+        showModel(() => {
           if (input.value) {
             input.value.checked = isChecked.value;
             paint();

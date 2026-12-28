@@ -8,6 +8,7 @@
  * scans the library nor needs the same prefix. They go in the components
  * layer: the app's utilities win over them.
  */
+@import "./font.css";
 @import "./tokens.css" layer(base);
 @import "./theme.css";
 @import "../../dist/components.css" layer(components);

@@ -52,7 +52,7 @@ describe('the stylebook covers the library', () => {
         }
         return attributes.match(/(?:^|\s)name="([^"]*)"/)?.[1] ?? 'default';
       });
-      drawn.filter((slot) => !told.some((key) => key === slot || (/-$|^<$/.test(slot) && key.startsWith(slot)))).filter((slot) => !(name === 'UiSearchPage' && slot === '<')).forEach((slot) => missing.push(`${name} #${slot}`));
+      drawn.filter((slot) => !told.some((key) => key === slot || (/-$|^<$/.test(slot) && key.startsWith(slot)))).filter((slot) => !(['UiFormPage', 'UiSearchPage'].includes(name) && slot === '<')).forEach((slot) => missing.push(`${name} #${slot}`));
       told.filter((key) => !key.includes('<') && !drawn.includes(key)).forEach((key) => missing.push(`${name} #${key} is not in the component`));
     });
     expect(missing).toEqual([]);

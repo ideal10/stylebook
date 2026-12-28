@@ -56,3 +56,9 @@ export const optionProps = {
   valueKey: { type: String, default: 'value' },
   labelKey: { type: String, default: 'label' },
 };
+
+/**
+ * Draws a native control again once the page has answered to its change: the
+ * page may have refused it, and then the control has to show the model.
+ */
+export const showModel = (paint) => Promise.resolve().then(paint);

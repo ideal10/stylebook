@@ -75,11 +75,9 @@
   --ui-head-case: none;
   --ui-head-tracking: 0;
 
-  /* The page has to load Noto Sans Condensed; site/font.css shows how. */
+  /* Noto Sans Condensed comes with the library: font.css. */
   --ui-font: "Noto Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  /* Every text is this much larger than its density says. The few that do not follow --ui-text-* add it too. */
-  --ui-text-up: 1.5px;
 
   --ui-radius-sm: 0.25rem;
   --ui-radius: 0.4375rem;
@@ -100,15 +98,29 @@
 }
 
 /*
+ * The size of the text, for the app to offer in the settings of each user: one pixel less,
+ * the default, one more and two more. It goes on <html>, or on a block that has its own
+ * data-ui-density. Every text is --ui-text-up larger than its density says (the few that do
+ * not follow --ui-text-* add it too), and the controls grow by the height of the line.
+ */
+:root,
+[data-ui-text] { --ui-text-step: 0px; }
+[data-ui-text="small"] { --ui-text-step: -1px; }
+[data-ui-text="large"] { --ui-text-step: 1px; }
+[data-ui-text="larger"] { --ui-text-step: 2px; }
+:root,
+[data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
+
+/*
  * Density. Dense is the default: who works here all day knows the screen and uses the
  * keyboard. `compact` leaves a little more room. data-ui-density="comfortable" is for
  * public pages and touch screens. Each goes on <html> or on any block.
  */
 :root,
 [data-ui-density="dense"] {
-  --ui-control-h: 1.625rem;
-  --ui-control-h-sm: 1.5rem;
-  --ui-control-h-lg: 1.875rem;
+  --ui-control-h: calc(1.625rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-sm: calc(1.5rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-lg: calc(1.875rem + 1.4 * var(--ui-text-step));
   --ui-control-px: 0.4375rem;
   --ui-text-xs: calc(0.6875rem + var(--ui-text-up));
   --ui-text-sm: calc(0.75rem + var(--ui-text-up));
@@ -121,9 +133,9 @@
   --ui-cell-x: 0.4375rem;
 }
 [data-ui-density="compact"] {
-  --ui-control-h: 1.9375rem;
-  --ui-control-h-sm: 1.5625rem;
-  --ui-control-h-lg: 2.3125rem;
+  --ui-control-h: calc(1.9375rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-sm: calc(1.5625rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-lg: calc(2.3125rem + 1.4 * var(--ui-text-step));
   --ui-control-px: 0.625rem;
   --ui-text-xs: calc(0.71875rem + var(--ui-text-up));
   --ui-text-sm: calc(0.78125rem + var(--ui-text-up));
@@ -138,9 +150,9 @@
 /* The bars and the menu always have this room, whatever the density of the page. */
 [data-ui-density="comfortable"],
 :root :is(.ui-navbar, .ui-module-nav, .ui-sidebar) {
-  --ui-control-h: 2.5rem;
-  --ui-control-h-sm: 2rem;
-  --ui-control-h-lg: 3rem;
+  --ui-control-h: calc(2.5rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-sm: calc(2rem + 1.4 * var(--ui-text-step));
+  --ui-control-h-lg: calc(3rem + 1.4 * var(--ui-text-step));
   --ui-control-px: 0.875rem;
   --ui-text-xs: calc(0.75rem + var(--ui-text-up));
   --ui-text-sm: calc(0.8125rem + var(--ui-text-up));

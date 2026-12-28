@@ -60,18 +60,12 @@
 .ui-details__term { @apply text-caption font-semibold tracking-wide text-subtle uppercase; margin: 0; }
 .ui-details__value { @apply text-body text-ink; margin: 0; overflow-wrap: anywhere; }
 
-/* ---- Document header: which form, which document, its status -------------------------- */
-.ui-doc { @apply shrink-0 overflow-hidden rounded-panel border border-line bg-surface; border-top: 5px solid var(--tone-accent, var(--ui-primary)); }
-.ui-doc__top { @apply flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2; }
-.ui-doc__icon { @apply shrink-0 text-primary-solid; font-size: 1.6rem; }
-.ui-doc__section { @apply block text-note font-semibold text-muted; }
-.ui-doc__title { @apply text-heading font-bold text-ink; margin: 0; line-height: 1.2; }
-.ui-doc__end { @apply ml-auto flex flex-wrap items-center gap-2; }
-.ui-doc__action { @apply rounded-full bg-primary-soft px-3.5 py-1 text-body font-semibold text-primary-strong; }
-.ui-doc__data { @apply grid border-t border-line-soft bg-sunken; margin: 0; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-.ui-doc__datum { @apply px-4 py-1.5; border-left: 1px solid var(--ui-line-soft); margin-left: -1px; }
-.ui-doc__datum .ui-details__value { @apply font-bold; font-size: calc(0.9375rem + var(--ui-text-up)); }
-.ui-doc__status { color: var(--tone-fg); }
+/* ---- Document card: which document, its status and its data ---------------------------- */
+.ui-doc { @apply flex shrink-0 flex-wrap items-start gap-x-6 gap-y-2 rounded-panel border border-line bg-surface px-pad py-2 shadow-card; border-top: 3px solid var(--tone-accent, var(--ui-primary-solid)); }
+.ui-doc__number { @apply flex flex-col gap-0.5; }
+.ui-doc__data { flex: 1 1 18rem; }
+.ui-doc__data .ui-details__value { @apply font-semibold; }
+.ui-details__value--toned { @apply font-bold; color: var(--tone-fg); }
 
 /* ---- Figures ----------------------------------------------------------------------------- */
 .ui-stats { @apply grid gap-3; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
@@ -107,6 +101,7 @@
 .ui-table--striped .ui-table__body > .ui-table__row:where(:nth-child(even)) { background-color: var(--ui-sunken); }
 .ui-table__body > .ui-table__row:last-child > .ui-table__td { border-bottom-color: transparent; }
 .ui-table .ui-table__row--clickable { cursor: pointer; }
+.ui-table .ui-table__row--off > .ui-table__td { @apply text-subtle; opacity: 0.6; }
 .ui-table .ui-table__body > .ui-table__row--clickable:hover { background-color: var(--ui-primary-tint); }
 .ui-table__row--clickable:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
 .ui-table .ui-table__body > .ui-table__row--selected { background-color: var(--ui-primary-soft); }
@@ -172,16 +167,20 @@
 
 /* ---- Steps of a process ------------------------------------------------------------------------------ */
 .ui-steps { @apply flex flex-wrap gap-2; margin: 0; padding: 0; list-style: none; counter-reset: ui-steps; }
-.ui-steps__item { @apply flex min-w-0 flex-1 items-start gap-2 rounded-panel border border-line bg-surface px-3 py-2; flex-basis: 11rem; margin: 0; }
+.ui-steps__item { @apply flex min-w-0 flex-1; flex-basis: 9rem; margin: 0; }
+.ui-steps__box { @apply flex min-w-0 flex-1 items-start gap-2 rounded-panel border border-line bg-surface px-3 py-2 text-left; margin: 0; font: inherit; }
+button.ui-steps__box { cursor: pointer; }
+button.ui-steps__box:hover { @apply bg-neutral-soft; }
+button.ui-steps__box:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
 .ui-steps__mark { @apply inline-flex shrink-0 items-center justify-center rounded-full border border-control-line bg-surface text-note font-semibold text-muted; width: 1.5rem; height: 1.5rem; }
 .ui-steps__text { @apply min-w-0; font-size: var(--ui-text-base); }
 .ui-steps__title { @apply block font-semibold text-muted; font-size: inherit; }
 .ui-steps__note { @apply block text-note text-subtle; }
-.ui-steps__item--current { @apply border-primary-solid bg-primary-tint; }
+.ui-steps__item--current .ui-steps__box { @apply border-primary-solid bg-primary-tint; }
 .ui-steps__item--current .ui-steps__mark { @apply border-primary-solid bg-primary-solid text-(--ui-on-primary); }
 .ui-steps__item--current .ui-steps__title { @apply text-primary-text; }
 .ui-steps__item--done .ui-steps__mark { @apply border-primary-solid text-primary-solid; }
-.ui-steps__item--error { @apply border-danger; }
+.ui-steps__item--error .ui-steps__box { @apply border-danger; }
 .ui-steps__item--error .ui-steps__mark { @apply border-danger bg-danger text-white; }
 
 /* ---- Lines under a row, a dot in a badge, a value that stands out ------------------------------------- */

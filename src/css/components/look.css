@@ -20,14 +20,10 @@
 :root .ui-panel__title > .ui-icon { @apply text-primary-solid; }
 :root .ui-details__term { @apply text-note font-medium normal-case; letter-spacing: 0; }
 :root .ui-app__main > .ui-toolbar { @apply rounded-none border-b border-line; box-shadow: none; }
-:root .ui-doc { border-top-width: 3px; }
 :root .ui-panel__title { @apply text-primary-strong; }
 
-/* The title: a green band with a bar, without the module, which the bar above already says. */
+/* The title: a green band with a bar. Where the page is in the menu is already in the bar above. */
 :root .ui-title { @apply rounded-panel bg-primary-soft py-1 pr-3 pl-4; box-shadow: inset 5px 0 0 var(--ui-primary-solid); }
-:root .ui-title__heading { @apply text-primary-strong; padding-left: 0; }
-:root .ui-title__heading::before { content: none; }
-:root .ui-title__module { display: none; }
 /* Only its two greens: a hover that is not the active one is gray, and nothing fades from one green to another. */
 :root :is(.ui-sidebar__link:not(.ui-sidebar__link--active), .ui-module-nav__link:not(.ui-module-nav__link--active)):hover { @apply bg-neutral-soft; }
 :root .ui-btn--primary { --btn-fg-hover: #0f172a; --btn-line-hover: var(--ui-primary); }
@@ -51,7 +47,6 @@
 :root .ui-app :is(.ui-app__content, .ui-page, .ui-page__body) { @apply gap-3; }
 /* The pages have a card of their own, away from the edges of the window. */
 :root .ui-pagination { @apply rounded-panel bg-surface px-4 py-2; }
-:root .ui-app .ui-pagination { @apply mx-2 mb-2; }
 /* What is written straight on the page: a darker gray, and the tabs and the legend on a card. */
 :root .ui-page__results > .ui-legend { @apply rounded-panel bg-surface px-3 py-1; }
 :root :is(.ui-app__main, .ui-portal-page) .ui-tabs__list:not(.ui-panel *) { @apply rounded-panel bg-surface px-2; }
@@ -63,7 +58,7 @@
   :root .ui-app .ui-pagination { @apply mx-0 mb-1; }
 }
 /* The action buttons, and the search beside them: 4px taller than the dense controls. */
-:root .ui-toolbar { --ui-control-h: 1.875rem; }
+:root .ui-toolbar { --ui-control-h: calc(1.875rem + 1.4 * var(--ui-text-step)); }
 /* The button that folds the menu: the same as in the top bar of Financiero, white icon included. */
 :root .ui-navbar .ui-navbar__toggle { width: auto; height: auto; padding: 0.18rem 0.2rem; border-radius: 5px; --btn-fg: #fff; --btn-fg-hover: #45556c; --btn-bg-hover: #d0fae5; }
 :root .ui-navbar .ui-navbar__toggle > .ui-icon { width: 1.2rem; height: 1.4rem; margin-inline: 0.3rem; }
