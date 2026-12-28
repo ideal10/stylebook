@@ -4571,7 +4571,7 @@ const _sfc_main$F = {
         isOpen.value = term.value.trim() !== "" || props.favorites.length > 0;
       },
       onFocusout(event) {
-        if (!root.value.contains(event.relatedTarget)) {
+        if (!root.value?.contains(event.relatedTarget)) {
           isOpen.value = false;
         }
       },

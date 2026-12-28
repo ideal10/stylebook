@@ -197,7 +197,7 @@ export declare const UiCalendar: UiComponent<{
 }>;
 export declare const UiCheckbox: UiComponent<{
   /** Yes or no; or a list that takes the `value` of each checked box. */
-  modelValue?: boolean | readonly any[];
+  modelValue?: boolean | readonly any[] | null;
   /** What it adds to the list when it is checked. */
   value?: string | number | boolean | Record<string, any> | null;
   /** The text that names it. */
@@ -340,11 +340,11 @@ export declare const UiDateInput: UiComponent<{
   /** The size. */
   size?: 'sm' | 'md' | 'lg';
   /** The date as `YYYY-MM-DD`, or empty. */
-  modelValue?: string;
+  modelValue?: string | null;
   /** The earliest date allowed, `YYYY-MM-DD`. */
-  min?: string;
+  min?: string | null;
   /** The latest date allowed, `YYYY-MM-DD`. */
-  max?: string;
+  max?: string | null;
   /** It can be read and copied, not changed. */
   readonly?: boolean;
   /** Adds the buttons Yesterday and Today. */
@@ -370,7 +370,7 @@ export declare const UiDateRange: UiComponent<{
   /** The size. */
   size?: 'sm' | 'md' | 'lg';
   /** `{from, to}`, each as `YYYY-MM-DD`. */
-  modelValue?: { from: string; to: string };
+  modelValue?: { from: string | null; to: string | null };
   /** The value changed. `v-model` uses it. */
   'onUpdate:modelValue'?: (value: any) => any;
 }, {
@@ -589,7 +589,7 @@ export declare const UiInput: UiComponent<{
   /** The size. */
   size?: 'sm' | 'md' | 'lg';
   /** The value, with `v-model`. */
-  modelValue?: string | number;
+  modelValue?: string | number | null;
   /** The browser’s `type`. `password` brings the button to see it. */
   type?: string;
   /** The name of an icon. */
@@ -1069,7 +1069,7 @@ export declare const UiSelect: UiComponent<{
   /** The key of the text in each option. */
   labelKey?: string;
   /** The value, with `v-model`. */
-  modelValue?: string | number | boolean;
+  modelValue?: string | number | boolean | null;
   /** An example while it is empty. It does not replace the label. */
   placeholder?: string;
   /** The value changed. `v-model` uses it. */
@@ -1235,7 +1235,7 @@ export declare const UiSummary: UiComponent<{
 }>;
 export declare const UiSwitch: UiComponent<{
   /** The value, with `v-model`. */
-  modelValue?: boolean;
+  modelValue?: boolean | null;
   /** The text that names it. */
   label?: string;
   /** It cannot be used. */
@@ -1352,7 +1352,7 @@ export declare const UiTextarea: UiComponent<{
   /** The size. */
   size?: 'sm' | 'md' | 'lg';
   /** The value, with `v-model`. */
-  modelValue?: string;
+  modelValue?: string | null;
   /** How many lines are in sight. */
   rows?: string | number;
   /** How many letters fit. It warns when over, without cutting. */
