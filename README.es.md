@@ -2,7 +2,7 @@
 
 Los estilos y las piezas de pantalla de Ideal 10: un solo juego de componentes para Financiero, AMS y los portales.
 
-- **74 componentes y plantillas de página** para Vue 3: botones, formularios, tablas, ventanas, barras, menús y páginas completas.
+- **75 componentes y plantillas de página** para Vue 3: botones, formularios, tablas, ventanas, barras, menús y páginas completas.
 - **Dos maneras de usarlos, una sola compilación:** archivos `.vue` con `<script setup>` (AMS) y páginas con Vue desde un script, Options API y la plantilla en la página (Financiero).
 - **Un tema de Tailwind CSS 4** con los mismos colores y medidas.
 - **Un solo estilo** para AMS, Financiero y los portales, en pantallas completas de las aplicaciones.
@@ -22,7 +22,7 @@ Para trabajar en él y ver los cambios al guardar: `npm install` y luego `npm ru
 Viene por defecto: no hay que poner ningún atributo. Tiene dos verdes y ningún otro: `#00bc7d`, el primario, y `#d0fae5`, el secundario. El texto es blanco sobre el primero, por decisión aunque el contraste es bajo (2.5:1; el mínimo es 4.5:1), y oscuro sobre el segundo.
 
 - **Letra.** Noto Sans Condensed, en `dist/fonts` (licencia OFL). Las dos hojas de estilos la cargan: la aplicación no hace nada.
-- **Densidad.** `dense` por defecto: filas de unos 22 px, alternas, y los atajos de teclado escritos en los botones de `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`). `data-ui-density="compact"` da un poco más de espacio, y `"comfortable"` es para ciudadanos y pantallas táctiles. Va en `<html>` o en cualquier bloque: cada usuario puede tener la suya.
+- **Densidad.** `dense` por defecto: filas de unos 22 px y alternas. Los atajos de teclado de `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) salen solo en la ayuda emergente del botón. `data-ui-density="compact"` da un poco más de espacio, y `"comfortable"` es para ciudadanos y pantallas táctiles. Va en `<html>` o en cualquier bloque: cada usuario puede tener la suya.
 - **Tamaño de la letra.** `data-ui-text` en `<html>`, uno por usuario: `small`, `normal` (por defecto), `large` o `larger`. Los campos y las filas crecen con ella.
 - **Oscuro.** La clase `dark`, o `data-ui-mode="dark"`, en `<html>` o en cualquier bloque.
 

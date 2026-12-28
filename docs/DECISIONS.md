@@ -45,6 +45,9 @@ Fields, buttons and rows grow with the text. In the pilot of Financiero the choi
 - **The filters can always be folded.**
 - **A row opens with a double click** or with Enter. There are no pencil buttons. The row says so in its tooltip, and a row that needs attention has a notice above the table that says it too.
 - The button that takes a row out is the one of `UiTable` (`removable`), the same everywhere. **It asks first only when the row has a value to lose**; an empty one goes at once.
+- **A status colors its whole cell,** with its name centered (`UiStatus`). There are no pills with a dot.
+- **A status that can be changed in its place,** such as Activo and Inactivo, is a colored cell too (`UiStatusToggle`). A border and two arrows tell it from one that is only read. A switch is for what is not a status. **It asks before turning off only what others feel in their work,** such as a concept of a statute (`ask-off`).
+- **How critical something is colors its cell too.** The other labels in tables stay small, so the colored cells stand out.
 - **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
 
 ## Links and keys
@@ -72,7 +75,7 @@ Taken from the review of the first screens, so one color always means one thing:
 
 ## AMS
 
-The site has one reworked screen for each type AMS has (**Pantallas > AMS: propuestas**). They are **proposals, not decided yet**.
+The site has the office screens of AMS reworked (**Propuestas para AMS**): one page with a screen of each type, and eight pages with the rest, by module. They are **proposals, not decided yet**.
 
 ## The repository
 

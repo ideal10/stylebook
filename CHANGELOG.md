@@ -17,9 +17,12 @@
 - **Changed:** in `UiSteps` the card of each step is now `.ui-steps__box`, inside `.ui-steps__item`: HTML written by hand needs it.
 - New: steps that can be clicked (`UiSteps`), Ayer and Hoy in `UiDateInput` (`quick`), `previous` and `next` in `UiStepper`, `removable` in `UiTable`, `rowDisabled` in `UiTable` and `UiLookup`, `rowKey` and `rowTone` in `UiLookup`, tones in `UiDetails`.
 - **Changed:** links are underlined. The cards of `UiStepForm` also take halves of 768px, and `--ui-step-unit` is gone.
+- **Changed:** `UiStatus` has no dot nor round ends: it is centered text on its color, and in a table it colors the whole cell. `UiRecordCard` shows its status like this too.
+- **New:** `UiStatusToggle`, a status of two values that a click changes, such as Activo and Inactivo. With `askOff` it asks before turning off.
+- **Fixed:** a `UiModuleNav` inside the page, over the buttons, floated apart from the edges.
 - Opening or folding the menu of `UiAppLayout` slides the page to its new size.
 - New: `perPageOptions` in `UiSearchPage`; the size 0 is all the rows, here and in `UiPagination`.
-- The site has ten proposals for the screens of AMS, and `npm run build:example` makes the page of `examples/` again.
+- The site has 130 proposals for the screens of AMS, each settings page included, and `npm run build:example` makes the page of `examples/` again.
 - **Fixed:** a list, a radio, a switch or a checkbox goes back to its value when the page does not take the change.
 - Amounts: `configure({ thousands })` sets the comma or the dot, also while typing. `numberLocale` is deprecated.
 - **Changed:** amounts carry a space after the sign, `$ 1,234.50`.

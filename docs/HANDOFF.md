@@ -8,7 +8,7 @@ What was decided, and why, is in [DECISIONS.md](DECISIONS.md).
 
 There is one style, and it is the default: an app sets nothing to get it. The other candidates, the three looks of before (`data-ui-theme`), the baselines and the pages that compared them are gone from the code. What they were, and where to find them, is in [History](#history).
 
-Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the local branch `feature/stylebook-rewrite` of that repository, and run with made-up data. No version has been released with this.
+Three screens of Financiero (Presupuesto > Solicitud de CDP) are rewritten on it, in the branch `feature/stylebook-pilot` of that repository (its last commit is not pushed yet), and run with made-up data. No version has been released with this.
 
 ## The style
 
@@ -24,7 +24,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 ## See it
 
-`npm install`, `npm run build` and open `dist/site/index.html`. **Pantallas** has 13 whole screens of the apps and 10 proposals for AMS.
+`npm install`, `npm run build` and open `dist/site/index.html`. **Pantallas** has 13 whole screens of the apps, and **Propuestas para AMS** has 130 examples: the office screens, each settings page included, and one of the portal.
 
 `examples/obligaciones-crear.html` is a whole page of Financiero (Tesorería > Pago > Obligaciones > Crear) in one file, with its four steps and made-up data. It needs no server. Its parts are in `examples/src/`, and `npm run build:example`, which is part of `npm run build`, joins them with the library again.
 
@@ -37,7 +37,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 | Shapes of the dense density | `src/css/components/dense.css` |
 | Keyboard shortcuts of the toolbar | `src/lib/shortcut.js`, `src/components/UiToolbar.vue` |
 | The 13 screens of the apps | `site/content/screens.js` |
-| The proposals for AMS | `site/content/screens-ams-proposals.js` |
+| The proposals for AMS | `site/content/screens-ams-*.js`; what they share (menu, search, catalog, record) is in `site/content/ams-frame.js` |
 | What those screens share | `site/content/screens-shared.js` |
 | Font | `src/css/font.css`; `scripts/build-css.mjs` copies its file to `dist/fonts` |
 
