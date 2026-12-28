@@ -80,6 +80,7 @@ import UiMessagePage from './templates/UiMessagePage.vue';
 import UiPortalPage from './templates/UiPortalPage.vue';
 import UiSearchPage from './templates/UiSearchPage.vue';
 import { configure } from './lib/locale.js';
+import { watchScrollbars } from './lib/scrollbar.js';
 import { separateIds } from './lib/instance.js';
 import { formatDate, formatMoney, formatNumber } from './lib/format.js';
 import { alert, confirm, toast } from './lib/services.js';
@@ -260,6 +261,7 @@ export const components = {
 export const Stylebook = {
   install(app, options = {}) {
     configure(options);
+    watchScrollbars();
     separateIds(app);
     Object.entries(components).forEach(([name, component]) => app.component(name, component));
     app.config.globalProperties.$ui = { toast, confirm, alert, formatMoney, formatNumber, formatDate };

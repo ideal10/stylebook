@@ -100,12 +100,16 @@
 
 /* ---- Table --------------------------------------------------------------------------------- */
 .ui-table-wrap { @apply relative min-w-0 overflow-auto rounded-control border border-line bg-surface; -webkit-overflow-scrolling: touch; }
-/* The bar goes beside the table and not over it, also where the browser draws it on top of the content. */
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar { width: 0.75rem; height: 0.75rem; }
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar-thumb { min-height: 2.5rem; border: 3px solid transparent; border-radius: 999px; background: var(--ui-control-line) content-box; }
-:is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar-thumb:hover { background-color: var(--ui-muted); }
-@supports not selector(::-webkit-scrollbar) {
-  :is(.ui-table-wrap--scroll, .ui-table-wrap--fill) { padding-right: 0.875rem; }
+/* With a mouse, the bar is hidden until it reaches the edge; then its strip opens beside the table, never over it (lib/scrollbar.js). */
+@media (hover: hover) and (pointer: fine) {
+  :is(.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar { width: 0; height: 0; }
+  .ui-table-wrap[data-ui-bar]::-webkit-scrollbar { width: 0.75rem; height: 0.75rem; }
+  .ui-table-wrap::-webkit-scrollbar-thumb { min-height: 2.5rem; border: 3px solid transparent; border-radius: 999px; background: var(--ui-control-line) content-box; }
+  .ui-table-wrap::-webkit-scrollbar-thumb:hover { background-color: var(--ui-muted); }
+  @supports not selector(::-webkit-scrollbar) {
+    :is(.ui-table-wrap--scroll, .ui-table-wrap--fill) { scrollbar-width: none; }
+    .ui-table-wrap[data-ui-bar] { padding-right: 0.875rem; scrollbar-width: auto; scrollbar-color: var(--ui-control-line) transparent; }
+  }
 }
 .ui-table-wrap--bare { @apply rounded-none border-0; }
 .ui-table-wrap--fill { flex: 1 1 0; min-height: min(18rem, 30vh); }
