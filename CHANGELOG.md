@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (2026-12-29)
+
+- **Changed:** the page is white. `--ui-page` was `#eeeeee`; the borders of the cards tell them apart, and the tabs, the legend and the pages no longer have a white bar.
+- **Changed:** the title of a page looks like the one of Financiero: a white card with a thick green line on top and an icon. It was a green band.
+- **Changed:** in `UiFormPage`, the title and the data of the document are one card, whose line has the color of the status. To have it with `UiPageTitle` and `UiDocumentCard` on their own, put both in a `<div class="ui-heading">`.
+- New: `icon` in `UiPageTitle`, `UiFormPage` and `UiSearchPage`; `receipt` by default, and `''` for none.
+- New: `data-ui-font="inter"` on `<html>`, for Inter at 14 px in `#243247`. Its file is `dist/fonts/inter.woff2`, read only when it is used.
+- New: `data-ui-colors="proposed"` on `<html>`, a second scheme on trial: `#047857` on a page in `#f3f4f6`.
+- New: the variable `--ui-on-warning`, the text over the solid amber.
+
 ## 0.3.2 (2026-12-28)
 
 - **Fixed:** `UiMenuSearch` no longer fails when it is taken away with its input focused, as in a dialog closed with Escape.
