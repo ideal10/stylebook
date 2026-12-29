@@ -878,6 +878,8 @@ export declare const UiPageTitle: UiComponent<{
   text?: string;
   /** There are unsaved changes. */
   dirty?: boolean;
+  /** The name of an icon. */
+  icon?: string;
 }, {
   /** Buttons. */
   actions?: (props: any) => any;
@@ -1477,6 +1479,8 @@ export declare const UiFormPage: UiComponent<{
   title: string;
   /** The text. */
   text?: string;
+  /** The name of an icon. */
+  icon?: string;
   /** There are unsaved changes. */
   dirty?: boolean;
   /** Which document it is: Request, Certificate. */
@@ -1567,6 +1571,8 @@ export declare const UiPortalPage: UiComponent<{
 export declare const UiSearchPage: UiComponent<{
   /** The title. */
   title?: string;
+  /** The name of an icon. */
+  icon?: string;
   /** It waits for an answer and shows as busy. */
   loading?: boolean;
   /** The statuses and how many there are: `{value, label, count}`. */

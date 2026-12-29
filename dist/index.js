@@ -5681,8 +5681,14 @@ function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
 const UiOptionCards = /* @__PURE__ */ _export_sfc(_sfc_main$A, [["render", _sfc_render$A]]);
 const _sfc_main$z = {
   name: "UiPageTitle",
-  components: { UiFormStatus },
-  props: { title: { type: String, required: true }, text: { type: String, default: "" }, dirty: { type: Boolean, default: false } }
+  components: { UiFormStatus, UiIcon },
+  props: {
+    title: { type: String, required: true },
+    text: { type: String, default: "" },
+    dirty: { type: Boolean, default: false },
+    /** The one of the documents of Financiero, unless another says better what the screen is; '' for none. */
+    icon: { type: String, default: "receipt" }
+  }
 };
 const _hoisted_1$u = { class: "ui-title" };
 const _hoisted_2$s = { class: "ui-title__text" };
@@ -5693,8 +5699,14 @@ const _hoisted_4$j = {
 };
 const _hoisted_5$e = { class: "ui-title__actions" };
 function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_ui_icon = resolveComponent("ui-icon");
   const _component_ui_form_status = resolveComponent("ui-form-status");
   return openBlock(), createElementBlock("header", _hoisted_1$u, [
+    $props.icon ? (openBlock(), createBlock(_component_ui_icon, {
+      key: 0,
+      class: "ui-title__icon",
+      name: $props.icon
+    }, null, 8, ["name"])) : createCommentVNode("v-if", true),
     createElementVNode("div", _hoisted_2$s, [
       createElementVNode(
         "h1",
@@ -8259,6 +8271,8 @@ const _sfc_main$4 = {
   props: {
     title: { type: String, required: true },
     text: { type: String, default: "" },
+    /** The one of <ui-page-title>. */
+    icon: { type: String, default: "receipt" },
     dirty: { type: Boolean, default: false },
     /* The ones of <ui-document-card>. */
     label: { type: String, default: "" },
@@ -8281,7 +8295,7 @@ const _hoisted_3$4 = {
   class: "ui-page__column"
 };
 const _hoisted_4$3 = {
-  key: 2,
+  key: 1,
   class: "ui-page__footer"
 };
 function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
@@ -8297,47 +8311,58 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
       onSubmit: _cache[1] || (_cache[1] = withModifiers(($event) => _ctx.$emit("submit"), ["prevent"]))
     },
     [
-      createVNode(_component_ui_page_title, {
-        title: $props.title,
-        text: $props.text,
-        dirty: $props.dirty
-      }, createSlots({
-        _: 2
-        /* DYNAMIC */
-      }, [
-        _ctx.slots.actions ? {
-          name: "actions",
-          fn: withCtx(() => [
-            renderSlot(_ctx.$slots, "actions")
-          ]),
-          key: "0"
-        } : void 0
-      ]), 1032, ["title", "text", "dirty"]),
-      $props.number !== null || $props.status || $props.data.length ? (openBlock(), createBlock(_component_ui_document_card, {
-        key: 0,
-        label: $props.label,
-        number: $props.number,
-        "last-number": $props.lastNumber,
-        previous: $props.previous,
-        next: $props.next,
-        status: $props.status,
-        data: $props.data,
-        onGo: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("go", $event))
-      }, createSlots({
-        _: 2
-        /* DYNAMIC */
-      }, [
-        renderList(_ctx.dataSlots, (name) => {
-          return {
-            name: name.slice(5),
-            fn: withCtx((cell) => [
-              renderSlot(_ctx.$slots, name, normalizeProps(guardReactiveProps(cell)))
-            ])
-          };
-        })
-      ]), 1032, ["label", "number", "last-number", "previous", "next", "status", "data"])) : createCommentVNode("v-if", true),
+      createElementVNode(
+        "div",
+        {
+          class: normalizeClass(["ui-heading", $props.status ? "ui-tone-" + ($props.status.tone || "neutral") : null])
+        },
+        [
+          createVNode(_component_ui_page_title, {
+            title: $props.title,
+            text: $props.text,
+            icon: $props.icon,
+            dirty: $props.dirty
+          }, createSlots({
+            _: 2
+            /* DYNAMIC */
+          }, [
+            _ctx.slots.actions ? {
+              name: "actions",
+              fn: withCtx(() => [
+                renderSlot(_ctx.$slots, "actions")
+              ]),
+              key: "0"
+            } : void 0
+          ]), 1032, ["title", "text", "icon", "dirty"]),
+          $props.number !== null || $props.status || $props.data.length ? (openBlock(), createBlock(_component_ui_document_card, {
+            key: 0,
+            label: $props.label,
+            number: $props.number,
+            "last-number": $props.lastNumber,
+            previous: $props.previous,
+            next: $props.next,
+            status: $props.status,
+            data: $props.data,
+            onGo: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("go", $event))
+          }, createSlots({
+            _: 2
+            /* DYNAMIC */
+          }, [
+            renderList(_ctx.dataSlots, (name) => {
+              return {
+                name: name.slice(5),
+                fn: withCtx((cell) => [
+                  renderSlot(_ctx.$slots, name, normalizeProps(guardReactiveProps(cell)))
+                ])
+              };
+            })
+          ]), 1032, ["label", "number", "last-number", "previous", "next", "status", "data"])) : createCommentVNode("v-if", true)
+        ],
+        2
+        /* CLASS */
+      ),
       $props.note || _ctx.slots.note ? (openBlock(), createBlock(_component_ui_alert, {
-        key: 1,
+        key: 0,
         tone: $props.noteTone
       }, {
         default: withCtx(() => [
@@ -8612,6 +8637,8 @@ const _sfc_main = {
   components: { UiFilters, UiLegend, UiPageTitle, UiPagination, UiSegmented, UiTable },
   props: {
     title: { type: String, default: "" },
+    /** The one of <ui-page-title>. */
+    icon: { type: String, default: "receipt" },
     loading: { type: Boolean, default: false },
     /** [{value, label, count}] */
     statuses: { type: Array, default: () => [] },
@@ -8653,7 +8680,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", _hoisted_1, [
     $props.title ? (openBlock(), createBlock(_component_ui_page_title, {
       key: 0,
-      title: $props.title
+      title: $props.title,
+      icon: $props.icon
     }, createSlots({
       _: 2
       /* DYNAMIC */
@@ -8665,7 +8693,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         key: "0"
       } : void 0
-    ]), 1032, ["title"])) : createCommentVNode("v-if", true),
+    ]), 1032, ["title", "icon"])) : createCommentVNode("v-if", true),
     renderSlot(_ctx.$slots, "note"),
     createVNode(_component_ui_filters, {
       modelValue: $setup.isFolded,

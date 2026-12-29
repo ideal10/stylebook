@@ -263,10 +263,10 @@
 
 .ui-btn--warning {
   --btn-bg: var(--ui-warning);
-  --btn-fg: #000;
+  --btn-fg: var(--ui-on-warning);
   --btn-line: var(--ui-warning);
   --btn-bg-hover: var(--ui-warning-hover);
-  --btn-fg-hover: #000;
+  --btn-fg-hover: var(--ui-on-warning);
   --btn-line-hover: var(--ui-warning-hover);
 }
 
@@ -1747,7 +1747,7 @@ select.ui-control--placeholder {
   --tone-bg: var(--ui-warning-soft);
   --tone-line: var(--ui-warning-line);
   --tone-solid: var(--ui-warning);
-  --tone-solid-fg: #000;
+  --tone-solid-fg: var(--ui-on-warning);
   --tone-accent: var(--ui-warning);
 }
 
@@ -4770,7 +4770,7 @@ button.ui-steps__box:focus-visible {
   border-radius: var(--ui-radius-lg);
   border-style: var(--tw-border-style);
   border-width: 1px;
-  border-color: var(--ui-line);
+  border-color: var(--ui-control-line);
   padding-inline: var(--ui-pad);
   padding-block: calc(var(--spacing, .25rem) * 2);
   box-shadow: 0 -4px 12px #0f172a1a, var(--ui-shadow-card, 0 0 #0000);
@@ -5319,7 +5319,7 @@ a.ui-list__link:hover {
   border-radius: var(--ui-radius-lg);
   border-style: var(--tw-border-style);
   border-width: 1px;
-  border-color: var(--ui-line);
+  border-color: var(--ui-control-line);
   background-color: var(--ui-surface);
   padding-inline: var(--ui-pad);
   padding-top: var(--ui-pad);
@@ -5437,12 +5437,44 @@ a.ui-list__link:hover {
 }
 
 :root .ui-title {
+  justify-content: flex-start;
+  column-gap: calc(var(--spacing, .25rem) * 3);
   border-radius: var(--ui-radius-lg);
-  background-color: var(--ui-primary-soft);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--ui-control-line);
+  background-color: var(--ui-surface);
+  padding-inline: var(--ui-pad);
   padding-block: var(--spacing, .25rem);
-  padding-right: calc(var(--spacing, .25rem) * 3);
-  padding-left: calc(var(--spacing, .25rem) * 4);
-  box-shadow: inset 5px 0 0 var(--ui-primary-solid);
+  border-top: 5px solid var(--tone-accent, var(--ui-primary-solid));
+}
+
+:root .ui-title__icon {
+  color: var(--ui-primary-solid);
+  flex-shrink: 0;
+  font-size: 2rem;
+}
+
+:root .ui-title__actions {
+  margin-left: auto;
+}
+
+.ui-heading {
+  flex-direction: column;
+  flex-shrink: 0;
+  display: flex;
+}
+
+:root .ui-heading > .ui-title:not(:last-child) {
+  border-bottom-width: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+:root .ui-heading > .ui-title + .ui-doc {
+  border-top: 1px solid var(--ui-line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 :root .ui-module-nav__link:not(.ui-module-nav__link--active):hover {
@@ -5467,14 +5499,14 @@ a.ui-list__link:hover {
 }
 
 :root .ui-auth__kicker {
-  color: #d0fae5;
+  color: var(--ui-primary-hover);
 }
 
 :root .ui-message__code {
   color: var(--ui-ink);
 }
 
-:root :is(.ui-table__row--selected, .ui-table__row--clickable:hover, .ui-summary__item--strong, .ui-title, .ui-steps__item--current, .ui-option-card--active) {
+:root :is(.ui-table__row--selected, .ui-table__row--clickable:hover, .ui-summary__item--strong, .ui-steps__item--current, .ui-option-card--active) {
   --ui-subtle: var(--ui-muted);
 }
 
@@ -5521,26 +5553,6 @@ a.ui-list__link:hover {
   gap: calc(var(--spacing, .25rem) * 3);
 }
 
-:root .ui-pagination {
-  border-radius: var(--ui-radius-lg);
-  background-color: var(--ui-surface);
-  padding-inline: calc(var(--spacing, .25rem) * 4);
-  padding-block: calc(var(--spacing, .25rem) * 2);
-}
-
-:root .ui-page__results > .ui-legend {
-  border-radius: var(--ui-radius-lg);
-  background-color: var(--ui-surface);
-  padding-inline: calc(var(--spacing, .25rem) * 3);
-  padding-block: var(--spacing, .25rem);
-}
-
-:root :is(.ui-app__main, .ui-portal-page) .ui-tabs__list:not(.ui-panel *) {
-  border-radius: var(--ui-radius-lg);
-  background-color: var(--ui-surface);
-  padding-inline: calc(var(--spacing, .25rem) * 2);
-}
-
 :root :is(.ui-app__main, .ui-portal-page) :is(.ui-page__title, .ui-field__hint, .ui-breadcrumb):not(:is(.ui-panel, .ui-title, .ui-filters, .ui-doc, .ui-navbar, .ui-public-navbar, .ui-field) *), :root .ui-message:not(.ui-message--inline) > :is(.ui-message__code, .ui-message__title, .ui-message__text) {
   --ui-subtle: var(--ui-muted);
 }
@@ -5573,7 +5585,7 @@ a.ui-list__link:hover {
 :root .ui-navbar .ui-navbar__toggle {
   --btn-fg: #fff;
   --btn-fg-hover: #45556c;
-  --btn-bg-hover: #d0fae5;
+  --btn-bg-hover: var(--ui-primary-hover);
   border-radius: 5px;
   width: auto;
   height: auto;
