@@ -1,10 +1,10 @@
-/* What the reader chose, in the address and in this browser: language, density, text size, mode and thousands separator. */
+/* What the reader chose, in the address and in this browser: language, font, colors, density, text size, mode and thousands separator. */
 import { computed, reactive, watch } from 'vue';
 import { configure } from '@ideal10/stylebook';
 
 /* Another name than when there were several styles, so what was kept then does not change the density. */
 const KEY = 'ideal10-stylebook-2';
-const choices = { lang: ['es', 'en'], density: ['normal', 'dense'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
+const choices = { lang: ['es', 'en'], font: ['noto', 'inter'], colors: ['current', 'proposed'], density: ['normal', 'dense'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
   const kept = Object.fromEntries(Object.entries(choices).map(([key, [first]]) => [key, first]));
@@ -45,6 +45,8 @@ export const query = computed(() => new URLSearchParams(settings).toString());
 watch(settings, () => {
   const root = document.documentElement;
   root.lang = settings.lang;
+  root.dataset.uiFont = settings.font;
+  root.dataset.uiColors = settings.colors;
   root.dataset.uiDensity = settings.density;
   root.dataset.uiText = settings.text;
   root.dataset.uiMode = settings.mode;

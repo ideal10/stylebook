@@ -39,7 +39,7 @@
 .ui-step-form__content > .ui-panel__footer { @apply bg-surface pb-2; position: sticky; bottom: 0; z-index: 2; margin-bottom: calc(-1 * var(--ui-pad)); }
 .ui-step-form__text { @apply text-note text-muted; margin: 0; }
 .ui-step-form__content--cards { @apply gap-3; }
-.ui-step-form__content--cards > .ui-panel__footer { @apply rounded-panel border border-line px-pad py-2; margin-bottom: 0; box-shadow: 0 -4px 12px rgb(15 23 42 / 10%), var(--ui-shadow-card, 0 0 #0000); }
+.ui-step-form__content--cards > .ui-panel__footer { @apply rounded-panel border border-control-line px-pad py-2; margin-bottom: 0; box-shadow: 0 -4px 12px rgb(15 23 42 / 10%), var(--ui-shadow-card, 0 0 #0000); }
 .ui-step-form__note { @apply flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1; }
 .ui-step-form__note > .ui-details { @apply flex flex-wrap gap-x-6; }
 .ui-page__bar { @apply flex shrink-0 items-center gap-2; }

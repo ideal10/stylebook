@@ -1,6 +1,6 @@
 <template>
   <div class="ui-page">
-    <ui-page-title v-if="title" :title="title"><template v-if="slots.actions" #actions><slot name="actions" /></template></ui-page-title>
+    <ui-page-title v-if="title" :title="title" :icon="icon"><template v-if="slots.actions" #actions><slot name="actions" /></template></ui-page-title>
     <slot name="note" />
     <ui-filters v-model="isFolded" :loading="loading" @search="$emit('search')" @clear="$emit('clear')">
       <slot name="filters" />
@@ -42,6 +42,8 @@ export default {
   components: { UiFilters, UiLegend, UiPageTitle, UiPagination, UiSegmented, UiTable },
   props: {
     title: { type: String, default: '' },
+    /** The one of <ui-page-title>. */
+    icon: { type: String, default: 'receipt' },
     loading: { type: Boolean, default: false },
     /** [{value, label, count}] */
     statuses: { type: Array, default: () => [] },

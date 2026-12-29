@@ -48,7 +48,7 @@ export default [
   {
     component: 'UiPageTitle',
     title: x('Título de la página', 'Page title'),
-    summary: x('El título de una pantalla, en una franja verde. Dice completo lo que hace la pantalla.', 'The title of a screen, in a green band. It says in full what the screen does.'),
+    summary: x('El título de una pantalla, con su icono y una línea verde gruesa arriba. Dice completo lo que hace la pantalla.', 'The title of a screen, with its icon and a thick green line on top. It says in full what the screen does.'),
     use: [x('Todas las pantallas llevan uno: «Crear Solicitud de CDP», «Editar Solicitud de CDP», «Buscar Solicitud de CDP».', 'Every screen has one: “New CDP Request”, “Edit CDP Request”, “Find CDP Request”.')],
     avoid: [x('El módulo o la ruta del menú: ya los dice la barra de arriba. Y «Crear» o «Editar» en una etiqueta aparte: son parte del título.', 'The module or the path of the menu: the bar above already says them. And “New” or “Edit” in a label of its own: they are part of the title.')],
     examples: [
@@ -60,7 +60,7 @@ export default [
 <ui-input v-model="purpose" label="«Objeto|Purpose»" style="margin-top: .75rem"></ui-input>`,
         data: (L) => ({ purpose: L('Suministro de papelería y tóner', 'Paper and toner'), saved: L('Suministro de papelería', 'Paper') }),
       },
-      { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
+      { id: 'full', title: x('Con texto y botones', 'With text and buttons'), template: `<ui-page-title icon="users" title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio.|The entities shown on the site.»"><template #actions><ui-button variant="primary" icon="add">«Nuevo cliente|New client»</ui-button></template></ui-page-title>` },
     ],
   },
   {

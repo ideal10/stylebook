@@ -64,6 +64,41 @@ describe('the densities', () => {
   });
 });
 
+describe('the proposed colors', () => {
+  const proposed = values(':root', '[data-ui-colors="proposed"]');
+  it('can be read, white on its green and on its amber too', () => {
+    const asked = [...pairs, ['on-primary', 'primary-solid'], ['on-warning', 'warning'], ['on-warning', 'warning-hover'], ['nav', 'surface'], ['nav', 'primary-soft']];
+    const color = (name) => (name.startsWith('#') ? name : proposed[name]);
+    expect(asked.map(([text, back]) => [`${text} on ${back}`, contrast(color(text), color(back))]).filter(([, ratio]) => ratio < 4.5)).toEqual([]);
+  });
+  it('leave no green of the current scheme', () => {
+    expect(Object.entries(proposed).filter(([, value]) => /^#(00bc7d|d0fae5|009966|006045)$/i.test(value))).toEqual([]);
+    expect(read('components/look.css')).not.toMatch(/#(00bc7d|d0fae5)/i);
+  });
+  it('leave the dark mode its own', () => {
+    const sheet = read('tokens.css');
+    expect(sheet.indexOf('[data-ui-colors="proposed"]')).toBeLessThan(sheet.indexOf('[data-ui-mode="dark"]'));
+  });
+});
+
+describe('the other font', () => {
+  const inter = { ...values(':root', '[data-ui-text]'), ...values('[data-ui-font="inter"]') };
+  it('is Inter, at 14px in the normal density, in its own ink', () => {
+    expect(inter.font).toMatch(/^"Inter"/);
+    const [base] = inter['text-base'].match(/[\d.]+(?=rem)/);
+    const [up] = inter['text-up'].match(/[\d.]+(?=px)/);
+    expect(Number(base) * 16 + Number(up)).toBe(14);
+    expect([inter.text, inter.ink]).toEqual(['#243247', '#243247']);
+  });
+  it('can be read on every background', () => {
+    expect([['ink', 'surface'], ['head-text', 'head-bg'], ['primary-strong', 'primary-soft'], ['success-cell-text', 'success-cell']].filter(([text, back]) => contrast(inter[text], inter[back]) < 4.5)).toEqual([]);
+  });
+  it('leaves the colors of the dark mode to it', () => {
+    const sheet = read('tokens.css');
+    expect(sheet.indexOf('[data-ui-font="inter"]')).toBeLessThan(sheet.indexOf('[data-ui-mode="dark"]'));
+  });
+});
+
 describe('the sizes of the text', () => {
   it('are four: one less, the default, one more and two more', () => {
     const step = (...size) => values(':root', '[data-ui-text]', ...size)['text-step'];

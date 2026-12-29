@@ -7,6 +7,7 @@ Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de
 ## Color
 
 - **Two greens and no other,** but for the text of the side menu, the calendar (below) and the value in large of a document: `#00bc7d` with white text, and `#d0fae5`. Only these two were asked for. White on the first reaches 2.5:1, under the 4.5:1 minimum; it was chosen knowing it.
+- **There is another scheme on trial** (2026-12-29), `data-ui-colors="proposed"`, that each user can turn on in the pilot of Financiero: `#047857`, on which white reaches 5.5:1, with a page in `#f3f4f6`. The two greens stay as the default until one is chosen.
 - An app does not put its own green on top. The pilot had kept `#009966` for the buttons, and that is what made it look different.
 
 ## Size of the text
@@ -32,18 +33,20 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 - **The name of a fact goes in small capitals over its value,** which is larger and darker.
 - **The title of a card is larger than its text, bold and gray,** so it is told apart from what is in the card.
+- **The page is white,** with no gray behind the cards (decided on 2026-12-29): their borders tell them apart.
 - **Lines:** a visible border around each card, one between the facts of the document that is open, and a white gap between the columns of a table, whose odd rows are gray.
 - **A step that is done has its edge and its mark in green;** the current one, a green border.
 
 ## Title of the page
 
+- **It looks like the one of Financiero,** as in its Solicitud de CDP (decided on 2026-12-29): a white card with a thick green line on top and a green icon, both `#00bc7d`. The title is in ink, not in the `#009966` of Financiero. It has neither the path of the menu nor the "Crear" pill.
 - **It says what the screen does:** "Crear Solicitud de CDP", "Editar Solicitud de CDP", "Buscar Solicitudes de CDP". It is how the titles were written before and how users look for them. A "Crear" pill beside a bare name hides the most important word.
 - **No breadcrumb and no module.** The top bar already has them.
 - **The free space is for the notice of unsaved changes,** and only while there are some. It is large enough to be seen, does not blink, and says "Cambios sin guardar", not "En creación", so it also serves an edit.
 
 ## The document that is open
 
-- **Its data goes in a card of its own, under the title** (`UiDocumentCard`): the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
+- **Its data goes under the title, in the same card** (`UiDocumentCard`), whose line on top takes the color of the status: the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
 - What the card or the foot of the steps already shows is not repeated in the page, **except where the document is read whole,** such as the step Revisar: there its value goes first and in large, with where it comes from (`UiTotal`).
 
 ## Screens in steps
@@ -58,7 +61,7 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 ## Side menu
 
 - **It is the one of Financiero** (`UiSidebar`): a solid arrow that turns when its menu opens, a line between the menus, and the count of what is pending beside the name.
-- **Its text is green, `#009966`,** for what is open, current or hovered. Besides the two greens there are only this one and the one of the calendar. It has less contrast than the other texts (3.7:1 on white and 3.2:1 on the light green, under the 4.5:1 minimum), kept because it is the one people know.
+- **Its text is green, `#009966`,** for what is open, current or hovered. The value in large of a document uses it too; the title of the page does not. Besides the two greens there are only this one and the one of the calendar. It has less contrast than the other texts (3.7:1 on white and 3.2:1 on the light green, under the 4.5:1 minimum), kept because it is the one people know.
 - **Each entry inside a menu has its number,** in the order of the process: 1, 2, 2.1… It counts what the user can see, so there are no gaps.
 - **Opening a menu closes the ones beside it.**
 
@@ -94,7 +97,7 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 Taken from the review of the first screens, so one color always means one thing:
 
-- **Red** is for what prevents saving, **amber** for what should be looked at but lets one go on, and **blue** for how the page works.
+- **Red** is for what prevents saving, **amber** for what should be looked at but lets one go on, and **blue** for how the page works. **In Financiero the notes on how the page works are amber too** (decided on 2026-12-29); the blue alert is still in the library.
 
 ## How a screen is migrated
 

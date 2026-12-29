@@ -35,6 +35,7 @@
 
   --ui-warning: #f59e0b;
   --ui-warning-hover: #d97706;
+  --ui-on-warning: #000000;
   --ui-warning-text: #92400e;
   --ui-warning-soft: #fffbeb;
   --ui-warning-line: #fde68a;
@@ -61,7 +62,7 @@
   --ui-calendar-text: #006045;
   --ui-calendar-weekend: #e0727c;
 
-  /* Neutrals: the slate scale, on a gray page. */
+  /* Neutrals: the slate scale, on a white page. */
   --ui-ink: #0f172a;
   --ui-text: #334155;
   --ui-muted: #475569;
@@ -74,7 +75,7 @@
   /* Every other row of a table. */
   --ui-stripe: #eef1f4;
   --ui-neutral-soft: #f1f5f9;
-  --ui-page: #eeeeee;
+  --ui-page: #ffffff;
   --ui-inverse: #0f172a;
   --ui-overlay: rgba(15, 23, 42, 0.45);
   --ui-wash: rgba(15, 23, 42, 0.08);
@@ -122,6 +123,69 @@
 [data-ui-text="larger"] { --ui-text-step: 2px; }
 :root,
 [data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
+
+/*
+ * The other colors, for an app that lets each user choose: a darker green, on which white can be read
+ * (5.5:1), over a light gray page. They go on <html>. The dark mode, below, puts its own on top.
+ */
+[data-ui-colors="proposed"] {
+  --ui-primary: #047857;
+  --ui-primary-solid: #047857;
+  --ui-primary-hover: #a7f3d0;
+  --ui-primary-text: #0f172a;
+  --ui-primary-soft: #d1fae5;
+  --ui-primary-tint: #ecfdf5;
+  --ui-primary-line: #047857;
+  --ui-success: #047857;
+  --ui-success-soft: #d1fae5;
+  --ui-warning: #a16207;
+  --ui-warning-soft: #fffbeb;
+  --ui-danger: #b91c1c;
+  --ui-danger-soft: #fef2f2;
+  --ui-info: #1d4ed8;
+  --ui-info-soft: #eff6ff;
+  --ui-ink: #0f172a;
+  --ui-text: #334155;
+  --ui-muted: #475569;
+  --ui-subtle: #64748b;
+  --ui-control-line: #94a3b8;
+  --ui-line: #cbd5e1;
+  --ui-line-soft: #e2e8f0;
+  --ui-surface: #ffffff;
+  --ui-sunken: #f8fafc;
+  --ui-neutral-soft: #f1f5f9;
+  --ui-page: #f3f4f6;
+  --ui-inverse: #0f172a;
+  /* What follows from them, so no green of the other scheme stays, and what a button needs. */
+  --ui-primary-soft-hover: #a7f3d0;
+  --ui-success-solid: #047857;
+  --ui-success-line: #047857;
+  --ui-success-cell: #d1fae5;
+  --ui-success-cell-line: #047857;
+  --ui-head-bg: #d1fae5;
+  --ui-head-line: #047857;
+  --ui-nav: #047857;
+  --ui-calendar-text: #047857;
+  --ui-warning-hover: #854d0e;
+  --ui-on-warning: #ffffff;
+  --ui-danger-hover: #991b1b;
+}
+
+/*
+ * The other font, for an app that lets each user choose: Inter, at 14px in the normal density, with
+ * its text in #243247. It goes on <html>, as the size of the text, which still counts from it.
+ */
+[data-ui-font="inter"] {
+  --ui-font: "Inter", system-ui, sans-serif;
+  --ui-text-up: calc(0.5px + var(--ui-text-step));
+  --ui-ink: #243247;
+  --ui-text: #243247;
+  --ui-primary-text: #243247;
+  --ui-primary-strong: #243247;
+  --ui-success-text: #243247;
+  --ui-success-cell-text: #243247;
+  --ui-head-text: #243247;
+}
 
 /*
  * Density. `normal` is the default. `dense` fits more rows, for who works in long

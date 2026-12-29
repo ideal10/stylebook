@@ -59,8 +59,8 @@
   --btn-bg-hover: var(--ui-danger-soft); --btn-fg-hover: var(--ui-danger-text); --btn-line-hover: var(--ui-danger);
 }
 .ui-btn--warning {
-  --btn-bg: var(--ui-warning); --btn-fg: #000; --btn-line: var(--ui-warning);
-  --btn-bg-hover: var(--ui-warning-hover); --btn-fg-hover: #000; --btn-line-hover: var(--ui-warning-hover);
+  --btn-bg: var(--ui-warning); --btn-fg: var(--ui-on-warning); --btn-line: var(--ui-warning);
+  --btn-bg-hover: var(--ui-warning-hover); --btn-fg-hover: var(--ui-on-warning); --btn-line-hover: var(--ui-warning-hover);
 }
 .ui-btn--info {
   --btn-bg: var(--ui-info); --btn-fg: #fff; --btn-line: var(--ui-info);

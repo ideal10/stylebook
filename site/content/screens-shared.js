@@ -63,8 +63,8 @@ export const yearLogic = {
   },
 };
 
-export const invoiceBody = `<ui-page-title title="«Generar Factura Predial|New Property Tax Invoice»" dirty></ui-page-title>
-  <ui-document-card :data="[{ label: '«Cédula Catastral|Property number»', value: '010000210004000' }, { label: '«Matrícula Inmobiliaria|Registration»', value: 'N/A' }, { label: '«Fecha|Date»', value: '«24 de diciembre de 2026|24 December 2026»' }]"></ui-document-card>
+export const invoiceBody = `<div class="ui-heading"><ui-page-title title="«Generar Factura Predial|New Property Tax Invoice»" dirty></ui-page-title>
+  <ui-document-card :data="[{ label: '«Cédula Catastral|Property number»', value: '010000210004000' }, { label: '«Matrícula Inmobiliaria|Registration»', value: 'N/A' }, { label: '«Fecha|Date»', value: '«24 de diciembre de 2026|24 December 2026»' }]"></ui-document-card></div>
   <div class="ui-page__body">
     <ui-tabs v-model="tab" :tabs="[{ key: 'bill', label: '«Liquidación|Assessment»' }, { key: 'property', label: '«Información Predio|Property data»' }]">
       <template #panel-bill>

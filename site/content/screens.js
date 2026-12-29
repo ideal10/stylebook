@@ -18,7 +18,7 @@ export default [
         id: 'home', height: 720, title: x('Inicio', 'Home'),
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('')}</template>
-  <ui-page-title title="«Inicio|Home»"></ui-page-title>
+  <ui-page-title icon="home" title="«Inicio|Home»"></ui-page-title>
   <div class="ui-page__body">
     <div style="max-width: 36rem"><ui-input icon="search" type="search" aria-label="«Ir a|Go to»" placeholder="«Ir a… (ej. facturas, mutaciones, roles)|Go to… (e.g. invoices, mutations, roles)»"></ui-input></div>
     <div class="ui-modules">
@@ -59,8 +59,8 @@ export default [
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('#properties')}</template>
   <template #toolbar><ui-toolbar :actions="[{ key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'pdf', label: '«Descargar PDF|Download PDF»', variant: 'soft' }, { key: 'back', shortcut: 'Alt+R' }]"></ui-toolbar></template>
-  <ui-page-title title="«Ver Predio|View Property»"></ui-page-title>
-  <ui-document-card :status="{ label: '«Activo|Active»', tone: 'success' }" :data="identity"></ui-document-card>
+  <div class="ui-heading"><ui-page-title title="«Ver Predio|View Property»"></ui-page-title>
+  <ui-document-card :status="{ label: '«Activo|Active»', tone: 'success' }" :data="identity"></ui-document-card></div>
   <div class="ui-page__body">
     <ui-tabs v-model="tab" :tabs="tabs">
       <template #panel-general>
@@ -119,7 +119,7 @@ export default [
     examples: [
       {
         id: 'home', height: 860, title: x('Inicio', 'Home'),
-        template: admin('«Panel de administración|Admin panel»', '#home', `    <ui-page-title title="«Hola, Administrador|Hello, Administrator»" text="24/12/2026 · «40 elementos de contenido en total|40 content items in all»"></ui-page-title>
+        template: admin('«Panel de administración|Admin panel»', '#home', `    <ui-page-title icon="home" title="«Hola, Administrador|Hello, Administrator»" text="24/12/2026 · «40 elementos de contenido en total|40 content items in all»"></ui-page-title>
     <ui-panel title="«Entrar a una entidad|Enter an entity»"><template #actions><a class="ui-link" href="#entities">«Ver directorio|See directory» <ui-icon name="arrow-right"></ui-icon></a></template>
       <ui-input icon="search" type="search" aria-label="«Buscar entidad|Find entity»" placeholder="«Buscar municipio o subentidad…|Find a municipality or office…»"></ui-input>
       <div class="ui-btn-group"><ui-button v-for="name in entities" :key="name" size="sm" icon="building">{{ name }}</ui-button></div>
@@ -145,7 +145,7 @@ export default [
       },
       {
         id: 'clients', height: 680, title: x('Clientes', 'Clients'),
-        template: admin('«Clientes|Clients»', '#clients', `    <ui-page-title title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio. Doble clic para editar.|The entities shown on the site. Double click to edit.»"><template #actions><ui-button icon-end="external" href="#site" target="_blank">«Ver en el sitio|View on the site»</ui-button><ui-button variant="primary" icon="add">«Crear cliente|New client»</ui-button></template></ui-page-title>
+        template: admin('«Clientes|Clients»', '#clients', `    <ui-page-title icon="users" title="«Clientes|Clients»" text="«Las entidades que se muestran en el sitio. Doble clic para editar.|The entities shown on the site. Double click to edit.»"><template #actions><ui-button icon-end="external" href="#site" target="_blank">«Ver en el sitio|View on the site»</ui-button><ui-button variant="primary" icon="add">«Crear cliente|New client»</ui-button></template></ui-page-title>
     <ui-table openable removable remove-text="«Eliminar el cliente|Delete the client»" open-text="«Doble clic para editar|Double click to edit»" :columns="columns" :rows="rows" :striped="false">
       <template #cell-id="{ row, index }">{{ row.id }} <ui-button size="sm" variant="ghost" icon="chevron-up" icon-only label="«Subir|Move up»" :disabled="index === 0"></ui-button><ui-button size="sm" variant="ghost" icon="chevron-down" icon-only label="«Bajar|Move down»" :disabled="index === rows.length - 1"></ui-button></template>
       <template #cell-image="{ row }"><ui-avatar size="sm" :name="row.initials"></ui-avatar></template>
@@ -165,7 +165,7 @@ export default [
     examples: [
       {
         id: 'home', height: 900, title: x('Inicio', 'Home'),
-        template: portal('home', `  <ui-page-title title="«Secretaría de Hacienda Municipio de Ejemplo|Treasury Office, Example Municipality»" text="«Departamento de Ejemplo · NIT 900.000.000-0|Example Province · NIT 900.000.000-0»"></ui-page-title>
+        template: portal('home', `  <ui-page-title icon="building" title="«Secretaría de Hacienda Municipio de Ejemplo|Treasury Office, Example Municipality»" text="«Departamento de Ejemplo · NIT 900.000.000-0|Example Province · NIT 900.000.000-0»"></ui-page-title>
   <div class="ui-page__results"><div><h2 class="ui-page__title">«Módulos|Modules»</h2><p class="ui-field__hint">«Selecciona un módulo para iniciar una consulta o pago.|Choose a module to look something up or pay.»</p></div><ui-badge label="«1 de 3 disponibles|1 of 3 available»"></ui-badge></div>
   <ui-form-grid :columns="3">
     <ui-panel v-for="item in modules" :key="item.title" :icon="item.icon" :title="item.title"><template #actions><ui-badge :tone="item.on ? 'success' : 'neutral'" :label="item.on ? '«Disponible|Available»' : '«Próximamente|Coming soon»'"></ui-badge></template><p class="ui-field__hint">{{ item.text }}</p><ui-list :items="item.links"></ui-list></ui-panel>
@@ -179,8 +179,8 @@ export default [
       },
       {
         id: 'property', height: 1100, title: x('Detalle del predio y pago', 'Property detail and payment'),
-        template: portal('tax', `  <ui-page-title title="«Ver y pagar un predio|View and pay for a property»"></ui-page-title>
-  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Matrícula|Registration»', value: '«Sin matrícula|No registration»' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }]"></ui-document-card>
+        template: portal('tax', `  <div class="ui-heading"><ui-page-title title="«Ver y pagar un predio|View and pay for a property»"></ui-page-title>
+  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Matrícula|Registration»', value: '«Sin matrícula|No registration»' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }]"></ui-document-card></div>
   <ui-tabs v-model="tab" :tabs="[{ key: 'general', label: '«Información general|General data»' }, { key: 'values', label: '«Avalúos|Assessments»' }]">
     <template #panel-general>
       <ui-panels>

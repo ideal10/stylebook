@@ -18,6 +18,16 @@ describe('the title of a page', () => {
     await nextTick();
     expect($('[role="status"]').textContent).toBe('Cambios sin guardar');
   });
+  it('has an icon, another one or none', () => {
+    mount('<div><ui-page-title title="Uno" /><ui-page-title title="Dos" icon="home" /><ui-page-title title="Tres" icon="" /></div>');
+    const [one, two, three] = $$('.ui-title').map((title) => title.querySelector('.ui-title__icon path')?.getAttribute('d'));
+    expect(one && two && one !== two).toBe(true);
+    expect(three).toBeUndefined();
+  });
+  it('is one card with the data of the document, in the color of its status', () => {
+    mount('<ui-form-page title="Editar Solicitud de CDP" :number="5" :status="{ label: \'Anulado\', tone: \'danger\' }" />');
+    expect([...$('.ui-heading.ui-tone-danger').children].map((child) => child.classList[0])).toEqual(['ui-title', 'ui-doc']);
+  });
 });
 
 describe('the card of the document', () => {

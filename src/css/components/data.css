@@ -19,7 +19,7 @@
 .ui-tone-neutral { --tone-fg: var(--ui-muted); --tone-bg: var(--ui-neutral-soft); --tone-line: var(--ui-line); --tone-solid: #45556c; --tone-solid-fg: #fff; --tone-accent: var(--ui-control-line); }
 .ui-tone-primary { --tone-fg: var(--ui-primary-strong); --tone-bg: var(--ui-primary-soft); --tone-line: var(--ui-primary-line); --tone-solid: var(--ui-primary-solid); --tone-solid-fg: var(--ui-on-primary); --tone-accent: var(--ui-primary); }
 .ui-tone-success { --tone-fg: var(--ui-success-text); --tone-bg: var(--ui-success-soft); --tone-line: var(--ui-success-line); --tone-solid: var(--ui-success-solid); --tone-solid-fg: var(--ui-on-primary); --tone-accent: var(--ui-success); }
-.ui-tone-warning { --tone-fg: var(--ui-warning-text); --tone-bg: var(--ui-warning-soft); --tone-line: var(--ui-warning-line); --tone-solid: var(--ui-warning); --tone-solid-fg: #000; --tone-accent: var(--ui-warning); }
+.ui-tone-warning { --tone-fg: var(--ui-warning-text); --tone-bg: var(--ui-warning-soft); --tone-line: var(--ui-warning-line); --tone-solid: var(--ui-warning); --tone-solid-fg: var(--ui-on-warning); --tone-accent: var(--ui-warning); }
 .ui-tone-danger { --tone-fg: var(--ui-danger-text); --tone-bg: var(--ui-danger-soft); --tone-line: var(--ui-danger-line); --tone-solid: var(--ui-danger); --tone-solid-fg: #fff; --tone-accent: var(--ui-danger); }
 .ui-tone-info { --tone-fg: var(--ui-info-text); --tone-bg: var(--ui-info-soft); --tone-line: var(--ui-info-line); --tone-solid: var(--ui-info); --tone-solid-fg: #fff; --tone-accent: var(--ui-info); }
 

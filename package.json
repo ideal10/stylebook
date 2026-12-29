@@ -1,6 +1,6 @@
 {
   "name": "@ideal10/stylebook",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Ideal 10's styles and UI components for Vue 3 and Tailwind CSS 4, with a bilingual stylebook site",
   "private": true,
   "license": "UNLICENSED",
@@ -53,6 +53,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/noto-sans": "^5.3.1",
     "@material-symbols/svg-400": "^0.51.0",
     "@tailwindcss/postcss": "^4.3.5",

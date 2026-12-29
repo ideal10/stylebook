@@ -279,8 +279,8 @@ export default [
       {
         id: 'payment', height: 860, title: x('Portal: Pagar el Impuesto Predial', 'Portal: Pay Property Tax'),
         note: x('El ciudadano viene a pagar: las vigencias van primero, y el total y el botón van debajo, en ese orden. Hoy el botón de pagar sale antes de escoger qué pagar, y la página tiene dos juegos de pestañas.', 'The citizen comes to pay: the years go first, and the total and the button go below, in that order. Today the pay button comes before choosing what to pay, and the page has two sets of tabs.'),
-        template: portal('tax', `  <ui-page-title title="«Pagar el Impuesto Predial|Pay Property Tax»"></ui-page-title>
-  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }, { label: '«Propietario|Owner»', value: 'Ana***' }, { label: '«Avalúo|Assessment»', value: 200000000, format: 'money', decimals: 0 }]"></ui-document-card>
+        template: portal('tax', `  <div class="ui-heading"><ui-page-title title="«Pagar el Impuesto Predial|Pay Property Tax»"></ui-page-title>
+  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }, { label: '«Propietario|Owner»', value: 'Ana***' }, { label: '«Avalúo|Assessment»', value: 200000000, format: 'money', decimals: 0 }]"></ui-document-card></div>
   <ui-tabs v-model="part" :tabs="[{ key: 'years', label: '«Por pagar|To pay»' }, { key: 'bills', label: '«Documentos generados|Documents»' }, { key: 'data', label: '«Datos del predio|Property data»' }]">
     <template #panel-years><ui-panel title="«Vigencias por pagar|Years to pay»" description="«Marque las que quiere pagar.|Check the ones you want to pay.»">
       ${yearTable}

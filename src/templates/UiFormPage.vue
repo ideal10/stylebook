@@ -1,9 +1,11 @@
 <template>
   <form class="ui-page" novalidate @submit.prevent="$emit('submit')">
-    <ui-page-title :title="title" :text="text" :dirty="dirty"><template v-if="slots.actions" #actions><slot name="actions" /></template></ui-page-title>
-    <ui-document-card v-if="number !== null || status || data.length" :label="label" :number="number" :last-number="lastNumber" :previous="previous" :next="next" :status="status" :data="data" @go="$emit('go', $event)">
-      <template v-for="name in dataSlots" #[name.slice(5)]="cell"><slot :name="name" v-bind="cell" /></template>
-    </ui-document-card>
+    <div class="ui-heading" :class="status ? 'ui-tone-' + (status.tone || 'neutral') : null">
+      <ui-page-title :title="title" :text="text" :icon="icon" :dirty="dirty"><template v-if="slots.actions" #actions><slot name="actions" /></template></ui-page-title>
+      <ui-document-card v-if="number !== null || status || data.length" :label="label" :number="number" :last-number="lastNumber" :previous="previous" :next="next" :status="status" :data="data" @go="$emit('go', $event)">
+        <template v-for="name in dataSlots" #[name.slice(5)]="cell"><slot :name="name" v-bind="cell" /></template>
+      </ui-document-card>
+    </div>
     <ui-alert v-if="note || slots.note" :tone="noteTone"><slot name="note">{{ note }}</slot></ui-alert>
     <div class="ui-page__body">
       <slot name="top" />
@@ -32,6 +34,8 @@ export default {
   props: {
     title: { type: String, required: true },
     text: { type: String, default: '' },
+    /** The one of <ui-page-title>. */
+    icon: { type: String, default: 'receipt' },
     dirty: { type: Boolean, default: false },
     /* The ones of <ui-document-card>. */
     label: { type: String, default: '' },
