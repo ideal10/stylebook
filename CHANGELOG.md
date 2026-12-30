@@ -1,5 +1,20 @@
 # Changelog
 
+What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
+
+## 0.5.0 (2026-12-29)
+
+- **Changed:** in `UiFormPage`, the title and the data of the document are two cards again. The line of the title is always green; the one of the data has the color of the status.
+- **Removed:** the class `ui-heading`, which joined them. Take its `<div>` away.
+- **Changed:** `quick`, in `UiDateInput`, puts Ayer and Hoy at the foot of the calendar and no longer beside the field. It is still off by default.
+- New: `quick` in `UiDateRange` and `UiCalendar`.
+- New: the card of the document (`UiDocumentCard`) folds like the filters, with `v-model` to do it from the page.
+- New: an action of `UiToolbar` can be a menu: `{ key: 'export', items: ['pdf', 'excel'] }`. The event `action` gives the one chosen.
+- **Changed:** the buttons that fold the side menu, the filters and the data are tabs joined to the edge of what they fold. `.ui-filters__handle` is now `.ui-fold-handle`, `.ui-filters--folded` is `.ui-fold--folded`, and `.ui-filters__edge` is gone.
+- **Changed:** beside the side menu, the page leaves 24 px on the left, for its button, and 12 px on the right. The action buttons have no line under them, and 8 px above and below.
+- **Changed:** the search of the menu is 20% narrower.
+- New in the site: three guides, to migrate a screen, to update the version and with the best practices.
+
 ## 0.4.0 (2026-12-29)
 
 - **Changed:** the page is white. `--ui-page` was `#eeeeee`; the borders of the cards tell them apart, and the tabs, the legend and the pages no longer have a white bar.

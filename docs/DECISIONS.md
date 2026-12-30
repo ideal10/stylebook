@@ -2,6 +2,8 @@
 
 What was decided for Financiero, AMS and the portals, and why. A new screen follows this page; if something here has to change, change it here first.
 
+How to apply these decisions when writing a page is in the site, in **Guías › Buenas prácticas**.
+
 Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de CDP), unless it says otherwise.
 
 ## Color
@@ -35,6 +37,9 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 - **The title of a card is larger than its text, bold and gray,** so it is told apart from what is in the card.
 - **The page is white,** with no gray behind the cards (decided on 2026-12-29): their borders tell them apart.
 - **Lines:** a visible border around each card, one between the facts of the document that is open, and a white gap between the columns of a table, whose odd rows are gray.
+- **The page leaves 24 px beside the side menu and 12 px on the right** (decided on 2026-12-29): the button that folds the menu needs the room on the left. Without a side menu, 16 px on each side.
+- **The action buttons have no line under them,** and 8 px above and below, the same as the foot of the page.
+- **A button that folds something is a tab joined to the edge of what it folds:** at the right of the side menu, and under the filters and the data of the document. It has the border and the background of that part, so it looks like a piece of it.
 - **A step that is done has its edge and its mark in green;** the current one, a green border.
 
 ## Title of the page
@@ -46,7 +51,7 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 ## The document that is open
 
-- **Its data goes under the title, in the same card** (`UiDocumentCard`), whose line on top takes the color of the status: the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
+- **Its data goes under the title, in its own card** (`UiDocumentCard`), which can be folded like the filters (decided on 2026-12-29; for one version they were a single card). The line of the title is always green; the one of the data takes the color of the status: the number between the arrows to the previous and the next, the status and what identifies it. The title is not a place for data, and the bottom of the page is easy to miss.
 - What the card or the foot of the steps already shows is not repeated in the page, **except where the document is read whole,** such as the step Revisar: there its value goes first and in large, with where it comes from (`UiTotal`).
 
 ## Screens in steps
@@ -67,7 +72,7 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 ## Calendar
 
-- **It is the one of Financiero and AMS** (`UiCalendar`): the title, the IDEAL 10 wordmark and a cross at the top, the arrows on light green, the month and the year with their arrow, and the same measures. There is no Hoy button at the foot; today has a green border, and `quick` puts Ayer and Hoy beside the field.
+- **It is the one of Financiero and AMS** (`UiCalendar`): the title, the IDEAL 10 wordmark and a cross at the top, the arrows on light green, the month and the year with their arrow, and the same measures. Today has a green border. **Ayer and Hoy are at the foot, only where `quick` asks for them** (decided on 2026-12-29; they were beside the field, where they took the room of other fields).
 - **It has two colors of its own,** `--ui-calendar-text` (`#006045`) and `--ui-calendar-weekend` (`#e0727c`, 3.1:1 on white, under the 4.5:1 minimum), kept because they are the ones people know.
 
 ## Lists
@@ -82,6 +87,10 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 - **Every table has stripes.** Its scroll bar opens beside the rows, never over them, when the mouse reaches the edge; until then it is not seen.
 - **A catalog that comes whole grows as one scrolls,** without pages, and uses the lower rows (`dense`), as Catálogo de cuentas.
+
+## Exporting
+
+- **Two or more formats go in a single menu, "Exportar"** (decided on 2026-12-29): `{ key: 'export', items: ['pdf', 'excel'] }` in `UiToolbar`. Several buttons that do almost the same fill the bar and hide the rest. With one format, a button that says which.
 
 ## Links and keys
 

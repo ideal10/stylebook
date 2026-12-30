@@ -17,6 +17,14 @@ Open `dist/site/index.html` in a browser. It is a single file and needs no serve
 
 It is also published on GitHub Pages after each push to `main` (`.github/workflows/pages.yml`), once Pages is on in the repository's settings. The repository and that address are public, so the examples use only made-up people, entities and numbers. Keep it that way.
 
+Three guides in the site, under **Guías**, help to write the screens:
+
+| Guide | In the site | Source |
+| --- | --- | --- |
+| Migrate a screen from the old styles | `dist/site/index.html#/guide/migration` | [migration.js](site/guides/migration.js) |
+| Update the pages to a new version | `dist/site/index.html#/guide/updates` | [updates.js](site/guides/updates.js) |
+| Best practices | `dist/site/index.html#/guide/practices` | [practices.js](site/guides/practices.js) |
+
 To work on it, with changes showing as you save: `npm install`, then `npm run dev`.
 
 ## The style
@@ -33,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.4.0
+npm install github:ideal10/stylebook#v0.5.0
 ```
 
 This repository is public: installing it needs no permission, on build servers either.
@@ -112,6 +120,7 @@ Pages that still run Vue 2 cannot run the components, but can use the classes (`
 | `src/components`, `src/templates` | The components and the full pages |
 | `src/lib` | What they share: texts, formats, focus, dates |
 | `site/content` | The examples, the advice and what each prop does, in both languages |
+| `site/guides` | The guides, in both languages |
 | `dist` | What the apps use. It is committed, since Financiero has no build step |
 
 ```bash
@@ -123,3 +132,10 @@ npm run test:types  # the types, on a page written as in AMS (after a build)
 **To add a component:** write it in `src/components`, export it in `src/index.js`, add its examples in `site/content` and what its props do in `site/content/api.js`. Write each example once: the build writes the code of both setups, and the tests run the two and check that they draw the same. A test fails if a component, prop, event or slot has no text in both languages.
 
 **Before you commit,** run `npm run build` so `dist` matches the source. Commits follow Conventional Commits, in English.
+
+**To release a version:**
+
+1. Put the version in `package.json` and `package-lock.json`, in both READMEs and in `docs/HANDOFF.md`, and its lines in `CHANGELOG.md`.
+2. **If the release changes how a page is written, add its section to `site/guides/updates.js`**: what to look for, before and after. Without it, whoever updates does not know what to change.
+3. Run `npm run build`, `npm test` and `npm run test:types`, and commit `dist/` and `examples/`.
+4. Make an annotated tag and push both together: `git push --atomic origin HEAD:main vX.Y.Z`. The push publishes the site.

@@ -15,6 +15,14 @@ Abra `dist/site/index.html` en el navegador. Es un solo archivo y no necesita se
 
 También se publica en GitHub Pages con cada push a `main`, cuando Pages está activo en la configuración del repositorio. El repositorio y esa dirección son públicos: los ejemplos solo llevan personas, entidades y números inventados, y así deben seguir.
 
+Tres guías del sitio, en **Guías**, ayudan a escribir las pantallas:
+
+| Guía | En el sitio | Fuente |
+| --- | --- | --- |
+| Migrar una pantalla de los estilos viejos | `dist/site/index.html#/guide/migration` | [migration.js](site/guides/migration.js) |
+| Actualizar las páginas a una versión nueva | `dist/site/index.html#/guide/updates` | [updates.js](site/guides/updates.js) |
+| Buenas prácticas | `dist/site/index.html#/guide/practices` | [practices.js](site/guides/practices.js) |
+
 Para trabajar en él y ver los cambios al guardar: `npm install` y luego `npm run dev`.
 
 ## El estilo
@@ -33,7 +41,7 @@ Los valores se escriben `$ 1,234.50`. Con `configure({ thousands: '.' })` se mue
 ## Usarlo
 
 ```bash
-npm install github:ideal10/stylebook#v0.4.0
+npm install github:ideal10/stylebook#v0.5.0
 ```
 
 Los pasos para cada aplicación están en el stylebook, en **Guías › Usarlo en AMS** y **Guías › Usarlo en Financiero**, y en inglés en el [README](README.md).
@@ -49,3 +57,5 @@ npm run test:types  # los tipos, en una página escrita como en AMS (después de
 ```
 
 Corra `npm run build` antes de cada commit: `dist` va en el repositorio porque Financiero no compila.
+
+Para sacar una versión siga los pasos del [README en inglés](README.md#work-on-it). **Si la versión cambia cómo se escribe una página, agregue su sección en `site/guides/updates.js`**: qué buscar, el antes y el ahora.
