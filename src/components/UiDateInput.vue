@@ -3,12 +3,11 @@
     <div ref="anchor" class="ui-input-group">
       <input ref="input" v-bind="{ ...controlAttrs(), ...aria }" :id="inputId" type="text" inputmode="numeric" autocomplete="off" maxlength="10" :placeholder="t('dateFormat')" :class="[controlClass, message ? 'ui-control--invalid' : '']" :value="text" :disabled="disabled" :readonly="readonly" @input="onInput" @blur="wasLeft = true" @keydown.alt.down.prevent="openCalendar">
       <ui-button icon="calendar" icon-only :label="t('openCalendar')" :disabled="disabled || readonly" aria-haspopup="dialog" :aria-expanded="isOpen ? 'true' : 'false'" @click="isOpen ? close() : openCalendar()" />
-      <ui-button v-for="day in quick ? quickDays : []" :key="day.name" :label="t(day.name)" :disabled="disabled || readonly || !isAllowed(isoOf(day))" :aria-pressed="modelValue === isoOf(day) ? 'true' : 'false'" :variant="modelValue === isoOf(day) ? 'primary' : 'outline'" @click="chooseDay(day)" />
     </div>
     <ui-portal>
       <transition name="ui-fade">
         <div v-if="isOpen" ref="panel" class="ui-popover" role="dialog" :aria-label="t('calendar')" @keydown.esc.stop.prevent="closeAndReturn">
-          <ui-calendar ref="calendar" :value="modelValue || ''" :min="min" :max="max" closable @choose="choose" @close="closeAndReturn" />
+          <ui-calendar ref="calendar" :value="modelValue || ''" :min="min" :max="max" :quick="quick" closable @choose="choose" @close="closeAndReturn" />
         </div>
       </transition>
     </ui-portal>
@@ -18,7 +17,6 @@
 <script>
 import { computed, nextTick, ref, watch } from 'vue';
 import { caretAfterDigits, fromDayFirst, isWithin, maskDayFirst, toDayFirst } from '../lib/calendar.js';
-import { toDateInput } from '../lib/format.js';
 import { errorList, fieldProps, useField } from '../lib/field.js';
 import { t } from '../lib/locale.js';
 import { usePopover } from '../lib/usePopover.js';
@@ -27,13 +25,11 @@ import UiCalendar from './UiCalendar.vue';
 import UiField from './UiField.vue';
 import UiPortal from './UiPortal.vue';
 
-const QUICK_DAYS = [{ name: 'yesterday', ago: 1 }, { name: 'today', ago: 0 }];
-
 /**
  * A date written as dd/mm/aaaa in any browser, or chosen in the calendar its
  * icon (or Alt and the down arrow) opens. v-model is `YYYY-MM-DD`, or '' while
  * there is no whole date. What is left half written is said, not lost.
- * `quick` adds the buttons Ayer and Hoy.
+ * `quick` puts the buttons Ayer and Hoy in the calendar.
  */
 export default {
   name: 'UiDateInput',
@@ -82,19 +78,6 @@ export default {
       text.value = toDayFirst(iso);
       set(iso);
     }
-    const isAllowed = (iso) => isWithin(iso, props.min, props.max);
-    /** Worked out each time: a page left open overnight has another today. */
-    function isoOf({ ago }) {
-      const date = new Date();
-      date.setDate(date.getDate() - ago);
-      return toDateInput(date);
-    }
-    function chooseDay(day) {
-      const iso = isoOf(day);
-      if (isAllowed(iso)) {
-        setDay(iso);
-      }
-    }
     function closeAndReturn() {
       popover.close();
       input.value.focus();
@@ -103,7 +86,7 @@ export default {
     return {
       ...useField(props),
       ...popover,
-      t, input, calendar, text, wasLeft, quickDays: QUICK_DAYS, isAllowed, isoOf, chooseDay, closeAndReturn,
+      t, input, calendar, text, wasLeft, closeAndReturn,
       message: computed(() => (errorList(props.error).length > 0 ? props.error : problem.value)),
       onInput(event) {
         const element = event.target;

@@ -226,7 +226,7 @@ export default [
     examples: [
       {
         id: 'document', title: x('Un documento', 'A document'),
-        note: x('El estado le da el color a la línea de arriba. Escriba otro número y pulse Enter para abrirlo.', 'The status colors the line on top. Type another number and press Enter to open it.'),
+        note: x('El estado le da el color a la línea de arriba. Escriba otro número y pulse Enter para abrirlo. La pestaña de abajo pliega los datos.', 'The status colors the line on top. Type another number and press Enter to open it. The tab below folds the data.'),
         template: `<ui-document-card label="«Solicitud|Request»" :number="number" :last-number="1210" :status="status" :data="data" @go="number = $event"></ui-document-card>`,
         data: (L) => ({ number: 1204, status: { label: L('Activo', 'Active'), tone: 'success' }, data: [{ label: L('Fecha', 'Date'), value: '2026-12-22', format: 'date' }, { label: L('Valor', 'Amount'), value: 12500000, format: 'money' }, { label: L('Saldo', 'Balance'), value: 4100000, format: 'money' }] }),
       },

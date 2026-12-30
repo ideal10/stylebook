@@ -153,6 +153,14 @@ export default [
 <p class="ui-field__hint" style="margin-top: .5rem">v-model: {{ date || "''" }}</p>`,
         data: () => ({ date: '2026-12-23', due: '2026-12-15' }),
       },
+      {
+        id: 'quick', title: x('Con Ayer y Hoy', 'With Yesterday and Today'),
+        note: x('`quick` los pone al pie del calendario. Sin él no salen. También sirve en `ui-date-range` y `ui-calendar`.', '`quick` puts them at the foot of the calendar. Without it they do not show. It also works in `ui-date-range` and `ui-calendar`.'),
+        template: `<ui-form-grid>
+  <ui-date-input v-model="date" quick label="«Fecha del recibo|Receipt date»"></ui-date-input>
+</ui-form-grid>`,
+        data: () => ({ date: '' }),
+      },
     ],
   },
   {
@@ -164,6 +172,11 @@ export default [
         id: 'calendar', title: x('Escoger un día', 'Pick a day'),
         note: x('Flechas: día y semana. Re Pág y Av Pág: mes, y con Mayús, año.', 'Arrows: day and week. Page Up and Page Down: month, and with Shift, year.'),
         template: `<ui-calendar :value="date" @choose="date = $event"></ui-calendar>`,
+        data: () => ({ date: '2026-12-23' }),
+      },
+      {
+        id: 'quick', title: x('Con Ayer y Hoy', 'With Yesterday and Today'),
+        template: `<ui-calendar quick :value="date" @choose="date = $event"></ui-calendar>`,
         data: () => ({ date: '2026-12-23' }),
       },
     ],

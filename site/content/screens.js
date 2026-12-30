@@ -59,8 +59,8 @@ export default [
         template: `<ui-app-layout plain>
   <template #navbar>${officeNav('#properties')}</template>
   <template #toolbar><ui-toolbar :actions="[{ key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'pdf', label: '«Descargar PDF|Download PDF»', variant: 'soft' }, { key: 'back', shortcut: 'Alt+R' }]"></ui-toolbar></template>
-  <div class="ui-heading"><ui-page-title title="«Ver Predio|View Property»"></ui-page-title>
-  <ui-document-card :status="{ label: '«Activo|Active»', tone: 'success' }" :data="identity"></ui-document-card></div>
+  <ui-page-title title="«Ver Predio|View Property»"></ui-page-title>
+  <ui-document-card :status="{ label: '«Activo|Active»', tone: 'success' }" :data="identity"></ui-document-card>
   <div class="ui-page__body">
     <ui-tabs v-model="tab" :tabs="tabs">
       <template #panel-general>
@@ -179,8 +179,8 @@ export default [
       },
       {
         id: 'property', height: 1100, title: x('Detalle del predio y pago', 'Property detail and payment'),
-        template: portal('tax', `  <div class="ui-heading"><ui-page-title title="«Ver y pagar un predio|View and pay for a property»"></ui-page-title>
-  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Matrícula|Registration»', value: '«Sin matrícula|No registration»' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }]"></ui-document-card></div>
+        template: portal('tax', `  <ui-page-title title="«Ver y pagar un predio|View and pay for a property»"></ui-page-title>
+  <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Matrícula|Registration»', value: '«Sin matrícula|No registration»' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }]"></ui-document-card>
   <ui-tabs v-model="tab" :tabs="[{ key: 'general', label: '«Información general|General data»' }, { key: 'values', label: '«Avalúos|Assessments»' }]">
     <template #panel-general>
       <ui-panels>
@@ -220,7 +220,7 @@ export default [
       },
       {
         id: 'search', height: 720, title: x('Buscar con filtros', 'Search with filters'),
-        template: financiero({ module: '«Contabilidad|Accounting»', trail: "['«Procesos|Processes»', '«Radicar destino de compra|Purchase destination»']", active: '#destination', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', 'pdf', 'excel']", body: `<ui-search-page title="«Buscar Destinos de Compra|Find Purchase Destinations»" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="284" :page="page" :pages="12" :per-page="25" :per-page-options="[25, 50, 100, 250, 500, 1000, 0]" :current="seen" @status="status = $event" @open="seen = $event.id" @page="page = $event">
+        template: financiero({ module: '«Contabilidad|Accounting»', trail: "['«Procesos|Processes»', '«Radicar destino de compra|Purchase destination»']", active: '#destination', actions: "[{ key: 'new', shortcut: 'Alt+N' }, { key: 'search', shortcut: 'Alt+B' }, 'window', 'duplicate', { key: 'export', items: ['pdf', 'excel'] }]", body: `<ui-search-page title="«Buscar Destinos de Compra|Find Purchase Destinations»" :statuses="statuses" :status="status" :columns="columns" :rows="shown" :total="284" :page="page" :pages="12" :per-page="25" :per-page-options="[25, 50, 100, 250, 500, 1000, 0]" :current="seen" @status="status = $event" @open="seen = $event.id" @page="page = $event">
     <template #filters>
       <ui-input label="«Código|Code»"></ui-input><ui-input label="RP"></ui-input><ui-input class="ui-span-2" label="«Objeto|Purpose»"></ui-input><ui-input class="ui-span-2" label="«Tercero|Party»" placeholder="«Documento o nombre|Document or name»"></ui-input>
       <ui-date-input v-model="from" label="«Fecha inicial|From»"></ui-date-input><ui-date-input v-model="to" label="«Fecha final|To»"></ui-date-input>

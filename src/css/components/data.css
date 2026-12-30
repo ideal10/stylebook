@@ -80,7 +80,8 @@
 .ui-details__value { @apply text-body text-ink; margin: 0; overflow-wrap: anywhere; }
 
 /* ---- Document card: which document, its status and its data ---------------------------- */
-.ui-doc { @apply flex shrink-0 flex-wrap items-start gap-x-6 gap-y-2 rounded-panel border border-line bg-surface px-pad py-2 shadow-card; border-top: 3px solid var(--tone-accent, var(--ui-primary-solid)); }
+.ui-doc { @apply shrink-0 rounded-panel border border-line bg-surface shadow-card; border-top: 3px solid var(--tone-accent, var(--ui-primary-solid)); }
+.ui-doc__body { @apply flex flex-wrap; }
 .ui-doc__number { @apply flex flex-col gap-0.5; }
 .ui-doc__data { flex: 1 1 18rem; }
 .ui-doc__data .ui-details__value { @apply font-semibold; }

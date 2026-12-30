@@ -37,6 +37,9 @@
     <div v-else class="ui-calendar__choices">
       <button v-for="choice in choices" :key="choice.value" type="button" class="ui-calendar__choice" :class="choice.isShown ? 'ui-calendar__day--selected' : null" :disabled="!choice.isEnabled" @click="pick(choice.value)">{{ choice.label }}</button>
     </div>
+    <div v-if="quick" class="ui-calendar__quick">
+      <button v-for="day in quickDays" :key="day.name" type="button" class="ui-calendar__quick-day" :disabled="!isWithin(isoOf(day), min, max)" :aria-pressed="value === isoOf(day) ? 'true' : 'false'" @click="chooseDay(day)">{{ t(day.name) }}</button>
+    </div>
   </div>
 </template>
 
@@ -47,11 +50,16 @@ import { t } from '../lib/locale.js';
 import { WORDMARK } from '../lib/wordmark.js';
 import UiIcon from './UiIcon.vue';
 
+const QUICK_DAYS = [{ name: 'yesterday', ago: 1 }, { name: 'today', ago: 0 }];
+/** Worked out each time: a page left open overnight has another today. */
+const isoOf = ({ ago }) => addDays(todayIso(), -ago);
+
 /**
  * A month to choose a day from, with the look of the calendar of Financiero
  * (css/calendario.css there) and of AMS. The arrows move by day and week, Page Up and
  * Page Down by month (with Shift, by year), Home and End to the ends of the
  * week. The month and the year open a grid in place of the days.
+ * `quick` adds the buttons Ayer and Hoy at its foot.
  */
 export default {
   name: 'UiCalendar',
@@ -60,10 +68,11 @@ export default {
     value: { type: String, default: '' },
     min: { type: String, default: '' },
     max: { type: String, default: '' },
+    quick: { type: Boolean, default: false },
     closable: { type: Boolean, default: false },
   },
   emits: ['choose', 'close'],
-  setup(props) {
+  setup(props, { emit }) {
     const root = ref(null);
     const today = todayIso();
     const cursor = ref(clamp(parseIso(props.value) ? props.value : today, props.min, props.max));
@@ -86,7 +95,7 @@ export default {
 
     return {
       wordmark: WORDMARK,
-      t, root, today, cursor, view, shown, isWithin, toDayFirst, canMove, focusCursor,
+      t, root, today, cursor, view, shown, isWithin, toDayFirst, canMove, focusCursor, isoOf, quickDays: QUICK_DAYS,
       weeks: computed(() => monthWeeks(shown.value.year, shown.value.month)),
       choices: computed(() => {
         if (view.value === 'months') {
@@ -95,6 +104,12 @@ export default {
         return Array.from({ length: 12 }, (_, index) => shown.value.year - 7 + index).map((year) => ({ value: year, label: String(year), isShown: year === shown.value.year, isEnabled: hasYear(year) }));
       }),
       dayClass: (iso) => ({ 'ui-calendar__day--selected': iso === props.value, 'ui-calendar__day--today': iso === today }),
+      chooseDay(day) {
+        const iso = isoOf(day);
+        if (isWithin(iso, props.min, props.max)) {
+          emit('choose', iso);
+        }
+      },
       move: (months) => go(addMonths(cursor.value, months)),
       toggle: (grid) => { view.value = view.value === grid ? 'days' : grid; },
       pick(value) {

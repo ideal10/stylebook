@@ -24,9 +24,10 @@ describe('the title of a page', () => {
     expect(one && two && one !== two).toBe(true);
     expect(three).toBeUndefined();
   });
-  it('is one card with the data of the document, in the color of its status', () => {
+  it('is a card apart from the one with the data of the document, and only that one has the color of the status', () => {
     mount('<ui-form-page title="Editar Solicitud de CDP" :number="5" :status="{ label: \'Anulado\', tone: \'danger\' }" />');
-    expect([...$('.ui-heading.ui-tone-danger').children].map((child) => child.classList[0])).toEqual(['ui-title', 'ui-doc']);
+    expect([...$('.ui-page').children].slice(0, 2).map((child) => child.classList[0])).toEqual(['ui-title', 'ui-doc']);
+    expect($$('.ui-tone-danger')[0].classList[0]).toBe('ui-doc');
   });
 });
 
@@ -49,6 +50,24 @@ describe('the card of the document', () => {
     vm.number = 6;
     await nextTick();
     expect($$('.ui-stepper button')[1].disabled).toBe(true);
+  });
+});
+
+describe('the tab that folds', () => {
+  it('starts with the data of the document in sight, folds it, and tells the page', async () => {
+    const { vm } = mount('<ui-document-card :number="5" /><ui-document-card v-model="folded" :number="6" />', { data: { folded: true } });
+    const [own, held] = $$('.ui-doc');
+    const state = (card) => [card.querySelector('.ui-doc__body').style.display, card.querySelector('.ui-fold-handle').getAttribute('aria-expanded')];
+    expect([state(own), state(held)]).toEqual([['', 'true'], ['none', 'false']]);
+    $$('.ui-fold-handle').forEach((handle) => handle.click());
+    await nextTick();
+    expect([state(own), state(held), vm.folded]).toEqual([['none', 'false'], ['', 'true'], false]);
+  });
+  it('does not send the form it is in', () => {
+    const submit = vi.fn();
+    mount('<ui-form-page title="Ver" :number="5" @submit="submit" />', { methods: { submit } });
+    $('.ui-fold-handle').click();
+    expect(submit).not.toHaveBeenCalled();
   });
 });
 
@@ -122,10 +141,10 @@ describe('the filters', () => {
   it('always fold, with or without v-model', async () => {
     const { vm } = mount('<ui-filters><input id="own"></ui-filters><ui-filters v-model="folded" />', { data: { folded: true } });
     const [own, held] = $$('.ui-filters');
-    own.querySelector('.ui-filters__handle').click();
-    held.querySelector('.ui-filters__handle').click();
+    own.querySelector('.ui-fold-handle').click();
+    held.querySelector('.ui-fold-handle').click();
     await nextTick();
-    expect([own.classList.contains('ui-filters--folded'), vm.folded]).toEqual([true, false]);
+    expect([own.classList.contains('ui-fold--folded'), vm.folded]).toEqual([true, false]);
   });
 });
 
@@ -315,21 +334,53 @@ describe('a change the page refuses', () => {
 describe('Ayer and Hoy in a date', () => {
   beforeEach(() => { vi.useFakeTimers({ now: new Date(2026, 0, 1, 23, 30), toFake: ['Date'] }); });
   afterEach(() => { vi.useRealTimers(); });
-  it('put the day of here, also across a year, and respect the limits', async () => {
+  const quick = () => $$('.ui-calendar__quick-day');
+  it('are off unless asked for, and never beside the field', async () => {
+    mount('<div><ui-date-input /><ui-calendar /></div>');
+    $('.ui-input-group button').click();
+    await nextTick();
+    expect([$$('.ui-calendar').length, quick().length]).toEqual([2, 0]);
+    unmountAll();
+    mount('<ui-date-input quick />');
+    expect($$('.ui-input-group button').length).toBe(1);
+  });
+  it('put the day of here, also across a year, close the calendar and respect the limits', async () => {
     const { vm } = mount('<ui-date-input v-model="date" quick :min="min" />', { data: { date: '', min: '' } });
-    const [yesterday, today] = $$('.ui-input-group button').slice(1);
-    yesterday.click();
+    const open = async () => { $('.ui-input-group button').click(); await nextTick(); };
+    await open();
+    expect(texts('.ui-calendar__quick-day')).toEqual(['Ayer', 'Hoy']);
+    quick()[0].click();
     await nextTick();
     expect([vm.date, $('input').value]).toEqual(['2025-12-31', '31/12/2025']);
+    expect($('.ui-input-group button').getAttribute('aria-expanded')).toBe('false');
     vm.min = '2026-01-01';
-    await nextTick();
-    expect([yesterday.disabled, today.disabled]).toEqual([true, false]);
-    await type($('input'), '');
-    today.click();
-    expect(vm.date).toBe('2026-01-01');
+    await open();
+    expect(quick().slice(-2).map((day) => day.disabled)).toEqual([true, false]);
+    /* The page was left open past midnight. */
     vi.setSystemTime(new Date(2026, 0, 2, 0, 5));
-    today.click();
+    quick().at(-1).click();
     expect(vm.date).toBe('2026-01-02');
+  });
+  it('are in the two calendars of a range, each with the limit of the other', async () => {
+    const { vm } = mount('<ui-date-range v-model="range" quick />', { data: { range: { from: '2026-01-01', to: '' } } });
+    $$('.ui-input-group button')[1].click();
+    await nextTick();
+    expect(quick().map((day) => day.disabled)).toEqual([true, false]);
+    quick()[1].click();
+    expect(vm.range).toEqual({ from: '2026-01-01', to: '2026-01-01' });
+  });
+});
+
+describe('a menu in the toolbar', () => {
+  it('has the known names of its actions and says which was chosen', async () => {
+    const act = vi.fn();
+    mount('<ui-toolbar :actions="[\'save\', { key: \'export\', items: [\'pdf\', false, \'excel\'] }]" @action="act" />', { methods: { act: (key) => act(key) } });
+    expect(texts('.ui-toolbar button')).toEqual(['Guardar', 'Exportar']);
+    $$('.ui-toolbar button')[1].click();
+    await nextTick();
+    expect(texts('.ui-menu__item')).toEqual(['Exportar PDF', 'Exportar Excel']);
+    $$('.ui-menu__item')[1].click();
+    expect(act.mock.calls).toEqual([['excel']]);
   });
 });
 

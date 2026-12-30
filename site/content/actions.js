@@ -143,11 +143,19 @@ export default [
     use: [
       x('Con los nombres conocidos (`new`, `save`, `pdf`…) el texto y el ícono vienen solos.', 'With the known names (`new`, `save`, `pdf`…) the text and icon come by themselves.'),
       x('Deje fuera las acciones que la persona no puede usar.', 'Leave out the actions the person cannot use.'),
+      x('Con dos o más formatos para exportar, un solo menú Exportar.', 'With two or more formats to export, a single Export menu.'),
     ],
     examples: [
       {
         id: 'known', title: x('Acciones conocidas', 'Known actions'),
-        template: `<ui-toolbar :actions="['new', 'save', 'search', 'window', 'duplicate', 'pdf', 'excel', 'back']" @action="last = $event"></ui-toolbar>
+        template: `<ui-toolbar :actions="['new', 'save', 'search', 'window', 'duplicate', 'pdf', 'back']" @action="last = $event"></ui-toolbar>
+<p class="ui-field__hint" style="padding: .5rem">action: {{ last || '—' }}</p>`,
+        data: () => ({ last: '' }),
+      },
+      {
+        id: 'menu', title: x('Un menú para exportar', 'A menu to export'),
+        note: x('Una acción con `items` es un menú, y `action` da la `key` de lo escogido.', 'An action with `items` is a menu, and `action` gives the `key` of what was chosen.'),
+        template: `<ui-toolbar :actions="['new', 'search', { key: 'export', items: ['pdf', 'excel', 'csv'] }]" @action="last = $event"></ui-toolbar>
 <p class="ui-field__hint" style="padding: .5rem">action: {{ last || '—' }}</p>`,
         data: () => ({ last: '' }),
       },

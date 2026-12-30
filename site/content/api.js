@@ -10,7 +10,7 @@ import { x } from './text.js';
 
 export const props = {
   accept: x('Tipos permitidos, como en el navegador: `.pdf,.xlsx,image/*`. También revisa los que se sueltan.', 'Allowed types, as in the browser: `.pdf,.xlsx,image/*`. Dropped files are checked too.'),
-  actions: x('Las acciones, en orden: un nombre conocido (`"save"`) o `{key, label, icon, variant, href, loading, disabled, shortcut}`. `shortcut: "Alt+G"` oprime el botón con el teclado.', 'The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled, shortcut}`. `shortcut: "Alt+G"` presses the button from the keyboard.'),
+  actions: x('Las acciones, en orden: un nombre conocido (`"save"`) o `{key, label, icon, variant, href, loading, disabled, shortcut, items}`. `shortcut: "Alt+G"` oprime el botón con el teclado; `items`, otras acciones, lo vuelve un menú.', 'The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled, shortcut, items}`. `shortcut: "Alt+G"` presses the button from the keyboard; `items`, more actions, makes it a menu.'),
   active: x('Si se muestra.', 'Whether it shows.'),
   'UiSidebar.active': x('El `href` de la página actual: abre su rama y la marca.', 'The `href` of the current page: its branch opens and it is marked.'),
   alert: x('Un solo botón, para avisar en vez de preguntar.', 'Only one button, to tell instead of ask.'),
@@ -34,7 +34,7 @@ export const props = {
   rowDisabled: x('`(fila) => boolean`: si no se puede escoger ni abrir.', '`(row) => boolean`: whether it can be neither chosen nor opened.'),
   previous: x('El número al que va la flecha izquierda; null la apaga. Sin él, uno menos.', 'The number the left arrow goes to; null turns it off. Without it, one less.'),
   next: x('El número al que va la flecha derecha; null la apaga. Sin él, uno más.', 'The number the right arrow goes to; null turns it off. Without it, one more.'),
-  quick: x('Agrega los botones Ayer y Hoy.', 'Adds the buttons Yesterday and Today.'),
+  quick: x('Pone los botones Ayer y Hoy al pie del calendario. Sin él no salen.', 'Puts the buttons Yesterday and Today at the foot of the calendar. Without it they do not show.'),
   missing: x('Lo que le falta al paso para salir de él, en rojo al pie.', 'What the step lacks to be left, in red at the foot.'),
   'UiTable.removable': x('Cada fila termina con un botón que la quita.', 'Each row ends with a button that takes it out.'),
   removeText: x('Qué dice ese botón a quien usa lector de pantalla o deja el mouse encima. Sin él, «Quitar».', 'What that button says to who uses a screen reader or rests the mouse on it. Without it, “Remove”.'),
@@ -155,6 +155,7 @@ export const props = {
   'UiDateRange.modelValue': x('`{from, to}`, cada una como `AAAA-MM-DD`.', '`{from, to}`, each as `YYYY-MM-DD`.'),
   'UiDrawer.modelValue': x('Está abierto, con `v-model`.', 'It is open, with `v-model`.'),
   'UiFileInput.modelValue': x('El archivo, o la lista con `multiple`.', 'The file, or the list with `multiple`.'),
+  'UiDocumentCard.modelValue': x('Los datos están plegados.', 'The data is folded.'),
   'UiFilters.modelValue': x('Los filtros están plegados.', 'The filters are folded.'),
   'UiLookup.modelValue': x('La fila elegida, completa, o `null`.', 'The whole chosen row, or `null`.'),
   'UiModal.modelValue': x('Está abierta, con `v-model`.', 'It is open, with `v-model`.'),

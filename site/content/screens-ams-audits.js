@@ -8,7 +8,7 @@ const LEVELS = (L) => [L('Muy baja', 'Very low'), L('Baja', 'Low'), L('Media', '
 /* ---- Yearly plan ---- */
 const plan = (id, tab, title, about) => record({
   ...at, id, active: 'plans', height: 720, title, about, live: ['criteria', 'units', 'capacity'],
-  actions: "[{ key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, { key: 'activity', label: '«Agregar actividad|Add activity»', icon: 'add' }, 'pdf', 'excel', 'window']", onAction: "$event === 'activity' && edit(null)",
+  actions: "[{ key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, { key: 'activity', label: '«Agregar actividad|Add activity»', icon: 'add' }, { key: 'export', items: ['pdf', 'excel'] }, 'window']", onAction: "$event === 'activity' && edit(null)",
   heading: '«Editar Plan Anual de Auditoría|Edit Yearly Audit Plan»', dirty: 'changed', label: '«Vigencia|Year»', last: 2027, number: 2027, state: ['Borrador', 'Draft', 'warning'],
   identity: (L) => [[L('Se aprueba antes del', 'Approve before'), '2027-01-31', { format: 'date' }], [L('Aprueba', 'Approved by'), L('Comité de Control Interno', 'Internal Control Committee')], [L('Actividades', 'Activities'), 4]],
   body: `<ui-tabs v-model="tab" :tabs="tabs">

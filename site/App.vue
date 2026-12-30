@@ -20,6 +20,7 @@
     <template #sidebar><ui-sidebar :key="settings.lang" :items="menu" :active="active" :label="L('Componentes', 'Components')" /></template>
     <div ref="scroller" class="site__scroll">
       <component-page v-if="entry" :key="entry.component" :entry="entry" />
+      <guide-page v-else-if="guide" :key="route.path[1]" :guide="guide" />
       <component :is="page" v-else-if="page" />
       <ui-message-page v-else inline :title="L('Aquí no hay nada', 'There is nothing here')" :text="L('Puede que el componente haya cambiado de nombre.', 'The component may have been renamed.')" home-href="#/" />
     </div>
@@ -31,11 +32,13 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { version } from '../package.json';
 import Preview from './Preview.vue';
 import { entries, groups } from './content/index.js';
+import { guides } from './guides/index.js';
 import AmsPage from './pages/AmsPage.vue';
 import ClassesPage from './pages/ClassesPage.vue';
 import ComponentPage from './pages/ComponentPage.vue';
 import FinancieroPage from './pages/FinancieroPage.vue';
 import FoundationsPage from './pages/FoundationsPage.vue';
+import GuidePage from './pages/GuidePage.vue';
 import ReviewPage from './pages/ReviewPage.vue';
 import StartPage from './pages/StartPage.vue';
 import { isFrame, L, route, settings, textSizes } from './state.js';
@@ -46,6 +49,7 @@ const scroller = ref(null);
 const frameEntry = computed(() => isFrame.value && entries.some((item) => item.component === route.path[1] && item.examples.some((example) => example.id === route.path[2])));
 const entry = computed(() => (route.path[0] === 'c' ? entries.find((item) => item.component === route.path[1]) : null));
 const page = computed(() => ({ review: ReviewPage }[route.path[0]] || pages[route.path.join('/')]));
+const guide = computed(() => (route.path[0] === 'guide' && Object.hasOwn(guides, route.path[1]) ? guides[route.path[1]] : null));
 const active = computed(() => (entry.value ? `#/c/${entry.value.component}` : `#/${route.path.join('/')}`));
 
 const menu = computed(() => [
@@ -53,6 +57,7 @@ const menu = computed(() => [
   { label: L('Guías', 'Guides'), icon: 'book', children: [
     { label: L('Usarlo en AMS', 'Use it in AMS'), href: '#/guide/ams' },
     { label: L('Usarlo en Financiero', 'Use it in Financiero'), href: '#/guide/financiero' },
+    ...Object.entries(guides).map(([key, { title }]) => ({ label: L(title), href: `#/guide/${key}` })),
     { label: L('Fundamentos', 'Foundations'), href: '#/guide/foundations' },
     { label: L('Clases sin Vue', 'Classes without Vue'), href: '#/guide/classes' },
   ] },

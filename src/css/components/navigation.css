@@ -33,7 +33,7 @@
 .ui-breadcrumb__current { @apply truncate font-semibold text-muted; font-size: inherit; }
 
 /* ---- Sidebar ----------------------------------------------------------------------------- */
-.ui-sidebar { @apply flex h-full flex-col gap-0.5 overflow-y-auto bg-surface p-2; width: var(--ui-sidebar-w, 16rem); }
+.ui-sidebar { @apply flex h-full flex-col gap-0.5 overflow-y-auto bg-surface p-2; width: var(--ui-sidebar-w, 16rem); max-width: 100%; }
 .ui-sidebar__list { @apply flex flex-col gap-0.5; margin: 0; padding: 0; list-style: none; }
 .ui-sidebar__list .ui-sidebar__list { margin: 0.125rem 0 0.25rem 0.625rem; padding-left: 0.375rem; border-left: 2px solid var(--ui-line-soft); counter-reset: ui-sidebar; }
 .ui-sidebar__item { margin: 0; }
@@ -91,7 +91,7 @@
 .ui-toolbar__end { @apply flex items-center gap-1.5; }
 
 /* ---- Search of the menu ----------------------------------------------------------------------------- */
-.ui-menu-search { @apply relative; width: 18rem; max-width: 100%; }
+.ui-menu-search { @apply relative; width: 14.4rem; max-width: 100%; }
 .ui-menu-search__list { @apply absolute right-0 overflow-y-auto rounded-pop border border-line-soft bg-surface p-1.5 shadow-pop; top: calc(100% + 6px); z-index: var(--ui-z-popover); width: 100%; min-width: min(20rem, calc(100vw - 2rem)); max-height: 22rem; margin: 0; list-style: none; }
 .ui-menu-search__option { @apply flex items-center rounded-control; margin: 0; }
 .ui-menu-search__option--active, .ui-menu-search__option:hover { @apply bg-primary-tint; }
@@ -105,13 +105,19 @@
 
 /* ---- Filters that fold away -------------------------------------------------------------------------------- */
 .ui-filters { @apply flex shrink-0 flex-col gap-gap; }
-.ui-filters__body { @apply flex flex-col gap-gap; }
-.ui-filters__edge { @apply relative; height: 1rem; border-top: 1px solid var(--ui-line); margin-top: 0.25rem; }
-.ui-filters__handle { @apply absolute flex items-center justify-center border border-line bg-surface p-0 text-muted shadow-card; top: -1px; left: 50%; transform: translateX(-50%); width: 3rem; height: 1rem; margin: 0; border-top: 0; border-radius: 0 0 0.375rem 0.375rem; cursor: pointer; }
-.ui-filters__handle:hover { @apply bg-primary-soft text-primary-strong; }
-.ui-filters__handle:focus-visible { outline: 2px solid var(--ui-primary); }
-.ui-filters__handle .ui-icon { transition: transform 0.2s; }
-.ui-filters--folded .ui-filters__handle .ui-icon { transform: rotate(180deg); }
+.ui-filters__body { @apply flex flex-col gap-gap pb-pad; }
+
+/* ---- The tabs that fold: under a card, and beside the menu (layout.css) ------------------------------------- */
+/* Each hangs from the border of what it folds and has its line, so both are one piece. */
+.ui-fold { @apply relative; margin-bottom: 0.375rem; }
+.ui-fold-handle, .ui-app__handle { @apply absolute flex items-center justify-center border border-control-line bg-surface p-0 text-muted; margin: 0; cursor: pointer; }
+.ui-fold-handle { top: 100%; left: 50%; transform: translateX(-50%); width: 3rem; height: 0.875rem; border-top: 0; border-radius: 0 0 0.375rem 0.375rem; z-index: 1; }
+.ui-fold-handle:hover, .ui-app__handle:hover { @apply bg-primary-soft text-primary-strong; }
+.ui-fold-handle:focus-visible, .ui-app__handle:focus-visible { outline: 2px solid var(--ui-primary); }
+/* It is easier to press than it looks: up to the next card. */
+.ui-fold-handle::after { content: ""; position: absolute; inset: 0 -0.5rem -0.25rem; }
+.ui-fold-handle .ui-icon { transition: transform 0.2s; }
+.ui-fold--folded > .ui-fold-handle .ui-icon { transform: rotate(180deg); }
 
 /* ---- Public navbar and footer (portals) ------------------------------------------------------------------------ */
 .ui-public-nav { @apply border-b border-line-soft bg-surface; }

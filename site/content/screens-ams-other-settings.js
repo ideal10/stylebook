@@ -57,7 +57,7 @@ const ica = (id, tab, title, about) => record({
 
 /* ---- Retention schedule ---- */
 const retention = (id, isOpen, title, about) => record({
-  module: 'mipg', id, active: 'retention', actions: "[{ key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, { key: 'copy', label: '«Duplicar versión|Copy version»', icon: 'copy' }, 'pdf', 'excel', 'window']", height: 780, title, about,
+  module: 'mipg', id, active: 'retention', actions: "[{ key: 'save', shortcut: 'Alt+G' }, { key: 'search', shortcut: 'Alt+B' }, { key: 'copy', label: '«Duplicar versión|Copy version»', icon: 'copy' }, { key: 'export', items: ['pdf', 'excel'] }, 'window']", height: 780, title, about,
   heading: '«Editar Tabla de Retención Documental|Edit Retention Schedule»', dirty: 'changed', label: '«Versión|Version»', last: 3, number: 3, state: ['Borrador', 'Draft', 'warning'],
   identity: (L) => [[L('Nombre', 'Name'), L('TRD 2027', '2027 schedule')], [L('Series', 'Series'), 4], [L('Dependencias', 'Offices'), 3], [L('Acto de aprobación', 'Approval'), L('Acta 000 de 2026', 'Record 000 of 2026')], [L('Registro RUSD', 'RUSD record'), L('Pendiente', 'Pending'), { tone: 'warning' }]],
   body: `<ui-tabs v-model="tab" :tabs="tabs">

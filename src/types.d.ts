@@ -10,7 +10,7 @@ export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; chi
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
 export interface UiSort { key: string; direction: 'asc' | 'desc' }
-export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean }
+export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean; items?: readonly (string | false | null | UiAction)[] }
 export interface UiColumn {
   key: string;
   label?: string;

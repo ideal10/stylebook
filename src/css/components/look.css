@@ -11,22 +11,24 @@
   :root .ui-public-nav__menu > :last-child:not(.ui-public-nav__link) { @apply ml-auto; }
 }
 
-/* White cards straight on the page, underlined tabs, and the buttons in a white strip. */
+/* White cards straight on the page, underlined tabs, and the buttons straight on it. */
 :root .ui-app__content { @apply rounded-none bg-transparent p-0; box-shadow: none; }
 :root .ui-filters { @apply rounded-panel border border-control-line bg-surface px-pad pt-pad shadow-card; }
-:root .ui-filters__edge { border-top-color: transparent; }
+:root .ui-filters.ui-fold--folded { padding-block: 0.1875rem; }
 :root .ui-tabs__tab { border-bottom-width: 2px; }
 :root .ui-tabs__tab--active { background-color: transparent; }
 :root .ui-panel__title > .ui-icon { @apply text-primary-solid; }
 /* The name of each fact in small capitals over its value, as in the documents of Financiero. */
 :root :is(.ui-details__term, .ui-total__label) { @apply font-semibold text-muted uppercase; font-size: calc(var(--ui-text-xs) - 1px); line-height: 1.35; letter-spacing: 0.02em; }
 :root .ui-details__value { line-height: 1.35; }
-:root .ui-app__main > .ui-toolbar { @apply rounded-none border-b border-line; box-shadow: none; }
+:root .ui-app__main > .ui-toolbar { @apply rounded-none bg-transparent; box-shadow: none; }
 :root .ui-panel__title { @apply font-bold text-muted; font-size: calc(var(--ui-text-lg) + 1px); }
 /* The lines that keep things apart: around a card, between its facts and between the columns. */
 :root .ui-panel:not(.ui-panel--plain) { @apply border-control-line; }
-:root .ui-doc { @apply items-stretch border-control-line gap-0 overflow-hidden p-0; border-top-width: 5px; border-top-color: var(--tone-accent, var(--ui-primary-solid)); }
+:root .ui-doc { @apply border-control-line; border-top-width: 5px; border-top-color: var(--tone-accent, var(--ui-primary-solid)); }
 :root .ui-doc__number { @apply px-pad py-1.5; }
+/* Its corners are the ones inside the border of the card, which cannot cut what it holds: its tab hangs from it. */
+:root .ui-doc__body { @apply overflow-hidden; border-radius: 0 0 calc(var(--ui-radius-lg) - 1px) calc(var(--ui-radius-lg) - 1px); }
 :root .ui-doc__data { @apply gap-0 bg-sunken; }
 :root .ui-doc__data > .ui-details__item { @apply px-pad py-1.5; box-shadow: -1px 0 0 var(--ui-line); }
 :root .ui-doc__data .ui-details__value { @apply font-bold; font-size: calc(var(--ui-text-base) + 1px); }
@@ -42,13 +44,9 @@
  * The title: the card that opens the screens of Financiero, with its thick line on top and its
  * icon, and the text in ink. Where the page is in the menu is already in the bar above.
  */
-:root .ui-title { @apply justify-start gap-x-3 rounded-panel border border-control-line bg-surface px-pad py-1; border-top: 5px solid var(--tone-accent, var(--ui-primary-solid)); }
+:root .ui-title { @apply justify-start gap-x-3 rounded-panel border border-control-line bg-surface px-pad py-1; border-top: 5px solid var(--ui-primary-solid); }
 :root .ui-title__icon { @apply shrink-0 text-primary-solid; font-size: 2rem; }
 :root .ui-title__actions { @apply ml-auto; }
-/* With a document open, its data hangs from the same card, whose line has the color of the status. */
-.ui-heading { @apply flex shrink-0 flex-col; }
-:root .ui-heading > .ui-title:not(:last-child) { @apply rounded-b-none; border-bottom-width: 0; }
-:root .ui-heading > .ui-title + .ui-doc { @apply rounded-t-none; border-top: 1px solid var(--ui-line); }
 /* Only its two greens: a hover that is not the active one is gray, and nothing fades from one green to another. The side menu and the calendar are the exceptions. */
 :root .ui-module-nav__link:not(.ui-module-nav__link--active):hover { @apply bg-neutral-soft; }
 :root .ui-btn--primary { --btn-fg-hover: #0f172a; --btn-line-hover: var(--ui-primary); }
@@ -66,21 +64,25 @@
 :root .ui-navbar .ui-navbar__divider { height: 2rem; }
 :root .ui-app .ui-module-nav:not(.ui-module-nav--compact) { min-height: 3.25rem; }
 :root .ui-sidebar .ui-sidebar__link { @apply py-1.5; }
-/* The page shows around and between the cards. */
-:root .ui-app .ui-app__main { @apply gap-3 p-4; }
-:root .ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) { @apply -mx-4 -mt-4 px-4; }
-:root .ui-app .ui-app__main > .ui-toolbar { @apply py-1.5; }
+/* The page shows around and between the cards. Beside a menu, the left has room for the tab that folds it, and the right gives some of its own. */
+:root .ui-app__main { --main-left: 1rem; --main-right: 1rem; --main-top: 1rem; }
+@media (min-width: 901px) {
+  :root .ui-app__edge + .ui-app__column > .ui-app__main { --main-left: 1.5rem; --main-right: 0.75rem; }
+}
+:root .ui-app .ui-app__main { @apply gap-3; padding: var(--main-top) var(--main-right) 0.5rem var(--main-left); }
+:root .ui-app .ui-app__main > .ui-module-nav { margin: calc(-1 * var(--main-top)) calc(-1 * var(--main-right)) 0 calc(-1 * var(--main-left)); padding-inline: var(--main-left) var(--main-right); }
+/* The actions: 8px over them and 8px under them. */
+:root .ui-app .ui-app__main > .ui-toolbar { @apply p-0; margin: calc(0.5rem - var(--main-top)) 0 -0.25rem; }
 :root .ui-app :is(.ui-app__content, .ui-page, .ui-page__body) { @apply gap-3; }
 /* What is written straight on the page: a darker gray. */
 :root :is(.ui-app__main, .ui-portal-page) :is(.ui-page__title, .ui-field__hint, .ui-breadcrumb):not(:is(.ui-panel, .ui-title, .ui-filters, .ui-doc, .ui-navbar, .ui-public-navbar, .ui-field) *),
 :root .ui-message:not(.ui-message--inline) > :is(.ui-message__code, .ui-message__title, .ui-message__text) { --ui-subtle: var(--ui-muted); }
 @media (max-width: 640px) {
-  :root .ui-app .ui-app__main { @apply p-2.5; }
-  :root .ui-app .ui-app__main > :is(.ui-toolbar, .ui-module-nav) { @apply -mx-2.5 -mt-2.5 px-2.5; }
+  :root .ui-app__main { --main-left: 0.625rem; --main-right: 0.625rem; --main-top: 0.625rem; }
   :root .ui-app .ui-pagination { @apply mx-0 mb-1; }
 }
-/* The menu of an app inside another one: the buttons go right under it, without the gap. */
-:root .ui-app .ui-app__main > .ui-module-nav + .ui-toolbar { @apply -mt-3; }
+/* The menu of an app inside another one: the buttons go 8px under it. */
+:root .ui-app .ui-app__main > .ui-module-nav + .ui-toolbar { @apply -mt-1; }
 /* The action buttons, and the search beside them: 4px taller than the dense controls. */
 :root .ui-toolbar { --ui-control-h: calc(1.875rem + 1.4 * var(--ui-text-step)); }
 /* The button that folds the menu: the same as in the top bar of Financiero, white icon included. */

@@ -13,7 +13,7 @@ export default [
         template: `<ui-app-layout>
   <template #navbar="{ toggle }"><ui-navbar menu-toggle module="«Tesorería|Treasury»" :trail="['«Recibos de caja|Cash receipts»']" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Tesorera|Treasurer»' }" @toggle-menu="toggle"></ui-navbar></template>
   <template #sidebar><ui-sidebar :items="menu" :active="active" @navigate="go"></ui-sidebar></template>
-  <template #toolbar><ui-toolbar :actions="['new', 'search', 'pdf', 'excel']"></ui-toolbar></template>
+  <template #toolbar><ui-toolbar :actions="['new', 'search', { key: 'export', items: ['pdf', 'excel'] }]"></ui-toolbar></template>
   <ui-search-page title="«Buscar Recibo de Caja|Find Cash Receipt»" :columns="columns" :rows="rows" :total="1284" :page="page" :pages="26" @page="page = $event">
     <template #filters><ui-input v-model="number" label="«Número|Number»"></ui-input><ui-input v-model="party" class="ui-span-2" label="«Tercero|Party»"></ui-input></template>
   </ui-search-page>
