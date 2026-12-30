@@ -332,7 +332,7 @@ describe('a change the page refuses', () => {
 });
 
 describe('Ayer and Hoy in a date', () => {
-  beforeEach(() => { vi.useFakeTimers({ now: new Date(2026, 0, 1, 23, 30), toFake: ['Date'] }); });
+  beforeEach(() => { vi.useFakeTimers({ now: new Date('2026-01-01T23:30-05:00'), toFake: ['Date'] }); });
   afterEach(() => { vi.useRealTimers(); });
   const quick = () => $$('.ui-calendar__quick-day');
   it('are off unless asked for, and never beside the field', async () => {
@@ -357,7 +357,7 @@ describe('Ayer and Hoy in a date', () => {
     await open();
     expect(quick().slice(-2).map((day) => day.disabled)).toEqual([true, false]);
     /* The page was left open past midnight. */
-    vi.setSystemTime(new Date(2026, 0, 2, 0, 5));
+    vi.setSystemTime(new Date('2026-01-02T00:05-05:00'));
     quick().at(-1).click();
     expect(vm.date).toBe('2026-01-02');
   });
