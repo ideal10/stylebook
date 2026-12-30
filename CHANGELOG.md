@@ -2,6 +2,11 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.5.1 (2026-12-29)
+
+- **Fixed:** the text of `UiSidebar` was larger than the one of the menu of Financiero. It has its sizes now, corrected for the font in use so it looks the same: with Noto Sans, a menu went from 16.5 to 12.2 px and an option from 16.5 to 14.9 px. It still follows the text size of each user.
+- New: the variable `--ui-nav-fit`, that correction. An app that puts another font in `--ui-font` sets it to 0.5 divided by the height of its lowercase letters.
+
 ## 0.5.0 (2026-12-29)
 
 - **Changed:** in `UiFormPage`, the title and the data of the document are two cards again. The line of the title is always green; the one of the data has the color of the status.

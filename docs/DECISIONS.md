@@ -66,6 +66,7 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 ## Side menu
 
 - **It is the one of Financiero** (`UiSidebar`): a solid arrow that turns when its menu opens, a line between the menus, and the count of what is pending beside the name.
+- **Its text looks as large as there** (decided on 2026-12-29; it was larger): 0.815rem for a menu, 1rem for an option and 0.8rem for its number, times the height of a lowercase letter in Segoe UI, the font of Financiero on Windows, over the one in the font in use (`--ui-nav-fit`: 0.933 with Noto Sans, 0.916 with Inter).
 - **Its text is green, `#009966`,** for what is open, current or hovered. The value in large of a document uses it too; the title of the page does not. Besides the two greens there are only this one and the one of the calendar. It has less contrast than the other texts (3.7:1 on white and 3.2:1 on the light green, under the 4.5:1 minimum), kept because it is the one people know.
 - **Each entry inside a menu has its number,** in the order of the process: 1, 2, 2.1… It counts what the user can see, so there are no gaps.
 - **Opening a menu closes the ones beside it.**

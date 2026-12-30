@@ -1,6 +1,6 @@
 # Handoff: one style for AMS and Financiero
 
-Date: 2026-12-29. Branch: `main`, at `v0.5.0`. Changes go straight to `main`, each release with its version, its lines in `CHANGELOG.md` and an annotated tag.
+Date: 2026-12-29. Branch: `main`, at `v0.5.1`. Changes go straight to `main`, each release with its version, its lines in `CHANGELOG.md` and an annotated tag.
 
 ## Where it stands
 
@@ -8,7 +8,7 @@ What was decided, and why, is in [DECISIONS.md](DECISIONS.md).
 
 There is one style, and it is the default: an app sets nothing to get it. The other candidates, the three looks of before (`data-ui-theme`), the baselines and the pages that compared them are gone from the code. What they were, and where to find them, is in [History](#history).
 
-Four features of Financiero are rewritten on it, in the branch `feature/stylebook-pilot` of that repository: Solicitud de CDP, Catálogo de cuentas, Códigos de notas bancarias and POAI. That branch is adapted to `v0.5.0`; `docs/handoff-stylebook.md`, there, says how to go on with it.
+Four features of Financiero are rewritten on it, in the branch `feature/stylebook-pilot` of that repository: Solicitud de CDP, Catálogo de cuentas, Códigos de notas bancarias and POAI. That branch is adapted to `v0.5.1`; `docs/handoff-stylebook.md`, there, says how to go on with it.
 
 ## The style
 
@@ -17,7 +17,7 @@ Four features of Financiero are rewritten on it, in the branch `feature/styleboo
 - **Title:** the card that opens the screens of Financiero: a thick green line on top and an icon, with the title in ink. It says what the screen does, and beside it only the notice of unsaved changes. The data of the document that is open is in its own card, which folds like the filters and whose line takes the color of its status.
 - **Font:** Noto Sans Condensed, every text 1.5 px larger than its density says (`--ui-text-up`), and four sizes for the user (`data-ui-text`). It comes with the library, and so does Inter (`data-ui-font="inter"`), at 14 px and in `#243247`, for an app that lets each user choose.
 - **Colors:** the two greens. There is a second scheme on trial, `data-ui-colors="proposed"`: `#047857`, on a page in `#f3f4f6`.
-- **Density:** `normal` by default; `dense` with `data-ui-density`. The top bar and the side menu always have the same room. The action buttons are 4 px taller than the rest.
+- **Density:** `normal` by default; `dense` with `data-ui-density`. The top bar and the side menu always have the same room, and the text of the menu looks as large as in Financiero (`--ui-nav-fit`). The action buttons are 4 px taller than the rest.
 - **Menu button and logo:** as in the top bar of Financiero.
 - **Dark:** the same greens on slate, with `.dark` or `data-ui-mode="dark"`.
 
@@ -50,7 +50,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 1. Fold `look.css` into the file of each component. It is apart, with `:root` before each rule, to keep the exact weight the rules had while there were several styles.
 2. Remove `numberLocale`, which `thousands` replaced.
-3. Update AMS to `v0.5.0`, with the guide; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
+3. Update AMS to `v0.5.1`, with the guide; Financiero has it in its pilot branch. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
 4. Later, in each app: store each user's text size, density and thousands separator.
 5. Decide which proposals for AMS are built.
 
@@ -84,6 +84,6 @@ Everything below is in commit `fa52e0d`. To see it: `git worktree add ../stylebo
 
 ## Checks
 
-On 2026-12-29, at `v0.5.0`: `npm run build`, `npm test` (901 tests) and `npm run test:types` pass.
+On 2026-12-29, at `v0.5.1`: `npm run build`, `npm test` (901 tests) and `npm run test:types` pass.
 
 On 2026-12-26, removing the other styles did not change the chosen one: its variables are the same in the three densities, light and dark, and 31 captures of the 13 screens match those of before, except for the few pixels in which two captures of the same build also differ. Phone was only looked at in part.
