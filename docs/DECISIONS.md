@@ -89,6 +89,10 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 - **Every table has stripes.** Its scroll bar opens beside the rows, never over them, when the mouse reaches the edge; until then it is not seen.
 - **A catalog that comes whole grows as one scrolls,** without pages, and uses the lower rows (`dense`), as Catálogo de cuentas.
 
+## Home page
+
+- **The publications go in a list that rotates** (`UiRotatingList`, decided on 2026-12-30), as Financiero has them: it goes up by itself in a low frame and stops under the mouse. What must be read or done goes in a still list.
+
 ## Exporting
 
 - **Two or more formats go in a single menu, "Exportar"** (decided on 2026-12-29): `{ key: 'export', items: ['pdf', 'excel'] }` in `UiToolbar`. Several buttons that do almost the same fill the bar and hide the rest. With one format, a button that says which.

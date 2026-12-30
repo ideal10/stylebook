@@ -2,6 +2,12 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.6.0 (2026-12-30)
+
+- New: `UiRotatingList`, a list in a low frame that goes up by itself and starts again, as Publicaciones in the home page of Financiero. It moves only when it does not fit, stops under the mouse, and with the keyboard goes back to its start. For users who ask for less motion it stays still and scrolls by hand.
+- New: `rotate` in the panels of `UiHomePage`.
+- New: `date` and `image` in the items of `UiList`, and `clickable`, with the event `select`.
+
 ## 0.5.1 (2026-12-29)
 
 - **Fixed:** the text of `UiSidebar` was larger than the one of the menu of Financiero. It has its sizes now, corrected for the font in use so it looks the same: with Noto Sans, a menu went from 16.5 to 12.2 px and an option from 16.5 to 14.9 px. It still follows the text size of each user.
