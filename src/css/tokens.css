@@ -125,6 +125,12 @@
 [data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
 
 /*
+ * The side menu looks as large as the one of Financiero, which is in Segoe UI. Its sizes are the ones
+ * of there times this, the height of a lowercase letter in Segoe UI (0.500) over the one in the font in use.
+ */
+:root { --ui-nav-fit: 0.933; }
+
+/*
  * The other colors, for an app that lets each user choose: a darker green, on which white can be read
  * (5.5:1), over a light gray page. They go on <html>. The dark mode, below, puts its own on top.
  */
@@ -177,6 +183,7 @@
  */
 [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
+  --ui-nav-fit: 0.916;
   --ui-text-up: calc(0.5px + var(--ui-text-step));
   --ui-ink: #243247;
   --ui-text: #243247;
