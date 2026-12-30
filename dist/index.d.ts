@@ -625,8 +625,12 @@ export declare const UiLegend: UiComponent<{
 
 }>;
 export declare const UiList: UiComponent<{
-  /** `{label, meta, href, icon, badge, tone}`. */
+  /** `{label, date, image, meta, href, icon, badge, tone}`. */
   items?: readonly any[];
+  /** Each line can be pressed and says so with `select`; with no `href`, it is a button. */
+  clickable?: boolean;
+  /** A line was pressed, with `clickable`. Gives the item and the event. */
+  onSelect?: (item: any, event: MouseEvent) => any;
 }, {
 
 }>;
@@ -1024,6 +1028,22 @@ export declare const UiRecordCard: UiComponent<{
   href?: string;
   /** The card was pressed. Gives the event. */
   onOpen?: (event: MouseEvent) => any;
+}, {
+
+}>;
+export declare const UiRotatingList: UiComponent<{
+  /** The same as `UiList`: `{label, date, image, meta, href, icon, badge, tone}`. */
+  items?: readonly any[];
+  /** The most the frame can measure. The list only moves when it does not fit in it. */
+  height?: string;
+  /** Each line can be pressed and says so with `select`; with no `href`, it is a button. */
+  clickable?: boolean;
+  /** No border or background, for inside a panel. */
+  bare?: boolean;
+  /** The name for a screen reader when no title or label is in sight. */
+  ariaLabel?: string;
+  /** A line was pressed, with `clickable`. Gives the item and the event. */
+  onSelect?: (item: any, event: MouseEvent) => any;
 }, {
 
 }>;
@@ -1534,7 +1554,7 @@ export declare const UiFormPage: UiComponent<{
 export declare const UiHomePage: UiComponent<{
   /** The cards: the props of `UiModuleCard`. */
   modules?: readonly any[];
-  /** `{title, icon, items, empty, href, more, limit}`. */
+  /** `{title, icon, items, empty, href, more, limit, rotate}`. With `rotate`, the list rotates: it shows every item, or the ones of `limit`. */
   panels?: readonly any[];
 }, {
   /** More panels. */
@@ -1704,6 +1724,7 @@ declare module 'vue' {
     UiPublicNavbar: typeof UiPublicNavbar;
     UiRadioGroup: typeof UiRadioGroup;
     UiRecordCard: typeof UiRecordCard;
+    UiRotatingList: typeof UiRotatingList;
     UiSegmented: typeof UiSegmented;
     UiSelect: typeof UiSelect;
     UiSidebar: typeof UiSidebar;
