@@ -117,7 +117,11 @@ export const props = {
   'UiDetails.items': x('`{label, value, format, decimals, wide, accent, tone, key}`. Con `format: "money"` se escribe como valor.', '`{label, value, format, decimals, wide, accent, tone, key}`. `format: "money"` writes it as an amount.'),
   'UiDropdown.items': x('`{label, icon, href, target, danger, disabled}` o `{divider: true}`.', '`{label, icon, href, target, danger, disabled}` or `{divider: true}`.'),
   'UiLegend.items': x('`{label, tone}`.', '`{label, tone}`.'),
-  'UiList.items': x('`{label, meta, href, icon, badge, tone}`.', '`{label, meta, href, icon, badge, tone}`.'),
+  'UiList.items': x('`{label, date, image, meta, href, icon, badge, tone}`.', '`{label, date, image, meta, href, icon, badge, tone}`.'),
+  'UiList.clickable': x('Cada renglón se puede oprimir y avisa con `select`; sin `href`, es un botón.', 'Each line can be pressed and says so with `select`; with no `href`, it is a button.'),
+  'UiRotatingList.items': x('Los mismos de `UiList`: `{label, date, image, meta, href, icon, badge, tone}`.', 'The same as `UiList`: `{label, date, image, meta, href, icon, badge, tone}`.'),
+  'UiRotatingList.clickable': x('Cada renglón se puede oprimir y avisa con `select`; sin `href`, es un botón.', 'Each line can be pressed and says so with `select`; with no `href`, it is a button.'),
+  'UiRotatingList.height': x('El alto máximo del marco. La lista solo se mueve si no cabe en él.', 'The most the frame can measure. The list only moves when it does not fit in it.'),
   'UiLookup.items': x('Las filas del catálogo, para buscar en la página.', 'The rows of the catalog, to search in the page.'),
   'UiMenuSearch.items': x('`{label, module, href}`.', '`{label, module, href}`.'),
   'UiSidebar.items': x('`{label, href, icon, badge, children}`, con los niveles que haga falta.', '`{label, href, icon, badge, children}`, in as many levels as needed.'),
@@ -183,7 +187,7 @@ export const props = {
   options: x('Valores sueltos o `{value, label, disabled}`. Las tarjetas, los botones y el buscador aceptan también `description`, `icon` o `count`.', 'Plain values or `{value, label, disabled}`. Cards, segments and the combobox also take `description`, `icon` or `count`.'),
   page: x('La página actual, desde 1.', 'The current page, from 1.'),
   pages: x('Cuántas páginas hay.', 'How many pages there are.'),
-  panels: x('`{title, icon, items, empty, href, more, limit}`.', '`{title, icon, items, empty, href, more, limit}`.'),
+  panels: x('`{title, icon, items, empty, href, more, limit, rotate}`. Con `rotate`, la lista rota: muestra todos los elementos, o los de `limit`.', '`{title, icon, items, empty, href, more, limit, rotate}`. With `rotate`, the list rotates: it shows every item, or the ones of `limit`.'),
   path: x('Un trazo SVG propio de 24×24, en vez de un nombre.', 'Your own 24×24 SVG path, instead of a name.'),
   perPage: x('Cuántas filas por página. Sin él no sale la lista.', 'How many rows per page. Without it the list does not show.'),
   perPageOptions: x('Los tamaños que se pueden escoger. El 0 es «todos».', 'The sizes to choose from. 0 is “all”.'),
@@ -276,6 +280,8 @@ export const events = {
   search: x('Pidió buscar.', 'A search was asked for.'),
   'UiCombobox.search': x('Escribió algo, con `remote`. Da el texto.', 'Something was typed, with `remote`. Gives the text.'),
   select: x('Escogió una opción. Da la opción.', 'An option was chosen. Gives the option.'),
+  'UiList.select': x('Oprimió un renglón, con `clickable`. Da el elemento y el evento.', 'A line was pressed, with `clickable`. Gives the item and the event.'),
+  'UiRotatingList.select': x('Oprimió un renglón, con `clickable`. Da el elemento y el evento.', 'A line was pressed, with `clickable`. Gives the item and the event.'),
   'UiTable.select': x('Cambió la selección. Da la lista de claves.', 'The selection changed. Gives the list of keys.'),
   'UiTree.select': x('Escogió un nodo. Da el nodo.', 'A node was chosen. Gives the node.'),
   sort: x('Pulsó un encabezado. Da `{key, direction}`.', 'A heading was pressed. Gives `{key, direction}`.'),
@@ -384,7 +390,7 @@ export const types = {
 /** What each event gives, as TypeScript arguments. */
 export const payloads = {
   action: 'key: string, event: MouseEvent', change: 'page: number', choose: 'date: string', favorite: 'item: any', go: 'number: number', navigate: 'item: any, event: MouseEvent',
-  'UiRecordCard.open': 'event: MouseEvent', open: 'row: any', page: 'page: number', 'per-page': 'size: number', 'row-click': 'row: any', 'UiSteps.go': 'index: number', 'UiStepForm.go': 'index: number', 'UiCombobox.search': 'term: string', select: 'item: any', 'UiTable.select': 'keys: (string | number)[]', 'UiTable.remove': 'row: any',
+  'UiRecordCard.open': 'event: MouseEvent', open: 'row: any', page: 'page: number', 'per-page': 'size: number', 'row-click': 'row: any', 'UiSteps.go': 'index: number', 'UiStepForm.go': 'index: number', 'UiCombobox.search': 'term: string', select: 'item: any', 'UiList.select': 'item: any, event: MouseEvent', 'UiRotatingList.select': 'item: any, event: MouseEvent', 'UiTable.select': 'keys: (string | number)[]', 'UiTable.remove': 'row: any',
   sort: 'sort: UiSort', status: 'value: any', 'UiAuthPage.submit': 'form: { user: string; password: string }', toggle: 'node: any', 'user-menu': 'item: any',
 };
 

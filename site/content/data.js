@@ -15,6 +15,15 @@ const columns = (L) => [
   { key: 'statusName', label: L('Estado', 'Status'), align: 'center' },
 ];
 
+const picture = (color) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="${color}"/><path d="M0 8l3-4 2 2 1-1 2 3z" fill="#fff" opacity=".7"/></svg>`)}`;
+const publications = (L) => [
+  { id: 1, date: '2026-12-28', image: picture('#00bc7d'), label: L('Cierre de la vigencia 2026', 'Closing of the year 2026') },
+  { id: 2, date: '2026-12-22', image: picture('#0ea5e9'), label: L('Nuevo calendario tributario', 'New tax calendar'), badge: L('Importante', 'Important'), tone: 'warning' },
+  { id: 3, date: '2026-12-18', image: picture('#8b5cf6'), label: L('Capacitación en contratación', 'Training on contracting') },
+  { id: 4, date: '2026-12-10', image: picture('#f59e0b'), label: L('Cambios en las solicitudes de CDP', 'Changes in the certificate requests') },
+  { id: 5, date: '2026-12-01', image: picture('#64748b'), label: L('Horario de fin de año', 'Year-end hours') },
+];
+
 export default [
   {
     component: 'UiRecordCard',
@@ -290,6 +299,27 @@ export default [
         id: 'tasks', title: x('Tareas pendientes', 'Pending tasks'),
         template: `<ui-list :items="items"></ui-list>`,
         data: (L) => ({ items: [{ label: L('Aprobar CDP 1204', 'Approve certificate 1204'), href: '#/c/UiList', icon: 'tasks', badge: L('Hoy', 'Today'), tone: 'warning' }, { label: L('Revisar cuenta de cobro 88', 'Review invoice 88'), href: '#/c/UiList', icon: 'tasks', meta: '24/12/2026' }, { label: L('Cierre de tesorería', 'Treasury close'), icon: 'calendar', meta: '31/12/2026' }] }),
+      },
+    ],
+  },
+  {
+    component: 'UiRotatingList',
+    title: x('Lista que rota', 'Rotating list'),
+    summary: x('Una lista en un marco bajo que sube sola y vuelve a empezar, como las publicaciones del inicio. Si cabe, se queda quieta.', 'A list in a low frame that goes up by itself and starts again, such as the publications of the home page. When it fits, it stays still.'),
+    use: [
+      x('Avisos y publicaciones que conviene ver de paso, en la página de inicio.', 'Notices and publications worth seeing in passing, on the home page.'),
+      x('Se detiene con el mouse encima. Con el teclado vuelve al comienzo y se recorre con Tab.', 'It stops under the mouse. With the keyboard it goes back to its start, and Tab goes through it.'),
+    ],
+    avoid: [
+      x('Para lo que hay que leer o hacer sin falta: use una lista quieta o un aviso.', 'For what must be read or done: use a still list or an alert.'),
+      x('Para escoger un valor de un formulario: use `UiSelect` o `UiCombobox`.', 'To choose a value in a form: use `UiSelect` or `UiCombobox`.'),
+    ],
+    examples: [
+      {
+        id: 'publications', title: x('Publicaciones', 'Publications'),
+        template: `<ui-panel title="«Publicaciones|Publications»" icon="news" :count="items.length"><ui-rotating-list clickable aria-label="«Publicaciones|Publications»" :items="items" @select="opened = $event"></ui-rotating-list></ui-panel>
+<ui-modal :model-value="opened !== null" :title="opened ? opened.label : ''" @update:model-value="opened = null"><p>«Aquí va el texto de la publicación.|The text of the publication goes here.»</p></ui-modal>`,
+        data: (L) => ({ opened: null, items: publications(L) }),
       },
     ],
   },

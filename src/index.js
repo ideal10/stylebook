@@ -50,6 +50,7 @@ import UiProgress from './components/UiProgress.vue';
 import UiPublicNavbar from './components/UiPublicNavbar.vue';
 import UiRadioGroup from './components/UiRadioGroup.vue';
 import UiRecordCard from './components/UiRecordCard.vue';
+import UiRotatingList from './components/UiRotatingList.vue';
 import UiSegmented from './components/UiSegmented.vue';
 import UiSelect from './components/UiSelect.vue';
 import UiSidebar from './components/UiSidebar.vue';
@@ -134,6 +135,7 @@ export {
   UiPublicNavbar,
   UiRadioGroup,
   UiRecordCard,
+  UiRotatingList,
   UiSegmented,
   UiSelect,
   UiSidebar,
@@ -219,6 +221,7 @@ export const components = {
   UiPublicNavbar,
   UiRadioGroup,
   UiRecordCard,
+  UiRotatingList,
   UiSegmented,
   UiSelect,
   UiSidebar,

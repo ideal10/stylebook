@@ -69,9 +69,30 @@ a.ui-module:focus-visible { outline: 2px solid var(--ui-primary); outline-offset
 .ui-list__item { margin: 0; }
 .ui-list__item + .ui-list__item { border-top: 1px solid var(--ui-line-soft); }
 .ui-list__link { @apply flex items-center gap-2 rounded-control px-1.5 py-1.5 text-body text-copy; text-decoration: none; }
-a.ui-list__link:hover { @apply bg-primary-tint; }
+button.ui-list__link { @apply w-full cursor-pointer text-left; margin: 0; border: 0; background: transparent; }
+a.ui-list__link:hover, button.ui-list__link:hover { @apply bg-primary-tint; }
+.ui-list__link:focus-visible { @apply outline-2 outline-primary; outline-offset: -2px; }
+.ui-list__image { @apply shrink-0 rounded-tag object-cover; width: 2rem; height: 2rem; }
+.ui-list__date { @apply shrink-0 text-note text-subtle tabular-nums; }
 .ui-list__text { @apply min-w-0 flex-1 truncate; font-size: inherit; }
 .ui-list__meta { @apply shrink-0 text-note text-subtle tabular-nums; }
+
+/* A list that goes up by itself. Each line has its border below, so the list and its copy measure the same. */
+.ui-rotating { @apply rounded-control border border-line bg-surface px-1.5; }
+.ui-rotating__window { overflow-y: auto; }
+.ui-rotating--bare { @apply border-0 bg-transparent px-0; }
+.ui-rotating--moving .ui-rotating__window { overflow: hidden; mask-image: linear-gradient(to bottom, transparent 0, #000 0.6rem, #000 calc(100% - 0.6rem), transparent 100%); }
+.ui-rotating--moving .ui-list__item { border-top: 0; border-bottom: 1px solid var(--ui-line-soft); }
+.ui-rotating--moving .ui-rotating__track { animation: ui-rotate-list 20s linear infinite; }
+.ui-rotating--moving:hover .ui-rotating__track { animation-play-state: paused; }
+.ui-rotating--held .ui-rotating__window { mask-image: none; }
+.ui-rotating--held .ui-rotating__track { animation: none; }
+@keyframes ui-rotate-list { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-rotating--moving .ui-rotating__window { overflow-y: auto; mask-image: none; }
+  .ui-rotating--moving .ui-rotating__track { animation: none; }
+  .ui-rotating__copy { display: none; }
+}
 
 /* ---- Sign-in and full-page messages ------------------------------------------------------------ */
 .ui-auth { @apply flex items-center justify-center bg-page px-4 py-10 font-ui text-body text-copy; min-height: 100vh; min-height: 100dvh; line-height: 1.5; }
