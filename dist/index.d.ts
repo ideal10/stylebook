@@ -9,7 +9,7 @@ export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; chi
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
 export interface UiSort { key: string; direction: 'asc' | 'desc' }
-export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean }
+export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean; items?: readonly (string | false | null | UiAction)[] }
 export interface UiColumn {
   key: string;
   label?: string;
@@ -186,6 +186,8 @@ export declare const UiCalendar: UiComponent<{
   min?: string;
   /** The latest date allowed, `YYYY-MM-DD`. */
   max?: string;
+  /** Puts the buttons Yesterday and Today at the foot of the calendar. Without it they do not show. */
+  quick?: boolean;
   /** Shows the cross that closes it, when it is in a panel that opens. */
   closable?: boolean;
   /** A day was picked. Gives `YYYY-MM-DD`. */
@@ -347,7 +349,7 @@ export declare const UiDateInput: UiComponent<{
   max?: string | null;
   /** It can be read and copied, not changed. */
   readonly?: boolean;
-  /** Adds the buttons Yesterday and Today. */
+  /** Puts the buttons Yesterday and Today at the foot of the calendar. Without it they do not show. */
   quick?: boolean;
   /** The value changed. `v-model` uses it. */
   'onUpdate:modelValue'?: (value: any) => any;
@@ -371,6 +373,8 @@ export declare const UiDateRange: UiComponent<{
   size?: 'sm' | 'md' | 'lg';
   /** `{from, to}`, each as `YYYY-MM-DD`. */
   modelValue?: { from: string | null; to: string | null };
+  /** Puts the buttons Yesterday and Today at the foot of the calendar. Without it they do not show. */
+  quick?: boolean;
   /** The value changed. `v-model` uses it. */
   'onUpdate:modelValue'?: (value: any) => any;
 }, {
@@ -386,6 +390,8 @@ export declare const UiDetails: UiComponent<{
   [key: string]: ((props: any) => any) | undefined;
 }>;
 export declare const UiDocumentCard: UiComponent<{
+  /** The data is folded. */
+  modelValue?: boolean | null;
   /** Which document it is: Request, Certificate. */
   label?: string;
   /** The number of the document. Without it there are no arrows. */
@@ -400,6 +406,8 @@ export declare const UiDocumentCard: UiComponent<{
   status?: { label: string; tone?: UiTone } | null;
   /** The data that identifies it: `[{label, value}]`. */
   data?: readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; tone?: UiTone; key?: string }[];
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
   /** Another document was asked for. Gives its number. */
   onGo?: (number: number) => any;
 }, {
@@ -1386,7 +1394,7 @@ export declare const UiTotal: UiComponent<{
 
 }>;
 export declare const UiToolbar: UiComponent<{
-  /** The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled, shortcut}`. `shortcut: "Alt+G"` presses the button from the keyboard. */
+  /** The actions, in order: a known name (`"save"`) or `{key, label, icon, variant, href, loading, disabled, shortcut, items}`. `shortcut: "Alt+G"` presses the button from the keyboard; `items`, more actions, makes it a menu. */
   actions?: readonly (string | false | null | UiAction)[];
   /** The text that names it. */
   label?: string;
