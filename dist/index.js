@@ -9574,7 +9574,7 @@ function useNarrowFold(isFolded) {
   });
   onBeforeUnmount(() => window.removeEventListener("resize", onResize));
 }
-const INITIAL = { uiFont: "noto", uiColors: "current", uiText: "normal", uiDensity: "normal" };
+const INITIAL = { uiFont: "inter", uiColors: "current", uiText: "normal", uiDensity: "normal" };
 const _sfc_main$8 = {
   name: "UiAppearance",
   components: { UiButton, UiDrawer, UiSegmented, UiSelect },
@@ -9584,7 +9584,7 @@ const _sfc_main$8 = {
     const chosen = reactive({ ...INITIAL });
     const option = (value, text) => ({ value, label: text });
     const fields = computed(() => [
-      { key: "uiFont", label: t("font"), options: [option("noto", "Noto Sans"), option("inter", "Inter")] },
+      { key: "uiFont", label: t("font"), options: [option("inter", "Inter"), option("noto", "Noto Sans")] },
       { key: "uiColors", label: t("colors"), options: [option("current", t("colorsCurrent")), option("proposed", t("colorsProposed"))] },
       /* More than fit side by side. */
       { key: "uiText", isList: true, label: t("textSize"), options: [option("smaller", t("textSmaller")), option("small", t("textSmall")), option("normal", t("textNormal")), option("large", t("textLarge")), option("larger", t("textLarger"))] },

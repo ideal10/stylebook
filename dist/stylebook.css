@@ -190,7 +190,7 @@
   --ui-danger-hover: #991b1b;
 }
 
-[data-ui-font="inter"] {
+:root:where(:not([data-ui-font="noto"])), [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
   --ui-text-up: calc(.5px + var(--ui-text-step));
   --ui-ink: #243247;
@@ -2167,20 +2167,13 @@ select.ui-control--placeholder.ui-control--placeholder {
 
 .ui-table.ui-table .ui-table__td:has( > .ui-status) {
   --status-gap: .46875rem;
-  isolation: isolate;
-  padding: max(var(--ui-cell-y), var(--status-gap) + .0625rem) max(var(--ui-cell-x), var(--status-gap) + .375rem);
+  padding: max(var(--ui-cell-y), var(--status-gap)) max(var(--ui-cell-x), var(--status-gap));
   text-align: center;
-  position: relative;
 }
 
 .ui-table__td.ui-table__td > .ui-status {
-  isolation: auto;
-  padding-inline: 0;
-  position: static;
-}
-
-.ui-table__td.ui-table__td > .ui-status:before {
-  inset: var(--status-gap);
+  vertical-align: top;
+  padding: .0625rem .375rem;
 }
 
 @keyframes ui-pulse {
