@@ -23,10 +23,10 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.7.0
+npm install github:ideal10/stylebook#v0.7.1
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.7.0.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.7.1.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },

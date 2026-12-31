@@ -2,6 +2,10 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.7.1 (2026-12-31)
+
+- **Fixed:** in `UiTable`, a column with `fit` broke a long value into one word per line. It stays on one line now, and the column is as wide as its longest value.
+
 ## 0.7.0 (2026-12-31)
 
 - New: `UiPaymentYears`, the years someone chooses to pay: a checkbox for each and for all, what each one is made of when it opens, and the total and the buttons always in sight. With room it is a table; on a phone, a line for each year.
