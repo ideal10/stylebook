@@ -4,7 +4,37 @@ export type UiTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 
 export interface UiOption { value?: any; label?: string; description?: string; disabled?: boolean; icon?: string; count?: number; [key: string]: any }
 export interface UiLink { label: string; href?: string; target?: string; active?: boolean; icon?: string; children?: UiMenuItem[] }
 export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; active?: boolean; divider?: boolean; heading?: string; [key: string]: any }
-export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
+export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; /** What the badge counts, in its tooltip. */ badgeTitle?: string; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
+/** What the server gives <ui-app-frame> and stylebook.frame.js. */
+export interface UiFrame {
+  logo: string;
+  home: string;
+  module: { id?: number | string | null; name: string };
+  /** Null on a page with only the bar. */
+  menu: readonly UiSidebarItem[] | null;
+  trail?: readonly (string | UiLink)[];
+  entity: { name: string; detail?: string; logo?: string; title?: string } | null;
+  /** Null when the session is closed; then `login` says where to sign in. */
+  user: { name: string; detail?: string; photo?: string; note?: string } | null;
+  login?: { href: string } | null;
+  links: { profile: string; logout: string; help: string; [key: string]: string };
+  version?: string;
+  [key: string]: any;
+}
+export interface UiFrameHelp { status: boolean; title?: string; url?: string; articles?: readonly { title: string; url: string }[]; message?: string }
+/** What a `ref` to <ui-app-frame> has, and what mount() returns. */
+export interface UiFrameHandle {
+  /** The element of the menu that scrolls; null without a menu. */
+  menu: HTMLElement | null;
+  /** Changes the number of the option with that `href`, and of the menus that hold it; '' takes it away. */
+  setBadge(href: string, value: string | number, title?: string): void;
+}
+/** window.StylebookFrame, of dist/stylebook.frame.js. */
+export interface StylebookFrame {
+  /** Draws the bar and the menu in `host`, at once, in a shadow root. */
+  mount(host: HTMLElement, options: { frame: UiFrame; folded?: boolean; onFold?: (isFolded: boolean) => void; readHelp?: () => Promise<UiFrameHelp> }): UiFrameHandle;
+  configure(options?: StylebookOptions): void;
+}
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
@@ -79,7 +109,7 @@ export declare const Stylebook: Plugin<[StylebookOptions?]>;
 export declare function install(app: App, options?: StylebookOptions): void;
 export default Stylebook;
 
-type UiComponent<Props, Slots> = new () => { $props: Props & VNodeProps & AllowedComponentProps; $slots: Slots };
+type UiComponent<Props, Slots, Exposed = {}> = new () => { $props: Props & VNodeProps & AllowedComponentProps; $slots: Slots } & Exposed;
 
 export declare const UiAlert: UiComponent<{
   /** The color, by what it means. */
@@ -434,6 +464,8 @@ export declare const UiDrawer: UiComponent<{
   default?: (props: any) => any;
   /** The title, when it holds more than text. */
   title?: (props: any) => any;
+  /** Buttons that act on the whole window, to the right of the title. Gives `close`. */
+  actions?: (props: any) => any;
   /** The buttons at the foot. Gives `close`. */
   footer?: (props: any) => any;
 }>;
@@ -735,6 +767,8 @@ export declare const UiModal: UiComponent<{
   default?: (props: any) => any;
   /** The title, when it holds more than text. */
   title?: (props: any) => any;
+  /** Buttons that act on the whole window, to the right of the title. Gives `close`. */
+  actions?: (props: any) => any;
   /** The buttons at the foot. Gives `close`. */
   footer?: (props: any) => any;
 }>;
@@ -835,10 +869,12 @@ export declare const UiNavbar: UiComponent<{
   menuToggle?: boolean;
   /** Shows the help button. */
   help?: boolean;
-  /** The entity: `{name, detail, logo}`. */
-  entity?: { name: string; detail?: string; logo?: string } | null;
+  /** The entity: `{name, detail, logo, title}`. `title` is the whole name, when `name` is a short one. */
+  entity?: { name: string; detail?: string; logo?: string; title?: string } | null;
   /** The person: `{name, detail, photo, note}`. */
   user?: { name: string; detail?: string; photo?: string; note?: string } | null;
+  /** `{href}`: where to sign in. It shows while there is no `user`. */
+  login?: { href: string } | null;
   /** The options on pressing the photo, like those of `UiDropdown`. */
   userMenu?: readonly UiMenuItem[];
   /** The menu button was pressed. */
@@ -1132,7 +1168,7 @@ export declare const UiSelect: UiComponent<{
   default?: (props: any) => any;
 }>;
 export declare const UiSidebar: UiComponent<{
-  /** `{label, href, icon, badge, children}`, in as many levels as needed. */
+  /** `{label, href, icon, badge, badgeTitle, children}`, in as many levels as needed. `badgeTitle` says what the number counts: 3 pending. */
   items?: readonly UiSidebarItem[];
   /** The `href` of the current page: its branch opens and it is marked. */
   active?: string;
@@ -1594,6 +1630,23 @@ export declare const UiTree: UiComponent<{
   /** How each node looks. Gives `node`. */
   node?: (props: any) => any;
 }>;
+export declare const UiAppFrame: UiComponent<{
+  /** What the server gives: `{logo, home, module, menu, trail, entity, user, login, links, version}`. With `menu: null` only the bar shows; with `user: null` the session is closed and `login` says where to sign in. */
+  frame: UiFrame;
+  /** Whether the menu starts folded. After that the frame keeps it and tells with `@fold`. */
+  folded?: boolean;
+  /** A function that promises the help of the module: `{status, title, url, articles, message}`. Without it the help button does not show. */
+  readHelp?: (() => Promise<UiFrameHelp>) | null;
+  /** Only the bar and the menu, for a page that is not inside. `stylebook.frame.js` sets it. */
+  detached?: boolean;
+  /** The menu was folded or opened. Gives whether it is folded. */
+  onFold?: (isFolded: boolean) => any;
+}, {
+  /** The page. */
+  default?: (props: any) => any;
+  /** The actions of the screen. */
+  toolbar?: (props: any) => any;
+}, UiFrameHandle>;
 export declare const UiAppLayout: UiComponent<{
   /** The menu is folded. Without it, the frame keeps it by itself. */
   modelValue?: boolean | null;
@@ -1601,6 +1654,8 @@ export declare const UiAppLayout: UiComponent<{
   plain?: boolean;
   /** The menu takes the whole height and the bar goes beside it, as in the admin panel. */
   tall?: boolean;
+  /** Only the bar, fixed at the top, and the menu, as tall as its box. The page is beside them and not inside. */
+  detached?: boolean;
   /** The name under which this browser remembers if the menu is folded. */
   storageKey?: string;
   /** The value changed. `v-model` uses it. */
@@ -1896,6 +1951,7 @@ declare module 'vue' {
     UiToolbar: typeof UiToolbar;
     UiTooltip: typeof UiTooltip;
     UiTree: typeof UiTree;
+    UiAppFrame: typeof UiAppFrame;
     UiAppLayout: typeof UiAppLayout;
     UiAuthPage: typeof UiAuthPage;
     UiFormPage: typeof UiFormPage;
