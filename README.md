@@ -2,7 +2,7 @@
 
 The styles and screen parts of Ideal 10: one set of components for Financiero, AMS and the citizen portals.
 
-- **87 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
+- **88 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
 - **Two ways to use them, one build:** `.vue` files with `<script setup>` (AMS), and pages with Vue from a script, the Options API and the template in the page (Financiero).
 - **A Tailwind CSS 4 theme** with the same colors and sizes, for apps that use Tailwind.
 - **One style** for AMS, Financiero and the portals, shown on whole screens of the apps.
@@ -41,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.7.1
+npm install github:ideal10/stylebook#v0.8.0
 ```
 
 This repository is public: installing it needs no permission, on build servers either.
@@ -80,7 +80,8 @@ Once per app: `configure({ locale: 'es', linkComponent: Link })`, so links move 
 ```html
 <link rel="stylesheet" href="node_modules/@ideal10/stylebook/dist/stylebook.min.css">
 
-<div id="myapp" class="ui-root" v-cloak>
+<body class="ui-root"> <!-- the font, the background and no margin: the app needs no other style sheet -->
+<div id="myapp" v-cloak>
     <ui-money-input v-model="valor" label="Valor" required></ui-money-input>
     <ui-button variant="primary" icon="save" @click="guardar">Guardar</ui-button>
 </div>
@@ -103,7 +104,24 @@ Vue.createApp({
 
 In a template written in the page, write names with hyphens and always close the tag.
 
-Pages that still run Vue 2 cannot run the components, but can use the classes (`ui-btn`, `ui-control`, `ui-table`…). See "Classes without Vue" in the stylebook.
+Pages that still run Vue 2 cannot run the components, but can have [the same bar and menu](#the-bar-and-the-menu-on-a-page-of-another-style), and can use the classes (`ui-btn`, `ui-control`, `ui-table`…). See "Classes without Vue" in the stylebook.
+
+### The bar and the menu on a page of another style
+
+`dist/stylebook.frame.js` draws the bar and the menu of `UiAppFrame` on any page, with its own Vue and styles inside a shadow root: neither the page nor the frame reaches the other. It needs no other file but the fonts beside it.
+
+```html
+<script src="node_modules/@ideal10/stylebook/dist/stylebook.frame.js"></script>
+<div style="display: flex; height: 100vh; padding-top: 3.375rem; box-sizing: border-box">
+    <ui-frame></ui-frame>
+    <script>
+        StylebookFrame.mount(document.currentScript.previousElementSibling, { frame, folded, onFold, readHelp });
+    </script>
+    <main>…</main>
+</div>
+```
+
+The script is not deferred and the call goes right after the element, so the first paint already has them. The steps are in **Guías › Usarlo en Financiero** and the data in `UiFrame`, in `dist/index.d.ts`.
 
 ### What to know
 
@@ -121,6 +139,7 @@ Pages that still run Vue 2 cannot run the components, but can use the classes (`
 | `src/lib` | What they share: texts, formats, focus, dates |
 | `site/content` | The examples, the advice and what each prop does, in both languages |
 | `site/guides` | The guides, in both languages |
+| `src/frame` | `dist/stylebook.frame.js`: the bar and the menu for a page of another style |
 | `dist` | What the apps use. It is committed, since Financiero has no build step |
 
 ```bash

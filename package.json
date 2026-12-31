@@ -1,6 +1,6 @@
 {
   "name": "@ideal10/stylebook",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Ideal 10's styles and UI components for Vue 3 and Tailwind CSS 4, with a bilingual stylebook site",
   "private": true,
   "license": "UNLICENSED",
@@ -14,7 +14,8 @@
   "types": "./dist/index.d.ts",
   "sideEffects": [
     "*.css",
-    "./dist/stylebook.global.js"
+    "./dist/stylebook.global.js",
+    "./dist/stylebook.frame.js"
   ],
   "exports": {
     ".": {
@@ -39,10 +40,11 @@
   ],
   "scripts": {
     "dev": "npm run build:css && vite",
-    "build": "npm run build:css && npm run build:lib && npm run build:types && npm run build:example && npm run build:site",
+    "build": "npm run build:css && npm run build:lib && npm run build:frame && npm run build:types && npm run build:example && npm run build:site",
     "build:css": "node scripts/build-css.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:lib": "node scripts/build.mjs",
+    "build:frame": "node scripts/build-frame.mjs",
     "build:types": "node scripts/build-types.mjs",
     "build:example": "node scripts/build-example.mjs",
     "build:site": "vite build",

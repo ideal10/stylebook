@@ -10,7 +10,7 @@ const looks = (...list) => ({ label: x('Cambia solo de aspecto, sin tocar la pá
 const check = (...list) => ({ label: x('Qué revisar al final', 'What to check at the end'), list });
 
 export default {
-  kicker: '0.1 → 0.7',
+  kicker: '0.1 → 0.8',
   title: x('Actualizar de versión', 'Update the version'),
   lead: x('Qué cambiar en las páginas que ya usan la librería. Siga las secciones de abajo hacia arriba, desde la versión que tiene la aplicación: ninguna se salta.', 'What to change in the pages that already use the library. Follow the sections from the bottom up, from the version the app has: none is skipped.'),
   sections: [
@@ -23,18 +23,68 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.7.1
+npm install github:ideal10/stylebook#v0.8.0
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.7.1.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.8.0.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },
+    step('0.7', '0.8', x('La aplicación deja de necesitar una hoja de estilos propia: el margen de la página, los avisos que se quedan y los botones del título de una ventana ya están en la librería.', 'The app no longer needs a style sheet of its own: the margin of the page, the notices that stay and the buttons in the title of a window are now in the library.'), [
+      search(`rg -- '--ui-nav-fit'
+rg 'body *\\{[^}]*margin'
+rg '#title|v-slot:title'
+rg 'agenda-aviso'
+rg 'ui-navbar|UiNavbar|uiFont'`),
+      { label: x('Ponga `ui-root` en el `<body>`', 'Put `ui-root` on the `<body>`'), text: x('Quita el margen del navegador y da la letra y el fondo también a lo que se dibuja fuera de Vue. Borre la regla propia que quitaba el margen.', 'It takes away the margin of the browser and gives the font and the background also to what is drawn outside Vue. Delete your own rule that took the margin away.') },
+      { code: '<body class="ui-root">' },
+      { label: x('Pase los botones del título de una ventana a `actions`', 'Move the buttons in the title of a window to `actions`'), text: x('En `ui-modal` y `ui-drawer`. El título vuelve a ser solo texto, y el lector de pantalla no lee el botón como parte del nombre.', 'In `ui-modal` and `ui-drawer`. The title is only text again, and a screen reader does not read the button as part of the name.') },
+      { compare: {
+        before: `<ui-modal v-model="isOpen">
+    <template #title>
+        «Detalle de auditoría|Audit detail»
+        <ui-button size="sm">«Ver historial|See history»</ui-button>
+    </template>
+</ui-modal>`,
+        after: `<ui-modal v-model="isOpen" title="«Detalle de auditoría|Audit detail»">
+    <template #actions>
+        <ui-button size="sm">«Ver historial|See history»</ui-button>
+    </template>
+</ui-modal>`,
+      } },
+      { label: x('Dibuje los avisos que se quedan con las clases de la librería', 'Draw the notices that stay with the classes of the library'), text: x('Una caja `class="ui-notices"` y en ella una tarjeta `ui-toast` por aviso, con su tono. El HTML completo está en Clases sin Vue. Borre los estilos propios de esos avisos.', 'A box with `class="ui-notices"` and in it a `ui-toast` card for each notice, with its tone. The whole HTML is in Classes without Vue. Delete your own styles for those notices.') },
+      { label: x('Quite `--ui-nav-fit`', 'Remove `--ui-nav-fit`'), text: x('La variable ya no existe. El menú lateral tiene el tamaño de letra de la página y no hay que corregirlo para otra letra.', 'The variable is gone. The side menu has the text size of the page and needs no correction for another font.') },
+      { label: x('Si la aplicación arma su propio marco, cámbielo por `ui-app-frame`', 'If the app puts together its own frame, change it for `ui-app-frame`'), text: x('Es la barra, el menú, el menú de la persona, la ayuda y la apariencia, con los datos que da el servidor. No es obligatorio: `ui-app-layout`, `ui-navbar` y `ui-sidebar` siguen igual para quien los usa por su cuenta. Lo que cada persona escogió en Apariencia se conserva, porque los nombres en `localStorage` son los mismos.', 'It is the bar, the menu, the menu of the person, the help and the appearance, from the data the server gives. It is not required: `ui-app-layout`, `ui-navbar` and `ui-sidebar` stay the same for those who use them on their own. What each person chose in Appearance is kept, because the names in `localStorage` are the same.') },
+      { compare: {
+        before: `<ui-app-layout v-model="isFolded">
+    <template #navbar="{ toggle }"><ui-navbar menu-toggle help :module="frame.module.name" :user="frame.user" @toggle-menu="toggle" @help="isHelpOpen = true"></ui-navbar></template>
+    <template #sidebar><ui-sidebar :items="frame.menu"></ui-sidebar></template>
+    <slot></slot>
+    <appearance-drawer v-model="isAppearanceOpen"></appearance-drawer>
+    <help-drawer v-model="isHelpOpen"></help-drawer>
+</ui-app-layout>`,
+        after: `<ui-app-frame :frame="frame" :folded="folded" :read-help="readHelp" @fold="remember">
+    <slot></slot>
+</ui-app-frame>`,
+      } },
+      { label: x('Ponga la misma barra y el mismo menú en las páginas de otro estilo', 'Put the same bar and menu on the pages of another style'), text: x('Con `dist/stylebook.frame.js`, sin tocar lo demás de la página. Los pasos están en Usarlo en Financiero. Cámbielas todas en la misma entrega: si no, al pasar de una a otra se ven dos marcos distintos.', 'With `dist/stylebook.frame.js`, without touching the rest of the page. The steps are in Use it in Financiero. Change them all in the same release: otherwise, going from one to another shows two different frames.') },
+      looks(
+        x('El texto de `ui-sidebar` es del tamaño del de la página, en todos sus niveles, y sigue la densidad. Un campo o un botón puesto en él es tan alto como en la página.', 'The text of `ui-sidebar` has the size of the text of the page, at every level, and follows the density. A field or a button put in it is as tall as in the page.'),
+        x('El encabezado de las tablas es 4 px más bajo en la densidad normal: unos 29 px en vez de 33.', 'The heading of the tables is 4 px lower in the normal density: about 29 px instead of 33.'),
+        x('Al escoger una opción de `ui-dropdown`, el foco vuelve a su botón, y también al cerrar la ventana que esa opción abrió.', 'On choosing an option of `ui-dropdown`, the focus goes back to its button, and also on closing the window that option opened.'),
+        x('Escape cierra el menú de `ui-dropdown` también si se abrió con el mouse. Dentro de una ventana cierra solo el menú, y no la ventana.', 'Escape closes the menu of `ui-dropdown` also when it was opened with the mouse. Inside a window it closes only the menu, and not the window.'),
+        x('Muchos avisos de `toast()` a la vez se desplazan en vez de salirse de la ventana.', 'Many messages of `toast()` at once scroll instead of leaving the window.'),
+      ),
+      check(
+        x('Que la página no tenga una franja blanca alrededor ni otra letra en los avisos.', 'That the page has no white strip around it and the notices no other font.'),
+        x('Que un aviso de la agenda y uno de `toast()` se vean a la vez, también en el teléfono.', 'That a notice of the agenda and one of `toast()` show at once, also on a phone.'),
+      ),
+    ]),
     step('0.6', '0.7', x('Llegan las vigencias por pagar y las partes de un sitio público. Ninguna página necesita cambios.', 'The years to pay and the parts of a public site arrive. No page needs changes.'), [
       looks(x('En el teléfono, el botón del menú de `ui-public-navbar` queda al lado del nombre, aunque sea largo.', 'On a phone, the menu button of `ui-public-navbar` stays beside the name, even a long one.')),
       { label: x('Si quiere, use las vigencias por pagar', 'If you want, use the years to pay'), text: x('`ui-payment-years` reemplaza la tabla donde el ciudadano escoge qué vigencias paga, y también los totales y los botones de esa página.', '`ui-payment-years` replaces the table where a citizen chooses which years to pay, and also the totals and the buttons of that page.') },
       { code: '<ui-payment-years v-model="selected" :items="items" :columns="columns"></ui-payment-years>', check: true },
-      { label: x('Si la aplicación tiene un sitio público', 'If the app has a public site'), text: x('Use las partes de **Sitio público**, que empiezan por `ui-site-`. La pantalla de ejemplo está en **Pantallas**. Funcionan dibujadas en el servidor.', 'Use the parts in **Public site**, which start with `ui-site-`. The example screen is in **Screens**. They work when drawn on the server.') },
+      { label: x('Si la aplicación tiene un sitio público', 'If the app has a public site'), text: x('Use las partes de Sitio público, que empiezan por `ui-site-`. La pantalla de ejemplo está en Pantallas. Funcionan dibujadas en el servidor.', 'Use the parts in Public site, which start with `ui-site-`. The example screen is in Screens. They work when drawn on the server.') },
     ]),
     step('0.5', '0.6', x('Llega la lista que rota. Ninguna página necesita cambios.', 'The rotating list arrives. No page needs changes.'), [
       search(`rg 'marquee|data-ticker|panelTicker'`),

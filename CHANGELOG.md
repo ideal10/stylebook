@@ -2,6 +2,26 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.8.0 (2026-12-31)
+
+- New: the slot `actions` in `UiModal` and `UiDrawer`, for the buttons that act on the whole window: at the right of the title, beside the cross, and not part of the name of the window. Under the title when both do not fit. The focus does not start on them.
+- New: `UiAppFrame`, the bar and the menu of Financiero ready made from the data of its server: the menu of the user, the help, the appearance, the closed session and a page with only the bar. It gives `menu` and `setBadge()` to a `ref`.
+- New: `dist/stylebook.frame.js`, the same frame for a page of another style, such as the ones of Financiero with Vue 2. One call, `StylebookFrame.mount(host, options)`, draws it at once in a shadow root, with its own Vue and styles, so neither side changes the other. 167 kB, 55 with gzip.
+- New: Apariencia is in the library, inside `UiAppFrame`. It keeps the names Financiero had in `localStorage` (`uiFont`, `uiColors`, `uiText`, `uiDensity`), so nobody loses their choices.
+- New: `detached` in `UiAppLayout` (the bar and the menu, without the page), `login` in `UiNavbar` (the closed session), `title` in its `entity` (the whole name of the tooltip) and `badgeTitle` in the items of `UiSidebar`.
+- New: windows, menus and radio groups work inside a shadow root. The app says where `UiPortal` puts its content with `provide('ui-portal-target', element)`.
+- **Fixed:** on choosing an option of `UiDropdown` with no address, the focus was lost. It goes back to the button that opened the menu, also after closing a window the option opened.
+- **Fixed:** Escape closes the menu of `UiDropdown` also when it was opened with the mouse, and only the menu: inside a window, it closed the window.
+- **Fixed:** printing a page in portrait with the side menu open left only the bar and the menu on the paper, over the page. The menu goes beside the page, as on a wide screen.
+- **Changed:** on a narrow window (900 px or less), Escape closes the side menu of `UiAppLayout` and gives the focus back to the button that opened it. When a window gets narrow with the menu open, the menu folds, and it comes back as it was when there is room; with `v-model` in `UiAppLayout`, the app decides that.
+- New: `ui-notices`, classes for the notices that stay until they are closed, such as the ones of the agenda of Financiero, which are drawn outside Vue. They look like the messages of `toast()` and share the corner with them, with neither over the other. The variable `--ui-z-notice` is their level.
+- New: `<body class="ui-root">` has no margin, so an app needs no style sheet of its own.
+- **Changed:** the heading of the tables has 4 px above and below its text, and no longer 6: about 29 px high instead of 33, in the normal density. The dense one stays as it was.
+- **Changed:** when there are more messages than fit in the window, they scroll, with the last one in sight, instead of leaving it.
+- **Fixed:** a `UiModal` without a title drew an empty heading.
+- **Changed:** the text of `UiSidebar` has the size of the text of the page, and no longer the ones of the menu of Financiero. Every entry is as large as a field or a button, and the weight tells the levels apart. With Noto Sans, in the normal density, a menu goes from 12.2 to 15 px, an option from 14.9 to 15, its number from 11.9 to 14 and the count of what is pending from 10.4 to 13. It also follows `data-ui-density` now, and a field or a button put in the menu is as tall as in the page: 31 px, and no longer 40.
+- **Removed:** the variable `--ui-nav-fit`. An app that sets it can take it away: the menu follows `--ui-text-*`, as the page does.
+
 ## 0.7.1 (2026-12-31)
 
 - **Fixed:** in `UiTable`, a column with `fit` broke a long value into one word per line. It stays on one line now, and the column is as wide as its longest value.
