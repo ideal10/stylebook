@@ -102,6 +102,7 @@ const es = {
   colorsCurrent: "Actuales",
   colorsProposed: "Propuestos",
   textSize: "Tamaño de la letra",
+  textSmaller: "Muy pequeña",
   textSmall: "Pequeña",
   textNormal: "Normal",
   textLarge: "Grande",
@@ -237,6 +238,7 @@ const en = {
   colorsCurrent: "Current",
   colorsProposed: "Proposed",
   textSize: "Text size",
+  textSmaller: "Smaller",
   textSmall: "Small",
   textNormal: "Normal",
   textLarge: "Large",
@@ -436,15 +438,23 @@ const _sfc_main$1r = {
     title: { type: String, default: "" },
     message: { type: String, default: "" },
     icon: { type: String, default: "" },
+    /** The note says how the page works: in italics. */
+    hint: { type: Boolean, default: false },
     dismissible: { type: Boolean, default: false }
   },
   emits: ["close"],
-  setup(_props, { emit, slots }) {
+  setup(props, { emit, slots }) {
     const isClosed = ref(false);
+    const shownIcon = computed(() => {
+      if (props.icon) {
+        return props.icon === "none" ? "" : props.icon;
+      }
+      return props.tone === "warning" ? "" : toneIcons[props.tone];
+    });
     return {
       t,
       slots,
-      toneIcons,
+      shownIcon,
       isClosed,
       close() {
         isClosed.value = true;
@@ -468,13 +478,13 @@ function _sfc_render$1r(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_ui_icon = resolveComponent("ui-icon");
   return !$setup.isClosed ? (openBlock(), createElementBlock("div", {
     key: 0,
-    class: normalizeClass(["ui-alert", "ui-tone-" + $props.tone]),
+    class: normalizeClass(["ui-alert", ["ui-tone-" + $props.tone, { "ui-alert--hint": $props.hint }]]),
     role: $props.tone === "danger" ? "alert" : "status"
   }, [
-    $props.icon !== "none" ? (openBlock(), createBlock(_component_ui_icon, {
+    $setup.shownIcon ? (openBlock(), createBlock(_component_ui_icon, {
       key: 0,
       class: "ui-alert__icon",
-      name: $props.icon || $setup.toneIcons[$props.tone]
+      name: $setup.shownIcon
     }, null, 8, ["name"])) : createCommentVNode("v-if", true),
     createElementVNode("div", _hoisted_2$15, [
       $props.title ? (openBlock(), createElementBlock(
@@ -9577,7 +9587,7 @@ const _sfc_main$8 = {
       { key: "uiFont", label: t("font"), options: [option("noto", "Noto Sans"), option("inter", "Inter")] },
       { key: "uiColors", label: t("colors"), options: [option("current", t("colorsCurrent")), option("proposed", t("colorsProposed"))] },
       /* More than fit side by side. */
-      { key: "uiText", isList: true, label: t("textSize"), options: [option("small", t("textSmall")), option("normal", t("textNormal")), option("large", t("textLarge")), option("larger", t("textLarger"))] },
+      { key: "uiText", isList: true, label: t("textSize"), options: [option("smaller", t("textSmaller")), option("small", t("textSmall")), option("normal", t("textNormal")), option("large", t("textLarge")), option("larger", t("textLarger"))] },
       { key: "uiDensity", label: t("density"), hint: t("densityHint"), options: [option("normal", t("densityNormal")), option("dense", t("densityDense"))] }
     ]);
     function read() {
@@ -10164,7 +10174,8 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
       ]), 1032, ["label", "number", "last-number", "previous", "next", "status", "data"])) : createCommentVNode("v-if", true),
       $props.note || _ctx.slots.note ? (openBlock(), createBlock(_component_ui_alert, {
         key: 1,
-        tone: $props.noteTone
+        tone: $props.noteTone,
+        hint: $props.noteTone === "warning"
       }, {
         default: withCtx(() => [
           renderSlot(_ctx.$slots, "note", {}, () => [
@@ -10177,7 +10188,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 3
         /* FORWARDED */
-      }, 8, ["tone"])) : createCommentVNode("v-if", true),
+      }, 8, ["tone", "hint"])) : createCommentVNode("v-if", true),
       createElementVNode("div", _hoisted_1$4, [
         renderSlot(_ctx.$slots, "top"),
         createVNode(_component_ui_panels, {

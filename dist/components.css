@@ -3414,6 +3414,19 @@ button.ui-steps__box:focus-visible {
   position: relative;
 }
 
+.ui-alert.ui-tone-warning {
+  padding: .375rem .625rem;
+  line-height: 1.25;
+}
+
+.ui-alert.ui-tone-warning > .ui-close {
+  margin-block: -.1875rem;
+}
+
+.ui-alert--hint > .ui-alert__content {
+  font-style: italic;
+}
+
 .ui-alert__icon {
   color: var(--tone-fg);
   margin-top: .05em;

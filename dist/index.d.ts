@@ -118,8 +118,10 @@ export declare const UiAlert: UiComponent<{
   title?: string;
   /** The text. It can go in the slot too. */
   message?: string;
-  /** Another icon instead of the one of the tone; `none` removes it. */
+  /** Another icon instead of the one of the tone; `none` removes it. The amber alert has none. */
   icon?: string;
+  /** The note says how the page works: it goes in italics. */
+  hint?: boolean;
   /** With an X to close it. */
   dismissible?: boolean;
   /** It was closed. */

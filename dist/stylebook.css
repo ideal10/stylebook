@@ -128,6 +128,10 @@
   --ui-text-step: 0px;
 }
 
+[data-ui-text="smaller"] {
+  --ui-text-step: -2px;
+}
+
 [data-ui-text="small"] {
   --ui-text-step: -1px;
 }
@@ -3677,6 +3681,19 @@ button.ui-steps__box.ui-steps__box:focus-visible {
   margin: 0;
   display: flex;
   position: relative;
+}
+
+.ui-alert.ui-alert.ui-tone-warning {
+  padding: .375rem .625rem;
+  line-height: 1.25;
+}
+
+.ui-alert.ui-alert.ui-tone-warning > .ui-close {
+  margin-block: -.1875rem;
+}
+
+.ui-alert--hint.ui-alert--hint > .ui-alert__content {
+  font-style: italic;
 }
 
 .ui-alert__icon.ui-alert__icon {
