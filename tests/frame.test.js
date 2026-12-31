@@ -169,11 +169,11 @@ describe('the frame around a screen', () => {
     await settle();
     const drawer = document.querySelector('.ui-drawer');
     expect(drawer.querySelector('select').selectedOptions[0].textContent).toBe('Grande');
-    [...drawer.querySelectorAll('[role=radio]')].filter((button) => ['Inter', 'Propuestos', 'Densa'].includes(button.textContent.trim())).forEach((button) => button.click());
-    expect({ ...document.documentElement.dataset }).toEqual({ uiFont: 'inter', uiColors: 'proposed', uiText: 'large', uiDensity: 'dense' });
-    expect({ ...localStorage }).toEqual({ uiFont: 'inter', uiColors: 'proposed', uiDensity: 'dense' });
+    [...drawer.querySelectorAll('[role=radio]')].filter((button) => ['Noto Sans', 'Propuestos', 'Densa'].includes(button.textContent.trim())).forEach((button) => button.click());
+    expect({ ...document.documentElement.dataset }).toEqual({ uiFont: 'noto', uiColors: 'proposed', uiText: 'large', uiDensity: 'dense' });
+    expect({ ...localStorage }).toEqual({ uiFont: 'noto', uiColors: 'proposed', uiDensity: 'dense' });
     drawer.querySelector('.ui-modal__footer button').click();
-    expect({ ...localStorage }).toEqual({ uiFont: 'noto', uiColors: 'current', uiText: 'normal', uiDensity: 'normal' });
+    expect({ ...localStorage }).toEqual({ uiFont: 'inter', uiColors: 'current', uiText: 'normal', uiDensity: 'normal' });
     press(drawer, 'Escape');
     await settle();
     expect(document.activeElement).toBe(root.querySelector('.ui-navbar__user'));

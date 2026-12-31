@@ -13,7 +13,7 @@
   font-display: swap;
   src: url("../../dist/fonts/noto-sans-condensed.woff2") format("woff2");
 }
-/* The other font an app can offer: data-ui-font="inter", in tokens.css. */
+/* The default. The one above is the other font an app can offer: data-ui-font="noto", in tokens.css. */
 @font-face {
   font-family: "Inter";
   font-style: normal;

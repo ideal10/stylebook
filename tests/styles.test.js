@@ -4,7 +4,9 @@ import { mount, settle, unmountAll } from './helpers.js';
 
 const read = (file) => fs.readFileSync(`src/css/${file}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 /** The variables of every rule one of whose selectors is asked for, in the order of the sheet. */
-function values(...asked) {
+function values(...given) {
+  /* What <html> has when nobody chose a font. */
+  const asked = given.includes(':root') ? [...given, ':root:where(:not([data-ui-font="noto"]))'] : given;
   const found = {};
   [...read('tokens.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(([, selectors, body]) => {
     if (selectors.split(',').some((selector) => asked.includes(selector.trim()))) {
@@ -81,8 +83,8 @@ describe('the proposed colors', () => {
   });
 });
 
-describe('the other font', () => {
-  const inter = { ...values(':root', '[data-ui-text]'), ...values('[data-ui-font="inter"]') };
+describe('the font', () => {
+  const inter = values(':root', '[data-ui-text]');
   it('is Inter, at 14px in the normal density, in its own ink', () => {
     expect(inter.font).toMatch(/^"Inter"/);
     const [base] = inter['text-base'].match(/[\d.]+(?=rem)/);
@@ -92,6 +94,10 @@ describe('the other font', () => {
   });
   it('can be read on every background', () => {
     expect([['ink', 'surface'], ['head-text', 'head-bg'], ['primary-strong', 'primary-soft'], ['success-cell-text', 'success-cell']].filter(([text, back]) => contrast(inter[text], inter[back]) < 4.5)).toEqual([]);
+  });
+  it('gives way to Noto Sans, whose values are the ones of :root', () => {
+    expect(read('tokens.css')).toMatch(/:root \{[^}]*--ui-font: "Noto Sans Condensed"/);
+    expect(values('[data-ui-font="inter"]')).toEqual(values(':root:where(:not([data-ui-font="noto"]))'));
   });
   it('leaves the colors of the dark mode to it', () => {
     const sheet = read('tokens.css');
@@ -103,7 +109,7 @@ describe('the sizes of the text', () => {
   it('are five: two less, one less, the default, one more and two more', () => {
     const step = (...size) => values(':root', '[data-ui-text]', ...size)['text-step'];
     expect([step('[data-ui-text="smaller"]'), step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-2px', '-1px', '0px', '1px', '2px']);
-    expect(values(':root')['text-up']).toBe('calc(1.5px + var(--ui-text-step))');
+    expect(values(':root')['text-up']).toBe('calc(0.5px + var(--ui-text-step))');
   });
   it.each([':root', '[data-ui-density="dense"]'])('make the controls of %s grow too', (density) => {
     const found = values(density);

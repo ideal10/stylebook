@@ -88,7 +88,7 @@
   --ui-head-case: none;
   --ui-head-tracking: 0;
 
-  /* Noto Sans Condensed comes with the library: font.css. */
+  /* Noto Sans Condensed, the other font: the default, Inter, is below. Both come with the library: font.css. */
   --ui-font: "Noto Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
@@ -174,9 +174,11 @@
 }
 
 /*
- * The other font, for an app that lets each user choose: Inter, at 14px in the normal density, with
- * its text in #243247. It goes on <html>, as the size of the text, which still counts from it.
+ * The font: Inter, at 14px in the normal density, with its text in #243247. The size of the text still
+ * counts from it. With data-ui-font="noto" on <html>, for an app that lets each user choose, none of
+ * this holds and the values above stay: Noto Sans Condensed. :where() adds no weight, so the dark mode wins.
  */
+:root:where(:not([data-ui-font="noto"])),
 [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
   --ui-text-up: calc(0.5px + var(--ui-text-step));

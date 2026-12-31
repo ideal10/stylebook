@@ -18,7 +18,7 @@ import UiSelect from './UiSelect.vue';
  * and the name in localStorage, where the choices of the users already are:
  * a change here loses them.
  */
-export const INITIAL = { uiFont: 'noto', uiColors: 'current', uiText: 'normal', uiDensity: 'normal' };
+export const INITIAL = { uiFont: 'inter', uiColors: 'current', uiText: 'normal', uiDensity: 'normal' };
 
 /**
  * How each user wants to see the app, kept in this browser. The page puts the
@@ -34,7 +34,7 @@ export default {
     const chosen = reactive({ ...INITIAL });
     const option = (value, text) => ({ value, label: text });
     const fields = computed(() => [
-      { key: 'uiFont', label: t('font'), options: [option('noto', 'Noto Sans'), option('inter', 'Inter')] },
+      { key: 'uiFont', label: t('font'), options: [option('inter', 'Inter'), option('noto', 'Noto Sans')] },
       { key: 'uiColors', label: t('colors'), options: [option('current', t('colorsCurrent')), option('proposed', t('colorsProposed'))] },
       /* More than fit side by side. */
       { key: 'uiText', isList: true, label: t('textSize'), options: [option('smaller', t('textSmaller')), option('small', t('textSmall')), option('normal', t('textNormal')), option('large', t('textLarge')), option('larger', t('textLarger'))] },

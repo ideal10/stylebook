@@ -12,6 +12,10 @@ Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de
 - **There is another scheme on trial** (2026-12-29), `data-ui-colors="proposed"`, that each user can turn on in the pilot of Financiero: `#047857`, on which white reaches 5.5:1, with a page in `#f3f4f6`. The two greens stay as the default until one is chosen.
 - An app does not put its own green on top. The pilot had kept `#009966` for the buttons, and that is what made it look different.
 
+## Font
+
+**Inter is the default** (decided on 2026-12-31), at 14 px in the normal density and in `#243247`. Noto Sans Condensed, the one of before, is still offered: `data-ui-font="noto"` on `<html>`. Inter is wider, so less text fits in a line; what that causes is known and is not corrected yet.
+
 ## Size of the text
 
 Each user chooses one of five sizes, in the settings of the app: `data-ui-text` on `<html>`.
@@ -106,7 +110,7 @@ Decided on 2026-12-31, because going from a new screen of Financiero to an old o
 - **The filters can always be folded.**
 - **A row opens with a double click** or with Enter. There are no pencil buttons. The row says so in its tooltip, and a row that needs attention has a notice above the table that says it too.
 - The button that takes a row out is the one of `UiTable` (`removable`), the same everywhere. **It asks first only when the row has a value to lose**; an empty one goes at once.
-- **A status is a colored box inside its cell,** with its name centered (`UiStatus`). The box grows with the text and with the cell, and the gap to the edges is always the same. There are no pills with a dot.
+- **A status is a colored box inside its cell,** with its name centered (`UiStatus`). The box is as large as its text and not as its cell (decided on 2026-12-31; before, it filled the cell). There are no pills with a dot.
 - **A status that can be changed in its place,** such as Activo and Inactivo, is a colored box too (`UiStatusToggle`). A border and two arrows tell it from one that is only read. A switch is for what is not a status. **It asks before turning off only what others feel in their work,** such as a concept of a statute (`ask-off`).
 - **How critical something is goes in a box like that too.** The other labels in tables stay small, so the colored boxes stand out.
 - **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
@@ -170,4 +174,4 @@ It is public, and so is its site: only made-up people, entities and numbers.
 
 ## Decided before
 
-On 2026-12-24 to 26: each app keeps its menu where it is (AMS on top, Financiero on the side); the currency symbol goes apart from the amount; decimals depend on the context; the thousands separator is a setting of each user; the font is Noto Sans Condensed. The styles that were not chosen are in the [history](HANDOFF.md#history).
+On 2026-12-24 to 26: each app keeps its menu where it is (AMS on top, Financiero on the side); the currency symbol goes apart from the amount; decimals depend on the context; the thousands separator is a setting of each user; the font was Noto Sans Condensed, until 2026-12-31. The styles that were not chosen are in the [history](HANDOFF.md#history).
