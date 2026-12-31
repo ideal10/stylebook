@@ -262,7 +262,7 @@ export default [
   {
     component: 'UiStatus',
     title: x('Estado', 'Status'),
-    summary: x('El nombre del estado, centrado sobre su color. En una tabla es un recuadro que llena la celda, con el mismo margen por todos los lados.', 'The name of the status, centered on its color. In a table it is a box that fills the cell, with the same gap on every side.'),
+    summary: x('El nombre del estado, centrado sobre su color. El recuadro es del tamaño del texto, también en una tabla, donde va centrado en la celda.', 'The name of the status, centered on its color. The box is as large as its text, also in a table, where it is centered in the cell.'),
     examples: [
       {
         id: 'status', title: x('Estados de un documento', 'The statuses of a document'),

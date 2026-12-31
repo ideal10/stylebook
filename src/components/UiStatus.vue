@@ -6,8 +6,8 @@
 import { toneProp } from '../lib/tones.js';
 
 /**
- * The state of a document: its name, centered on its color. In a cell of a
- * table it is a box that fills the cell, with the same gap on every side. `pulse` is for what is still going on.
+ * The state of a document: its name, centered on its color. The box is
+ * as large as its text, also in a cell of a table, where it is centered. `pulse` is for what is still going on.
  */
 export default {
   name: 'UiStatus',

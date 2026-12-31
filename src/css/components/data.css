@@ -23,7 +23,7 @@
 .ui-tone-danger { --tone-fg: var(--ui-danger-text); --tone-bg: var(--ui-danger-soft); --tone-line: var(--ui-danger-line); --tone-solid: var(--ui-danger); --tone-solid-fg: #fff; --tone-accent: var(--ui-danger); }
 .ui-tone-info { --tone-fg: var(--ui-info-text); --tone-bg: var(--ui-info-soft); --tone-line: var(--ui-info-line); --tone-solid: var(--ui-info); --tone-solid-fg: #fff; --tone-accent: var(--ui-info); }
 
-/* The color is in ::before: in a table it is a box that fills the cell up to a constant gap, and a click on it is on the toggle. */
+/* The color is in ::before, so what is still going on fades without its text. The box is as large as its text, in a table too. */
 .ui-status {
   @apply relative inline-flex items-center justify-center gap-1.5 px-2.5 text-center text-note font-semibold whitespace-nowrap;
   isolation: isolate;
@@ -44,13 +44,10 @@
 .ui-status__other { visibility: hidden; }
 .ui-table .ui-table__td:has(> .ui-status) {
   --status-gap: 0.46875rem;
-  position: relative;
-  isolation: isolate;
-  padding: max(var(--ui-cell-y), var(--status-gap) + 0.0625rem) max(var(--ui-cell-x), var(--status-gap) + 0.375rem);
+  padding: max(var(--ui-cell-y), var(--status-gap)) max(var(--ui-cell-x), var(--status-gap));
   text-align: center;
 }
-.ui-table__td > .ui-status { @apply px-0; position: static; isolation: auto; }
-.ui-table__td > .ui-status::before { inset: var(--status-gap); }
+.ui-table__td > .ui-status { padding: 0.0625rem 0.375rem; vertical-align: top; }
 @keyframes ui-pulse { 50% { opacity: 0.25; } }
 
 /* ---- Panel ---------------------------------------------------------------------- */
