@@ -124,6 +124,53 @@ describe('the frame around a screen', () => {
     expect(root.querySelector('[aria-label="Ayuda"]')).toBeNull();
   });
 
+  it('shows the notice before the help, and hides it when it is closed', async () => {
+    const notice = { tone: 'info', message: 'El contrato vence pronto', title: 'Faltan 15 días', dismissible: true };
+    const { root, vm } = mount('<ui-app-frame :frame="frame" :read-help="readHelp" @close-notice="closed += 1"></ui-app-frame>', { data: { frame: makeFrame({ notice }), readHelp, closed: 0 } });
+    const box = () => root.querySelector('.ui-navbar__notice');
+    expect(box().nextElementSibling.getAttribute('aria-label')).toBe('Ayuda');
+    expect(box().title).toBe('Faltan 15 días');
+    expect(box().textContent).toContain('El contrato vence pronto');
+    box().querySelector('.ui-close').click();
+    await nextTick();
+    expect(box()).toBeNull();
+    expect(vm.closed).toBe(1);
+    vm.frame = makeFrame({ notice: { ...notice } });
+    await nextTick();
+    expect(box()).toBeNull();
+    vm.frame = makeFrame({ notice: { tone: 'danger', message: 'Sin contrato activo' } });
+    await nextTick();
+    expect(box().title).toBe('Sin contrato activo');
+    expect(box().querySelector('.ui-close')).toBeNull();
+    expect(box().querySelector('[role=alert] .ui-icon')).not.toBeNull();
+  });
+
+  it('opens the details of the notice, and gives the focus back', async () => {
+    const { root, vm } = draw(makeFrame({ notice: { tone: 'info', message: 'El contrato vence pronto', title: 'Faltan 15 días', details: 'Llame a su asesor.' } }));
+    const open = root.querySelector('.ui-navbar__notice-open');
+    const read = async () => {
+      open.focus();
+      open.click();
+      await settle();
+      const modal = document.querySelector('.ui-modal');
+      const text = modal.querySelector('.ui-modal__body').textContent;
+      press(modal, 'Escape');
+      await settle(20);
+      expect(document.activeElement).toBe(open);
+      return text;
+    };
+    const first = await read();
+    expect(first).toContain('El contrato vence pronto');
+    expect(first).toContain('Llame a su asesor.');
+    vm.frame = makeFrame({ notice: { tone: 'info', message: 'El contrato vence pronto', title: 'Faltan 15 días' } });
+    await nextTick();
+    expect(await read()).toContain('Faltan 15 días');
+  });
+
+  it('without a notice has nothing in its place', () => {
+    [undefined, null].forEach((notice) => expect(draw(makeFrame({ notice })).root.querySelector('.ui-navbar .ui-alert, .ui-navbar__notice')).toBeNull());
+  });
+
   it('reads the help once, and again only if it failed', async () => {
     const answers = [Promise.reject(new Error('off')), Promise.resolve({ status: true, title: 'Ayuda', articles: [] })];
     const read = vi.fn(() => answers.shift());
@@ -264,6 +311,12 @@ describe('dist/stylebook.frame.js', () => {
     look(shadow);
     expect(labels(shadow, '.ui-list__text')).toEqual(['Crear un CDP']);
     look(draw(makeFrame(closed)).shadow);
+    ['neutral', 'primary', 'success', 'warning', 'danger', 'info'].forEach((tone) => look(draw(makeFrame({ notice: { tone, message: 'Aviso', dismissible: true } })).shadow));
+    const noticed = draw(makeFrame({ notice: { tone: 'info', message: 'Aviso', details: 'Más' } })).shadow;
+    noticed.querySelector('.ui-navbar__notice-open').click();
+    await settle();
+    expect(noticed.querySelector('.ui-modal__body').textContent).toContain('Más');
+    look(noticed);
     const has = (sheet, name) => new RegExp(`\\.${name}(?![\\w-])`).test(sheet);
     expect([...seen].filter((name) => has(page, name) && !has(css, name))).toEqual([]);
     expect(seen.size).toBeGreaterThan(60);
@@ -335,6 +388,15 @@ describe('dist/stylebook.frame.js', () => {
     down(document.querySelector('main'));
     await settle(250); // The fade.
     expect(shadow.querySelector('.ui-menu')).toBeNull();
+  });
+
+  it('tells that the notice was closed', async () => {
+    const onCloseNotice = vi.fn();
+    const { shadow } = draw(makeFrame({ notice: { tone: 'info', message: 'Aviso', dismissible: true } }), { onCloseNotice });
+    shadow.querySelector('.ui-navbar__notice .ui-close').click();
+    await nextTick();
+    expect(shadow.querySelector('.ui-navbar__notice')).toBeNull();
+    expect(onCloseNotice).toHaveBeenCalledTimes(1);
   });
 
   it('draws only the bar, tells the fold and changes a badge', async () => {

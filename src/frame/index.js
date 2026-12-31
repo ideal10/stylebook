@@ -48,7 +48,7 @@ function followLook(element) {
  * first paint already has it.
  *
  * @param {HTMLElement} host an element of the page, beside its content; what is inside shows only if this fails
- * @param {{frame: object, folded?: boolean, onFold?: (isFolded: boolean) => void, readHelp?: () => Promise<object>}} options the props and the event of UiAppFrame
+ * @param {{frame: object, folded?: boolean, onFold?: (isFolded: boolean) => void, onCloseNotice?: () => void, readHelp?: () => Promise<object>}} options the props and the events of UiAppFrame
  * @returns {{menu: HTMLElement | null, setBadge: (href: string, value: string | number, title?: string) => void}}
  */
 export function mount(host, options) {

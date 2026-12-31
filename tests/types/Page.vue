@@ -17,7 +17,7 @@ const total = computed(() => formatMoney(value.value));
 const frame: UiFrame = { logo: '', home: '/', module: { id: 3, name: 'Presupuesto' }, menu: [{ label: 'Tareas', href: '/tareas', badge: '3', badgeTitle: '3 pendientes' }], entity: { name: 'Alcaldía' }, user: null, login: { href: '/login' }, links: { profile: '', logout: '', help: '' } };
 const shell = ref<InstanceType<typeof UiAppFrame> | null>(null);
 /* On a page of another style. */
-const attach = (library: StylebookFrame, host: HTMLElement) => library.mount(host, { frame, folded: true, onFold: (isFolded) => !isFolded }).menu?.scrollTop;
+const attach = (library: StylebookFrame, host: HTMLElement) => library.mount(host, { frame, folded: true, onFold: (isFolded) => !isFolded, onCloseNotice: () => {} }).menu?.scrollTop;
 const count = () => shell.value?.setBadge('/tareas', 2, '2 pendientes');
 
 async function remove(row: { id: number }) {
@@ -47,7 +47,7 @@ async function remove(row: { id: number }) {
         </UiTable>
         <UiTabs :tabs="[{ key: 'one', label: 'Uno' }]"><template #panel-one>{{ total }}</template></UiTabs>
         <UiButton type="submit" variant="primary" icon="save">Guardar</UiButton>
-        <UiAppFrame ref="shell" :frame :read-help="async () => ({ status: true, articles: [] })" @fold="(isFolded) => !isFolded && count()"><template #toolbar>…</template></UiAppFrame>
+        <UiAppFrame ref="shell" :frame :read-help="async () => ({ status: true, articles: [] })" @fold="(isFolded) => !isFolded && count()" @close-notice="count()"><template #toolbar>…</template></UiAppFrame>
         <!-- @vue-expect-error the frame needs its data -->
         <UiAppFrame />
         <UiStepper :model-value="3" :previous="2" :next="null" />

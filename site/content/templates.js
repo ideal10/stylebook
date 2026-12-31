@@ -61,6 +61,12 @@ export default [
         methods: { readHelp() { return Promise.resolve({ status: true, title: L('Ayuda de Presupuesto', 'Help of Budget'), url: '#help', articles: [{ title: L('Cómo pedir un CDP', 'How to ask for a certificate'), url: '#ask' }] }); } },
       },
       {
+        id: 'notice', height: 220, title: x('Con un aviso en la barra', 'With a notice in the bar'),
+        note: x('Para lo que toca a toda la aplicación. Al cerrarlo se oculta y sale `@close-notice`: la aplicación recuerda que se cerró. Si no cabe, se recorta, y con muy poco espacio queda el ícono. Un clic abre una ventana con `details`; `title` es lo que sale al pasar el ratón.', 'For what concerns the whole app. Closing it hides it and gives `@close-notice`: the app remembers that it was closed. When it does not fit it is cut, and with very little room only the icon is left. A click opens a window with `details`; `title` is what shows under the mouse.'),
+        template: `<ui-app-frame :frame="frame" @close-notice="closed = true"><p>{{ closed ? '«Aviso cerrado.|Notice closed.»' : '«La página va aquí.|The page goes here.»' }}</p></ui-app-frame>`,
+        data: (L) => ({ closed: false, frame: { ...frame(L), menu: null, notice: { tone: 'info', message: L('El contrato vence el 15/01/2027 (faltan 15 días)', 'The contract ends on 15/01/2027 (15 days left)'), title: L('Ver los detalles del contrato', 'See the details of the contract'), details: L('Después de esa fecha no se podrán crear documentos.\nComuníquese con su asesor para renovarlo.', 'After that date no documents can be created.\nContact your adviser to renew it.'), dismissible: true } } }),
+      },
+      {
         id: 'closed', height: 220, title: x('Solo la barra, con la sesión cerrada', 'Only the bar, with the session closed'),
         template: `<ui-app-frame :frame="frame"><p>«Una página sin menú.|A page without a menu.»</p></ui-app-frame>`,
         data: (L) => ({ frame: { ...frame(L), menu: null, trail: [], user: null, login: { href: '#login' } } }),

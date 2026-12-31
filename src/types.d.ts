@@ -6,6 +6,17 @@ export interface UiOption { value?: any; label?: string; description?: string; d
 export interface UiLink { label: string; href?: string; target?: string; active?: boolean; icon?: string; children?: UiMenuItem[] }
 export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; active?: boolean; divider?: boolean; heading?: string; [key: string]: any }
 export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; /** What the badge counts, in its tooltip. */ badgeTitle?: string; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
+/** A notice of one line in the top bar, on every page of the app. */
+export interface UiFrameNotice {
+  tone: UiTone;
+  message: string;
+  /** The tooltip; without it, the message. */
+  title?: string;
+  /** What the window says that opens on a click on the notice, under the message; line breaks are kept. Without it, `title`. */
+  details?: string;
+  /** Shows the cross that closes it. */
+  dismissible?: boolean;
+}
 /** What the server gives <ui-app-frame> and stylebook.frame.js. */
 export interface UiFrame {
   logo: string;
@@ -20,6 +31,7 @@ export interface UiFrame {
   login?: { href: string } | null;
   links: { profile: string; logout: string; help: string; [key: string]: string };
   version?: string;
+  notice?: UiFrameNotice | null;
   [key: string]: any;
 }
 export interface UiFrameHelp { status: boolean; title?: string; url?: string; articles?: readonly { title: string; url: string }[]; message?: string }
@@ -33,7 +45,7 @@ export interface UiFrameHandle {
 /** window.StylebookFrame, of dist/stylebook.frame.js. */
 export interface StylebookFrame {
   /** Draws the bar and the menu in `host`, at once, in a shadow root. */
-  mount(host: HTMLElement, options: { frame: UiFrame; folded?: boolean; onFold?: (isFolded: boolean) => void; readHelp?: () => Promise<UiFrameHelp> }): UiFrameHandle;
+  mount(host: HTMLElement, options: { frame: UiFrame; folded?: boolean; onFold?: (isFolded: boolean) => void; /** The notice was closed; the app remembers it. */ onCloseNotice?: () => void; readHelp?: () => Promise<UiFrameHelp> }): UiFrameHandle;
   configure(options?: StylebookOptions): void;
 }
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }

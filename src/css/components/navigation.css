@@ -18,7 +18,30 @@
 .ui-navbar__divider { @apply shrink-0 bg-line-soft; width: 1px; height: 2rem; }
 .ui-navbar__user { @apply inline-flex rounded-full border-0 bg-transparent p-0; margin: 0; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; }
 .ui-navbar__user:hover, .ui-navbar__user:focus-visible { outline-color: var(--ui-primary); }
+/*
+ * The notice of the app: only its icon and its text, in the color of its tone.
+ * It takes the room the rest leaves, so it is the first to give way; with too
+ * little for some words, only the icon is left, and its tooltip says the rest.
+ */
+.ui-navbar:has(.ui-navbar__notice) > .ui-navbar__start { flex: 0 1 auto; }
+.ui-navbar:has(.ui-navbar__notice) > .ui-navbar__end { flex: 1 0 auto; }
+.ui-navbar__notice { @apply flex justify-end; flex: 1 1 0; min-width: 1.25rem; container: ui-notice / inline-size; pointer-events: none; }
+.ui-navbar__notice--closable { min-width: 3.25rem; }
+.ui-navbar .ui-navbar__notice > .ui-alert { @apply min-w-0 flex-nowrap items-center border-0 bg-transparent p-0 font-semibold; font-size: var(--ui-text-sm); line-height: 1.5; color: var(--tone-fg); pointer-events: auto; }
+.ui-navbar .ui-navbar__notice .ui-alert__content { flex: 0 1 auto; }
+.ui-navbar__notice-open { @apply flex max-w-full items-center gap-2 rounded-control border-0 bg-transparent p-0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.ui-navbar__notice-open:hover > .ui-navbar__notice-text { text-decoration: underline; }
+.ui-navbar__notice-open:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.ui-navbar__notice-open > .ui-icon { @apply shrink-0; font-size: 1.25em; }
+.ui-navbar__notice-text { @apply min-w-0 truncate; }
+.ui-navbar__notice-details { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.ui-navbar .ui-navbar__notice .ui-close { margin: 0; }
+/* Out of sight, but still read aloud. */
+@container ui-notice (max-width: 11rem) {
+  .ui-navbar__notice-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+}
 @media (max-width: 900px) {
+  .ui-navbar__notice-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   .ui-navbar { @apply gap-2 px-3; }
   .ui-navbar__text, .ui-navbar__divider, .ui-navbar .ui-breadcrumb { display: none; }
 }

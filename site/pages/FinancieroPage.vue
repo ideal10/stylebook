@@ -81,6 +81,7 @@ const legacy = computed(() => `<script src="node_modules/@ideal10/stylebook/dist
             frame: JSON.parse(datos.textContent),
             folded: false,
             onFold: (plegado) => { /* ${L('recordarlo', 'remember it')} */ },
+            onCloseNotice: () => { /* ${L('recordar que se cerró el aviso', 'remember that the notice was closed')} */ },
             readHelp: () => fetch('ayuda').then((respuesta) => respuesta.json()),
         });
     <\/script>

@@ -1,7 +1,19 @@
 <template>
   <ui-app-layout :model-value="isFolded" :detached="detached" @update:model-value="fold">
     <template #navbar="{ toggle }">
-      <ui-navbar :menu-toggle="Boolean(frame.menu)" :help="Boolean(readHelp && frame.user)" :logo="frame.logo" :home-href="frame.home" :module="frame.module.name" :trail="frame.trail" :entity="frame.entity" :user="frame.user" :login="frame.login" :user-menu="userMenu" @toggle-menu="toggle" @help="openHelp" @user-menu="onUserMenu" />
+      <ui-navbar :menu-toggle="Boolean(frame.menu)" :help="Boolean(readHelp && frame.user)" :logo="frame.logo" :home-href="frame.home" :module="frame.module.name" :trail="frame.trail" :entity="frame.entity" :user="frame.user" :login="frame.login" :user-menu="userMenu" @toggle-menu="toggle" @help="openHelp" @user-menu="onUserMenu">
+        <template v-if="notice" #actions>
+          <div class="ui-navbar__notice" :class="{ 'ui-navbar__notice--closable': notice.dismissible }" :title="notice.title || notice.message">
+            <ui-alert :key="noticeKey" :tone="notice.tone" icon="none" :dismissible="Boolean(notice.dismissible)" @close="closeNotice">
+              <button type="button" class="ui-navbar__notice-open" aria-haspopup="dialog" @click="isNoticeOpen = true"><ui-icon :name="toneIcons[notice.tone] || 'info'" /><span class="ui-navbar__notice-text">{{ notice.message }}</span></button>
+            </ui-alert>
+          </div>
+        </template>
+      </ui-navbar>
+      <ui-modal :model-value="isNoticeOpen && Boolean(notice)" size="sm" :title="t('notice')" @update:model-value="isNoticeOpen = $event">
+        <strong>{{ notice?.message }}</strong>
+        <p v-if="notice?.details || notice?.title" class="ui-navbar__notice-details">{{ notice.details || notice.title }}</p>
+      </ui-modal>
       <ui-appearance v-model="isAppearanceOpen" />
       <ui-drawer v-model="isHelpOpen" size="sm" :title="help?.title || t('help')">
         <p v-if="helpNote" role="status">{{ helpNote }}</p>
@@ -18,11 +30,15 @@
 <script>
 import { computed, ref, watch } from 'vue';
 import { t } from '../lib/locale.js';
+import { toneIcons } from '../lib/tones.js';
 import { useNarrowFold } from '../lib/useNarrowFold.js';
+import UiAlert from '../components/UiAlert.vue';
 import UiAppearance from '../components/UiAppearance.vue';
 import UiButton from '../components/UiButton.vue';
 import UiDrawer from '../components/UiDrawer.vue';
+import UiIcon from '../components/UiIcon.vue';
 import UiList from '../components/UiList.vue';
+import UiModal from '../components/UiModal.vue';
 import UiNavbar from '../components/UiNavbar.vue';
 import UiSidebar from '../components/UiSidebar.vue';
 import UiAppLayout from './UiAppLayout.vue';
@@ -65,7 +81,7 @@ function withBadges(items, badges) {
  */
 export default {
   name: 'UiAppFrame',
-  components: { UiAppearance, UiAppLayout, UiButton, UiDrawer, UiList, UiNavbar, UiSidebar },
+  components: { UiAlert, UiAppearance, UiAppLayout, UiButton, UiDrawer, UiIcon, UiList, UiModal, UiNavbar, UiSidebar },
   props: {
     frame: { type: Object, required: true },
     /** How the menu starts; from there on the frame keeps it and `fold` tells. */
@@ -74,7 +90,7 @@ export default {
     readHelp: { type: Function, default: null },
     detached: { type: Boolean, default: false },
   },
-  emits: ['fold'],
+  emits: ['fold', 'close-notice'],
   setup(props, { emit }) {
     const isFolded = ref(props.folded);
     watch(() => props.folded, (value) => { isFolded.value = value; });
@@ -83,6 +99,11 @@ export default {
     const sidebar = ref(null);
     const badges = ref({});
 
+    /* By what it says and not by the object: the same notice, sent again by the server, stays closed. */
+    const closedNotice = ref('');
+    const isNoticeOpen = ref(false);
+    const noticeKey = computed(() => (props.frame.notice ? JSON.stringify([props.frame.notice.tone, props.frame.notice.message]) : ''));
+
     const isAppearanceOpen = ref(false);
     const isHelpOpen = ref(false);
     const help = ref(null);
@@ -90,7 +111,7 @@ export default {
     const articles = computed(() => (help.value?.articles ?? []).map(({ title, url }) => ({ label: title, href: url, icon: 'book', target: '_blank' })));
 
     return {
-      t, isFolded, sidebar, isAppearanceOpen, isHelpOpen, help, articles,
+      t, toneIcons, noticeKey, isNoticeOpen, isFolded, sidebar, isAppearanceOpen, isHelpOpen, help, articles,
       items: computed(() => withBadges(props.frame.menu ?? [], badges.value)),
       menu: computed(() => sidebar.value?.$el ?? null),
       setBadge(href, value, title = '') {
@@ -105,6 +126,11 @@ export default {
       ]),
       onUserMenu(item) {
         isAppearanceOpen.value = item.key === 'appearance';
+      },
+      notice: computed(() => (noticeKey.value === closedNotice.value ? null : props.frame.notice)),
+      closeNotice() {
+        closedNotice.value = noticeKey.value;
+        emit('close-notice');
       },
       fold(value) {
         isFolded.value = value;

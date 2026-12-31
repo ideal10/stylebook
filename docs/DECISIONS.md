@@ -89,6 +89,7 @@ Decided on 2026-12-31, because going from a new screen of Financiero to an old o
 - **They are there in the first paint,** so nothing moves: the script is not deferred and draws at once.
 - **On those pages Apariencia changes only the bar and the menu.** It stays in the menu of the user, so that menu is the same everywhere.
 - **A closed session says "Sesión cerrada" and has the button Iniciar sesión,** without help, as in the bar Financiero had.
+- **The notice of the bar has no box:** only an icon and its text in the color of the tone. Chosen over a tinted box and a solid pill: it takes the least room and does not compete with the rest of the bar, on every page and for weeks. A click opens a window with the details.
 
 ## Side menu
 
