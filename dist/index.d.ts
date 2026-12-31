@@ -8,6 +8,8 @@ export interface UiSidebarItem { label: string; href?: string; icon?: string; ba
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
+export interface UiPaymentLine { label: string; detail?: string; total: number | string; /** The amounts, by the key of their column. */ [key: string]: any }
+export interface UiPaymentYear { year: number | string; detail?: string; badge?: { label: string; tone?: UiTone }; disabled?: boolean; total: number | string; lines?: readonly UiPaymentLine[]; /** The amounts, by the key of their column. */ [key: string]: any }
 export interface UiSort { key: string; direction: 'asc' | 'desc' }
 export interface UiAction { key: string; label?: string; icon?: string; variant?: string; href?: string; target?: string; title?: string; shortcut?: string; loading?: boolean; disabled?: boolean; items?: readonly (string | false | null | UiAction)[] }
 export interface UiColumn {
@@ -944,6 +946,27 @@ export declare const UiPanels: UiComponent<{
   /** The two panels. */
   default?: (props: any) => any;
 }>;
+export declare const UiPaymentYears: UiComponent<{
+  /** The years chosen. */
+  modelValue?: readonly (string | number)[];
+  /** `{year, detail, badge, disabled, total, lines}` and an amount for each column, by its `key`. Each of `lines` is `{label, detail, total}` and its amounts. `null` is "does not apply". */
+  items: readonly UiPaymentYear[];
+  /** The amounts before the total: `{key, label, sum}`. `sum: false` leaves it out of the sums. */
+  columns?: readonly { key: string; label: string; sum?: boolean }[];
+  /** What the total is called, "Total to pay" by default. */
+  totalLabel?: string;
+  /** How many decimals the amounts are written with. */
+  decimals?: number;
+  /** What is chosen cannot change, for example while the payment starts. */
+  disabled?: boolean;
+  /** The value changed. `v-model` uses it. */
+  'onUpdate:modelValue'?: (value: any) => any;
+}, {
+  /** The name of each line of the detail. Gives `line` and `item`. */
+  line?: (props: any) => any;
+  /** The buttons under the total. Gives `total` and `selected`. */
+  actions?: (props: any) => any;
+}>;
 export declare const UiPortal: UiComponent<{
 
 }, {
@@ -1122,6 +1145,123 @@ export declare const UiSidebar: UiComponent<{
   header?: (props: any) => any;
   /** Below the menu. */
   footer?: (props: any) => any;
+}>;
+export declare const UiSiteCard: UiComponent<{
+  /** An icon of the library; for another one, the slot `icon`. */
+  icon?: string;
+  /** The title. */
+  title: string;
+  /** One or two sentences. */
+  text?: string;
+  /** Turns it into a link. */
+  href?: string;
+  /** Where the link opens. */
+  target?: string;
+}, {
+  /** Something else, under the text. */
+  default?: (props: any) => any;
+  /** Another icon, such as the SVG of a catalog. */
+  icon?: (props: any) => any;
+}>;
+export declare const UiSiteContact: UiComponent<{
+  /** The title. */
+  title: string;
+  /** One or two sentences under the title. */
+  text?: string;
+  /** `{label, value, icon, href, target}`. */
+  items?: readonly { label: string; value: string; icon?: string; href?: string; target?: string }[];
+  /** It does not move when it appears. */
+  still?: boolean;
+}, {
+  /** Buttons. */
+  actions?: (props: any) => any;
+  /** Another icon in each line. Gives `item`. */
+  icon?: (props: any) => any;
+}>;
+export declare const UiSiteFigures: UiComponent<{
+  /** `{value, label, prefix}`. */
+  items?: readonly { value: string | number; label: string; prefix?: string }[];
+}, {
+
+}>;
+export declare const UiSiteFloat: UiComponent<{
+  /** Turns it into a link. */
+  href: string;
+  /** What it does. It shows under the mouse, and screen readers read it. */
+  label: string;
+  /** The name of an icon. */
+  icon?: string;
+}, {
+  /** The logo of the service, instead of the icon. */
+  default?: (props: any) => any;
+}>;
+export declare const UiSiteFooter: UiComponent<{
+  /** Who it is; it also describes the logo. */
+  name: string;
+  /** The logo for a dark background. Without it, the name goes there. */
+  logo?: string;
+  /** Where "Home" leads. */
+  homeHref?: string;
+  /** A sentence under the logo. */
+  text?: string;
+  /** `{title, icon, items}`, and each item is `{label, href, target}`. */
+  columns?: readonly { title: string; icon?: string; items: readonly { label: string; href?: string; target?: string }[] }[];
+  /** The line of the rights. */
+  legal?: string;
+  /** `{label, href}`; in the public navbar also `icon`, `active` and `children`. */
+  links?: readonly UiLink[];
+}, {
+
+}>;
+export declare const UiSiteHero: UiComponent<{
+  /** Two or three words above the title. */
+  kicker?: string;
+  /** The title; with parts that stand out, use the slot `title`. */
+  title?: string;
+  /** One or two sentences under the title. */
+  text?: string;
+  /** Short texts with a check, under the buttons. */
+  points?: readonly string[];
+}, {
+  /** The title, with `<em>` on what stands out. */
+  title?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
+  /** What goes beside it. */
+  default?: (props: any) => any;
+}>;
+export declare const UiSiteLogos: UiComponent<{
+  /** `{name, image, href}`. `href` opens in another tab. */
+  items?: readonly { id?: string | number; name: string; image?: string | null; href?: string }[];
+  /** They go in a row that passes by itself when it does not fit. It stops under the mouse or with the keyboard. */
+  moving?: boolean;
+  /** The name for a screen reader when no title or label is in sight. */
+  ariaLabel?: string;
+}, {
+
+}>;
+export declare const UiSiteSection: UiComponent<{
+  /** Two or three words above the title. */
+  kicker?: string;
+  /** The title. */
+  title?: string;
+  /** One or two sentences under the title. */
+  text?: string;
+  /** On the light green, to tell it from the ones around it. */
+  soft?: boolean;
+  /** The content goes beside the heading. */
+  split?: boolean;
+  /** Centers the heading. */
+  centered?: boolean;
+  /** Puts the content in a grid, with this many columns at most. */
+  columns?: number;
+  /** It does not move when it appears. */
+  still?: boolean;
+}, {
+  /** The content. */
+  default?: (props: any) => any;
+  /** Buttons. */
+  actions?: (props: any) => any;
 }>;
 export declare const UiSkeleton: UiComponent<{
   /** The width, in any CSS unit. */
@@ -1719,6 +1859,7 @@ declare module 'vue' {
     UiPagination: typeof UiPagination;
     UiPanel: typeof UiPanel;
     UiPanels: typeof UiPanels;
+    UiPaymentYears: typeof UiPaymentYears;
     UiPortal: typeof UiPortal;
     UiProgress: typeof UiProgress;
     UiPublicNavbar: typeof UiPublicNavbar;
@@ -1728,6 +1869,14 @@ declare module 'vue' {
     UiSegmented: typeof UiSegmented;
     UiSelect: typeof UiSelect;
     UiSidebar: typeof UiSidebar;
+    UiSiteCard: typeof UiSiteCard;
+    UiSiteContact: typeof UiSiteContact;
+    UiSiteFigures: typeof UiSiteFigures;
+    UiSiteFloat: typeof UiSiteFloat;
+    UiSiteFooter: typeof UiSiteFooter;
+    UiSiteHero: typeof UiSiteHero;
+    UiSiteLogos: typeof UiSiteLogos;
+    UiSiteSection: typeof UiSiteSection;
     UiSkeleton: typeof UiSkeleton;
     UiSpinner: typeof UiSpinner;
     UiStat: typeof UiStat;
