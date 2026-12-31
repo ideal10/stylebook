@@ -10,7 +10,7 @@ const looks = (...list) => ({ label: x('Cambia solo de aspecto, sin tocar la pá
 const check = (...list) => ({ label: x('Qué revisar al final', 'What to check at the end'), list });
 
 export default {
-  kicker: '0.1 → 0.8',
+  kicker: '0.1 → 0.9',
   title: x('Actualizar de versión', 'Update the version'),
   lead: x('Qué cambiar en las páginas que ya usan la librería. Siga las secciones de abajo hacia arriba, desde la versión que tiene la aplicación: ninguna se salta.', 'What to change in the pages that already use the library. Follow the sections from the bottom up, from the version the app has: none is skipped.'),
   sections: [
@@ -23,13 +23,26 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.8.0
+npm install github:ideal10/stylebook#v0.9.0
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.8.0.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.9.0.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },
+    step('0.8', '0.9', x('Los avisos ámbar vuelven a ser bajos y sin ícono, como las notas que tenía Financiero.', 'The amber alerts are slim and without an icon again, as the notes Financiero had.'), [
+      search(`rg 'tone="warning"'`),
+      { label: x('Ponga `hint` en las notas que explican cómo funciona la página', 'Put `hint` on the notes that say how the page works'), text: x('Van en cursiva. Lo que hay que revisar queda sin `hint`. La `note` ámbar de `ui-form-page` ya lo trae.', 'They go in italics. What should be looked at stays without `hint`. The amber `note` of `ui-form-page` has it already.') },
+      { compare: {
+        before: '<ui-alert tone="warning">«Abra una cuenta con doble clic.|Open an account with a double click.»</ui-alert>',
+        after: '<ui-alert tone="warning" hint>«Abra una cuenta con doble clic.|Open an account with a double click.»</ui-alert>',
+      } },
+      looks(
+        x('El aviso ámbar mide unos 33 px en vez de 40, con la misma letra, y no trae ícono. Con `icon="warning"` vuelve.', 'The amber alert is about 33 px high instead of 40, with the same text, and has no icon. `icon="warning"` brings it back.'),
+        x('Apariencia tiene un tamaño de letra más: «Muy pequeña».', 'The appearance has one more text size: “Smaller”.'),
+      ),
+      check(x('Que un error al cargar no salga como nota ámbar: use `note-tone="danger"`.', 'That an error on loading does not show as an amber note: use `note-tone="danger"`.')),
+    ]),
     step('0.7', '0.8', x('La aplicación deja de necesitar una hoja de estilos propia: el margen de la página, los avisos que se quedan y los botones del título de una ventana ya están en la librería.', 'The app no longer needs a style sheet of its own: the margin of the page, the notices that stay and the buttons in the title of a window are now in the library.'), [
       search(`rg -- '--ui-nav-fit'
 rg 'body *\\{[^}]*margin'

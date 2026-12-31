@@ -2,6 +2,12 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.9.0 (2026-12-31)
+
+- **Changed:** the amber `UiAlert` is as slim as the notes Financiero had before the stylebook: one line is about 33 px high instead of 40, with the same size of text. It has no icon of its own; `icon="warning"` brings it back. The other tones stay as they were.
+- New: `hint` in `UiAlert`, for the note that says how the page works: it goes in italics. The amber `note` of `UiFormPage` has it by itself.
+- New: `data-ui-text="smaller"`, two pixels under the normal size, and "Muy pequeña" in Apariencia.
+
 ## 0.8.0 (2026-12-31)
 
 - New: the slot `actions` in `UiModal` and `UiDrawer`, for the buttons that act on the whole window: at the right of the title, beside the cross, and not part of the name of the window. Under the title when both do not fit. The focus does not start on them.
