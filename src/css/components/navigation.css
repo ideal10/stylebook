@@ -130,10 +130,10 @@
 .ui-fold--folded > .ui-fold-handle .ui-icon { transform: rotate(180deg); }
 
 /* ---- Public navbar and footer (portals) ------------------------------------------------------------------------ */
-.ui-public-nav { @apply border-b border-line-soft bg-surface; }
+.ui-public-nav { @apply border-b border-line-soft bg-surface font-ui; }
 .ui-public-nav__inner { @apply mx-auto flex items-center justify-between gap-4 px-4; max-width: 72rem; min-height: 4rem; }
 .ui-public-nav__brand { @apply flex min-w-0 items-center gap-3 text-ink; text-decoration: none; }
-.ui-public-nav__logo { width: auto; height: 2.5rem; }
+.ui-public-nav__logo { width: auto; min-width: 0; height: 2.5rem; object-fit: contain; }
 .ui-public-nav__name { @apply block font-bold text-ink; font-size: calc(1rem + var(--ui-text-up)); line-height: 1.2; }
 .ui-public-nav__detail { @apply block text-note text-subtle; }
 .ui-public-nav__menu { @apply flex items-center gap-1; }
@@ -144,9 +144,12 @@
 :root .ui-public-nav__link--active { @apply rounded-none; box-shadow: inset 0 -2px 0 var(--ui-primary-solid); }
 .ui-public-nav__toggle { display: none; }
 @media (max-width: 800px) {
-  .ui-public-nav__inner { @apply flex-wrap py-2; }
+  /* A long name takes more lines, and the button stays beside it. */
+  .ui-public-nav__inner { @apply grid py-2; grid-template-columns: minmax(0, 1fr) auto; }
+  .ui-public-nav__brand { justify-self: start; }
+  .ui-public-nav__name { overflow-wrap: anywhere; }
   .ui-public-nav__toggle { display: inline-flex; }
-  .ui-public-nav__menu { @apply hidden w-full flex-col items-stretch pb-2; }
+  .ui-public-nav__menu { grid-column: 1 / -1; @apply hidden w-full flex-col items-stretch pb-2; }
   .ui-public-nav__menu--open { display: flex; }
 }
 .ui-footer { @apply border-t border-line-soft bg-surface text-note text-subtle; }

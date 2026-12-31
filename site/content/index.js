@@ -11,6 +11,7 @@ import amsIca from './screens-ams-ica.js';
 import amsArchive from './screens-ams-archive.js';
 import amsAudits from './screens-ams-audits.js';
 import amsGeneral from './screens-ams-general.js';
+import publicSite from './public-site.js';
 import screens from './screens.js';
 import templates from './templates.js';
 import { x } from './text.js';
@@ -24,6 +25,7 @@ export const groups = [
   { id: 'data', title: x('Datos', 'Data'), icon: 'chart', items: data },
   { id: 'feedback', title: x('Avisos y ventanas', 'Messages and windows'), icon: 'bell', items: feedback },
   { id: 'navigation', title: x('Navegación y estructura', 'Navigation and structure'), icon: 'menu', items: navigation },
+  { id: 'public-site', title: x('Sitio público', 'Public site'), icon: 'globe', items: publicSite },
   { id: 'templates', title: x('Plantillas de página', 'Page templates'), icon: 'document', items: templates },
 ];
 

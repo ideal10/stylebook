@@ -66,6 +66,36 @@ export default [
     ],
   },
   {
+    component: 'UiPaymentYears',
+    title: x('Vigencias por pagar', 'Years to pay'),
+    summary: x('Las vigencias que alguien escoge para pagar, de qué se compone cada una y el total siempre a la vista. En el teléfono, cada una es un renglón que se abre.', 'The years someone chooses to pay, what each one is made of and the total always in sight. On a phone, each one is a line that opens.'),
+    use: [
+      x('Para pagar un impuesto por vigencias, en el portal del ciudadano.', 'To pay a tax by years, in the citizen portal.'),
+      x('Ponga `sum: false` en una columna que no se suma, como el avalúo.', 'Put `sum: false` in a column that is not added up, such as the assessment.'),
+    ],
+    avoid: [
+      x('Para escoger filas de cualquier otra lista: use `UiTable` con `selectable`.', 'To choose rows of any other list: use `UiTable` with `selectable`.'),
+      x('Si no hay nada por pagar: use `UiEmpty`.', 'When there is nothing to pay: use `UiEmpty`.'),
+    ],
+    examples: [
+      {
+        id: 'property-tax', title: x('Impuesto predial', 'Property tax'),
+        template: `<ui-payment-years v-model="selected" :items="items" :columns="columns" :decimals="0">
+  <template #actions><ui-button variant="primary" icon="lock" :disabled="!selected.length">«Pagar en línea|Pay online»</ui-button></template>
+</ui-payment-years>`,
+        data: (L) => ({
+          selected: [2026],
+          columns: [{ key: 'value', label: L('Impuesto', 'Tax') }, { key: 'interest', label: L('Intereses', 'Interest') }, { key: 'discount', label: L('Descuentos', 'Discounts') }],
+          items: [
+            { year: 2026, detail: L('2 impuestos', '2 taxes'), value: 275000, interest: 0, discount: 27500, total: 247500, lines: [{ label: L('Predial', 'Property'), detail: L('5 x mil', '5 per thousand'), value: 250000, interest: 0, discount: 25000, total: 225000 }, { label: L('Ambiental', 'Environmental'), detail: '10 %', value: 25000, interest: 0, discount: 2500, total: 22500 }] },
+            { year: 2025, detail: L('2 impuestos', '2 taxes'), value: 253000, interest: 35548, discount: 0, total: 288548, lines: [{ label: L('Predial', 'Property'), detail: L('5 x mil', '5 per thousand'), value: 230000, interest: 32316, discount: null, total: 262316 }, { label: L('Ambiental', 'Environmental'), detail: '10 %', value: 23000, interest: 3232, discount: null, total: 26232 }] },
+            { year: 2024, badge: { label: L('En acuerdo de pago', 'In a payment agreement'), tone: 'info' }, disabled: true, value: 210000, interest: 61200, discount: 0, total: 271200 },
+          ],
+        }),
+      },
+    ],
+  },
+  {
     component: 'UiChecklist',
     title: x('Lista de requisitos', 'Checklist'),
     summary: x('Lo que algo necesita y qué de eso ya está. Es para leer: para marcar, casillas.', 'What something needs and what of it is there. It is to read: to mark, use checkboxes.'),

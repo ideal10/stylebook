@@ -1,4 +1,4 @@
-import { modules, treasury, officeNav, yearTable, yearData, yearLogic, portal, screen } from './screens-shared.js';
+import { modules, treasury, officeNav, yearTable, yearData, yearLogic, payYears, payTable, portal, screen } from './screens-shared.js';
 import { x } from './text.js';
 
 /*
@@ -283,14 +283,12 @@ export default [
   <ui-document-card :data="[{ label: '«Cédula catastral|Property number»', value: '010000210040000' }, { label: '«Dirección|Address»', value: '«Calle 0 # 1-23|1 Example Street»' }, { label: '«Propietario|Owner»', value: 'Ana***' }, { label: '«Avalúo|Assessment»', value: 200000000, format: 'money', decimals: 0 }]"></ui-document-card>
   <ui-tabs v-model="part" :tabs="[{ key: 'years', label: '«Por pagar|To pay»' }, { key: 'bills', label: '«Documentos generados|Documents»' }, { key: 'data', label: '«Datos del predio|Property data»' }]">
     <template #panel-years><ui-panel title="«Vigencias por pagar|Years to pay»" description="«Marque las que quiere pagar.|Check the ones you want to pay.»">
-      ${yearTable}
-      <template #footer><ui-summary :items="summary"></ui-summary><div class="ui-btn-group"><ui-button size="lg" icon="download" :disabled="!selected.length">«Descargar factura|Download invoice»</ui-button><ui-button size="lg" variant="primary" icon="lock" :disabled="!selected.length">«Pagar en línea|Pay online»</ui-button></div></template>
+      ${payTable('<ui-button size="lg" icon="download" :disabled="!selected.length">«Descargar factura|Download invoice»</ui-button><ui-button size="lg" variant="primary" icon="lock" :disabled="!selected.length">«Pagar en línea|Pay online»</ui-button>')}
     </ui-panel></template>
     <template #panel-bills><ui-empty title="«Todavía no hay documentos|No documents yet»"></ui-empty></template>
     <template #panel-data><ui-panel><ui-details :items="[{ label: '«Destino económico|Economic use»', value: '«Habitacional (A)|Housing (A)»' }, { label: '«Área del terreno|Land area»', value: '709 m²' }, { label: '«Área construida|Built area»', value: '612 m²' }]"></ui-details></ui-panel></template>
   </ui-tabs>`),
-        data: (L) => ({ part: 'years', ...yearData(L) }),
-        ...yearLogic,
+        data: (L) => ({ part: 'years', ...payYears(L) }),
       },
     ],
   },

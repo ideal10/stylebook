@@ -1,4 +1,5 @@
-import { modules, treasury, officeNav, years, yearColumns, yearTable, yearData, yearLogic, invoiceBody, financieroMenu, financiero, adminMenu, admin, portal, screen } from './screens-shared.js';
+import { clients, publicSitePage, services } from './public-site.js';
+import { modules, treasury, officeNav, years, yearColumns, yearData, yearLogic, payYears, payTable, invoiceBody, financieroMenu, financiero, adminMenu, admin, portal, screen } from './screens-shared.js';
 import { x } from './text.js';
 
 /*
@@ -193,16 +194,19 @@ export default [
   <div><h2 class="ui-page__title">«Liquidación|Payment»</h2><p class="ui-field__hint">«Selecciona las vigencias que deseas pagar.|Choose the years you want to pay.»</p></div>
   <ui-tabs v-model="part" :tabs="[{ key: 'years', label: '«Periodos a liquidar|Years to pay»' }, { key: 'bills', label: '«Liquidaciones generadas|Bills created»' }]">
     <template #panel-years>
-      <ui-summary :items="summary"></ui-summary>
-      ${yearTable}
-      <div class="ui-page__footer"><ui-button size="lg" icon="download">«Descargar factura|Download invoice»</ui-button><ui-button size="lg" variant="primary" icon="lock" :disabled="!selected.length">«Pagar en línea|Pay online»</ui-button></div>
+      ${payTable('<ui-button size="lg" icon="download">«Descargar factura|Download invoice»</ui-button><ui-button size="lg" variant="primary" icon="lock" :disabled="!selected.length">«Pagar en línea|Pay online»</ui-button>')}
     </template>
     <template #panel-bills><ui-empty title="«Todavía no hay liquidaciones|No bills yet»"></ui-empty></template>
   </ui-tabs>`),
-        data: (L) => ({ tab: 'general', part: 'years', current: [{ label: L('Avalúo catastral', 'Assessment'), value: 200000000, format: 'money', decimals: 0 }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }], ...yearData(L) }),
-        ...yearLogic,
+        data: (L) => ({ tab: 'general', part: 'years', current: [{ label: L('Avalúo catastral', 'Assessment'), value: 200000000, format: 'money', decimals: 0 }, { label: L('Destino económico', 'Economic use'), value: L('Habitacional (A)', 'Housing (A)') }, { label: L('Área terreno', 'Land area'), value: '709 m²' }, { label: L('Área construida', 'Built area'), value: '612 m²' }], ...payYears(L) }),
       },
     ],
+  },
+  {
+    component: 'ScreenSite', ...screen,
+    title: x('Sitio público', 'Public site'),
+    summary: x('La página de la empresa, para quien todavía no usa las aplicaciones.', 'The page of the company, for who does not use the apps yet.'),
+    examples: [{ id: 'home', height: 900, title: x('Inicio', 'Home'), template: publicSitePage, data: (L) => ({ services: services(L), clients: clients(L) }) }],
   },
   {
     component: 'ScreenFinanciero', ...screen,

@@ -21,7 +21,7 @@ const names = {
   home: 'home', user: 'person', users: 'group', building: 'account_balance', document: 'description', receipt: 'receipt_long', folder: 'folder',
   calendar: 'calendar_month', mail: 'mail', phone: 'call', money: 'payments', chart: 'bar_chart', calculator: 'calculate', box: 'inventory_2',
   briefcase: 'work', contract: 'contract', truck: 'local_shipping', water: 'water_drop', map: 'map', badge: 'badge', book: 'menu_book', list: 'list', tasks: 'checklist', news: 'campaign', pin: 'location_on', shield: 'admin_panel_settings', grid: 'grid_view', globe: 'language', hash: 'tag',
-  car: 'directions_car', store: 'storefront', hourglass: 'hourglass_top', history: 'history', 'arrow-right': 'arrow_forward', corner: 'subdirectory_arrow_right',
+  chat: 'chat', car: 'directions_car', store: 'storefront', hourglass: 'hourglass_top', history: 'history', 'arrow-right': 'arrow_forward', corner: 'subdirectory_arrow_right',
 };
 
 const base = new URL('../node_modules/@material-symbols/svg-400/rounded/', import.meta.url);

@@ -43,6 +43,15 @@ export const yearTable = `<ui-table :columns="columns" :rows="rows" row-key="yea
         <template #detail-base="{ row }">«Bruto|Gross»: {{ money(row.gross) }}<span class="ui-secondary">«Neto|Net»: {{ money(row.net) }}</span></template>
       </ui-table>`;
 export const yearData = (L) => ({ selected: [2026, 2025], columns: yearColumns(L), rows: years(L) });
+/* The same years, for the citizen who pays them. */
+export const payYears = (L) => ({
+  selected: [2026, 2025],
+  payColumns: yearColumns(L).filter(({ key }) => !['year', 'rate', 'total'].includes(key)).map(({ key, label }) => ({ key, label, sum: key !== 'base' })),
+  payItems: years(L).map(({ note, lines, ...year }) => ({ ...year, detail: note, lines: lines.map((line) => ({ ...line, label: line.rate, detail: line.rateNote, base: line.net })) })),
+});
+export const payTable = (actions) => `<ui-payment-years v-model="selected" :items="payItems" :columns="payColumns" :decimals="0">
+        <template #actions>${actions}</template>
+      </ui-payment-years>`;
 export const yearLogic = {
   computed: {
     summary() {

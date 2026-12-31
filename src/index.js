@@ -45,6 +45,7 @@ import UiPageTitle from './components/UiPageTitle.vue';
 import UiPagination from './components/UiPagination.vue';
 import UiPanel from './components/UiPanel.vue';
 import UiPanels from './components/UiPanels.vue';
+import UiPaymentYears from './components/UiPaymentYears.vue';
 import UiPortal from './components/UiPortal.vue';
 import UiProgress from './components/UiProgress.vue';
 import UiPublicNavbar from './components/UiPublicNavbar.vue';
@@ -54,6 +55,14 @@ import UiRotatingList from './components/UiRotatingList.vue';
 import UiSegmented from './components/UiSegmented.vue';
 import UiSelect from './components/UiSelect.vue';
 import UiSidebar from './components/UiSidebar.vue';
+import UiSiteCard from './components/UiSiteCard.vue';
+import UiSiteContact from './components/UiSiteContact.vue';
+import UiSiteFigures from './components/UiSiteFigures.vue';
+import UiSiteFloat from './components/UiSiteFloat.vue';
+import UiSiteFooter from './components/UiSiteFooter.vue';
+import UiSiteHero from './components/UiSiteHero.vue';
+import UiSiteLogos from './components/UiSiteLogos.vue';
+import UiSiteSection from './components/UiSiteSection.vue';
 import UiSkeleton from './components/UiSkeleton.vue';
 import UiSpinner from './components/UiSpinner.vue';
 import UiStat from './components/UiStat.vue';
@@ -130,6 +139,7 @@ export {
   UiPagination,
   UiPanel,
   UiPanels,
+  UiPaymentYears,
   UiPortal,
   UiProgress,
   UiPublicNavbar,
@@ -139,6 +149,14 @@ export {
   UiSegmented,
   UiSelect,
   UiSidebar,
+  UiSiteCard,
+  UiSiteContact,
+  UiSiteFigures,
+  UiSiteFloat,
+  UiSiteFooter,
+  UiSiteHero,
+  UiSiteLogos,
+  UiSiteSection,
   UiSkeleton,
   UiSpinner,
   UiStat,
@@ -216,6 +234,7 @@ export const components = {
   UiPagination,
   UiPanel,
   UiPanels,
+  UiPaymentYears,
   UiPortal,
   UiProgress,
   UiPublicNavbar,
@@ -225,6 +244,14 @@ export const components = {
   UiSegmented,
   UiSelect,
   UiSidebar,
+  UiSiteCard,
+  UiSiteContact,
+  UiSiteFigures,
+  UiSiteFloat,
+  UiSiteFooter,
+  UiSiteHero,
+  UiSiteLogos,
+  UiSiteSection,
   UiSkeleton,
   UiSpinner,
   UiStat,
