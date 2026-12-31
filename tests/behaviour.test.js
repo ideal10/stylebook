@@ -300,6 +300,31 @@ describe('windows', () => {
     expect(document.activeElement.id).toBe('opener');
   });
 
+  it.each(['modal', 'drawer'])('puts what acts on the whole %s beside its title, out of its name and of the first focus', async (tag) => {
+    vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([{}]);
+    const { vm } = mount(`<ui-${tag} v-model="isOpen" title="Detalle"><template #actions="{ close }"><button id="act" @click="close">Ver historial</button></template><input id="one"></ui-${tag}>`, { data: { isOpen: true } });
+    await settle();
+    const box = $('[role=dialog]');
+    expect(document.getElementById(box.getAttribute('aria-labelledby')).textContent).toBe('Detalle');
+    expect([...box.querySelectorAll('.ui-modal__header button')].map((button) => button.id || button.className)).toEqual(['act', 'ui-close']);
+    expect(document.activeElement.id).toBe('one');
+    $('#act').click();
+    await settle();
+    expect(vm.isOpen).toBe(false);
+  });
+
+  it('shows the actions of a persistent window without a title, and no empty heading', async () => {
+    mount('<ui-modal :model-value="true" persistent aria-label="Detalle"><template #actions><button id="act">Ver</button></template>x</ui-modal>');
+    await settle();
+    expect([$('.ui-modal__header #act') !== null, $('.ui-modal__title'), $('.ui-close'), $('.ui-modal').getAttribute('aria-label')]).toEqual([true, null, null, 'Detalle']);
+  });
+
+  it('draws no header in a persistent window with nothing to put in it', async () => {
+    mount('<ui-modal :model-value="true" persistent aria-label="Detalle">x</ui-modal>');
+    await settle();
+    expect($('.ui-modal__header')).toBe(null);
+  });
+
   it('closes only the window on top', async () => {
     const { vm } = mount('<ui-modal v-model="one" title="1"><ui-modal v-model="two" title="2">x</ui-modal></ui-modal>', { data: { one: true, two: false } });
     vm.two = true;
@@ -393,6 +418,21 @@ describe('navigation', () => {
     $$('[role=menuitem]')[1].click();
     await settle();
     expect(vm.last).toBe('Excel');
+  });
+
+  it('closes with Escape a dropdown opened with the mouse, and not the window around it', async () => {
+    const { vm } = mount('<ui-modal v-model="isOpen" title="Datos"><ui-dropdown label="Exportar" :items="[{ label: \'PDF\' }]"></ui-dropdown></ui-modal>', { data: { isOpen: true } });
+    await settle();
+    const button = $('.ui-dropdown .ui-btn');
+    button.focus();
+    button.click();
+    await settle();
+    press(button, 'Escape');
+    await settle(250); // The fade.
+    expect($('[role=menu]')).toBeNull();
+    expect(vm.isOpen).toBe(true);
+    press(button, 'Escape');
+    expect(vm.isOpen).toBe(false);
   });
 
   it('asks for a page and draws five around it', async () => {

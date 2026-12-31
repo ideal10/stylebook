@@ -33,7 +33,9 @@ export function usePopover(options = {}) {
     }
   }
   function onPointerDown(event) {
-    const inside = [anchor, panel].some((target) => element(target) && element(target).contains(event.target));
+    /* The path, and not the target: from outside a shadow root, the target is always its host. */
+    const path = event.composedPath();
+    const inside = [anchor, panel].some((target) => path.includes(element(target)));
     if (!inside) {
       close();
     }

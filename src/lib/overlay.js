@@ -4,6 +4,18 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 
 export const focusable = (root) => [...root.querySelectorAll(FOCUSABLE)].filter((element) => element.closest('[hidden]') === null);
 
+/** The focused element of the tree `near` is in. Inside a shadow root (src/frame), the document only knows its host. */
+export const focusedNear = (near) => near.getRootNode().activeElement;
+
+/** The focused element in whatever tree it is, to give the focus back to it. */
+export function focusedAnywhere() {
+  let element = document.activeElement;
+  while (element?.shadowRoot?.activeElement) {
+    element = element.shadowRoot.activeElement;
+  }
+  return element;
+}
+
 const stack = [];
 let bodyOverflow = '';
 
@@ -42,7 +54,7 @@ export function trapTab(event, root) {
   }
   const first = items[0];
   const last = items[items.length - 1];
-  const active = document.activeElement;
+  const active = focusedNear(root);
   if (event.shiftKey && (active === first || active === root)) {
     event.preventDefault();
     last.focus();

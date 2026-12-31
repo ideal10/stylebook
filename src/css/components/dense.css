@@ -6,7 +6,6 @@
   & .ui-navbar { height: calc(2.5rem + 2 * var(--ui-text-step)); }
   & .ui-navbar__logo, & .ui-navbar__shield, & .ui-navbar__divider { height: 1.625rem; }
   & .ui-module-nav { min-height: 2.25rem; }
-  & .ui-sidebar__link { @apply py-0.5; }
   & .ui-page__body, & .ui-panels, & .ui-page__column { @apply gap-1.5; }
   & .ui-title { @apply gap-y-0; padding-block: 0.125rem; }
   & .ui-table__th { @apply py-0.5; }

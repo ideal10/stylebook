@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { confirm, formatMoney, toast, UiButton, UiCheckbox, UiCombobox, UiDateInput, UiDateRange, UiInput, UiMoneyInput, UiSelect, UiStepper, UiSwitch, UiTable, UiTabs, UiTextarea, UiToolbar } from '@ideal10/stylebook';
-import type { UiColumn, UiSort } from '@ideal10/stylebook';
+import { confirm, formatMoney, toast, UiAppFrame, UiButton, UiCheckbox, UiCombobox, UiDateInput, UiDateRange, UiDrawer, UiInput, UiModal, UiMoneyInput, UiSelect, UiStepper, UiSwitch, UiTable, UiTabs, UiTextarea, UiToolbar } from '@ideal10/stylebook';
+import type { StylebookFrame, UiColumn, UiFrame, UiSort } from '@ideal10/stylebook';
 
 /* A page as AMS writes them. `npm run test:types` checks it. */
 const name = ref('');
@@ -13,6 +13,12 @@ const sort = ref<UiSort>({ key: 'id', direction: 'asc' });
 const rows = [{ id: 1, name: 'Ana', value: 10 }];
 const columns: UiColumn[] = [{ key: 'id', label: 'Id', sortable: true }, { key: 'value', format: 'money' }];
 const total = computed(() => formatMoney(value.value));
+
+const frame: UiFrame = { logo: '', home: '/', module: { id: 3, name: 'Presupuesto' }, menu: [{ label: 'Tareas', href: '/tareas', badge: '3', badgeTitle: '3 pendientes' }], entity: { name: 'Alcaldía' }, user: null, login: { href: '/login' }, links: { profile: '', logout: '', help: '' } };
+const shell = ref<InstanceType<typeof UiAppFrame> | null>(null);
+/* On a page of another style. */
+const attach = (library: StylebookFrame, host: HTMLElement) => library.mount(host, { frame, folded: true, onFold: (isFolded) => !isFolded }).menu?.scrollTop;
+const count = () => shell.value?.setBadge('/tareas', 2, '2 pendientes');
 
 async function remove(row: { id: number }) {
     if (await confirm({ title: `¿Eliminar ${row.id}?`, tone: 'danger' })) {
@@ -41,8 +47,13 @@ async function remove(row: { id: number }) {
         </UiTable>
         <UiTabs :tabs="[{ key: 'one', label: 'Uno' }]"><template #panel-one>{{ total }}</template></UiTabs>
         <UiButton type="submit" variant="primary" icon="save">Guardar</UiButton>
+        <UiAppFrame ref="shell" :frame :read-help="async () => ({ status: true, articles: [] })" @fold="(isFolded) => !isFolded && count()"><template #toolbar>…</template></UiAppFrame>
+        <!-- @vue-expect-error the frame needs its data -->
+        <UiAppFrame />
         <UiStepper :model-value="3" :previous="2" :next="null" />
         <UiToolbar :actions="[{ key: 'save', shortcut: 'Alt+G' }]" />
+        <UiModal :model-value="true" title="Detalle"><template #actions="{ close }"><UiButton size="sm" @click="close">Ver historial</UiButton></template></UiModal>
+        <UiDrawer :model-value="true" title="Detalle"><template #actions><UiButton size="sm">Editar</UiButton></template></UiDrawer>
         <!-- @vue-expect-error there is no such variant -->
         <UiButton variant="huge">Guardar</UiButton>
         <!-- @vue-expect-error the columns are required -->

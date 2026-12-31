@@ -1,5 +1,6 @@
 /* The stylebook site itself. What it shows comes from the library. */
-body { margin: 0; background: var(--ui-page); }
+/* The notices are fixed to the window: here, to the box of their example. */
+.stage-notices { height: 14rem; transform: translate(0); }
 /* Three times, to win over the rules of the style. */
 .site .ui-app__main.ui-app__main.ui-app__main { gap: 0; padding: 0; overflow: hidden; }
 .site__scroll { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; background: var(--ui-surface); }

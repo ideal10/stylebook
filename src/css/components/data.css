@@ -117,7 +117,7 @@
 .ui-table { @apply w-full text-body text-copy; margin: 0; padding: 0; border-collapse: separate; border-spacing: 0; text-align: left; }
 .ui-table__head { position: sticky; top: 0; z-index: 2; }
 .ui-table__th {
-  @apply px-cell-x py-1.5 text-note font-bold whitespace-nowrap;
+  @apply px-cell-x py-1 text-note font-bold whitespace-nowrap;
   background-color: var(--ui-head-bg);
   color: var(--ui-head-text);
   text-transform: var(--ui-head-case);

@@ -4,7 +4,10 @@
       <div v-if="modelValue" class="ui-overlay ui-overlay--drawer" :class="side === 'left' ? 'ui-overlay--drawer-left' : null" @mousedown.self="close">
         <div v-bind="$attrs" ref="box" class="ui-drawer" :class="size !== 'md' ? 'ui-drawer--' + size : null" role="dialog" aria-modal="true" :aria-labelledby="id + '-title'" tabindex="-1">
           <header class="ui-modal__header">
-            <h2 :id="id + '-title'" class="ui-modal__title"><slot name="title">{{ title }}</slot></h2>
+            <div class="ui-modal__heading">
+              <h2 :id="id + '-title'" class="ui-modal__title"><slot name="title">{{ title }}</slot></h2>
+              <div v-if="slots.actions" class="ui-modal__actions"><slot name="actions" :close="close" /></div>
+            </div>
             <button type="button" class="ui-close" :aria-label="t('close')" :title="t('close')" @click="close"><ui-icon name="close" /></button>
           </header>
           <div class="ui-modal__body"><slot :close="close" /></div>

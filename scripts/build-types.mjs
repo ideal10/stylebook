@@ -29,7 +29,7 @@ function write(name, component) {
     return `  ${comment(api.lookUp(api.events, name, event))}\n  ${key(`on${event[0].toUpperCase()}${event.slice(1).replace(/-(\w)/g, (_, letter) => letter.toUpperCase())}`)}?: (${gives}) => any;`;
   });
   const slots = Object.entries(api.slots[name] || {}).map(([slot, text]) => (slot.includes('<key>') ? `  ${comment(text)}\n  [key: ${slot === '<key>' ? 'string' : `\`${slot.replace('<key>', '${string}')}\``}]: ((props: any) => any) | undefined;` : `  ${comment(text)}\n  ${key(slot)}?: (props: any) => any;`));
-  return `export declare const ${name}: UiComponent<{\n${[...props, ...events].join('\n')}\n}, {\n${slots.join('\n')}\n}>;`;
+  return `export declare const ${name}: UiComponent<{\n${[...props, ...events].join('\n')}\n}, {\n${slots.join('\n')}\n}${name in api.exposed ? `, ${api.exposed[name]}` : ''}>;`;
 }
 
 const all = Object.entries(components);

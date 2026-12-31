@@ -82,6 +82,7 @@ import UiTotal from './components/UiTotal.vue';
 import UiToolbar from './components/UiToolbar.vue';
 import UiTooltip from './components/UiTooltip.vue';
 import UiTree from './components/UiTree.vue';
+import UiAppFrame from './templates/UiAppFrame.vue';
 import UiAppLayout from './templates/UiAppLayout.vue';
 import UiAuthPage from './templates/UiAuthPage.vue';
 import UiFormPage from './templates/UiFormPage.vue';
@@ -176,6 +177,7 @@ export {
   UiToolbar,
   UiTooltip,
   UiTree,
+  UiAppFrame,
   UiAppLayout,
   UiAuthPage,
   UiFormPage,
@@ -271,6 +273,7 @@ export const components = {
   UiToolbar,
   UiTooltip,
   UiTree,
+  UiAppFrame,
   UiAppLayout,
   UiAuthPage,
   UiFormPage,

@@ -17,7 +17,7 @@
       <ui-button v-if="help" variant="ghost" icon="help" icon-only :label="t('help')" @click="$emit('help')" />
       <template v-if="entity">
         <span class="ui-navbar__divider" aria-hidden="true"></span>
-        <div class="ui-navbar__who" :title="entity.name + (entity.detail ? ' · ' + entity.detail : '')">
+        <div class="ui-navbar__who" :title="entity.title || entity.name + (entity.detail ? ' · ' + entity.detail : '')">
           <img v-if="entity.logo" class="ui-navbar__shield" :src="entity.logo" alt="">
           <div class="ui-navbar__text"><span class="ui-navbar__name">{{ entity.name }}</span><span class="ui-navbar__detail">{{ entity.detail }}</span></div>
         </div>
@@ -30,6 +30,13 @@
             <template #trigger="{ open }"><button type="button" class="ui-navbar__user" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" :aria-label="t('myAccount')" :title="t('myAccount')"><ui-avatar :name="user.name" :src="user.photo || ''" /></button></template>
             <template v-if="user.note" #header><div class="ui-menu__heading">{{ user.note }}</div></template>
           </ui-dropdown>
+        </div>
+      </template>
+      <template v-else-if="login">
+        <span class="ui-navbar__divider" aria-hidden="true"></span>
+        <div class="ui-navbar__who">
+          <div class="ui-navbar__text"><span class="ui-navbar__detail">{{ t('sessionClosed') }}</span></div>
+          <ui-button :href="login.href" size="sm" :label="t('startSession')" />
         </div>
       </template>
       <slot name="end" />
@@ -57,10 +64,12 @@ export default {
     trail: { type: Array, default: () => [] },
     menuToggle: { type: Boolean, default: false },
     help: { type: Boolean, default: false },
-    /** {name, detail, logo} */
+    /** {name, detail, logo, title}; `title` is the whole name, when `name` is a short one. */
     entity: { type: Object, default: null },
     /** {name, detail, photo, note} */
     user: { type: Object, default: null },
+    /** {href}, where to sign in: shown while there is no `user`. */
+    login: { type: Object, default: null },
     /** The items of <ui-dropdown>. */
     userMenu: { type: Array, default: () => [] },
   },

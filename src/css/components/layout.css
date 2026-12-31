@@ -15,10 +15,20 @@
 .ui-app__content { @apply flex min-h-0 flex-1 flex-col gap-gap rounded-panel bg-surface p-2.5 shadow-card; }
 .ui-app__content--plain { @apply bg-transparent p-0; box-shadow: none; }
 .ui-app__backdrop { display: none; }
-@media (max-width: 900px) {
+/* Not on paper, which is narrow too: there the menu stays beside the page instead of covering it. */
+@media screen and (max-width: 900px) {
   .ui-app__sidebar { @apply absolute inset-y-0 left-0 shadow-modal; z-index: var(--ui-z-drawer); }
   .ui-app__backdrop { @apply absolute inset-0 block bg-overlay; z-index: calc(var(--ui-z-drawer) - 1); }
   .ui-app--folded .ui-app__backdrop, .ui-app__edge { display: none; }
+}
+/* The bar and the menu of a page that is not inside: the bar goes over the window, and that page leaves its room on top. */
+.ui-app--detached { height: 100%; overflow: visible; background: none; }
+.ui-app--detached > .ui-navbar { position: fixed; inset: 0 0 auto; }
+/* Over what the page beside it raises. */
+.ui-app--detached > .ui-app__row > .ui-app__edge { z-index: 50; }
+@media screen and (max-width: 900px) {
+  /* The row has no width here: the page takes it all. */
+  .ui-app--detached > .ui-app__row > .ui-app__backdrop { position: fixed; top: var(--ui-navbar-h, 3.375rem); }
 }
 /* Inside the content: what stays in view, and the block that scrolls. */
 .ui-page { @apply flex min-h-0 min-w-0 flex-1 flex-col gap-gap; }

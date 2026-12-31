@@ -1,5 +1,17 @@
 import { x } from './text.js';
 
+/** What the server of Financiero gives. */
+const frame = (L) => ({
+  logo: '', home: '#home', module: { id: 3, name: L('Presupuesto', 'Budget') }, trail: [L('Gastos', 'Spending'), 'CDP'],
+  menu: [
+    { label: L('Inicio', 'Home'), href: '#home' },
+    { label: L('Gastos', 'Spending'), badge: '3', badgeTitle: L('3 pendientes', '3 pending'), children: [{ label: 'CDP', href: '#cdp', active: true }, { label: L('Solicitudes', 'Requests'), href: '#requests', badge: '3', badgeTitle: L('3 pendientes', '3 pending') }] },
+    { label: L('Informes', 'Reports'), children: [{ label: L('Ejecución de gastos', 'Spending to date'), href: '#spending' }] },
+  ],
+  entity: { name: L('Alcaldía de Ejemplo', 'Example Town Hall'), detail: 'NIT 900.000.000-0' }, user: { name: 'Ana Rojas', detail: L('Secretaria de Hacienda', 'Finance secretary') }, login: null,
+  links: { profile: '#profile', logout: '#logout', help: '#help' }, version: 'v1.0.0',
+});
+
 /* Full pages: the site shows them in a frame of the width you choose. */
 export default [
   {
@@ -9,7 +21,7 @@ export default [
     examples: [
       {
         id: 'app', height: 560, title: x('Marco completo con una búsqueda', 'The whole frame with a search'),
-        note: x('Con `storage-key`, el menú recuerda si estaba plegado. En el teléfono empieza plegado.', 'With `storage-key`, the menu remembers if it was folded. On a phone it starts folded.'),
+        note: x('Con `storage-key`, el menú recuerda si estaba plegado. En una ventana angosta va sobre la página: empieza plegado y se cierra con Escape.', 'With `storage-key`, the menu remembers if it was folded. On a narrow window it goes over the page: it starts folded and Escape closes it.'),
         template: `<ui-app-layout>
   <template #navbar="{ toggle }"><ui-navbar menu-toggle module="«Tesorería|Treasury»" :trail="['«Recibos de caja|Cash receipts»']" :entity="{ name: '«Alcaldía de Ejemplo|Example Town Hall»', detail: 'NIT 900.000.000-0' }" :user="{ name: 'Ana Rojas', detail: '«Tesorera|Treasurer»' }" @toggle-menu="toggle"></ui-navbar></template>
   <template #sidebar><ui-sidebar :items="menu" :active="active" @navigate="go"></ui-sidebar></template>
@@ -25,6 +37,33 @@ export default [
           rows: Array.from({ length: 14 }, (_, index) => ({ id: 1204 - index, date: '2026-12-22', party: ['Ana María Rojas Peña', 'Carlos Julio Ávila', L('Ferretería El Tornillo S.A.S.', 'El Tornillo Hardware')][index % 3], value: 18500 * (index + 3) })),
         }),
         methods: { go(item, event) { event.preventDefault(); this.active = item.href; } },
+      },
+    ],
+  },
+  {
+    component: 'UiAppFrame', frame: true,
+    title: x('Barra y menú con los datos del servidor', 'Bar and menu from the data of the server'),
+    summary: x('El marco de Financiero ya armado: la barra, el menú, el menú de la persona, la ayuda y la apariencia. El servidor da los datos y la aplicación, la página.', 'The frame of Financiero ready made: the bar, the menu, the menu of the person, the help and the appearance. The server gives the data and the app, the page.'),
+    use: [
+      x('En las pantallas nuevas, como componente. En las páginas de otro estilo, con `stylebook.frame.js`: vea Usarlo en Financiero.', 'On the new screens, as a component. On pages of another style, with `stylebook.frame.js`: see Use it in Financiero.'),
+      x('Un `ref` al marco da `menu`, el elemento que se desplaza, y `setBadge(href, value, title)`, para una cuenta que cambia con la página abierta. El menú que contiene la opción la sigue.', 'A `ref` to the frame gives `menu`, the element that scrolls, and `setBadge(href, value, title)`, for a count that changes with the page open. The menu that holds the option follows it.'),
+    ],
+    avoid: [x('Usarlo si la barra o el menú llevan otras cosas: para eso está `UiAppLayout` con `UiNavbar` y `UiSidebar`.', 'Using it when the bar or the menu hold other things: for that there is `UiAppLayout` with `UiNavbar` and `UiSidebar`.')],
+    examples: [
+      {
+        id: 'frame', height: 560, title: x('Una pantalla nueva', 'A new screen'),
+        note: x('Apariencia, en el menú de la persona, cambia la página al instante y se guarda en este navegador.', 'Appearance, in the menu of the person, changes the page at once and is kept in this browser.'),
+        template: `<ui-app-frame :frame="frame" :read-help="readHelp">
+  <template #toolbar><ui-toolbar :actions="['new', 'search']"></ui-toolbar></template>
+  <ui-panel title="«Contenido|Content»">«La página va aquí.|The page goes here.»</ui-panel>
+</ui-app-frame>`,
+        data: (L) => ({ frame: frame(L) }),
+        methods: { readHelp() { return Promise.resolve({ status: true, title: L('Ayuda de Presupuesto', 'Help of Budget'), url: '#help', articles: [{ title: L('Cómo pedir un CDP', 'How to ask for a certificate'), url: '#ask' }] }); } },
+      },
+      {
+        id: 'closed', height: 220, title: x('Solo la barra, con la sesión cerrada', 'Only the bar, with the session closed'),
+        template: `<ui-app-frame :frame="frame"><p>«Una página sin menú.|A page without a menu.»</p></ui-app-frame>`,
+        data: (L) => ({ frame: { ...frame(L), menu: null, trail: [], user: null, login: { href: '#login' } } }),
       },
     ],
   },

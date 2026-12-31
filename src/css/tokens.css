@@ -103,6 +103,7 @@
 
   /* The order Financiero uses: header 400, modal 500, SweetAlert2 1060. */
   --ui-z-header: 400;
+  --ui-z-notice: 450;
   --ui-z-drawer: 490;
   --ui-z-modal: 500;
   --ui-z-popover: 1000;
@@ -123,12 +124,6 @@
 [data-ui-text="larger"] { --ui-text-step: 2px; }
 :root,
 [data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
-
-/*
- * The side menu looks as large as the one of Financiero, which is in Segoe UI. Its sizes are the ones
- * of there times this, the height of a lowercase letter in Segoe UI (0.500) over the one in the font in use.
- */
-:root { --ui-nav-fit: 0.933; }
 
 /*
  * The other colors, for an app that lets each user choose: a darker green, on which white can be read
@@ -183,7 +178,6 @@
  */
 [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
-  --ui-nav-fit: 0.916;
   --ui-text-up: calc(0.5px + var(--ui-text-step));
   --ui-ink: #243247;
   --ui-text: #243247;
@@ -229,8 +223,8 @@
   --ui-cell-y: 0.0625rem;
   --ui-cell-x: 0.4375rem;
 }
-/* The bars and the menu always have this room, whatever the density of the page. */
-:root :is(.ui-navbar, .ui-module-nav, .ui-sidebar) {
+/* The bars always have this room, whatever the density of the page. The side menu has the text of the page. */
+:root :is(.ui-navbar, .ui-module-nav) {
   --ui-control-h: calc(2.5rem + 1.4 * var(--ui-text-step));
   --ui-control-h-sm: calc(2rem + 1.4 * var(--ui-text-step));
   --ui-control-h-lg: calc(3rem + 1.4 * var(--ui-text-step));

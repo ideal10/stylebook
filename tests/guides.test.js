@@ -53,7 +53,7 @@ describe.each(Object.entries(guides))('the guide %s', (name, guide) => {
     expect(missing).toEqual([]);
   });
   it('names only components that exist', () => {
-    const named = [...JSON.stringify(guide).matchAll(/`(ui-[a-z-]+)`/g)].map(([, tag]) => tag).filter((tag) => !tag.endsWith('-') && !['ui-heading'].includes(tag));
+    const named = [...JSON.stringify(guide).matchAll(/`(ui-[a-z-]+)`/g)].map(([, tag]) => tag).filter((tag) => !tag.endsWith('-') && !['ui-heading', 'ui-root', 'ui-toast'].includes(tag));
     expect(named.filter((tag) => !components[pascal(tag)])).toEqual([]);
   });
   if (name === 'updates') {

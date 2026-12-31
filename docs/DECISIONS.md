@@ -42,6 +42,17 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 - **A button that folds something is a tab joined to the edge of what it folds:** at the right of the side menu, and under the filters and the data of the document. It has the border and the background of that part, so it looks like a piece of it.
 - **A step that is done has its edge and its mark in green;** the current one, a green border.
 
+## Buttons and table headings
+
+Decided on 2026-12-31, on reviewing the style sheet the pilot of Financiero had of its own:
+
+- **The text of a button is medium (500),** not semibold.
+- **The heading of a table has 4 px above and below its text,** about 29 px in all, the middle between the 33 it had and the 25 of the pilot. In the dense density it stays at 2 px.
+
+## Windows
+
+- **A button that acts on the whole window goes at the right of its title,** beside the cross (decided on 2026-12-31): the slot `actions` of `UiModal` and `UiDrawer`, the same name as in `UiPanel`. It is not in the title, so it is not part of the name a screen reader says. What ends the task, such as Guardar, stays at the foot.
+
 ## Title of the page
 
 - **It looks like the one of Financiero,** as in its Solicitud de CDP (decided on 2026-12-29): a white card with a thick green line on top and a green icon, both `#00bc7d`. The title is in ink, not in the `#009966` of Financiero. It has neither the path of the menu nor the "Crear" pill.
@@ -63,10 +74,23 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 - **Opening or folding the menu slides the page** to its new size, without a jump, also when the cards go from one width to another.
 - A step that is not complete does not let one go on, and says what is missing.
 
+## One frame for every page
+
+Decided on 2026-12-31, because going from a new screen of Financiero to an old one changed the bar and the menu:
+
+- **On paper the side menu stays beside the page.** A sheet is as narrow as a phone, but nobody can fold the menu there. Whoever does not want it folds it before printing.
+- **The bar and the menu are the same on every page, new or old,** and come from one implementation: `UiAppFrame`. An app gives its data and does not put its parts together again.
+- **On a page of another style they are drawn in a shadow root** (`dist/stylebook.frame.js`), with their own Vue and styles. In the page itself, its rules reached them: 115 of 155 boxes moved. Writing them again in PHP would have been a second source.
+- **They are there in the first paint,** so nothing moves: the script is not deferred and draws at once.
+- **On those pages Apariencia changes only the bar and the menu.** It stays in the menu of the user, so that menu is the same everywhere.
+- **A closed session says "Sesión cerrada" and has the button Iniciar sesión,** without help, as in the bar Financiero had.
+
 ## Side menu
 
 - **It is the one of Financiero** (`UiSidebar`): a solid arrow that turns when its menu opens, a line between the menus, and the count of what is pending beside the name.
-- **Its text looks as large as there** (decided on 2026-12-29; it was larger): 0.815rem for a menu, 1rem for an option and 0.8rem for its number, times the height of a lowercase letter in Segoe UI, the font of Financiero on Windows, over the one in the font in use (`--ui-nav-fit`: 0.933 with Noto Sans, 0.916 with Inter).
+- **Its text has the size of the text of the page** (decided on 2026-12-31; it copied the sizes of the menu of Financiero, where an option is larger than the menu that holds it, and neither matched the page): every entry, at any level, is `--ui-text-base`, as a field, a button or a row of a table; its number is `--ui-text-sm`, and the count of what is pending and the headings are `--ui-text-xs`. It follows the size each user chooses, the density and the font.
+- **The levels are told apart by the weight, the indentation and the color,** never by the size: a menu is semibold, one inside it is medium and an option is regular. The current option is semibold on light green.
+- **An entry keeps its room in the dense density,** so it is still easy to press; only its text is smaller.
 - **Its text is green, `#009966`,** for what is open, current or hovered. The value in large of a document uses it too; the title of the page does not. Besides the two greens there are only this one and the one of the calendar. It has less contrast than the other texts (3.7:1 on white and 3.2:1 on the light green, under the 4.5:1 minimum), kept because it is the one people know.
 - **Each entry inside a menu has its number,** in the order of the process: 1, 2, 2.1… It counts what the user can see, so there are no gaps.
 - **Opening a menu closes the ones beside it.**
@@ -124,10 +148,12 @@ Decided on 2026-12-31:
 Taken from the review of the first screens, so one color always means one thing:
 
 - **Red** is for what prevents saving, **amber** for what should be looked at but lets one go on, and **blue** for how the page works. **In Financiero the notes on how the page works are amber too** (decided on 2026-12-29); the blue alert is still in the library.
+- **The notices of the agenda look like the messages of `toast()`** (decided on 2026-12-31): the same card, icon and size of text, in `ui-notices`. An event is green, a reminder amber and an invitation blue: here the color says what kind it is. They share the corner with the messages and both are always in sight. The box that comes first on the page does not move.
 
 ## How a screen is migrated
 
 - **It is written again from the start** on the library. It does not load the old style sheets or the old button bar, and it does not translate their classes: the pilot did, and mixed the two looks.
+- **An app has no style sheet of its own** (decided on 2026-12-31). The library is the only source of the style. Financiero had one with a few lines, and it grew twice in three days. What is missing goes to the library, and `<body class="ui-root">` gives the page its font, its background and no margin.
 - **Everything shared is made and imported in one place,** one module for each thing: the frame, the search, the steps, the unsaved changes, the requests. In Financiero that is `assets/js/stylebook/index.js`.
 - **DRY, KISS and a single responsibility for each piece.** What a screen lacks and others will need goes to the library.
 - Reviews look for breaks of these rules and for anything that strays from the style. What they find outside this page is proposed, not applied.

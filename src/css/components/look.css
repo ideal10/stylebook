@@ -57,13 +57,12 @@
 :root .ui-message__code { @apply text-ink; }
 /* The gray of the small texts is too light on the secondary green. */
 :root :is(.ui-table__row--selected, .ui-table__row--clickable:hover, .ui-summary__item--strong, .ui-steps__item--current, .ui-option-card--active) { --ui-subtle: var(--ui-muted); }
-/* The bars and the menu: their own room, over the dense shapes. */
+/* The bars: their own room, over the dense shapes. */
 :root .ui-app .ui-navbar { height: var(--ui-navbar-h, 3.375rem); }
 :root .ui-navbar .ui-navbar__logo { height: 42px; }
 :root .ui-navbar .ui-navbar__shield { height: 2.25rem; }
 :root .ui-navbar .ui-navbar__divider { height: 2rem; }
 :root .ui-app .ui-module-nav:not(.ui-module-nav--compact) { min-height: 3.25rem; }
-:root .ui-sidebar .ui-sidebar__link { @apply py-1.5; }
 /* The page shows around and between the cards. Beside a menu, the left has room for the tab that folds it, and the right gives some of its own. */
 :root .ui-app__main { --main-left: 1rem; --main-right: 1rem; --main-top: 1rem; }
 @media (min-width: 901px) {

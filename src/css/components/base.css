@@ -35,6 +35,9 @@
 .ui-secondary { @apply block text-note font-normal text-subtle; }
 .ui-kbd { @apply rounded-tag border border-line bg-sunken px-1 font-code text-caption text-muted; }
 
+/* On <body>, the page needs no style sheet of the app: neither the margin of the browser nor its font. */
+body.ui-root { margin: 0; }
+
 /* What is shown at the end of <body> does not inherit the page's text. */
 .ui-portal { @apply font-ui text-body text-copy; line-height: 1.45; }
 

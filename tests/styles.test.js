@@ -121,6 +121,60 @@ describe('the scope of a density', () => {
   });
 });
 
+describe('the side menu', () => {
+  const rules = [...read('components/navigation.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => [selector.trim(), body]).filter(([selector]) => selector.includes('.ui-sidebar'));
+  const size = (end) => rules.filter(([selector]) => selector.endsWith(end)).flatMap(([, body]) => body.match(/\btext-(body|note|caption)\b/g) ?? []);
+  it('has the sizes of the text of the page, and none of its own', () => {
+    expect([size('.ui-sidebar__link'), size('.ui-sidebar__link::before'), size('.ui-sidebar__badge'), size('.ui-sidebar__group')]).toEqual([['text-body'], ['text-note'], ['text-caption'], ['text-caption']]);
+    expect(rules.filter(([, body]) => /font-size:(?!\s*inherit)/.test(body))).toEqual([]);
+  });
+  it('follows the density of the page', () => {
+    const own = [...read('tokens.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, selector]) => selector.includes('.ui-sidebar'));
+    expect(own).toEqual([]);
+  });
+});
+
+describe('an app without a style sheet of its own', () => {
+  it('has no margin with ui-root on its body', () => {
+    expect(read('components/base.css')).toMatch(/body\.ui-root \{ margin: 0; \}/);
+    expect(fs.readFileSync('site/index.html', 'utf8')).toContain('<body class="ui-root">');
+    ['site/site.css', 'examples/src/obligaciones-crear/page.css'].forEach((file) => expect(fs.readFileSync(file, 'utf8')).not.toMatch(/(^|\})\s*body\b/));
+  });
+});
+
+describe('the heading of a table', () => {
+  it('is lower in the dense density', () => {
+    const room = (file) => Number(read(`components/${file}`).match(/\.ui-table__th \{[^}]*?\bpy-([\d.]+)/)[1]);
+    expect([room('data.css'), room('dense.css')]).toEqual([1, 0.5]);
+  });
+});
+
+describe('the header of a window', () => {
+  it('keeps the cross at the end, also when a page writes the header by hand', () => {
+    expect(read('components/feedback.css')).toMatch(/\.ui-modal__header \{[^}]*\bjustify-between\b/);
+  });
+});
+
+describe('the messages and the notices', () => {
+  const sheet = read('components/feedback.css');
+  it('go one over the other, whichever comes first on the page', () => {
+    [['toaster', 'notices'], ['notices', 'toaster']].forEach(([box, other]) => {
+      expect(sheet).toMatch(new RegExp(`\\.ui-${box} \\{[^}]*bottom: anchor\\(--ui-${other} top, 0\\.5rem\\)`));
+      expect(sheet).toContain(`.ui-${box}:has(.ui-toast) { anchor-name: --ui-${box}; }`);
+    });
+  });
+  it('fit together in the window', () => {
+    const most = (box) => Number(sheet.match(new RegExp(`\\.ui-${box} \\{[^}]*max-height: (?:calc\\()?(\\d+)dvh`))[1]);
+    expect(most('toaster') + most('notices')).toBeLessThanOrEqual(100);
+  });
+  it('set their font and leave toast() its own box', () => {
+    expect(sheet).toMatch(/\.ui-toaster, \.ui-notices \{[^}]*font-ui/);
+    const page = fs.readFileSync('site/pages/ClassesPage.vue', 'utf8');
+    expect(page).toContain('class="ui-notices"');
+    expect(page).not.toMatch(/class="[^"]*ui-toaster/);
+  });
+});
+
 describe('a column with fit', () => {
   it('keeps a long value on one line', () => {
     expect(read('components/data.css')).toMatch(/\.ui-table__cell--fit \{[^}]*whitespace-nowrap/);

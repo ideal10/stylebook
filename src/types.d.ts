@@ -5,7 +5,37 @@ export type UiTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 
 export interface UiOption { value?: any; label?: string; description?: string; disabled?: boolean; icon?: string; count?: number; [key: string]: any }
 export interface UiLink { label: string; href?: string; target?: string; active?: boolean; icon?: string; children?: UiMenuItem[] }
 export interface UiMenuItem { label?: string; icon?: string; href?: string; target?: string; danger?: boolean; disabled?: boolean; active?: boolean; divider?: boolean; heading?: string; [key: string]: any }
-export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
+export interface UiSidebarItem { label: string; href?: string; icon?: string; badge?: string | number; /** What the badge counts, in its tooltip. */ badgeTitle?: string; target?: string; active?: boolean; key?: string; group?: boolean; children?: UiSidebarItem[] }
+/** What the server gives <ui-app-frame> and stylebook.frame.js. */
+export interface UiFrame {
+  logo: string;
+  home: string;
+  module: { id?: number | string | null; name: string };
+  /** Null on a page with only the bar. */
+  menu: readonly UiSidebarItem[] | null;
+  trail?: readonly (string | UiLink)[];
+  entity: { name: string; detail?: string; logo?: string; title?: string } | null;
+  /** Null when the session is closed; then `login` says where to sign in. */
+  user: { name: string; detail?: string; photo?: string; note?: string } | null;
+  login?: { href: string } | null;
+  links: { profile: string; logout: string; help: string; [key: string]: string };
+  version?: string;
+  [key: string]: any;
+}
+export interface UiFrameHelp { status: boolean; title?: string; url?: string; articles?: readonly { title: string; url: string }[]; message?: string }
+/** What a `ref` to <ui-app-frame> has, and what mount() returns. */
+export interface UiFrameHandle {
+  /** The element of the menu that scrolls; null without a menu. */
+  menu: HTMLElement | null;
+  /** Changes the number of the option with that `href`, and of the menus that hold it; '' takes it away. */
+  setBadge(href: string, value: string | number, title?: string): void;
+}
+/** window.StylebookFrame, of dist/stylebook.frame.js. */
+export interface StylebookFrame {
+  /** Draws the bar and the menu in `host`, at once, in a shadow root. */
+  mount(host: HTMLElement, options: { frame: UiFrame; folded?: boolean; onFold?: (isFolded: boolean) => void; readHelp?: () => Promise<UiFrameHelp> }): UiFrameHandle;
+  configure(options?: StylebookOptions): void;
+}
 export interface UiTreeNode { label?: string; code?: string; lazy?: boolean; children?: UiTreeNode[]; [key: string]: any }
 export interface UiTab { key: string; label: string; icon?: string; count?: number; error?: boolean; disabled?: boolean }
 export interface UiStep { label: string; note?: string; /** A line under the title, in <ui-step-form>. */ text?: string; state?: 'done' | 'current' | 'pending' | 'error' }
@@ -80,4 +110,4 @@ export declare const Stylebook: Plugin<[StylebookOptions?]>;
 export declare function install(app: App, options?: StylebookOptions): void;
 export default Stylebook;
 
-type UiComponent<Props, Slots> = new () => { $props: Props & VNodeProps & AllowedComponentProps; $slots: Slots };
+type UiComponent<Props, Slots, Exposed = {}> = new () => { $props: Props & VNodeProps & AllowedComponentProps; $slots: Slots } & Exposed;

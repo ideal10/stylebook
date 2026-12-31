@@ -102,8 +102,8 @@ export default {
       title: x('Al escribir el código', 'When writing the code'),
       blocks: [
         pair(
-          [x('Lo que falta va a la librería; lo compartido, a un solo lugar de la aplicación.', 'What is missing goes to the library; what is shared, to a single place of the app.'), x('Los colores y medidas, con las variables `--ui-`.', 'Colors and sizes, with the `--ui-` variables.'), x('Fijar la versión de la librería con su etiqueta.', 'Pin the version of the library by its tag.')],
-          [x('`style=""` o CSS de una sola pantalla.', '`style=""`, or CSS for a single screen.'), x('Copiar un componente para cambiarle algo.', 'Copying a component to change something in it.'), x('Reglas propias sobre las clases `ui-`: se rompen al actualizar.', 'Your own rules on the `ui-` classes: they break on updating.')],
+          [x('Lo que falta va a la librería; lo compartido, a un solo lugar de la aplicación.', 'What is missing goes to the library; what is shared, to a single place of the app.'), x('Los colores y medidas, con las variables `--ui-`.', 'Colors and sizes, with the `--ui-` variables.'), x('`<body class="ui-root">`: la página no necesita ninguna hoja de estilos más.', '`<body class="ui-root">`: the page needs no other style sheet.'), x('Fijar la versión de la librería con su etiqueta.', 'Pin the version of the library by its tag.')],
+          [x('Una hoja de estilos de la aplicación, aunque sea de pocas líneas: crece y se aparta de la librería.', 'A style sheet of the app, even of a few lines: it grows and strays from the library.'), x('`style=""` o CSS de una sola pantalla.', '`style=""`, or CSS for a single screen.'), x('Copiar un componente para cambiarle algo.', 'Copying a component to change something in it.'), x('Reglas propias sobre las clases `ui-`: se rompen al actualizar.', 'Your own rules on the `ui-` classes: they break on updating.')],
         ),
       ],
     },

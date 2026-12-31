@@ -116,7 +116,7 @@ export const props = {
   disabled: x('No se puede usar.', 'It cannot be used.'),
   dismissible: x('Con una X para cerrarlo.', 'With an X to close it.'),
   empty: x('Lo que dice cuando no hay filas.', 'What it says when there are no rows.'),
-  entity: x('La entidad: `{name, detail, logo}`.', 'The entity: `{name, detail, logo}`.'),
+  entity: x('La entidad: `{name, detail, logo, title}`. `title` es el nombre completo, cuando `name` es corto.', 'The entity: `{name, detail, logo, title}`. `title` is the whole name, when `name` is a short one.'),
   error: x('Un mensaje o una lista. Con uno, el campo se marca en rojo.', 'A message or a list. With one, the field turns red.'),
   'UiAuthPage.error': x('Por qué no se pudo ingresar.', 'Why the sign-in failed.'),
   expanded: x('Las claves de los nodos abiertos.', 'The keys of the open nodes.'),
@@ -155,7 +155,7 @@ export const props = {
   'UiRotatingList.height': x('El alto máximo del marco. La lista solo se mueve si no cabe en él.', 'The most the frame can measure. The list only moves when it does not fit in it.'),
   'UiLookup.items': x('Las filas del catálogo, para buscar en la página.', 'The rows of the catalog, to search in the page.'),
   'UiMenuSearch.items': x('`{label, module, href}`.', '`{label, module, href}`.'),
-  'UiSidebar.items': x('`{label, href, icon, badge, children}`, con los niveles que haga falta.', '`{label, href, icon, badge, children}`, in as many levels as needed.'),
+  'UiSidebar.items': x('`{label, href, icon, badge, badgeTitle, children}`, con los niveles que haga falta. `badgeTitle` dice qué cuenta el número: 3 pendientes.', '`{label, href, icon, badge, badgeTitle, children}`, in as many levels as needed. `badgeTitle` says what the number counts: 3 pending.'),
   kicker: x('Una línea corta sobre el título.', 'A short line above the title.'),
   label: x('El texto que lo nombra.', 'The text that names it.'),
   labelKey: x('La clave del texto en cada opción.', 'The key of the text in each option.'),
@@ -183,6 +183,12 @@ export const props = {
   min: x('La fecha más antigua permitida, `AAAA-MM-DD`.', 'The earliest date allowed, `YYYY-MM-DD`.'),
   'UiStepper.min': x('El número más bajo.', 'The lowest number.'),
   modelValue: x('El valor, con `v-model`.', 'The value, with `v-model`.'),
+  'UiAppLayout.detached': x('Solo la barra, fija arriba, y el menú, del alto de su caja. La página queda al lado y no adentro.', 'Only the bar, fixed at the top, and the menu, as tall as its box. The page is beside them and not inside.'),
+  'UiAppFrame.detached': x('Solo la barra y el menú, para una página que no va adentro. Lo pone `stylebook.frame.js`.', 'Only the bar and the menu, for a page that is not inside. `stylebook.frame.js` sets it.'),
+  'UiAppFrame.folded': x('Si el menú empieza plegado. Después el marco lo lleva solo y avisa con `@fold`.', 'Whether the menu starts folded. After that the frame keeps it and tells with `@fold`.'),
+  'UiAppFrame.frame': x('Lo que da el servidor: `{logo, home, module, menu, trail, entity, user, login, links, version}`. Con `menu: null` solo sale la barra; con `user: null`, la sesión está cerrada y `login` dice dónde se inicia.', 'What the server gives: `{logo, home, module, menu, trail, entity, user, login, links, version}`. With `menu: null` only the bar shows; with `user: null` the session is closed and `login` says where to sign in.'),
+  'UiAppFrame.readHelp': x('Una función que promete la ayuda del módulo: `{status, title, url, articles, message}`. Sin ella no sale el botón de ayuda.', 'A function that promises the help of the module: `{status, title, url, articles, message}`. Without it the help button does not show.'),
+  'UiNavbar.login': x('`{href}`: dónde se inicia sesión. Sale mientras no haya `user`.', '`{href}`: where to sign in. It shows while there is no `user`.'),
   'UiAppLayout.modelValue': x('El menú está plegado. Sin él, el marco lo lleva solo.', 'The menu is folded. Without it, the frame keeps it by itself.'),
   'UiCheckbox.modelValue': x('Sí o no; o una lista, que recibe el `value` de cada casilla marcada.', 'Yes or no; or a list that takes the `value` of each checked box.'),
   'UiConfirm.modelValue': x('Está abierta, con `v-model`.', 'It is open, with `v-model`.'),
@@ -296,6 +302,7 @@ export const events = {
   'UiSteps.go': x('Pidió otro paso. Da su posición, desde 0.', 'Another step was asked for. Gives its position, from 0.'),
   'UiStepForm.go': x('Pidió otro paso. Da su posición, desde 0; la página decide si se puede salir del actual.', 'Another step was asked for. Gives its position, from 0; the page decides whether the current one can be left.'),
   save: x('Oprimió Guardar en el último paso.', 'Save was pressed on the last step.'),
+  fold: x('Plegó o abrió el menú. Da si quedó plegado.', 'The menu was folded or opened. Gives whether it is folded.'),
   go: x('Pidió otro consecutivo. Da el número.', 'Another document was asked for. Gives its number.'),
   help: x('Pulsó la ayuda.', 'Help was pressed.'),
   logout: x('Pulsó Cerrar sesión.', 'Sign out was pressed.'),
@@ -331,6 +338,7 @@ const instead = x('El texto, cuando lleva algo más que texto.', 'The text, when
 const actions = x('Botones.', 'Buttons.');
 const foot = x('Los botones del pie. Da `close`.', 'The buttons at the foot. Gives `close`.');
 const heading = x('El título, cuando lleva algo más que texto.', 'The title, when it holds more than text.');
+const besideTitle = x('Botones que actúan sobre toda la ventana, a la derecha del título. Da `close`.', 'Buttons that act on the whole window, to the right of the title. Gives `close`.');
 export const slots = {
   UiAlert: { default: instead, actions },
   UiBadge: { default: instead },
@@ -340,7 +348,7 @@ export const slots = {
   UiCombobox: { option: x('Cómo se ve cada opción. Da `option`.', 'How each option looks. Gives `option`.') },
   UiConfirm: { default: x('Un campo o una nota bajo la pregunta.', 'A field or a note under the question.') },
   UiDetails: { default: x('Más datos.', 'More data.'), '<key>': x('El valor del dato con esa `key`. Da `item`.', 'The value of the item with that `key`. Gives `item`.') },
-  UiDrawer: { default: x('El contenido. Da `close`.', 'The content. Gives `close`.'), title: heading, footer: foot },
+  UiDrawer: { default: x('El contenido. Da `close`.', 'The content. Gives `close`.'), title: heading, actions: besideTitle, footer: foot },
   UiDropdown: { default: x('Contenido después de las opciones. Da `close`.', 'Content after the options. Gives `close`.'), trigger: x('Otro botón para abrirlo. Da `open`.', 'Another button to open it. Gives `open`.'), header: x('Una línea antes de las opciones.', 'A line before the options.') },
   UiEmpty: { default: instead, actions },
   UiField: { default: x('El control.', 'The control.'), foot: x('Algo a la derecha de la ayuda, como un contador.', 'Something to the right of the hint, such as a counter.') },
@@ -350,7 +358,7 @@ export const slots = {
   UiFormRow: { default: x('Los campos.', 'The fields.') },
   UiInput: { before: x('Algo pegado antes del campo.', 'Something attached before the field.'), after: x('Algo pegado después, como un botón.', 'Something attached after it, such as a button.') },
   UiLookup: { filters: x('Más filtros en la ventana. Da `search`, para volver a buscar.', 'More filters in the window. Gives `search`, to search again.') },
-  UiModal: { default: x('El contenido. Da `close`.', 'The content. Gives `close`.'), title: heading, footer: foot },
+  UiModal: { default: x('El contenido. Da `close`.', 'The content. Gives `close`.'), title: heading, actions: besideTitle, footer: foot },
   UiMoneyInput: { after: x('Algo pegado después, como un botón.', 'Something attached after it, such as a button.') },
   UiModuleNav: { end: x('Antes del usuario.', 'Before the user.') },
   UiPageTitle: { actions },
@@ -370,6 +378,7 @@ export const slots = {
   UiToolbar: { default: x('Más botones, después de las acciones.', 'More buttons, after the actions.'), end: x('A la derecha, como el buscador del menú.', 'On the right, such as the menu search.') },
   UiTooltip: { default: x('Lo que se señala.', 'What it points at.') },
   UiTree: { node: x('Cómo se ve cada nodo. Da `node`.', 'How each node looks. Gives `node`.') },
+  UiAppFrame: { default: x('La página.', 'The page.'), toolbar: x('Las acciones de la pantalla.', 'The actions of the screen.') },
   UiAppLayout: { default: x('La página.', 'The page.'), navbar: x('La barra superior. Da `toggle`.', 'The top bar. Gives `toggle`.'), sidebar: x('El menú lateral.', 'The sidebar.'), toolbar: x('Las acciones de la pantalla.', 'The actions of the screen.') },
   UiAuthPage: { default: x('Otro formulario u otro botón de ingreso.', 'Another form or sign-in button.'), links: x('Enlaces bajo el formulario.', 'Links under the form.') },
   UiSiteHero: { title: x('El título, con `<em>` en lo que resalta.', 'The title, with `<em>` on what stands out.'), actions, default: x('Lo que va al lado.', 'What goes beside it.') },
@@ -403,6 +412,7 @@ export const values = {
 /** Types more exact than the ones the component declares. The names are in src/types.d.ts. */
 export const types = {
   'UiAppLayout.modelValue': 'boolean | null',
+  'UiAppFrame.frame': 'UiFrame', 'UiAppFrame.readHelp': '(() => Promise<UiFrameHelp>) | null', 'UiNavbar.login': '{ href: string } | null',
   /* A form starts with nothing in its fields, and its server gives null. */
   'UiInput.modelValue': 'string | number | null', 'UiTextarea.modelValue': 'string | null', 'UiSelect.modelValue': 'string | number | boolean | null',
   'UiDateInput.modelValue': 'string | null', 'UiDateInput.min': 'string | null', 'UiDateInput.max': 'string | null',
@@ -422,13 +432,16 @@ export const types = {
   'UiBreadcrumb.items': 'readonly (string | UiLink)[]', trail: 'readonly (string | UiLink)[]', links: 'readonly UiLink[]', legend: 'readonly { label: string; tone: UiTone }[]', 'UiTotal.items': 'readonly { label: string; detail?: string; value: string | number; href?: string }[]', 'UiChecklist.items': 'readonly { label: string; detail?: string; done?: boolean }[]', 'UiLegend.items': 'readonly { label: string; tone: UiTone }[]',
   'UiDetails.items': 'readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; accent?: boolean; tone?: UiTone; key?: string }[]', data: 'readonly { label: string; value?: unknown; format?: "money" | "number" | "date"; decimals?: number; wide?: boolean; tone?: UiTone; key?: string }[]', rowDisabled: '((row: any) => boolean) | null',
   'UiDocumentCard.status': '{ label: string; tone?: UiTone } | null', 'UiFormPage.status': '{ label: string; tone?: UiTone } | null',
-  entity: '{ name: string; detail?: string; logo?: string } | null', user: '{ name: string; detail?: string; photo?: string; note?: string } | null',
+  entity: '{ name: string; detail?: string; logo?: string; title?: string } | null', user: '{ name: string; detail?: string; photo?: string; note?: string } | null',
   'UiMoneyInput.modelValue': 'number | string | null', previous: 'number | null', next: 'number | null',
 };
 
+/** What a `ref` to a component has, for the few that have something. */
+export const exposed = { UiAppFrame: 'UiFrameHandle' };
+
 /** What each event gives, as TypeScript arguments. */
 export const payloads = {
-  action: 'key: string, event: MouseEvent', change: 'page: number', choose: 'date: string', favorite: 'item: any', go: 'number: number', navigate: 'item: any, event: MouseEvent',
+  action: 'key: string, event: MouseEvent', change: 'page: number', choose: 'date: string', favorite: 'item: any', fold: 'isFolded: boolean', go: 'number: number', navigate: 'item: any, event: MouseEvent',
   'UiRecordCard.open': 'event: MouseEvent', open: 'row: any', page: 'page: number', 'per-page': 'size: number', 'row-click': 'row: any', 'UiSteps.go': 'index: number', 'UiStepForm.go': 'index: number', 'UiCombobox.search': 'term: string', select: 'item: any', 'UiList.select': 'item: any, event: MouseEvent', 'UiRotatingList.select': 'item: any, event: MouseEvent', 'UiTable.select': 'keys: (string | number)[]', 'UiTable.remove': 'row: any',
   sort: 'sort: UiSort', status: 'value: any', 'UiAuthPage.submit': 'form: { user: string; password: string }', toggle: 'node: any', 'user-menu': 'item: any',
 };

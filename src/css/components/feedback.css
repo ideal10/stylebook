@@ -32,7 +32,14 @@
 .ui-modal--lg { max-width: 50rem; }
 .ui-modal--xl { max-width: 72rem; }
 .ui-modal--full { max-width: none; height: calc(100vh - 2rem); }
-.ui-modal__header { @apply flex shrink-0 items-start justify-between gap-3 border-b border-line-soft px-4 py-3; }
+.ui-modal__header { @apply flex shrink-0 items-baseline justify-between gap-3 border-b border-line-soft px-4 py-3; }
+/* The title and its buttons, which go under it when both do not fit in one line. */
+.ui-modal__heading { @apply flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1.5; }
+.ui-modal__heading > :first-child { flex: 1 1 min(8rem, 100%); @apply min-w-0; overflow-wrap: anywhere; }
+.ui-modal__heading > .ui-modal__actions { @apply flex max-w-full flex-wrap items-center gap-2; flex: 0 1 auto; margin-left: auto; }
+/* A line of text as tall as the title: whatever goes beside it, a button of any size or the cross, is centered on its first line. */
+.ui-modal__actions::before, .ui-modal__header > .ui-close::before { @apply text-title; content: "\200b"; width: 0; line-height: 1.35; }
+.ui-modal__actions::before { margin-right: -0.5rem; }
 .ui-modal__title { @apply text-title font-semibold text-ink; margin: 0; line-height: 1.35; }
 .ui-modal__description { @apply text-note text-subtle; margin: 0.125rem 0 0; }
 .ui-modal__body { @apply flex min-h-0 flex-1 flex-col gap-gap overflow-y-auto px-4 py-3; }
@@ -51,7 +58,39 @@
 .ui-confirm__actions { @apply flex flex-wrap justify-center gap-2 pt-2; }
 
 /* ---- Toasts -------------------------------------------------------------------------- */
-.ui-toaster { @apply pointer-events-none fixed font-ui right-4 bottom-4 flex flex-col gap-2; z-index: var(--ui-z-toast); width: min(22rem, calc(100vw - 2rem)); }
+/*
+ * The messages (UiToaster) and the notices, which stay until they are closed and an app draws with its own
+ * HTML, share the bottom right corner. The box that comes first on the page keeps the corner and the other
+ * goes over it: an anchor only works for what comes after it, so of the two rules only one applies.
+ * Together they fit in the height of the window; what does not fit in its part scrolls.
+ */
+.ui-toaster, .ui-notices {
+  @apply pointer-events-none fixed inset-x-0 bottom-2 flex gap-2 font-ui;
+  /* The box is as wide as the window, so it does not cut the shadow of its cards, which are 22rem wide. */
+  padding: 0.25rem 1rem 0.5rem max(1rem, 100% - 23rem);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  line-height: 1.45;
+}
+/* From the bottom up, so the last message is always in sight. */
+.ui-toaster { @apply flex-col-reverse; z-index: var(--ui-z-toast); max-height: calc(60vh - 0.5rem); max-height: calc(60dvh - 0.5rem); bottom: anchor(--ui-notices top, 0.5rem); }
+.ui-notices { @apply flex-col; z-index: var(--ui-z-notice); max-height: 40vh; max-height: 40dvh; bottom: anchor(--ui-toaster top, 0.5rem); }
+.ui-toaster:has(.ui-toast) { anchor-name: --ui-toaster; }
+.ui-notices:has(.ui-toast) { anchor-name: --ui-notices; }
+/* A browser without anchors: while there are messages, the notices go to the top. */
+@supports not (bottom: anchor(top)) {
+  :root:has(.ui-toaster .ui-toast) .ui-notices { top: 0; bottom: auto; }
+}
+.ui-notices > .ui-toast { @apply relative shrink-0; }
+/* The whole card is the link, but for its cross. */
+.ui-toast__link { @apply text-ink; text-decoration: none; }
+.ui-toast__link::after { content: ""; @apply absolute inset-0 rounded-panel; }
+.ui-toast__link:focus-visible { outline: none; }
+.ui-toast__link:focus-visible::after { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ui-toast__link > .ui-toast__title { text-decoration: underline; text-underline-offset: 2px; }
+.ui-toast__link:hover > .ui-toast__title { text-decoration-thickness: 2px; }
+.ui-toast__text { @apply block text-muted; font-size: inherit; }
+.ui-notices .ui-close { @apply relative; z-index: 1; font-size: 1.25em; line-height: 1; }
 .ui-toast { @apply pointer-events-auto flex items-start gap-2 rounded-panel border border-line bg-surface px-3 py-2.5 text-body text-copy shadow-pop; border-left: 4px solid var(--tone-accent); }
 .ui-toast__icon { color: var(--tone-fg); }
 .ui-toast__content { @apply min-w-0 flex-1; font-size: inherit; overflow-wrap: anywhere; }
@@ -77,4 +116,4 @@
 
 .ui-tooltip { @apply relative inline-flex; }
 .ui-tooltip__bubble { @apply pointer-events-none fixed rounded-control bg-inverse px-2 py-1 text-note text-white; z-index: var(--ui-z-popover); max-width: 18rem; }
-.ui-toaster__list { @apply flex flex-col gap-2; }
+.ui-toaster__list { @apply flex shrink-0 flex-col gap-2; }

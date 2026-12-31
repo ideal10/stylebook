@@ -29,7 +29,7 @@
     </div>
 
     <h2 class="page__subtitle">{{ L('Densidad', 'Density') }}</h2>
-    <p>{{ L('Normal por defecto; densa, con más filas a la vista, para quien trabaja todo el día en tablas largas. La barra de arriba y el menú tienen siempre el mismo espacio.', 'Normal by default; dense, with more rows in sight, for who works in long tables all day. The top bar and the menu always have the same room.') }}</p>
+    <p>{{ L('Normal por defecto; densa, con más filas a la vista, para quien trabaja todo el día en tablas largas. La barra de arriba es siempre igual, y el menú tiene el tamaño de letra de la página.', 'Normal by default; dense, with more rows in sight, for who works in long tables all day. The top bar is always the same, and the menu has the text size of the page.') }}</p>
     <div class="looks">
       <section v-for="density in ['normal', 'dense']" :key="density" class="looks__item ui-root" :data-ui-density="density">
         <code class="inline-code">data-ui-density="{{ density }}"</code>

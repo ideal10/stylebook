@@ -1,6 +1,6 @@
 <template>
   <div class="ui-dropdown">
-    <span ref="anchor" class="ui-dropdown" @click="toggle" @keydown.down.prevent="openAndFocus">
+    <span ref="anchor" class="ui-dropdown" @click="toggle" @keydown.down.prevent="openAndFocus" @keydown.esc="onTriggerEscape">
       <slot name="trigger" :open="isOpen">
         <ui-button :variant="variant" :size="size" :icon="icon" :icon-end="iconOnly ? '' : 'chevron-down'" :icon-only="iconOnly" :label="label" aria-haspopup="menu" :aria-expanded="isOpen ? 'true' : 'false'" />
       </slot>
@@ -40,7 +40,7 @@
 <script>
 import { nextTick } from 'vue';
 import { linkTag } from '../lib/locale.js';
-import { focusable } from '../lib/overlay.js';
+import { focusable, focusedNear } from '../lib/overlay.js';
 import { usePopover } from '../lib/usePopover.js';
 import UiButton from './UiButton.vue';
 import UiIcon from './UiIcon.vue';
@@ -68,7 +68,7 @@ export default {
       if (items.length === 0) {
         return;
       }
-      const index = items.indexOf(document.activeElement);
+      const index = items.indexOf(focusedNear(popover.panel.value));
       items[(index + step + items.length) % items.length].focus();
     }
     function openAndFocus() {
@@ -99,12 +99,24 @@ export default {
         popover.close();
       }
     }
+    /** Opened with the mouse, the focus is still on the button. It closes the menu and not the window around it. */
+    function onTriggerEscape(event) {
+      if (popover.isOpen.value) {
+        event.stopPropagation();
+        popover.close();
+      }
+    }
+    /* The focus goes back first: a window the choice opens returns it there when it closes. */
     function choose(item, event) {
+      if (item.href) {
+        popover.close();
+      } else {
+        closeAndReturn();
+      }
       emit('select', item, event);
-      popover.close();
     }
 
-    return { ...popover, linkTag, openAndFocus, onKeydown, choose };
+    return { ...popover, linkTag, openAndFocus, onKeydown, onTriggerEscape, choose };
   },
 };
 </script>

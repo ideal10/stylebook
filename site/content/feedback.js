@@ -48,6 +48,33 @@ export default [
           warned() { this.$ui.toast.warning(L('El recibo quedó sin correo del tercero.', 'The receipt has no email for the party.')); },
         },
       },
+      {
+        id: 'notices', title: x('Junto a los avisos de la agenda', 'Beside the notices of the agenda'),
+        note: x('Los avisos que se quedan hasta que alguien los cierra (`ui-notices`) comparten la esquina con los que se van solos, y nunca se tapan. Son solo HTML y clases, para dibujarlos también fuera de Vue: el HTML está en Clases sin Vue.', 'The notices that stay until someone closes them (`ui-notices`) share the corner with the ones that go away by themselves, and never cover each other. They are only HTML and classes, so they can be drawn outside Vue too: the HTML is in Classes without Vue.'),
+        template: `<div class="ui-btn-group">
+  <ui-button @click="remind">«Avisos de la agenda|Notices of the agenda»</ui-button>
+  <ui-button @click="save">«Guardar|Save»</ui-button>
+</div>
+<ui-portal>
+  <div class="ui-notices" role="status">
+    <div v-for="item in notices" :key="item.title" class="ui-toast" :class="'ui-tone-' + item.tone">
+      <a class="ui-toast__content ui-toast__link" href="#/c/toast"><strong class="ui-toast__title">{{ item.title }}</strong><span class="ui-toast__text">{{ item.detail }}</span></a>
+      <button type="button" class="ui-close" aria-label="«Cerrar el aviso|Close the notice»" @click="notices = notices.filter((other) => other !== item)">×</button>
+    </div>
+  </div>
+</ui-portal>`,
+        data: () => ({ notices: [] }),
+        methods: {
+          remind() {
+            this.notices = [
+              { tone: 'primary', title: L('Comité de contratación', 'Contracts committee'), detail: L('En 15 minutos · Sala de juntas', 'In 15 minutes · Meeting room') },
+              { tone: 'warning', title: L('Enviar el informe trimestral', 'Send the quarterly report'), detail: L('Recordatorio para el 15/01/2027', 'Reminder for 15/01/2027') },
+              { tone: 'info', title: L('Capacitación de tesorería', 'Treasury training'), detail: L('Ana Ejemplo lo invita: Mañana a las 9:00 a. m.', 'Ana Ejemplo invites you: Tomorrow at 9:00 AM') },
+            ];
+          },
+          save() { this.$ui.toast.success(L('Recibo 1204 guardado.', 'Receipt 1204 saved.')); },
+        },
+      },
     ],
   },
   {
@@ -114,6 +141,17 @@ export default [
         data: () => ({ isOpen: false, code: '', name: '' }),
       },
       {
+        id: 'actions', title: x('Con un botón al lado del título', 'With a button beside the title'),
+        note: x('En `actions` va lo que actúa sobre toda la ventana. Lo que la termina, como Guardar, va en `footer`. No ponga botones en la ranura `title`: un lector de pantalla los leería como parte del nombre.', 'What acts on the whole window goes in `actions`. What ends it, such as Save, goes in `footer`. Do not put buttons in the slot `title`: a screen reader would read them as part of the name.'),
+        template: `<ui-button @click="isOpen = true">«Ver el detalle|See the detail»</ui-button>
+<ui-modal v-model="isOpen" size="lg" title="«Detalle de auditoría|Audit detail»">
+  <template #actions><ui-button size="sm" icon-end="history" @click="isHistory = !isHistory">{{ isHistory ? '«Volver al detalle|Back to the detail»' : '«Ver historial|See history»' }}</ui-button></template>
+  <ui-details v-if="!isHistory" :items="[{ label: '«Usuario|User»', value: 'Ana Ejemplo' }, { label: '«Módulo|Module»', value: '«Tesorería|Treasury»' }, { label: '«Acción|Action»', value: '«Editar|Edit»' }]"></ui-details>
+  <ui-list v-else :items="[{ label: '«Editó el valor|Changed the amount»' }, { label: '«Creó el recibo|Created the receipt»' }]"></ui-list>
+</ui-modal>`,
+        data: () => ({ isOpen: false, isHistory: false }),
+      },
+      {
         id: 'sizes', title: x('Tamaños', 'Sizes'),
         template: `<div class="ui-btn-group"><ui-button v-for="name in ['sm', 'md', 'lg', 'xl', 'full']" :key="name" @click="open(name)">{{ name }}</ui-button></div>
 <ui-modal v-model="isOpen" :size="size" :title="'size: ' + size">«El contenido se desplaza si no cabe; el título y los botones se quedan.|The content scrolls when it does not fit; the title and the buttons stay.»</ui-modal>`,
@@ -141,6 +179,15 @@ export default [
   <template #footer="{ close }"><ui-button variant="primary" @click="close">«Aplicar|Apply»</ui-button></template>
 </ui-drawer>`,
         data: () => ({ right: false, left: false, range: { from: '', to: '' } }),
+      },
+      {
+        id: 'actions', title: x('Con un botón al lado del título', 'With a button beside the title'),
+        template: `<ui-button @click="isOpen = true">«Ver el tercero|See the party»</ui-button>
+<ui-drawer v-model="isOpen" title="«Ferretería El Tornillo|El Tornillo Hardware»">
+  <template #actions="{ close }"><ui-button size="sm" icon="edit" @click="close">«Editar|Edit»</ui-button></template>
+  <ui-details :items="[{ label: '«Documento|Document»', value: '900.000.001-0' }, { label: '«Ciudad|City»', value: 'Ejemplo' }]"></ui-details>
+</ui-drawer>`,
+        data: () => ({ isOpen: false }),
       },
     ],
   },
