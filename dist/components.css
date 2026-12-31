@@ -4106,7 +4106,111 @@ button.ui-steps__box:focus-visible {
   outline-color: var(--ui-primary);
 }
 
+.ui-navbar:has(.ui-navbar__notice) > .ui-navbar__start {
+  flex: 0 auto;
+}
+
+.ui-navbar:has(.ui-navbar__notice) > .ui-navbar__end {
+  flex: 1 0 auto;
+}
+
+.ui-navbar__notice {
+  pointer-events: none;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  min-width: 1.25rem;
+  display: flex;
+  container: ui-notice / inline-size;
+}
+
+.ui-navbar__notice--closable {
+  min-width: 3.25rem;
+}
+
+.ui-navbar .ui-navbar__notice > .ui-alert {
+  border-style: var(--tw-border-style);
+  --tw-font-weight: var(--font-weight-semibold, 600);
+  min-width: 0;
+  font-weight: var(--font-weight-semibold, 600);
+  font-size: var(--ui-text-sm);
+  color: var(--tone-fg);
+  pointer-events: auto;
+  background-color: #0000;
+  border-width: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.ui-navbar .ui-navbar__notice .ui-alert__content {
+  flex: 0 auto;
+}
+
+.ui-navbar__notice-open {
+  align-items: center;
+  gap: calc(var(--spacing, .25rem) * 2);
+  border-radius: var(--ui-radius);
+  border-style: var(--tw-border-style);
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background-color: #0000;
+  border-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.ui-navbar__notice-open:hover > .ui-navbar__notice-text {
+  text-decoration: underline;
+}
+
+.ui-navbar__notice-open:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 1px;
+}
+
+.ui-navbar__notice-open > .ui-icon {
+  flex-shrink: 0;
+  font-size: 1.25em;
+}
+
+.ui-navbar__notice-text {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ui-navbar__notice-details {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.ui-navbar .ui-navbar__notice .ui-close {
+  margin: 0;
+}
+
+@container ui-notice (max-width: 11rem) {
+  .ui-navbar__notice-text {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+  }
+}
+
 @media (max-width: 900px) {
+  .ui-navbar__notice-text {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+  }
+
   .ui-navbar {
     gap: calc(var(--spacing, .25rem) * 2);
     padding-inline: calc(var(--spacing, .25rem) * 3);
