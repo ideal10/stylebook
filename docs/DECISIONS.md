@@ -115,7 +115,7 @@ Decided on 2026-12-31, because going from a new screen of Financiero to an old o
 - **How critical something is goes in a box like that too.** The other labels in tables stay small, so the colored boxes stand out.
 - **Rows per page:** in Financiero, 25, 50, 100, 250, 500, 1000 and all, as before.
 
-- **Every table has stripes.** Its scroll bar opens beside the rows, never over them, when the mouse reaches the edge; until then it is not seen.
+- **Every table has stripes.** Its scroll bar goes beside the rows, never over them, and is always in sight while there is something to scroll (decided on 2026-12-31; before, it was hidden until the mouse reached the edge). Nothing that moves may bring up the horizontal bar where the table fits.
 - **A catalog that comes whole grows as one scrolls,** without pages, and uses the lower rows (`dense`), as Catálogo de cuentas.
 
 ## Home page

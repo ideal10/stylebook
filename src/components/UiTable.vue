@@ -41,10 +41,9 @@
 </template>
 
 <script>
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { writeValue } from '../lib/format.js';
 import { t } from '../lib/locale.js';
-import { watchScrollbars } from '../lib/scrollbar.js';
 import { slotName } from '../lib/slots.js';
 import UiButton from './UiButton.vue';
 import UiCheckbox from './UiCheckbox.vue';
@@ -113,7 +112,6 @@ export default {
   },
   emits: ['row-click', 'open', 'remove', 'sort', 'select', 'end'],
   setup(props, { emit, slots }) {
-    onMounted(watchScrollbars);
     const write = (column, row) => {
       const value = row[column.key];
       if (typeof column.format === 'function') {

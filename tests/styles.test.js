@@ -186,3 +186,11 @@ describe('a column with fit', () => {
     expect(read('components/data.css')).toMatch(/\.ui-table__cell--fit \{[^}]*whitespace-nowrap/);
   });
 });
+
+describe('the scroll bar of a table', () => {
+  it('is always in sight, and nothing hides it until the mouse comes', () => {
+    const css = read('components/data.css');
+    expect(css).toMatch(/\.ui-table-wrap::-webkit-scrollbar \{ width: 0\.75rem; height: 0\.75rem; \}/);
+    expect(css).not.toMatch(/scrollbar-width: none|data-ui-bar|::-webkit-scrollbar \{ width: 0;/);
+  });
+});

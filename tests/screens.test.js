@@ -179,38 +179,6 @@ describe('fields of a form with nothing yet', () => {
   });
 });
 
-describe('the scroll bar of a table', () => {
-  const move = (target, clientX, more = {}) => target.dispatchEvent(Object.assign(new Event('pointermove', { bubbles: true }), { clientX, clientY: 50, buttons: 0, pointerType: 'mouse', ...more }));
-  const table = (scrollHeight) => {
-    mount('<ui-table fill :columns="[{ key: \'a\', label: \'A\' }]" :rows="[{ a: 1 }]" />');
-    const wrap = $('.ui-table-wrap');
-    Object.defineProperties(wrap, { scrollHeight: { value: scrollHeight }, clientHeight: { value: 100 } });
-    wrap.getBoundingClientRect = () => ({ left: 0, right: 400, top: 0, bottom: 100 });
-    return wrap;
-  };
-  it('opens when the mouse reaches its edge, stays while it is dragged and closes after', () => {
-    const wrap = table(900);
-    const isOpen = () => wrap.hasAttribute('data-ui-bar');
-    move(wrap, 200);
-    expect(isOpen()).toBe(false);
-    move(wrap, 395);
-    expect(isOpen()).toBe(true);
-    move(document.body, 900, { buttons: 1 });
-    expect(isOpen()).toBe(true);
-    move(wrap, 300);
-    expect(isOpen()).toBe(false);
-  });
-  it('does not open where there is nothing to scroll, nor with a finger', () => {
-    const short = table(100);
-    move(short, 395);
-    expect(short.hasAttribute('data-ui-bar')).toBe(false);
-    unmountAll();
-    const long = table(900);
-    move(long, 395, { pointerType: 'touch' });
-    expect(long.hasAttribute('data-ui-bar')).toBe(false);
-  });
-});
-
 describe('the rows of a table', () => {
   it('says when the last ones are near, so the page adds more', async () => {
     const { vm } = mount('<ui-search-page dense :columns="[{ key: \'a\', label: \'A\' }]" :rows="[{ a: 1 }]" @end="ends++" />', { data: { ends: 0 } });
