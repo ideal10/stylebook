@@ -151,7 +151,8 @@
 /* A field for an amount takes the width of its column, not the one the browser gives an input, which pushed the others out. */
 .ui-table .ui-table__cell--money > .ui-field { min-width: 10rem; white-space: normal; }
 .ui-table .ui-table__cell--money > .ui-field .ui-input-group > .ui-control { width: 0; flex: 1 1 0; }
-.ui-table .ui-table__cell--fit { width: 1%; }
+/* As narrow as its longest value: without nowrap, as its longest word. */
+.ui-table .ui-table__cell--fit { @apply whitespace-nowrap; width: 1%; }
 .ui-table .ui-table__cell--empty { @apply px-4 py-8 text-center text-muted; }
 .ui-table--loading .ui-table__body { opacity: 0.5; }
 .ui-table--sm { --ui-cell-y: 0.125rem; --ui-cell-x: 0.375rem; }

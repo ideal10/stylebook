@@ -120,3 +120,9 @@ describe('the scope of a density', () => {
     expect(document.querySelector('.ui-portal').getAttribute('data-ui-text')).toBe('large');
   });
 });
+
+describe('a column with fit', () => {
+  it('keeps a long value on one line', () => {
+    expect(read('components/data.css')).toMatch(/\.ui-table__cell--fit \{[^}]*whitespace-nowrap/);
+  });
+});
