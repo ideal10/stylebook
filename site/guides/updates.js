@@ -23,10 +23,10 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.10.0
+npm install github:ideal10/stylebook#v0.10.1
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.10.0.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.10.1.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },
@@ -36,6 +36,7 @@ npm install github:ideal10/stylebook#v0.10.0
       looks(
         x('La letra es Inter, más ancha: cabe menos texto en cada línea.', 'The font is Inter, which is wider: less text fits in each line.'),
         x('El recuadro de `ui-status` y `ui-status-toggle` ya no llena la celda: va centrado en ella.', 'The box of `ui-status` and `ui-status-toggle` no longer fills the cell: it is centered in it.'),
+        x('Desde 0.10.1, la barra vertical de una tabla con más filas de las que caben queda siempre a la vista, al lado de las filas.', 'Since 0.10.1, the vertical bar of a table with more rows than fit is always in sight, beside the rows.'),
       ),
     ]),
     step('0.8', '0.9', x('Los avisos ámbar vuelven a ser bajos y sin ícono, como las notas que tenía Financiero.', 'The amber alerts are slim and without an icon again, as the notes Financiero had.'), [

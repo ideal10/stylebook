@@ -41,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.10.0
+npm install github:ideal10/stylebook#v0.10.1
 ```
 
 This repository is public: installing it needs no permission, on build servers either.

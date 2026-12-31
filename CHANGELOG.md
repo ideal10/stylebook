@@ -2,6 +2,11 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.10.1 (2026-12-31)
+
+- **Changed:** with a mouse, the vertical scroll bar of a table is always in sight while there are rows to scroll, beside them and never over them. It no longer hides nor slides in. Where Firefox or the system hides the bars by itself, it still does.
+- **Fixed:** the horizontal bar of a table flashed when the vertical one slid in, though the table fit.
+
 ## 0.10.0 (2026-12-31)
 
 - **Changed:** Inter is the default font, at 14 px in the normal density and in `#243247`. Noto Sans Condensed is still offered: `data-ui-font="noto"` on `<html>`, or Apariencia. Who had chosen a font keeps it. Inter is wider, so less text fits in a line.
