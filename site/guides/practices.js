@@ -41,7 +41,7 @@ export default {
       title: x('Avisos y sus colores', 'Notices and their colors'),
       blocks: [
         pair(
-          [x('Rojo (`danger`): impide seguir. Diga qué corregir.', 'Red (`danger`): it stops one from going on. Say what to correct.'), x('Ámbar (`warning`): hay que mirarlo, pero deja seguir. En Financiero también las notas de cómo funciona la página.', 'Amber (`warning`): it should be looked at, but lets one go on. In Financiero, also the notes on how the page works.'), x('`toast` para lo que salió bien; `alert` para lo que hay que leer.', '`toast` for what went well; `alert` for what must be read.'), x('El error de un campo, en el campo: `error`.', 'The error of a field, on the field: `error`.')],
+          [x('Rojo (`danger`): impide seguir. Diga qué corregir.', 'Red (`danger`): it stops one from going on. Say what to correct.'), x('Ámbar (`warning`): hay que mirarlo, pero deja seguir. En Financiero también las notas de cómo funciona la página, con `hint`: van en cursiva.', 'Amber (`warning`): it should be looked at, but lets one go on. In Financiero, also the notes on how the page works, with `hint`: they go in italics.'), x('`toast` para lo que salió bien; `alert` para lo que hay que leer.', '`toast` for what went well; `alert` for what must be read.'), x('El error de un campo, en el campo: `error`.', 'The error of a field, on the field: `error`.')],
           [x('Un `toast` con un error que desaparece antes de leerlo.', 'A `toast` with an error that goes away before it is read.'), x('Tres avisos seguidos arriba de la página.', 'Three notices in a row at the top of the page.'), x('Error 500 o el mensaje de la base de datos.', 'Error 500, or the message of the database.')],
         ),
       ],

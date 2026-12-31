@@ -7,6 +7,11 @@
   border-color: var(--tone-line);
   border-left: 4px solid var(--tone-accent);
 }
+/* The amber one is as slim as the notes of Financiero: 6 px above and below, and its lines closer together. */
+.ui-alert.ui-tone-warning { padding: 0.375rem 0.625rem; line-height: 1.25; }
+.ui-alert.ui-tone-warning > .ui-close { margin-block: -0.1875rem; }
+/* How the page works, in italics; what should be looked at stays upright. */
+.ui-alert--hint > .ui-alert__content { font-style: italic; }
 .ui-alert__icon { color: var(--tone-fg); margin-top: 0.05em; }
 .ui-alert__content { flex: 1 1 min(14rem, calc(100% - 4rem)); @apply min-w-0; font-size: inherit; }
 .ui-alert__title { @apply block font-semibold; font-size: inherit; color: var(--tone-fg); }

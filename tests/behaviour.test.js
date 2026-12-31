@@ -467,3 +467,14 @@ describe('language', () => {
     configure({ locale: 'es' });
   });
 });
+
+describe('the amber alert', () => {
+  it('has no icon unless one is asked for, and the others keep theirs', () => {
+    mount('<ui-alert tone="warning">Uno</ui-alert><ui-alert tone="warning" icon="lock">Dos</ui-alert><ui-alert tone="danger">Tres</ui-alert><ui-alert tone="danger" icon="none">Cuatro</ui-alert>');
+    expect($$('.ui-alert').map((alert) => alert.querySelectorAll('.ui-alert__icon').length)).toEqual([0, 1, 1, 0]);
+  });
+  it('is in italics only when it says how the page works', () => {
+    mount('<ui-alert tone="warning" hint>Uno</ui-alert><ui-alert tone="warning">Dos</ui-alert><ui-form-page title="Ver" note="Tres"></ui-form-page><ui-form-page title="Ver" note="Cuatro" note-tone="danger"></ui-form-page>');
+    expect($$('.ui-alert').map((alert) => alert.classList.contains('ui-alert--hint'))).toEqual([true, false, true, false]);
+  });
+});

@@ -149,6 +149,7 @@ Decided on 2026-12-31:
 Taken from the review of the first screens, so one color always means one thing:
 
 - **Red** is for what prevents saving, **amber** for what should be looked at but lets one go on, and **blue** for how the page works. **In Financiero the notes on how the page works are amber too** (decided on 2026-12-29); the blue alert is still in the library.
+- **The amber notice is as slim as the notes Financiero had before the stylebook** (decided on 2026-12-31): 6 px above and below, 1.25 between lines and no icon, with the size of the text of the page. **The note on how the page works goes in italics** (`hint`; the `note` of `UiFormPage` has it by itself) and what should be looked at stays upright.
 - **The notices of the agenda look like the messages of `toast()`** (decided on 2026-12-31): the same card, icon and size of text, in `ui-notices`. An event is green, a reminder amber and an invitation blue: here the color says what kind it is. They share the corner with the messages and both are always in sight. The box that comes first on the page does not move.
 
 ## How a screen is migrated

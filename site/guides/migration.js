@@ -66,7 +66,7 @@ mountScreen({
           [x('`table`, `table-hover`, filas con `v-for`', '`table`, `table-hover`, rows with `v-for`'), x('`ui-table` con `columns` y `rows`', '`ui-table` with `columns` and `rows`')],
           [x('Botones Ver y Editar en cada fila', 'View and Edit buttons on each row'), x('Doble clic: el evento `open` de `ui-table` y `ui-search-page`', 'A double click: the event `open` of `ui-table` and `ui-search-page`')],
           [x('`badge badge-success`', '`badge badge-success`'), x('`ui-status`; si se cambia ahí mismo, `ui-status-toggle`', '`ui-status`; when it is changed in place, `ui-status-toggle`')],
-          [x('`nota-ayuda`, `alert`', '`nota-ayuda`, `alert`'), x('`ui-alert` con `tone`', '`ui-alert` with `tone`')],
+          [x('`nota-ayuda`, `alert`', '`nota-ayuda`, `alert`'), x('`ui-alert` con `tone`; la nota de ayuda, `tone="warning" hint`', '`ui-alert` with `tone`; the help note, `tone="warning" hint`')],
           [x('Un modal para buscar un tercero, un rubro o una cuenta', 'A modal to find a third party, a budget line or an account'), x('`ui-lookup`', '`ui-lookup`')],
           [x('Otros modales', 'Other modals'), x('`ui-modal`, o `ui-drawer` para ayuda y opciones', '`ui-modal`, or `ui-drawer` for help and options')],
           [x('`Swal.fire`, `alert()` y `confirm()` del navegador', '`Swal.fire`, and the browser’s `alert()` and `confirm()`'), x('`toast`, `alert` y `confirm` de la librería', '`toast`, `alert` and `confirm` of the library')],

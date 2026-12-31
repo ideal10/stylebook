@@ -4,7 +4,7 @@
     <ui-document-card v-if="number !== null || status || data.length" :label="label" :number="number" :last-number="lastNumber" :previous="previous" :next="next" :status="status" :data="data" @go="$emit('go', $event)">
       <template v-for="name in dataSlots" #[name.slice(5)]="cell"><slot :name="name" v-bind="cell" /></template>
     </ui-document-card>
-    <ui-alert v-if="note || slots.note" :tone="noteTone"><slot name="note">{{ note }}</slot></ui-alert>
+    <ui-alert v-if="note || slots.note" :tone="noteTone" :hint="noteTone === 'warning'"><slot name="note">{{ note }}</slot></ui-alert>
     <div class="ui-page__body">
       <slot name="top" />
       <ui-panels :single="!slots.aside"><div class="ui-page__column"><slot /></div><div v-if="slots.aside" class="ui-page__column"><slot name="aside" /></div></ui-panels>

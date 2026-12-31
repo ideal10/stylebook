@@ -18,6 +18,13 @@ export default [
 </div>`,
       },
       {
+        id: 'hint', title: x('Cómo funciona la página', 'How the page works'), note: x('Con `hint`, en cursiva. Sin él, el aviso ámbar es algo que hay que revisar.', 'With `hint`, in italics. Without it, the amber alert is something to look at.'),
+        template: `<div style="display: grid; gap: .5rem">
+  <ui-alert tone="warning" hint message="«Abra una cuenta con doble clic.|Open an account with a double click.»"></ui-alert>
+  <ui-alert tone="warning"><strong>«Revise:|Check:»</strong> «la cuenta no tiene saldo.|the account has no balance.»</ui-alert>
+</div>`,
+      },
+      {
         id: 'actions', title: x('Con acciones y que se cierra', 'With actions, and one that closes'),
         template: `<div style="display: grid; gap: .5rem">
   <ui-alert tone="warning" message="«Hay 3 recibos sin contabilizar.|3 receipts are not posted yet.»"><template #actions><ui-button size="sm">«Contabilizar|Post them»</ui-button></template></ui-alert>
