@@ -2423,6 +2423,7 @@ select.ui-control--placeholder {
 }
 
 .ui-table .ui-table__cell--fit {
+  white-space: nowrap;
   width: 1%;
 }
 
