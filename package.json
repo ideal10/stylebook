@@ -1,6 +1,6 @@
 {
   "name": "@ideal10/stylebook",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Ideal 10's styles and UI components for Vue 3 and Tailwind CSS 4, with a bilingual stylebook site",
   "private": true,
   "license": "UNLICENSED",

@@ -2,6 +2,11 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.11.0 (2026-12-31)
+
+- New: `notice` in the data of `UiAppFrame` (`UiFrame`), a notice of one line in the top bar, before the help: `{tone, message, title, details, dismissible}`. A click opens a window with `details`. It is the first to be cut when the bar has no room, and on a narrow window only its icon is left. Without it the bar stays as it was.
+- New: the event `close-notice` of `UiAppFrame`, and `onCloseNotice` in the options of `StylebookFrame.mount()`. The frame hides the notice; the app remembers that it was closed.
+
 ## 0.10.1 (2026-12-31)
 
 - **Changed:** with a mouse, the vertical scroll bar of a table is always in sight while there are rows to scroll, beside them and never over them. It no longer hides nor slides in. Where Firefox or the system hides the bars by itself, it still does.

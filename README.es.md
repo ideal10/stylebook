@@ -41,7 +41,7 @@ Los valores se escriben `$ 1,234.50`. Con `configure({ thousands: '.' })` se mue
 ## Usarlo
 
 ```bash
-npm install github:ideal10/stylebook#v0.10.1
+npm install github:ideal10/stylebook#v0.11.0
 ```
 
 Los pasos para cada aplicación están en el stylebook, en **Guías › Usarlo en AMS** y **Guías › Usarlo en Financiero**, y en inglés en el [README](README.md).

@@ -41,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.10.1
+npm install github:ideal10/stylebook#v0.11.0
 ```
 
 This repository is public: installing it needs no permission, on build servers either.
@@ -115,7 +115,7 @@ Pages that still run Vue 2 cannot run the components, but can have [the same bar
 <div style="display: flex; height: 100vh; padding-top: 3.375rem; box-sizing: border-box">
     <ui-frame></ui-frame>
     <script>
-        StylebookFrame.mount(document.currentScript.previousElementSibling, { frame, folded, onFold, readHelp });
+        StylebookFrame.mount(document.currentScript.previousElementSibling, { frame, folded, onFold, onCloseNotice, readHelp });
     </script>
     <main>…</main>
 </div>
