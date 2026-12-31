@@ -112,13 +112,14 @@
 }
 
 /*
- * The size of the text, for the app to offer in the settings of each user: one pixel less,
- * the default, one more and two more. It goes on <html>, or on a block that has its own
+ * The size of the text, for the app to offer in the settings of each user: two pixels less, one
+ * less, the default, one more and two more. It goes on <html>, or on a block that has its own
  * data-ui-density. Every text is --ui-text-up larger than its density says (the few that do
  * not follow --ui-text-* add it too), and the controls grow by the height of the line.
  */
 :root,
 [data-ui-text] { --ui-text-step: 0px; }
+[data-ui-text="smaller"] { --ui-text-step: -2px; }
 [data-ui-text="small"] { --ui-text-step: -1px; }
 [data-ui-text="large"] { --ui-text-step: 1px; }
 [data-ui-text="larger"] { --ui-text-step: 2px; }

@@ -4,7 +4,7 @@ import { configure } from '@ideal10/stylebook';
 
 /* Another name than when there were several styles, so what was kept then does not change the density. */
 const KEY = 'ideal10-stylebook-2';
-const choices = { lang: ['es', 'en'], font: ['noto', 'inter'], colors: ['current', 'proposed'], density: ['normal', 'dense'], text: ['normal', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
+const choices = { lang: ['es', 'en'], font: ['noto', 'inter'], colors: ['current', 'proposed'], density: ['normal', 'dense'], text: ['normal', 'smaller', 'small', 'large', 'larger'], mode: ['light', 'dark'], thousands: ['comma', 'dot'] };
 
 function read() {
   const kept = Object.fromEntries(Object.entries(choices).map(([key, [first]]) => [key, first]));
@@ -69,8 +69,9 @@ export const L = (es, en) => {
 /** A sentence with `code` in it, in parts. */
 export const parts = (text) => String(text).split('`').map((part, index) => ({ text: part, isCode: index % 2 === 1 }));
 
-/** The four sizes a user can choose, from the smallest. */
+/** The five sizes a user can choose, from the smallest. */
 export const textSizes = computed(() => [
+  { value: 'smaller', label: L('Letra más pequeña', 'Smaller text') },
   { value: 'small', label: L('Letra pequeña', 'Small text') },
   { value: 'normal', label: L('Letra normal', 'Normal text') },
   { value: 'large', label: L('Letra grande', 'Large text') },

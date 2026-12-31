@@ -14,10 +14,11 @@ Decided on 2026-12-27, after the pilot of Financiero (Presupuesto > Solicitud de
 
 ## Size of the text
 
-Each user chooses one of four sizes, in the settings of the app: `data-ui-text` on `<html>`.
+Each user chooses one of five sizes, in the settings of the app: `data-ui-text` on `<html>`.
 
 | Value | Size |
 | --- | --- |
+| `smaller` | Two pixels under the normal one |
 | `small` | One pixel under the normal one |
 | `normal` | The one of the style; it is the default |
 | `large` | One pixel more |

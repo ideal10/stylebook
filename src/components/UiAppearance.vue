@@ -37,7 +37,7 @@ export default {
       { key: 'uiFont', label: t('font'), options: [option('noto', 'Noto Sans'), option('inter', 'Inter')] },
       { key: 'uiColors', label: t('colors'), options: [option('current', t('colorsCurrent')), option('proposed', t('colorsProposed'))] },
       /* More than fit side by side. */
-      { key: 'uiText', isList: true, label: t('textSize'), options: [option('small', t('textSmall')), option('normal', t('textNormal')), option('large', t('textLarge')), option('larger', t('textLarger'))] },
+      { key: 'uiText', isList: true, label: t('textSize'), options: [option('smaller', t('textSmaller')), option('small', t('textSmall')), option('normal', t('textNormal')), option('large', t('textLarge')), option('larger', t('textLarger'))] },
       { key: 'uiDensity', label: t('density'), hint: t('densityHint'), options: [option('normal', t('densityNormal')), option('dense', t('densityDense'))] },
     ]);
 

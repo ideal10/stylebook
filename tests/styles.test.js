@@ -100,9 +100,9 @@ describe('the other font', () => {
 });
 
 describe('the sizes of the text', () => {
-  it('are four: one less, the default, one more and two more', () => {
+  it('are five: two less, one less, the default, one more and two more', () => {
     const step = (...size) => values(':root', '[data-ui-text]', ...size)['text-step'];
-    expect([step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-1px', '0px', '1px', '2px']);
+    expect([step('[data-ui-text="smaller"]'), step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-2px', '-1px', '0px', '1px', '2px']);
     expect(values(':root')['text-up']).toBe('calc(1.5px + var(--ui-text-step))');
   });
   it.each([':root', '[data-ui-density="dense"]'])('make the controls of %s grow too', (density) => {
