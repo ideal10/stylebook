@@ -2,6 +2,11 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.10.0 (2026-12-31)
+
+- **Changed:** Inter is the default font, at 14 px in the normal density and in `#243247`. Noto Sans Condensed is still offered: `data-ui-font="noto"` on `<html>`, or Apariencia. Who had chosen a font keeps it. Inter is wider, so less text fits in a line.
+- **Changed:** the box of `UiStatus` and `UiStatusToggle` is as large as its text in a table too, centered in its cell, which it no longer fills. A row of one line with a status is 2 px lower.
+
 ## 0.9.0 (2026-12-31)
 
 - **Changed:** the amber `UiAlert` is as slim as the notes Financiero had before the stylebook: one line is about 33 px high instead of 40, with the same size of text. It has no icon of its own; `icon="warning"` brings it back. The other tones stay as they were.

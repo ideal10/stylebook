@@ -29,7 +29,7 @@ Para trabajar en él y ver los cambios al guardar: `npm install` y luego `npm ru
 
 Viene por defecto: no hay que poner ningún atributo. Tiene dos verdes y ningún otro: `#00bc7d`, el primario, y `#d0fae5`, el secundario. El texto es blanco sobre el primero, por decisión aunque el contraste es bajo (2.5:1; el mínimo es 4.5:1), y oscuro sobre el segundo.
 
-- **Letra.** Noto Sans Condensed, en `dist/fonts` (licencia OFL). Las dos hojas de estilos la cargan: la aplicación no hace nada. Una aplicación que deje escoger puede ofrecer también Inter, con `data-ui-font="inter"` en `<html>`, y otros colores, con `data-ui-colors="proposed"`.
+- **Letra.** Inter, en `dist/fonts` (licencia OFL). Las dos hojas de estilos la cargan: la aplicación no hace nada. Una aplicación que deje escoger puede ofrecer también Noto Sans Condensed, con `data-ui-font="noto"` en `<html>`, y otros colores, con `data-ui-colors="proposed"`.
 - **Densidad.** `normal` por defecto. Los atajos de teclado de `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) salen solo en la ayuda emergente del botón. `data-ui-density="dense"` muestra más, con filas alternas de unos 22 px, para tablas largas. Va en `<html>` o en cualquier bloque: cada usuario puede tener la suya.
 - **Tamaño de la letra.** `data-ui-text` en `<html>`, uno por usuario: `smaller`, `small`, `normal` (por defecto), `large` o `larger`. Los campos y las filas crecen con ella.
 - **Oscuro.** La clase `dark`, o `data-ui-mode="dark"`, en `<html>` o en cualquier bloque.
@@ -41,7 +41,7 @@ Los valores se escriben `$ 1,234.50`. Con `configure({ thousands: '.' })` se mue
 ## Usarlo
 
 ```bash
-npm install github:ideal10/stylebook#v0.9.0
+npm install github:ideal10/stylebook#v0.10.0
 ```
 
 Los pasos para cada aplicación están en el stylebook, en **Guías › Usarlo en AMS** y **Guías › Usarlo en Financiero**, y en inglés en el [README](README.md).

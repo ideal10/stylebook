@@ -31,7 +31,7 @@ To work on it, with changes showing as you save: `npm install`, then `npm run de
 
 It is the default: there is no attribute to set. It has two greens and no other shade: `#00bc7d`, the primary, and `#d0fae5`, the secondary. Text is white on the first, by choice although its contrast is low (2.5:1; the minimum is 4.5:1), and dark on the second.
 
-- **Font.** Noto Sans Condensed, in `dist/fonts` (OFL license). Both style sheets load it, so the app does nothing. An app that lets its users choose can offer Inter too, with `data-ui-font="inter"` on `<html>`, and other colors, with `data-ui-colors="proposed"`.
+- **Font.** Inter, in `dist/fonts` (OFL license). Both style sheets load it, so the app does nothing. An app that lets its users choose can offer Noto Sans Condensed too, with `data-ui-font="noto"` on `<html>`, and other colors, with `data-ui-colors="proposed"`.
 - **Density.** `normal` by default. The keyboard shortcuts of `UiToolbar` (`{ key: 'save', shortcut: 'Alt+G' }`) are told only in the tooltip of the button. `data-ui-density="dense"` fits more, with striped rows of about 22 px, for long tables. It goes on `<html>` or on any block, so each user can have their own.
 - **Text size.** `data-ui-text` on `<html>`, one for each user: `smaller`, `small`, `normal` (the default), `large` or `larger`. Fields and rows grow with it.
 - **Dark.** The class `dark`, or `data-ui-mode="dark"`, on `<html>` or on any block.
@@ -41,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.9.0
+npm install github:ideal10/stylebook#v0.10.0
 ```
 
 This repository is public: installing it needs no permission, on build servers either.

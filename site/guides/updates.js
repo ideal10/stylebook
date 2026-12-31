@@ -10,7 +10,7 @@ const looks = (...list) => ({ label: x('Cambia solo de aspecto, sin tocar la pá
 const check = (...list) => ({ label: x('Qué revisar al final', 'What to check at the end'), list });
 
 export default {
-  kicker: '0.1 → 0.9',
+  kicker: '0.1 → 0.10',
   title: x('Actualizar de versión', 'Update the version'),
   lead: x('Qué cambiar en las páginas que ya usan la librería. Siga las secciones de abajo hacia arriba, desde la versión que tiene la aplicación: ninguna se salta.', 'What to change in the pages that already use the library. Follow the sections from the bottom up, from the version the app has: none is skipped.'),
   sections: [
@@ -23,13 +23,21 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.9.0
+npm install github:ideal10/stylebook#v0.10.0
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.9.0.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.10.0.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },
+    step('0.9', '0.10', x('La letra es Inter y el estado en una tabla es del tamaño de su texto. No hay que cambiar las páginas.', 'The font is Inter and a status in a table is as large as its text. The pages need no change.'), [
+      { label: x('Para seguir con Noto Sans', 'To stay with Noto Sans'), text: x('Póngala en `<html>`. Si la aplicación tiene Apariencia, cada persona la escoge ahí, y quien ya había escogido una letra la conserva.', 'Put it on `<html>`. If the app has the appearance drawer, each person chooses it there, and who had already chosen a font keeps it.') },
+      { code: '<html data-ui-font="noto">' },
+      looks(
+        x('La letra es Inter, más ancha: cabe menos texto en cada línea.', 'The font is Inter, which is wider: less text fits in each line.'),
+        x('El recuadro de `ui-status` y `ui-status-toggle` ya no llena la celda: va centrado en ella.', 'The box of `ui-status` and `ui-status-toggle` no longer fills the cell: it is centered in it.'),
+      ),
+    ]),
     step('0.8', '0.9', x('Los avisos ámbar vuelven a ser bajos y sin ícono, como las notas que tenía Financiero.', 'The amber alerts are slim and without an icon again, as the notes Financiero had.'), [
       search(`rg 'tone="warning"'`),
       { label: x('Ponga `hint` en las notas que explican cómo funciona la página', 'Put `hint` on the notes that say how the page works'), text: x('Van en cursiva. Lo que hay que revisar queda sin `hint`. La `note` ámbar de `ui-form-page` ya lo trae.', 'They go in italics. What should be looked at stays without `hint`. The amber `note` of `ui-form-page` has it already.') },
