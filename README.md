@@ -2,7 +2,7 @@
 
 The styles and screen parts of Ideal 10: one set of components for Financiero, AMS and the citizen portals.
 
-- **77 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
+- **87 components and page templates** for Vue 3: buttons, forms, tables, windows, navbars, menus and full pages.
 - **Two ways to use them, one build:** `.vue` files with `<script setup>` (AMS), and pages with Vue from a script, the Options API and the template in the page (Financiero).
 - **A Tailwind CSS 4 theme** with the same colors and sizes, for apps that use Tailwind.
 - **One style** for AMS, Financiero and the portals, shown on whole screens of the apps.
@@ -41,7 +41,7 @@ The values are in `src/css/tokens.css` and the shapes in `src/css/components/loo
 ## Use it
 
 ```bash
-npm install github:ideal10/stylebook#v0.6.0
+npm install github:ideal10/stylebook#v0.7.0
 ```
 
 This repository is public: installing it needs no permission, on build servers either.

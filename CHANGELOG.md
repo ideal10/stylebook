@@ -2,6 +2,14 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.7.0 (2026-12-31)
+
+- New: `UiPaymentYears`, the years someone chooses to pay: a checkbox for each and for all, what each one is made of when it opens, and the total and the buttons always in sight. With room it is a table; on a phone, a line for each year.
+- New: the parts of a public site, which can be drawn on the server: `UiSiteHero`, `UiSiteSection`, `UiSiteFigures`, `UiSiteCard`, `UiSiteLogos` (still, or passing by themselves), `UiSiteContact`, `UiSiteFooter` and `UiSiteFloat`. Sections appear as one gets to them, but not for users who ask for less motion.
+- New: the icon `chat`.
+- **Fixed:** `UiPublicNavbar` uses the font of the library also outside `UiPortalPage`.
+- **Fixed:** in `UiPublicNavbar`, on a phone, a long name sent the menu button to a second row. The name takes the lines it needs and the button stays beside it.
+
 ## 0.6.0 (2026-12-30)
 
 - New: `UiRotatingList`, a list in a low frame that goes up by itself and starts again, as Publicaciones in the home page of Financiero. It moves only when it does not fit, stops under the mouse, and with the keyboard goes back to its start. For users who ask for less motion it stays still and scrolls by hand.

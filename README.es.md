@@ -2,7 +2,7 @@
 
 Los estilos y las piezas de pantalla de Ideal 10: un solo juego de componentes para Financiero, AMS y los portales.
 
-- **77 componentes y plantillas de página** para Vue 3: botones, formularios, tablas, ventanas, barras, menús y páginas completas.
+- **87 componentes y plantillas de página** para Vue 3: botones, formularios, tablas, ventanas, barras, menús y páginas completas.
 - **Dos maneras de usarlos, una sola compilación:** archivos `.vue` con `<script setup>` (AMS) y páginas con Vue desde un script, Options API y la plantilla en la página (Financiero).
 - **Un tema de Tailwind CSS 4** con los mismos colores y medidas.
 - **Un solo estilo** para AMS, Financiero y los portales, en pantallas completas de las aplicaciones.
@@ -41,7 +41,7 @@ Los valores se escriben `$ 1,234.50`. Con `configure({ thousands: '.' })` se mue
 ## Usarlo
 
 ```bash
-npm install github:ideal10/stylebook#v0.6.0
+npm install github:ideal10/stylebook#v0.7.0
 ```
 
 Los pasos para cada aplicación están en el stylebook, en **Guías › Usarlo en AMS** y **Guías › Usarlo en Financiero**, y en inglés en el [README](README.md).

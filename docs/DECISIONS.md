@@ -93,6 +93,18 @@ Decided on 2026-12-28, with the screens of Financiero from before the stylebook 
 
 - **The publications go in a list that rotates** (`UiRotatingList`, decided on 2026-12-30), as Financiero has them: it goes up by itself in a low frame and stops under the mouse. What must be read or done goes in a still list.
 
+## Paying by years
+
+- **A citizen chooses the years to pay in `UiPaymentYears`** (decided on 2026-12-31): the detail of each year opens, and the total is always in sight, also on a phone.
+- **On a phone, the sign-in buttons of the public bar go inside its menu,** not beside it (decided on 2026-12-31).
+
+## Public site
+
+Decided on 2026-12-31:
+
+- **The library has the parts of the public site of Ideal 10** (`UiSite…`), in the same two greens. The footer is dark slate, because there is no dark green. The diagram of the product and its mockup stay in AMS, the only one that uses them.
+- **The Admin panel of AMS takes the one look of the library.** It has no variant of its own.
+
 ## Exporting
 
 - **Two or more formats go in a single menu, "Exportar"** (decided on 2026-12-29): `{ key: 'export', items: ['pdf', 'excel'] }` in `UiToolbar`. Several buttons that do almost the same fill the bar and hide the rest. With one format, a button that says which.

@@ -10,7 +10,7 @@ const looks = (...list) => ({ label: x('Cambia solo de aspecto, sin tocar la pá
 const check = (...list) => ({ label: x('Qué revisar al final', 'What to check at the end'), list });
 
 export default {
-  kicker: '0.1 → 0.6',
+  kicker: '0.1 → 0.7',
   title: x('Actualizar de versión', 'Update the version'),
   lead: x('Qué cambiar en las páginas que ya usan la librería. Siga las secciones de abajo hacia arriba, desde la versión que tiene la aplicación: ninguna se salta.', 'What to change in the pages that already use the library. Follow the sections from the bottom up, from the version the app has: none is skipped.'),
   sections: [
@@ -23,13 +23,19 @@ export default {
           x('Instale la versión nueva con su etiqueta, nunca `main`:', 'Install the new version by its tag, never `main`:'),
         ] },
         { code: `# AMS
-npm install github:ideal10/stylebook#v0.6.0
+npm install github:ideal10/stylebook#v0.7.0
 
 # Financiero
-./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.6.0.tar.gz"` },
+./sail npm install "@ideal10/stylebook@https://github.com/ideal10/stylebook/archive/refs/tags/v0.7.0.tar.gz"` },
         { text: x('Las búsquedas de esta página son para `rg`, desde la carpeta de las pantallas. Escriben los nombres de las dos formas, `ui-date-input` y `UiDateInput`. Todo lo que cambió, y no solo lo que toca las páginas, está en `CHANGELOG.md`.', 'The searches on this page are for `rg`, from the folder of the screens. They write the names both ways, `ui-date-input` and `UiDateInput`. All that changed, and not only what touches the pages, is in `CHANGELOG.md`.') },
       ],
     },
+    step('0.6', '0.7', x('Llegan las vigencias por pagar y las partes de un sitio público. Ninguna página necesita cambios.', 'The years to pay and the parts of a public site arrive. No page needs changes.'), [
+      looks(x('En el teléfono, el botón del menú de `ui-public-navbar` queda al lado del nombre, aunque sea largo.', 'On a phone, the menu button of `ui-public-navbar` stays beside the name, even a long one.')),
+      { label: x('Si quiere, use las vigencias por pagar', 'If you want, use the years to pay'), text: x('`ui-payment-years` reemplaza la tabla donde el ciudadano escoge qué vigencias paga, y también los totales y los botones de esa página.', '`ui-payment-years` replaces the table where a citizen chooses which years to pay, and also the totals and the buttons of that page.') },
+      { code: '<ui-payment-years v-model="selected" :items="items" :columns="columns"></ui-payment-years>', check: true },
+      { label: x('Si la aplicación tiene un sitio público', 'If the app has a public site'), text: x('Use las partes de **Sitio público**, que empiezan por `ui-site-`. La pantalla de ejemplo está en **Pantallas**. Funcionan dibujadas en el servidor.', 'Use the parts in **Public site**, which start with `ui-site-`. The example screen is in **Screens**. They work when drawn on the server.') },
+    ]),
     step('0.5', '0.6', x('Llega la lista que rota. Ninguna página necesita cambios.', 'The rotating list arrives. No page needs changes.'), [
       search(`rg 'marquee|data-ticker|panelTicker'`),
       { label: x('Si quiere, use la lista que rota', 'If you want, use the rotating list'), text: x('`ui-rotating-list` reemplaza las listas del inicio que se mueven solas. Los elementos son los de `ui-list`, que ahora también llevan `date` e `image`.', '`ui-rotating-list` replaces the lists of the home page that move by themselves. Its items are the ones of `ui-list`, which now take `date` and `image` too.') },

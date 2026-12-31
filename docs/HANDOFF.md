@@ -1,6 +1,6 @@
 # Handoff: one style for AMS and Financiero
 
-Date: 2026-12-30. Branch: `main`, at `v0.6.0`. Changes go straight to `main`, each release with its version, its lines in `CHANGELOG.md` and an annotated tag.
+Date: 2026-12-31. Branch: `main`, at `v0.7.0`. Changes go straight to `main`, each release with its version, its lines in `CHANGELOG.md` and an annotated tag.
 
 ## Where it stands
 
@@ -25,7 +25,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 ## See it
 
-`npm install`, `npm run build` and open `dist/site/index.html`. **Pantallas** has 13 whole screens of the apps, and **Propuestas para AMS** has 130 examples: the office screens, each settings page included, and one of the portal.
+`npm install`, `npm run build` and open `dist/site/index.html`. **Pantallas** has 14 whole screens of the apps, and **Propuestas para AMS** has 130 examples: the office screens, each settings page included, and one of the portal.
 
 `examples/obligaciones-crear.html` is a whole page of Financiero (Tesorería > Pago > Obligaciones > Crear) in one file, with its four steps and made-up data. It needs no server. Its parts are in `examples/src/`, and `npm run build:example`, which is part of `npm run build`, joins them with the library again.
 
@@ -50,7 +50,7 @@ Also decided: each app keeps its menu where it is (AMS on top, Financiero on the
 
 1. Fold `look.css` into the file of each component. It is apart, with `:root` before each rule, to keep the exact weight the rules had while there were several styles.
 2. Remove `numberLocale`, which `thousands` replaced.
-3. Update AMS to `v0.6.0`, with the guide; Financiero has `v0.5.1`. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
+3. Update AMS to `v0.7.0`, with the guide; Financiero has `v0.5.1`. An app that has `data-ui-theme` can drop it; the attribute does nothing now. An app changes its look when it updates.
 4. Later, in each app: store each user's text size, density and thousands separator.
 5. Decide which proposals for AMS are built.
 
@@ -84,6 +84,6 @@ Everything below is in commit `fa52e0d`. To see it: `git worktree add ../stylebo
 
 ## Checks
 
-On 2026-12-30, at `v0.6.0`: `npm run build`, `npm test` (914 tests) and `npm run test:types` pass.
+On 2026-12-31, at `v0.7.0`: `npm run build`, `npm test` (960 tests) and `npm run test:types` pass.
 
 On 2026-12-26, removing the other styles did not change the chosen one: its variables are the same in the three densities, light and dark, and 31 captures of the 13 screens match those of before, except for the few pixels in which two captures of the same build also differ. Phone was only looked at in part.
