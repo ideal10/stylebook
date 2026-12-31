@@ -2485,12 +2485,7 @@ select.ui-control--placeholder.ui-control--placeholder {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.ui-table-wrap--scroll.ui-table-wrap--scroll, .ui-table-wrap--fill)::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-
-  .ui-table-wrap.ui-table-wrap[data-ui-bar]::-webkit-scrollbar {
+  .ui-table-wrap.ui-table-wrap::-webkit-scrollbar {
     width: .75rem;
     height: .75rem;
   }
@@ -2507,14 +2502,8 @@ select.ui-control--placeholder.ui-control--placeholder {
   }
 
   @supports not selector(::-webkit-scrollbar) {
-    :is(.ui-table-wrap--scroll.ui-table-wrap--scroll, .ui-table-wrap--fill) {
-      scrollbar-width: none;
-    }
-
-    .ui-table-wrap.ui-table-wrap[data-ui-bar] {
-      scrollbar-width: auto;
+    .ui-table-wrap.ui-table-wrap {
       scrollbar-color: var(--ui-control-line) transparent;
-      padding-right: .875rem;
     }
   }
 }
