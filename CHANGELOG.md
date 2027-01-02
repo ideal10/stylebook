@@ -2,6 +2,11 @@
 
 What to change in the pages already written is in the site, in **Guías › Actualizar de versión**.
 
+## 0.11.1 (2027-01-02)
+
+- **Changed:** the text has the same size with Noto Sans as with Inter, in every `data-ui-text` and density. With Noto Sans all of it is one pixel smaller than before: the text of the page goes from 15 to 14 px in the normal density, and "Muy pequeña" from 13 to 12 px. Inter stays as it was.
+- **Fixed:** with Inter, a block with its own `data-ui-text` and `data-ui-density` had its text one pixel too large.
+
 ## 0.11.0 (2026-12-31)
 
 - New: `notice` in the data of `UiAppFrame` (`UiFrame`), a notice of one line in the top bar, before the help: `{tone, message, title, details, dismissible}`. A click opens a window with `details`. It is the first to be cut when the bar has no room, and on a narrow window only its icon is left. Without it the bar stays as it was.
