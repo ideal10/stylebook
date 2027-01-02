@@ -19,7 +19,7 @@
     </ul>
 
     <h3 class="api__title">{{ L('Cinco tamaños, a gusto de cada persona', 'Five sizes, for each person to choose') }}</h3>
-    <p><rich-text :text="L('La aplicación guarda el que cada usuario escoge y lo pone en `<html>`. Cada uno es un píxel mayor que el anterior; los campos y botones crecen con él, en cualquier densidad.', 'The app keeps the one each user chooses and puts it on `<html>`. Each is one pixel larger than the one before; fields and buttons grow with it, at any density.')" /></p>
+    <p><rich-text :text="L('La aplicación guarda el que cada usuario escoge y lo pone en `<html>`. Cada uno es un píxel mayor que el anterior, y mide lo mismo con las dos letras; los campos y botones crecen con él, en cualquier densidad.', 'The app keeps the one each user chooses and puts it on `<html>`. Each is one pixel larger than the one before, and the same with both fonts; fields and buttons grow with it, at any density.')" /></p>
     <div class="looks">
       <section v-for="size in textSizes" :key="size.value" class="looks__item ui-root" :data-ui-density="settings.density" :data-ui-text="size.value">
         <code class="inline-code">data-ui-text="{{ size.value }}"</code>

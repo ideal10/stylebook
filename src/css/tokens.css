@@ -116,6 +116,7 @@
  * less, the default, one more and two more. It goes on <html>, or on a block that has its own
  * data-ui-density. Every text is --ui-text-up larger than its density says (the few that do
  * not follow --ui-text-* add it too), and the controls grow by the height of the line.
+ * The font does not count: every size is the same with Inter and with Noto Sans.
  */
 :root,
 [data-ui-text] { --ui-text-step: 0px; }
@@ -124,7 +125,7 @@
 [data-ui-text="large"] { --ui-text-step: 1px; }
 [data-ui-text="larger"] { --ui-text-step: 2px; }
 :root,
-[data-ui-text] { --ui-text-up: calc(1.5px + var(--ui-text-step)); }
+[data-ui-text] { --ui-text-up: calc(0.5px + var(--ui-text-step)); }
 
 /*
  * The other colors, for an app that lets each user choose: a darker green, on which white can be read
@@ -174,14 +175,12 @@
 }
 
 /*
- * The font: Inter, at 14px in the normal density, with its text in #243247. The size of the text still
- * counts from it. With data-ui-font="noto" on <html>, for an app that lets each user choose, none of
+ * The font: Inter, with its text in #243247. With data-ui-font="noto" on <html>, for an app that lets each user choose, none of
  * this holds and the values above stay: Noto Sans Condensed. :where() adds no weight, so the dark mode wins.
  */
 :root:where(:not([data-ui-font="noto"])),
 [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
-  --ui-text-up: calc(0.5px + var(--ui-text-step));
   --ui-ink: #243247;
   --ui-text: #243247;
   --ui-primary-text: #243247;

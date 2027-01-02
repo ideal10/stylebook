@@ -28,6 +28,13 @@ Each user chooses one of five sizes, in the settings of the app: `data-ui-text` 
 | `large` | One pixel more |
 | `larger` | Two pixels more |
 
+**The sizes are the same with both fonts** (decided on 2027-01-02). The text of the page, in pixels:
+
+| Density | `smaller` | `small` | `normal` | `large` | `larger` |
+| --- | --- | --- | --- | --- | --- |
+| Normal | 12 | 13 | 14 | 15 | 16 |
+| Dense | 11.5 | 12.5 | 13.5 | 14.5 | 15.5 |
+
 Fields, buttons and rows grow with the text. In the pilot of Financiero the choice stays in the browser; that is **only for the pilot**, and later it goes with the settings of the user.
 
 ## Density

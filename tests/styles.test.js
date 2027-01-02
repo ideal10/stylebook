@@ -111,6 +111,11 @@ describe('the sizes of the text', () => {
     expect([step('[data-ui-text="smaller"]'), step('[data-ui-text="small"]'), step(), step('[data-ui-text="large"]'), step('[data-ui-text="larger"]')]).toEqual(['-2px', '-1px', '0px', '1px', '2px']);
     expect(values(':root')['text-up']).toBe('calc(0.5px + var(--ui-text-step))');
   });
+  it('are the same with every font', () => {
+    const rules = [...read('tokens.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, selectors]) => selectors.includes('data-ui-font'));
+    expect(rules.length).toBeGreaterThan(0);
+    expect(rules.filter(([, , body]) => /--ui-(text-(up|step|xs|sm|base|lg|xl)|control-h)/.test(body))).toEqual([]);
+  });
   it.each([':root', '[data-ui-density="dense"]'])('make the controls of %s grow too', (density) => {
     const found = values(density);
     ['control-h', 'control-h-sm', 'control-h-lg'].forEach((name) => expect(found[name]).toContain('var(--ui-text-step)'));
