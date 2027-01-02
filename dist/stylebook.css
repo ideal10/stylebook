@@ -145,7 +145,7 @@
 }
 
 :root, [data-ui-text] {
-  --ui-text-up: calc(1.5px + var(--ui-text-step));
+  --ui-text-up: calc(.5px + var(--ui-text-step));
 }
 
 [data-ui-colors="proposed"] {
@@ -192,7 +192,6 @@
 
 :root:where(:not([data-ui-font="noto"])), [data-ui-font="inter"] {
   --ui-font: "Inter", system-ui, sans-serif;
-  --ui-text-up: calc(.5px + var(--ui-text-step));
   --ui-ink: #243247;
   --ui-text: #243247;
   --ui-primary-text: #243247;
